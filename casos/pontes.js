@@ -60,8 +60,8 @@ e2:{de:'chefe',msgs:[
  'Bom trabalho em Bastos.',
  'Uma coisa me preocupa: a Noêmia sabia da alavanca. Esse detalhe estava no laudo do Dr. José.',
  'Fique de olho no laboratório. E continue me mandando tudo antes de agir.'],
- bi:'{T}, sei que isto me coloca na lista. Mas você precisa ver.',
- b:{tit:'Quem contou à Noêmia?',txt:'As duas peças que o Teodoro empenhou estavam na Boreal Penhores de Nova Friburgo, a mesma rede da loja de Tiradentes. E a Noêmia sabia que a alavanca foi acionada por dentro. Esse detalhe só estava em dois papéis: o laudo do Dr. José e o relatório que você mandou à chefia.'}},
+ bi:'{T}, fui recuperar as peças que o Teodoro empenhou. Olhe onde elas estavam.',
+ b:{tit:'Boreal Penhores, Nova Friburgo',txt:'As duas peças que o Teodoro empenhou estavam na Boreal Penhores de Nova Friburgo, a mesma rede da loja de Tiradentes. Um comprador ia buscá-las no dia seguinte, mas cancelou na véspera, sem explicar por quê.'}},
 /* ---------- Piracicaba ---------- */
 r4:{de:'chefe',msgs:[
  'O caderno de receitas voltou para a Dona Nair.',

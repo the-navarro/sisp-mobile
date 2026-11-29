@@ -52,7 +52,7 @@ Legenda: 🔗 ponte (todos os casos) · 🧩 pista da Boreal (vira cartão)
 11. **O Tempo de Bastos → fim de Nova Friburgo**
     🧩 Duas pistas que já existem no caso:
     - As duas peças que o Teodoro empenhou estão na **Boreal Penhores** de Nova Friburgo.
-    - A Noêmia sabia que "a alavanca só se solta por dentro", um detalhe que só a polícia e a perícia conheciam. *Quem contou a ela?* Aqui o jogador começa a desconfiar do Dr. José.
+    - A Noêmia sabia que "a alavanca só se solta por dentro", um detalhe que só a polícia e a perícia conheciam. Quem levanta isso é a **Regina**, na mensagem dela, apontando para o laudo do Dr. José. O Dr. José não comenta o assunto: o cartão dele fala só das peças na Boreal Penhores. Aqui o jogador começa a desconfiar do Dr. José.
 
 ### Piracicaba
 12. **A Receita Roubada → A Última Vitrine** (ponte simples)
