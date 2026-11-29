@@ -17,8 +17,11 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [ ] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix, adaptado do "Grupo da Família").
 - [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado") e 1 caso rápido.
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
-- [ ] Antes dos casos: a prova "celular apreendido" (celular interativo de vítima ou suspeito), usada nos casos novos.
-- Proposta de distribuição em 29/11; confirmar com a Laryssa antes de escrever.
+- [x] Antes dos casos: a prova "celular apreendido" (js/51-celular.js, casos/celulares.js). Primeiro aparelho: o celular do Heitor em A Falsificação na Galeria.
+- [x] Pontes entre todos os casos e Arquivo Boreal (js/52-pontes.js, casos/pontes.js). História completa em HISTORIA_BOREAL.md.
+- [ ] Cada caso novo ganha a sua ponte em casos/pontes.js (e a ponte do caso anterior passa a apresentar o caso novo).
+- [ ] Revelação da Regina em Santos, depois de A Noite do Farol Branco: ligação da Corregedoria, caderno de pagamentos, pergunta final e ligação da Regina (precisa de áudio novo).
+- [ ] Dois personagens chamados Cássio em Piracicaba: Cássio Matos (A Mala na Estação) e Cássio Ventura (O Último Número, dupla). Renomear um deles.
 
 ### Revisão de coerência (ver REVISAO.md)
 - [ ] Ouvir a gravação das gotas em A Voz da Madrugada (cortei a palavra "Lia") e confirmar se o corte ficou bom.

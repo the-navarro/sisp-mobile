@@ -1,6 +1,8 @@
 # A Rede Boreal: a história que liga todos os casos
 
-Proposta para aprovação. Nada disto está no jogo ainda.
+Aprovada em 29/11. As pontes e o Arquivo Boreal já estão no jogo (casos/pontes.js e js/52-pontes.js). Falta a revelação em Santos.
+
+O texto exato de cada mensagem e de cada cartão está em casos/pontes.js. Este arquivo guarda a história e o plano.
 
 ## A ideia em poucas linhas
 
@@ -84,13 +86,13 @@ Legenda: 🔗 ponte (todos os casos) · 🧩 pista da Boreal (vira cartão)
 4. **Última ligação:** a Regina, sem negar. Uma fala curta e firme, explicando o porquê. Esse é o único áudio novo grande.
 5. Depois, uma nova chefia assume, como você comentou, o que abre espaço para a continuação.
 
-## O que muda nos casos que já existem
+## O que mudou nos casos que já existem
 
-São mudanças pequenas, sem alterar nenhuma solução:
-- **Pontes:** uma mensagem de texto ao fim de cada caso (todos).
-- **Nomes:** "casa de penhores" vira "Boreal Penhores" (O Sumiço do Troféu); "antiquário" vira "Boreal Antiguidades" (O Relógio da Praça); "leilão em São Paulo" vira "Leilão Boreal" (O Silêncio de Santa Clara).
-- **Uma linha a mais numa prova:** O Sumiço do Rolo, A Última Vitrine, A Mala na Estação e A Falsificação na Galeria (no celular do Heitor).
-- **Novos:** o app Arquivo Boreal e a tela de revelação de Santos.
+Nada dentro dos casos. Todas as pistas da Boreal chegam **depois** do caso, na mensagem de ponte e no cartão do Arquivo Boreal. Assim nenhuma prova, fala ou áudio dos casos precisou mudar, e nenhuma pista aparece antes da hora.
+- A mensagem chega ao voltar de um caso concluído para a trilha. No último caso de cada cidade, a ligação da Regina espera a mensagem ser fechada.
+- Mensagens e cartões podem ser relidos pelo botão de mensagens na tela inicial (abas "Mensagens" e "Arquivo Boreal").
+- Quem já tinha casos concluídos recebe essas mensagens direto no arquivo, sem aviso.
+- O que mudou em relação à proposta: a pista do celular do Heitor ficou no cartão (perícia completa depois do caso), não dentro do celular durante o caso. A Última Travessia também ganhou um cartão (caixas marcadas com "B" no porão).
 
 ## Áudios necessários
 
