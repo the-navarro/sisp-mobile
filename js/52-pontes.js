@@ -5,7 +5,7 @@
    pelo botão de mensagens na tela inicial. */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const QUEM={chefe:['Regina Vaz','Superintendente'],jose:['Dr. José','Perito criminal']};
+const QUEM={chefe:['Regina Vaz','Superintendente'],jose:['Dr. José','Perito criminal'],odete:['Odete Lins','Escrivã da Superintendência']};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
 const fmt=s=>E(s).replace(/\{T\}/g,tit());
 const rec=()=>{META.pon=META.pon||{};return META.pon};
@@ -16,13 +16,14 @@ let P=null; // {id,f} mensagem aberta | {arq:1} lista de mensagens aberta
 let ULT=null; // caso cuja mensagem nova está aberta (para a chamada de fim de cidade vir depois)
 
 window.ponTem=()=>lista().length>0;
-const dupla=p=>p.de!=='jose'&&!!(p.jm&&p.jm.length);
-const fase=(p,f)=>dupla(p)&&f?{de:'jose',msgs:p.jm}:{de:p.de,msgs:p.msgs};
+/* mensagens em sequência: quem manda a ponte, depois o Dr. José (achado da Boreal) e depois a Odete (escrivã) */
+const fases=p=>[{de:p.de,msgs:p.msgs}].concat(p.jm&&p.jm.length?[{de:'jose',msgs:p.jm}]:[],p.om&&p.om.length?[{de:'odete',msgs:p.om}]:[]);
+const dupla=p=>fases(p).length>1;
 window.ponMaybe=id=>{const p=PONTES[id];if(!p||rec()[id]||!feito(id))return false;if(typeof amMode==='function'&&amMode()!=='solo')return false;
  rec()[id]=Date.now();try{msave()}catch(e){}ULT=id;P={id,f:0,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
 window.ponArq=()=>{P={arq:1};draw()};
 window.ponLer=id=>{P={id,f:0,volta:P&&P.arq?1:0};draw()};
-window.ponProx=()=>{if(!P)return;P.f=1;P.novo=1;draw();try{AU.fx('chime')}catch(e){}};
+window.ponProx=()=>{if(!P)return;P.f=(P.f||0)+1;P.novo=1;draw();try{AU.fx('chime')}catch(e){}};
 window.ponFechar=()=>{if(P&&P.volta){P={arq:1};draw();return}P=null;draw();
  /* a chamada de fim de cidade espera a mensagem ser lida */
  const id=ULT;ULT=null;try{const ci=trCities().findIndex(c=>c.cs.some(x=>x[1]===id));if(ci>=0)trFinMaybe(ci)}catch(e){}};
@@ -30,16 +31,16 @@ window.ponAbrirDossie=()=>{P=null;ULT=null;draw();try{dosAbrir()}catch(e){}};
 
 function bolhas(m){return m.msgs.map((t,i)=>`<div class=ponb style="animation-delay:${P.novo?(.35+i*.7):0}s">${fmt(t)}</div>`).join('')}
 function nomeCaso(id){try{const n=trNodes().find(x=>x.id===id);return n?n.t:''}catch(e){return ''}}
-function telaMsg(){const p=PONTES[P.id],m=fase(p,P.f),q=QUEM[m.de]||QUEM.chefe,n=m.msgs.length,mais=dupla(p)&&!P.f;
- /* aviso de vazamento registrado, na última mensagem do Dr. José, quando o Dossiê já está aberto */
- const ch=!mais&&m.de==='jose'&&typeof dosChip==='function'?dosChip(P.id):'';
- const bt=mais?`<button class=ponbtn onclick="ponProx()">Próxima mensagem</button>`:`${ch&&!P.volta?`<button class="ponbtn gh" onclick="ponAbrirDossie()">Abrir o Dossiê</button>`:''}<button class=ponbtn onclick="ponFechar()">${P.volta?'Voltar':'Fechar'}</button>`;
+function telaMsg(){const p=PONTES[P.id],F=fases(p),m=F[Math.min(P.f,F.length-1)],q=QUEM[m.de]||QUEM.chefe,n=m.msgs.length,mais=P.f<F.length-1;
+ /* aviso de vazamento registrado, na mensagem do Dr. José, quando o Dossiê já está aberto */
+ const ch=m.de==='jose'&&typeof dosChip==='function'?dosChip(P.id):'',temDos=typeof dosChip==='function'&&!!dosChip(P.id);
+ const bt=mais?`<button class=ponbtn onclick="ponProx()">Próxima mensagem</button>`:`${temDos&&!P.volta?`<button class="ponbtn gh" onclick="ponAbrirDossie()">Abrir o Dossiê</button>`:''}<button class=ponbtn onclick="ponFechar()">${P.volta?'Voltar':'Fechar'}</button>`;
  return `<div class=ponwrap><div class=pontop><span class=ponav>${av(m.de,40,0)}</span><div><b>${q[0]}</b><small>${q[1]}${P.novo?' · agora':''}</small></div></div>
  <div class=ponth><div class=pondia>Depois de ${E(nomeCaso(P.id))}</div>${bolhas(m)}
  ${ch?`<div class=ponbx style="animation-delay:${P.novo?(.35+n*.7):0}s">${ch}</div>`:''}</div>
  <div class=ponbt style="animation-delay:${P.novo?(.5+n*.7+(ch?.5:0)):0}s">${bt}</div></div>`}
 function telaArq(){const L=lista().slice().reverse();
- const msg=L.length?L.map(id=>{const p=PONTES[id],q=QUEM[p.de]||QUEM.chefe;return `<button class=ponrow onclick="ponLer('${id}')"><span class=ponav>${av(p.de,38,0)}</span><span><b>${q[0]}${dupla(p)?' e Dr. José':''}</b><small>${fmt(p.msgs[p.msgs.length-1])}</small></span><em>${E(nomeCaso(id))}</em></button>`}).join(''):'<p class=ponvz>Nenhuma mensagem ainda. Conclua um caso da trilha.</p>';
+ const msg=L.length?L.map(id=>{const p=PONTES[id],q=QUEM[p.de]||QUEM.chefe;return `<button class=ponrow onclick="ponLer('${id}')"><span class=ponav>${av(p.de,38,0)}</span><span><b>${q[0]}${dupla(p)?' e mais':''}</b><small>${fmt(p.msgs[p.msgs.length-1])}</small></span><em>${E(nomeCaso(id))}</em></button>`}).join(''):'<p class=ponvz>Nenhuma mensagem ainda. Conclua um caso da trilha.</p>';
  return `<div class=ponwrap><div class=pontop><b style="flex:1;text-align:center">Mensagens</b><button class=ponx onclick="ponFechar()">Fechar</button></div>
  <div class=ponlist>${msg}</div></div>`}
 function draw(){let el=document.getElementById('ponov');

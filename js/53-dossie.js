@@ -10,10 +10,10 @@ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 const st=()=>{META.dos=META.dos||{};const d=META.dos;d.vis=d.vis||{};d.ct=d.ct||{};d.dz=d.dz||{};d.ctl=d.ctl||0;return d};
 const sv=()=>{try{msave()}catch(e){}};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
-const pId=()=>{try{return (typeof ptId==='function'&&ptId())||'marcos'}catch(e){return 'marcos'}};
-const oId=()=>pId()==='marcos'?'beatriz':'marcos';
-const pNome=id=>{try{const d=PTD.find(x=>x.id===id);return d?d.nome:id}catch(e){return id}};
-const fmt=s=>E(s).replace(/\{T\}/g,tit()).replace(/\{P\}/g,pNome(pId())).replace(/\{O\}/g,pNome(oId()));
+const fmt=s=>E(s).replace(/\{T\}/g,tit());
+/* retrato da escrivã Odete Lins, no mesmo estilo da Regina e do Dr. José */
+PDX.odete={e:'hooded',n:'button',b:'arch',bt:.9,lp:1,mw:.95,sp:7.8,sk:'#c4906a',sh:'#a2724f',hc:'#a39d95',hs:'bob',bg:['#3a3046','#120f18'],deco:'ledger',out:'blazer',oc:'#5a3a4a',oc2:'#e8dcc8',ic:'#3a2a1c',age:56,g:'round',ex:['lanyard','earr','smile','lipstick:#9a4a5a'],ms:.5};
+try{VFEM.add('odete')}catch(e){}
 const nodes=()=>{try{return trNodes()}catch(e){return []}};
 const feito=id=>{const n=nodes().find(x=>x.id===id);return !!(n&&n.done)};
 const noCaso=id=>nodes().find(x=>x.id===id)||null;
@@ -27,14 +27,17 @@ const ctLista=()=>{const d=st(),L=[];['tir','nf','pir','bh'].forEach(c=>{if(d.ct
 const cidN=id=>{try{const c=trCities().find(x=>x.id===id);return c?c.n:id}catch(e){return id}};
 const cidAtual=()=>{const n=(typeof trNext==='function'&&trNext())||nodes()[nodes().length-1];return n&&n.city?n.city:null};
 
-/* rostos: Regina e Dr. José pelos retratos do jogo, parceiros pelos retratos dos parceiros, Odete com iniciais */
-function face(k,s,cl){const id=k==='p'?pId():k==='o'?oId():k;let h;
- if(id==='marcos'||id==='beatriz'){try{h=ptAv(id,s,'n')}catch(e){h=''}}
- else if(id==='odete')h=`<span class=dsini style="width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px">OL</span>`;
- else h=av(id,s,0);
+/* rostos: parceiros pelos retratos dos parceiros, os outros pelos retratos do jogo */
+function face(k,s,cl){let h;
+ if(k==='marcos'||k==='beatriz'){try{h=ptAv(k,s,'n')}catch(e){h=''}}
+ else h=av(k,s,0);
  return `<span class="dsfc ${cl||''}" style="width:${s}px;height:${s}px">${h}</span>`}
 const susN=k=>{const s=DOS.sus.find(x=>x.k===k);return s?fmt(s.n):k};
-const susC=k=>{if(k==='p')return pId()==='beatriz'?'Sua parceira':'Seu parceiro';if(k==='o')return oId()==='beatriz'?'Parceira de outra equipe':'Parceiro de outra equipe';const s=DOS.sus.find(x=>x.k===k);return s?s.c:''};
+const susC=k=>{const s=DOS.sus.find(x=>x.k===k);return s?s.c:''};
+/* na ficha de abertura dos casos comuns da trilha: quem autuou o inquérito (a Odete, ou o plantão durante as férias dela) */
+const FERIAS=['r2','c3','e1'];
+window.odAut=()=>{try{if(!C||!nodes().some(n=>n.id===C.id))return '';const f=FERIAS.includes(C.id);
+ return `<div class=odaut>${face('odete',30,f?'dim':'')}<span>${f?'Autuado pelo plantão<small>A escrivã Odete Lins está de férias</small>':'Autuado por Odete Lins<small>Escrivã da Superintendência</small>'}</span></div>`}catch(e){return ''}};
 
 let D=null; // {tab, sh:{v,k}} dossiê aberto | {msg:cidade} mensagem da Corregedoria
 window.dosAberto=aberto;
@@ -144,7 +147,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dsbf{border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
 .dsfc{position:relative;display:inline-flex;border-radius:50%;overflow:hidden;flex:none}.dsfc>*{width:100%!important;height:100%!important}
 .dsfc.off{opacity:.3;filter:grayscale(1)}.dsfc.off:after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:#ff6b5a;transform:rotate(-35deg)}
-.dsfc.sel{outline:3px solid #f0c75e;outline-offset:1px;opacity:1}
+.dsfc.dim{opacity:.45;filter:grayscale(1)}.dsfc.sel{outline:3px solid #f0c75e;outline-offset:1px;opacity:1}
 .dsini{display:grid;place-items:center;background:#5a6b7a;color:#fff;font-weight:800;border-radius:50%;flex:none}
 .dsshbg{position:absolute;inset:0;background:#0007;z-index:4}
 .dssh{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#141c24;border-top:1px solid #f0c75e55;border-radius:18px 18px 0 0;padding:14px 16px 16px;box-shadow:0 -14px 30px #000b;animation:ponin .25s ease both}
@@ -166,6 +169,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dspin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#c0392b;box-shadow:0 2px 3px #0008;z-index:1}
 .dschip{display:flex;gap:10px;align-items:center;background:linear-gradient(160deg,#2a2412,#15130c);border:1px solid #f0c75e66;border-radius:12px;padding:10px 12px;font-size:20px}
 .dschip span{font-size:13px;color:#e9dfc4}.dschip b{display:block;color:#f0c75e;font-size:13.5px}
+.odaut{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 10px;border-radius:12px;background:#ffffff08;font-size:13px}.odaut small{display:block;font-size:11.5px;opacity:.7}
 .dsctt{display:flex;gap:10px;align-items:center;padding:4px 2px 6px}.dsctt b{display:block;font-size:15px}.dsctt small{color:#9fb3c0;font-size:12px}
 </style>`);
 })();

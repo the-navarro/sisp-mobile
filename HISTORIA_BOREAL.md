@@ -15,6 +15,7 @@ A informante é a **Superintendente Regina Vaz**. A revelação acontece só em 
 
 - **Regina:** fecha cada caso, apresenta o próximo e pede "o relatório antes de agir". Nunca fala da Boreal. Em Piracicaba, planta a suspeita no Dr. José ("a Noêmia sabia da alavanca, e isso estava no laudo dele").
 - **Dr. José:** traz o que a perícia achou da Boreal depois de cada caso, numa segunda mensagem.
+- **Odete Lins (escrivã da Superintendência):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Odete Lins"; durante as férias dela, "Autuado pelo plantão") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa das férias depois de O Sumiço do Rolo, volta depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
 - **Corregedoria (número desconhecido):** depois da ligação de fim de Tiradentes, pede ao delegado que registre cada vazamento em segredo e abre o Dossiê. Volta a escrever depois do fim de cada cidade. Só se identifica em Santos.
 
 ## Pontes
@@ -34,10 +35,10 @@ Abas:
 3. **A rede:** o número "Boreal · compras" no centro, ligado a cada lugar ou pessoa por onde as peças passaram. A próxima cidade aparece como "?".
 4. **Contato:** as mensagens da Corregedoria.
 
-Ordem de saída dos suspeitos (não depende de qual parceiro o jogador escolheu):
+Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, então os motivos nunca dependem de quem acompanhou o caso: todos falam do momento em que o relatório foi enviado, depois do caso.
 - **Tiradentes:** a Odete (estava de férias).
-- **Nova Friburgo:** o parceiro de outra equipe (operação em Petrópolis).
-- **Piracicaba:** o seu parceiro (de folga, num casamento).
+- **Nova Friburgo:** a Beatriz (saiu para uma operação em Petrópolis antes do relatório).
+- **Piracicaba:** o Marcos (de folga, num casamento, na noite do relatório).
 - **Chegam a Santos:** a Regina e o Dr. José.
 
 ## Vazamentos, caso a caso
@@ -49,8 +50,8 @@ Ordem de saída dos suspeitos (não depende de qual parceiro o jogador escolheu)
 | Tiradentes | A Última Safra | Batida na gráfica sem registro | Odete |
 | Tiradentes | O Silêncio de Santa Clara | Pedido de apreensão do lote 214 | Odete |
 | Nova Friburgo | O Livro Raro | Apreensão do Atlas no leilão | ninguém |
-| Nova Friburgo | O Tempo de Bastos | Busca na Boreal Penhores de Nova Friburgo | o outro parceiro |
-| Piracicaba | A Última Vitrine | Campana na entrega de segunda | o seu parceiro |
+| Nova Friburgo | O Tempo de Bastos | Busca na Boreal Penhores de Nova Friburgo | Beatriz |
+| Piracicaba | A Última Vitrine | Campana na entrega de segunda | Marcos |
 | Belo Horizonte | A Falsificação na Galeria | Resultado da perita | ninguém |
 | Santos | A Última Travessia | Vistoria do porão do navio | ninguém |
 

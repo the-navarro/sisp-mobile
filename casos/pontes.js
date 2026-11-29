@@ -3,6 +3,7 @@
    O último caso de cada cidade não tem ponte: a ligação da Regina de fim de cidade já faz essa passagem.
    de: quem manda ('chefe' = Regina Vaz, 'jose' = Dr. José). {T} = Delegado/Delegada/Delegade.
    jm: segunda mensagem, do Dr. José, com o que a perícia achou da Boreal depois do caso.
+   om: mensagem da Odete Lins, escrivã da Superintendência (pequenas aparições para o jogador conhecê-la).
        A Regina nunca fala da Boreal. O registro do vazamento vai para o Dossiê (casos/dossie.js).
    Regra: a mensagem só fala do caso que terminou e apresenta o próximo pelo que o jogador vai ver na abertura dele. */
 const PONTES={
@@ -11,6 +12,8 @@ c0:{de:'chefe',msgs:[
  '{T}, primeiro caso fechado, e sem arrombamento nenhum. Gostei.',
  'Amanhã tem coisa mais leve: o concurso do Bolo de Ouro, na Confeitaria Doce Vida. O bolo da favorita sumiu antes do julgamento.',
  'E, daqui pra frente, me mande o relatório antes de agir. Sempre.'],
+ om:['{T}, aqui é a Odete Lins, escrivã da Superintendência. Protocolei o seu primeiro relatório.',
+  'Tudo o que você manda para a chefia passa por mim e entra no sistema. Qualquer papel, é comigo.'],
  jm:['{T}, fiz a perícia do troféu na loja onde ele foi achado, a Boreal Penhores. Tem uma coisa estranha lá.',
   'O dono contou que, na manhã da busca, alguém ligou avisando: "a polícia vai passar aí". Ele separou o troféu "para não ter problema". Quem ligou não deu nome.']},
 r1:{de:'jose',msgs:[
@@ -20,6 +23,7 @@ t1:{de:'chefe',msgs:[
  'O rolo Aurora voltou para o Cine Estrela. Bom trabalho.',
  'Agora a Praça do Pelicano: o relógio parou no meio da reforma e o bairro está revoltado.',
  'Antes de ir, me mande o relatório do cinema.'],
+ om:['{T}, a partir de amanhã estou de férias, três semanas. Os seus relatórios ficam com o plantão até eu voltar.'],
  jm:['{T}, analisei o celular do Sr. Nélio. Achei um contato curioso: "Boreal · compras".',
   'Esse número ligou para ele 20 minutos depois de a polícia chegar ao cinema. Ele não atendeu. Diz que só queria "uma avaliação" do filme.']},
 r2:{de:'chefe',msgs:[
@@ -38,7 +42,8 @@ c3:{de:'chefe',msgs:[
 c1:{de:'chefe',msgs:[
  'A Mansão Sterling está encerrada.',
  'Agora a Biblioteca Municipal: sumiu um Atlas raríssimo da vitrine.',
- 'Me mande o relatório antes de agir.']},
+ 'Me mande o relatório antes de agir.'],
+ om:['Voltei das férias, {T}! Já coloquei em dia os relatórios de Tiradentes.']},
 r3:{de:'chefe',msgs:[
  'O Atlas voltou para a vitrine. A Dona Berta mandou agradecer.',
  'Hoje à noite tem estreia no Teatro Alvorada, e o dono acabou de despencar da passarela técnica. Preciso de você lá.'],
@@ -65,6 +70,7 @@ t3:{de:'chefe',msgs:[
  'A mala azul voltou para a dona.',
  'Agora o Circo Esperança: no sábado de estreia, o dono foi achado dentro da caixa da Mulher Cortada. Uma testemunha é cega, a outra é surda.',
  'Relatório antes de agir, combinado?'],
+ om:['{T}, protocolei o termo de entrega da mala. A dona veio buscar pessoalmente e chorou no balcão.'],
  jm:['{T}, analisei o celular do Cássio. O contato do Cine Estrela apareceu de novo: "Boreal · compras".',
   'Ele contou que a mala ia "para uma loja que paga bem e não pergunta".']},
 /* ---------- Belo Horizonte ---------- */
@@ -72,6 +78,7 @@ c6:{de:'chefe',msgs:[
  'A Dama do Lago verdadeira voltou para a Dona Iracema.',
  'Agora o Edifício Solar das Palmeiras: durante um apagão de 20 minutos, sumiu uma caixa da portaria.',
  'Me mande o relatório da galeria antes de ir.'],
+ om:['{T}, o laudo da perita chegou aqui e já está no sistema. Protocolei às 9h25.'],
  jm:['{T}, terminei a perícia completa do celular do Heitor.',
   'Na manhã em que a perita chamou a polícia, o número da "Boreal · compras" escreveu para ele: "Não vá à galeria hoje." E o quadro verdadeiro estava embalado, com etiqueta de uma transportadora de Santos.']},
 t4:{de:'jose',msgs:[

@@ -1,36 +1,37 @@
 /* Dossiê dos Vazamentos (ver js/53-dossie.js e HISTORIA_BOREAL.md).
    A Corregedoria abre o dossiê depois da ligação de fim de Tiradentes. Daí em diante, cada caso concluído
    que tem vazamento entra no dossiê (os de Tiradentes entram todos de uma vez, na abertura).
-   Suspeitos: chefe (Regina), jose (Dr. José), p (o parceiro que está com você), o (o outro parceiro), odete (escrivã).
+   Suspeitos: chefe (Regina), jose (Dr. José), marcos, beatriz (os dois parceiros: o jogador pode trocar de parceiro
+   a cada caso, então os motivos nunca dependem de quem acompanhou o caso) e odete (escrivã).
    quem[k] = [1 sabia | 0 não sabia, motivo, motivo curto para a polaroide]. Quem não sabia de algum vazamento sai da lista.
-   Ordem de saída: Odete em Tiradentes, o outro parceiro em Nova Friburgo, o seu parceiro em Piracicaba.
-   Chegam a Santos a Regina e o Dr. José. {P} = nome do seu parceiro, {O} = nome do outro. */
+   Ordem de saída: Odete em Tiradentes, Beatriz em Nova Friburgo, Marcos em Piracicaba.
+   Chegam a Santos a Regina e o Dr. José. */
 const DOS={
 sus:[
  {k:'chefe',n:'Regina Vaz',c:'Superintendente'},
  {k:'jose',n:'Dr. José',c:'Perito criminal'},
- {k:'p',n:'{P}',c:'Seu parceiro'},
- {k:'o',n:'{O}',c:'Parceiro de outra equipe'},
+ {k:'marcos',n:'Marcos',c:'Parceiro de campo'},
+ {k:'beatriz',n:'Beatriz',c:'Parceira de campo'},
  {k:'odete',n:'Odete Lins',c:'Escrivã da Superintendência'}],
 vz:[
  {caso:'c0',tit:'Busca na loja de penhores',o:'A busca na Boreal Penhores',tl:['Seg 16h10','Seg 17h05','Ter 9h00'],r:'O dono separou o troféu "para não ter problema".',quem:{
-  chefe:[1,'Recebeu o seu relatório às 16h10.'],jose:[1,'Fez a perícia da vitrine e sabia aonde a busca ia.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 16h40.'],odete:[1,'Protocolou o relatório às 16h25.']}},
+  chefe:[1,'Recebeu o seu relatório às 16h10.'],jose:[1,'Fez a perícia da vitrine e sabia aonde a busca ia.'],marcos:[1,'Leu o relatório no sistema às 16h30.'],beatriz:[1,'Leu o relatório no sistema às 16h40.'],odete:[1,'Protocolou o relatório às 16h25.']}},
  {caso:'r2',tit:'A engrenagem do relógio',o:'A apreensão no antiquário',tl:['Qui 18h40','Qui 21h15','Sex 8h30'],r:'O comprador de São Paulo desistiu da peça na véspera.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 18h40.'],jose:[1,'Analisou a nota fiscal do antiquário.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 19h05.'],odete:[0,'Estava de férias. O relatório só foi protocolado na segunda, depois do vazamento.','estava de férias']}},
+  chefe:[1,'Recebeu o seu relatório às 18h40.'],jose:[1,'Analisou a nota fiscal do antiquário.'],marcos:[1,'Leu o relatório no sistema às 18h55.'],beatriz:[1,'Leu o relatório no sistema às 19h05.'],odete:[0,'Estava de férias. O relatório só foi protocolado na segunda, depois do vazamento.','estava de férias']}},
  {caso:'c3',tit:'A gráfica dos rótulos',o:'A batida na gráfica sem registro',tl:['Ter 15h30','Ter 22h00','Qua 7h00'],r:'A gráfica fechou na noite anterior.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 15h30.'],jose:[1,'Analisou os rótulos e o livro-caixa.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 16h00.'],odete:[0,'Ainda estava de férias.','estava de férias']}},
+  chefe:[1,'Recebeu o seu relatório às 15h30.'],jose:[1,'Analisou os rótulos e o livro-caixa.'],marcos:[1,'Leu o relatório no sistema às 15h50.'],beatriz:[1,'Leu o relatório no sistema às 16h00.'],odete:[0,'Ainda estava de férias.','estava de férias']}},
  {caso:'e1',tit:'O lote 214',o:'O pedido de apreensão do lote 214, no Leilão Boreal',tl:['Sex 11h00','Sex 15h20','Sáb 10h00'],r:'O lote saiu do leilão um dia antes.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 11h00.'],jose:[1,'Periciou o Livro de Tombo.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 12h10.'],odete:[0,'Ainda estava de férias.','estava de férias']}},
+  chefe:[1,'Recebeu o seu relatório às 11h00.'],jose:[1,'Periciou o Livro de Tombo.'],marcos:[1,'Leu o relatório no sistema às 11h30.'],beatriz:[1,'Leu o relatório no sistema às 12h10.'],odete:[0,'Ainda estava de férias.','estava de férias']}},
  {caso:'r3',tit:'O leilão do Atlas',o:'A apreensão do Atlas no leilão',tl:['10h20','11h40','14h30'],r:'A venda foi cancelada três horas antes, com o professor já detido.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 10h20.'],jose:[1,'Analisou o bilhete do professor.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 10h50.'],odete:[1,'De volta das férias, protocolou o relatório às 10h35.']}},
+  chefe:[1,'Recebeu o seu relatório às 10h20.'],jose:[1,'Analisou o bilhete do professor.'],marcos:[1,'Leu o relatório no sistema às 10h40.'],beatriz:[1,'Leu o relatório no sistema às 10h50.'],odete:[1,'De volta das férias, protocolou o relatório às 10h35.']}},
  {caso:'e2',tit:'As peças do museu',o:'A busca na Boreal Penhores de Nova Friburgo',tl:['Qua 16h10','Qua 17h05','Qui 9h00'],r:'O comprador cancelou na véspera, sem explicar por quê.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 16h10.'],jose:[1,'Assinou o inventário das peças às 15h.'],p:[1,'Estava com você no caso.'],o:[0,'Estava numa operação em Petrópolis, sem acesso ao sistema, das 8h às 22h.','operação em Petrópolis'],odete:[1,'Protocolou o relatório às 16h20.']}},
+  chefe:[1,'Recebeu o seu relatório às 16h10.'],jose:[1,'Assinou o inventário das peças às 15h.'],marcos:[1,'Leu o relatório no sistema às 16h30.'],beatriz:[0,'Saiu às 15h para uma operação em Petrópolis e ficou sem acesso ao sistema até as 22h.','operação em Petrópolis'],odete:[1,'Protocolou o relatório às 16h20.']}},
  {caso:'c5',tit:'Os relógios da Aurora',o:'A campana na entrega de segunda',tl:['Dom 21h30','Seg 7h10','Seg 9h00'],r:'A entrega mudou de lugar. Os relógios nunca apareceram.',quem:{
-  chefe:[1,'Recebeu o seu relatório no domingo, às 21h30.'],jose:[1,'Periciou o celular descartável.'],p:[0,'Estava de folga desde sábado, no casamento da irmã, e só voltou na terça.','de folga, num casamento'],o:[1,'Leu o relatório no sistema às 22h00.'],odete:[1,'Protocolou o relatório às 21h45.']}},
+  chefe:[1,'Recebeu o seu relatório no domingo, às 21h30.'],jose:[1,'Periciou o celular descartável.'],marcos:[0,'Estava de folga desde sábado, num casamento a 300 km daqui, e só voltou na terça.','de folga, num casamento'],beatriz:[1,'Leu o relatório no sistema às 22h00.'],odete:[1,'Protocolou o relatório às 21h45.']}},
  {caso:'c6',tit:'A Dama do Lago',o:'O resultado da perita sobre o quadro',tl:['Sex 9h20','Sex 9h40','Sex 11h00'],r:'O Heitor recebeu "Não vá à galeria hoje". O quadro verdadeiro já estava embalado para Santos.',quem:{
-  chefe:[1,'Recebeu o resultado às 9h20.'],jose:[1,'Conferiu o laudo da perita.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o resultado no sistema às 9h30.'],odete:[1,'Protocolou o resultado às 9h25.']}},
+  chefe:[1,'Recebeu o resultado às 9h20.'],jose:[1,'Conferiu o laudo da perita.'],marcos:[1,'Leu o relatório no sistema às 9h30.'],beatriz:[1,'Leu o relatório no sistema às 9h35.'],odete:[1,'Protocolou o resultado às 9h25.']}},
  {caso:'c4',tit:'As caixas do porão',o:'A vistoria do porão do Aurora do Sul',tl:['Ter 20h00','Ter 23h30','Qua 8h00'],r:'As caixas marcadas com "B" foram retiradas de madrugada.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],p:[1,'Estava com você no caso.'],o:[1,'Leu o relatório no sistema às 20h40.'],odete:[1,'Protocolou o relatório às 20h15.']}}],
+  chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],marcos:[1,'Leu o relatório no sistema às 20h30.'],beatriz:[1,'Leu o relatório no sistema às 20h40.'],odete:[1,'Protocolou o relatório às 20h15.']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
  {caso:'c0',n:'Penhores',c:'Tiradentes',o:'troféu'},
@@ -51,8 +52,8 @@ contato:{
   'Você é de fora. Por isso confio em você. Registre cada vazamento: o que vazou, quando, e quem sabia.',
   'Abri um dossiê no seu celular, com o que aconteceu em Tiradentes. Comece pela Odete: ela estava de férias. Eu volto a falar quando for seguro.'],
  nf:['Recebi o seu dossiê de Nova Friburgo.',
-  'Confirmei com a polícia de Petrópolis: na quarta, {O} esteve com eles o dia inteiro, sem acesso ao sistema. Pode riscar.'],
- pir:['Sei que {P} trabalha com você todos os dias. Na segunda da campana, estava num casamento, a 300 km daqui. Pode riscar com tranquilidade.',
+  'Confirmei com a polícia de Petrópolis: na quarta, a Beatriz saiu às 15h para uma operação com eles e ficou sem acesso ao sistema até a noite. Pode riscar.'],
+ pir:['Sei que o Marcos trabalha com você. Na segunda da campana, ele estava num casamento, a 300 km daqui. Pode riscar com tranquilidade.',
   'Sobram dois. Não comente com nenhum deles.'],
  bh:['O quadro estava embalado para Santos. É lá que tudo termina.',
   'A Superintendente e o perito sabiam do laudo da perita. A resposta está no porto.']}
