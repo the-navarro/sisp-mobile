@@ -13,9 +13,12 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 - [ ] **Botão "Avançar a espera do laudo" com anúncio.** Hoje o laudo sai por tempo (12 s por ação de cada prova, de 24 a 48 s) ou ao fazer ações no caso. A contagem regressiva já aparece no card da perícia.
 
 ### Conteúdo novo (depois dos testes)
-- [ ] **Santos:** um caso premium e cerca de 3 casos menores.
-- [ ] **Belo Horizonte:** mais 1 caso.
-- Antes de escrever, apresentar propostas de tema para a Laryssa escolher.
+Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6, Nova Friburgo 5, Piracicaba 4, Belo Horizonte 3, Santos 1. Faltam 7 casos.
+- [ ] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix, adaptado do "Grupo da Família").
+- [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado") e 1 caso rápido.
+- [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
+- [ ] Antes dos casos: a prova "celular apreendido" (celular interativo de vítima ou suspeito), usada nos casos novos.
+- Proposta de distribuição em 29/11; confirmar com a Laryssa antes de escrever.
 
 ### Revisão de coerência (ver REVISAO.md)
 - [ ] Ouvir a gravação das gotas em A Voz da Madrugada (cortei a palavra "Lia") e confirmar se o corte ficou bom.
