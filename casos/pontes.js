@@ -23,7 +23,7 @@ t1:{de:'chefe',msgs:[
  'O rolo Aurora voltou para o Cine Estrela. Bom trabalho.',
  'Agora a Praça do Pelicano: o relógio parou no meio da reforma e o bairro está revoltado.',
  'Antes de ir, me mande o relatório do cinema.'],
- om:['{T}, a partir de amanhã estou de férias, três semanas. Os seus relatórios ficam com o plantão até eu voltar.'],
+ om:['{T}, amanhã e sexta estou num curso em Belo Horizonte. Os seus relatórios ficam com o plantão até segunda.'],
  jm:['{T}, analisei o celular do Sr. Nélio. Achei um contato curioso: "Boreal · compras".',
   'Esse número ligou para ele 20 minutos depois de a polícia chegar ao cinema. Ele não atendeu. Diz que só queria "uma avaliação" do filme.']},
 r2:{de:'chefe',msgs:[
@@ -43,7 +43,7 @@ c1:{de:'chefe',msgs:[
  'A Mansão Sterling está encerrada.',
  'Agora a Biblioteca Municipal: sumiu um Atlas raríssimo da vitrine.',
  'Me mande o relatório antes de agir.'],
- om:['Voltei das férias, {T}! Já coloquei em dia os relatórios de Tiradentes.']},
+ om:['Boas-vindas a Nova Friburgo, {T}! Os relatórios daqui também passam por mim. Qualquer papel, é só mandar.']},
 r3:{de:'chefe',msgs:[
  'O Atlas voltou para a vitrine. A Dona Berta mandou agradecer.',
  'Hoje à noite tem estreia no Teatro Alvorada, e o dono acabou de despencar da passarela técnica. Preciso de você lá.'],

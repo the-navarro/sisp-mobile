@@ -15,7 +15,7 @@ A informante é a **Superintendente Regina Vaz**. A revelação acontece só em 
 
 - **Regina:** fecha cada caso, apresenta o próximo e pede "o relatório antes de agir". Nunca fala da Boreal. Em Piracicaba, planta a suspeita no Dr. José ("a Noêmia sabia da alavanca, e isso estava no laudo dele").
 - **Dr. José:** traz o que a perícia achou da Boreal depois de cada caso, numa segunda mensagem.
-- **Odete Lins (escrivã da Superintendência):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Odete Lins"; durante as férias dela, "Autuado pelo plantão") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa das férias depois de O Sumiço do Rolo, volta depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
+- **Odete Lins (escrivã da Superintendência):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Odete Lins") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa do curso de dois dias em BH depois de O Sumiço do Rolo, dá as boas-vindas em Nova Friburgo depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
 - **Corregedoria (número desconhecido):** depois da ligação de fim de Tiradentes, pede ao delegado que registre cada vazamento em segredo e abre o Dossiê. Volta a escrever depois do fim de cada cidade. Só se identifica em Santos.
 
 ## Pontes
@@ -36,7 +36,7 @@ Abas:
 4. **Contato:** as mensagens da Corregedoria.
 
 Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, então os motivos nunca dependem de quem acompanhou o caso: todos falam do momento em que o relatório foi enviado, depois do caso.
-- **Tiradentes:** a Odete (estava de férias).
+- **Tiradentes:** a Odete (num curso de dois dias em BH, só na noite do vazamento do relógio).
 - **Nova Friburgo:** a Beatriz (saiu para uma operação em Petrópolis antes do relatório).
 - **Piracicaba:** o Marcos (de folga, num casamento, na noite do relatório).
 - **Chegam a Santos:** a Regina e o Dr. José.
@@ -47,8 +47,8 @@ Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, en
 |---|---|---|---|
 | Tiradentes | O Sumiço do Troféu | Busca na Boreal Penhores | ninguém |
 | Tiradentes | O Relógio da Praça | Apreensão no antiquário | Odete |
-| Tiradentes | A Última Safra | Batida na gráfica sem registro | Odete |
-| Tiradentes | O Silêncio de Santa Clara | Pedido de apreensão do lote 214 | Odete |
+| Tiradentes | A Última Safra | Batida na gráfica sem registro | ninguém |
+| Tiradentes | O Silêncio de Santa Clara | Pedido de apreensão do lote 214 | ninguém |
 | Nova Friburgo | O Livro Raro | Apreensão do Atlas no leilão | ninguém |
 | Nova Friburgo | O Tempo de Bastos | Busca na Boreal Penhores de Nova Friburgo | Beatriz |
 | Piracicaba | A Última Vitrine | Campana na entrega de segunda | Marcos |

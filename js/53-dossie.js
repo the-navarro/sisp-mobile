@@ -34,10 +34,10 @@ function face(k,s,cl){let h;
  return `<span class="dsfc ${cl||''}" style="width:${s}px;height:${s}px">${h}</span>`}
 const susN=k=>{const s=DOS.sus.find(x=>x.k===k);return s?fmt(s.n):k};
 const susC=k=>{const s=DOS.sus.find(x=>x.k===k);return s?s.c:''};
-/* na ficha de abertura dos casos comuns da trilha: quem autuou o inquérito (a Odete, ou o plantão durante as férias dela) */
-const FERIAS=['r2','c3','e1'];
+/* na ficha de abertura dos casos comuns da trilha: quem autuou o inquérito (a Odete, ou o plantão durante a ausência dela) */
+const FERIAS=['r2']; // curso de dois dias da Odete em BH (só o caso rápido O Relógio da Praça, que não tem ficha de abertura)
 window.odAut=()=>{try{if(!C||!nodes().some(n=>n.id===C.id))return '';const f=FERIAS.includes(C.id);
- return `<div class=odaut>${face('odete',30,f?'dim':'')}<span>${f?'Autuado pelo plantão<small>A escrivã Odete Lins está de férias</small>':'Autuado por Odete Lins<small>Escrivã da Superintendência</small>'}</span></div>`}catch(e){return ''}};
+ return `<div class=odaut>${face('odete',30,f?'dim':'')}<span>${f?'Autuado pelo plantão<small>A escrivã Odete Lins está num curso</small>':'Autuado por Odete Lins<small>Escrivã da Superintendência</small>'}</span></div>`}catch(e){return ''}};
 
 let D=null; // {tab, sh:{v,k}} dossiê aberto | {msg:cidade} mensagem da Corregedoria
 window.dosAberto=aberto;
