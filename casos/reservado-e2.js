@@ -25,7 +25,7 @@ const SCE={"torre": {"img": "assets/casos/e2_loc_torre.webp", "h": {"bolso": [10
 SCE.salao.h.automato=[180,127,0.72];
 Object.keys(SCE).forEach(l=>{SCN['e2:'+l]={b:'<image href="'+SCE[l].img+'" width=360 height=230 preserveAspectRatio="xMidYMid slice" />',h:SCE[l].h}});
 /* ligações de lembrança */
-E.EVW={};const EVT={r_c:{depois:'q_c1',acoes:6},r_r:{depois:'q_c1',acoes:10},r_d:{depois:'q_d1',acoes:8}};Object.keys(J.EVW).forEach(k=>{const w=EVT[k]||J.EVW[k];E.EVW[k]=()=>S.asked.includes(w.depois)&&S.tick>=w.acoes&&S.an.includes('automato')});
+E.EVW={};const EVT={r_c:{depois:'q_c1',acoes:6},r_r:{depois:'q_c1',acoes:10},r_d:{depois:'q_d1',acoes:8}};Object.keys(J.EVW).forEach(k=>{const w=EVT[k]||J.EVW[k];E.EVW[k]=()=>S.asked.includes(w.depois)&&S.tick>=w.acoes&&S.an.includes('automato')&&(k!=='r_r'||S.an.includes('camlog'))});
 /* guia: só aparece quando o jogador para (mais avançado primeiro) */
 const G=J.guia,P=G.proximo_passo;
 E.guia={parado:240000,obj:G.objetivos,
