@@ -12,7 +12,10 @@ function lbRelease(id){S.ld=(S.ld||[]).filter(x=>x!==id);if(!S.an.includes(id))S
 window.lbReadAll=()=>{(S.ld||[]).slice().forEach(i=>{S.ld=S.ld.filter(x=>x!==i);if(!S.an.includes(i))S.an.push(i)})};
 const lbHead=()=>lbWait().sort((a,b)=>(S.lb[a].ts||0)-(S.lb[b].ts||0))[0];
 /* uma prova de cada vez: só a primeira da fila anda; as outras esperam a vez e começam do zero */
-const lbFrac=id=>{const e=S.lb[id];if(id!==lbHead())return 0;if(e.s0===undefined){e.s0=Date.now();e.k0=S.tick}const K=lbK(id);return Math.max((S.tick-e.k0)/K,(Date.now()-e.s0)/(K*12000))};
+/* sem nada para coletar nem perguntar, o jogador só espera: o laudo da bancada sai em até 10 s */
+const lbIdle=()=>{try{if(LO.some(l=>locOpen(l.id)&&l.c.some(c=>!S.inv.includes(c[0]))))return false;return !SU.some(s=>s.q.some(q=>!S.asked.includes(q[0])&&qOk(q)))}catch(e){return false}};
+const lbIdleF=e=>{if(!lbIdle()){e.i0=null;return 0}if(!e.i0)e.i0=Date.now();return (Date.now()-e.i0)/10000};
+const lbFrac=id=>{const e=S.lb[id];if(id!==lbHead())return 0;if(e.s0===undefined){e.s0=Date.now();e.k0=S.tick}const K=lbK(id);return Math.max((S.tick-e.k0)/K,(Date.now()-e.s0)/(K*12000),lbIdleF(e))};
 const lbReady=id=>id===lbHead()&&lbFrac(id)>=1;
 const lbPct=id=>Math.min(100,Math.round(100*lbFrac(id)));
 const hsh=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -41,7 +44,7 @@ function labDone(id){if(S.an.includes(id)||(S.ld||[]).includes(id))return;if(lbR
 const viewing=S.tab===lbTab()&&LBO;if(viewing)S.lun=0;else{if(!(window.DUO&&DUO.on)&&(!window.duoLabOk||duoLabOk()))tst('🔬 Dr. José: o laudo de "'+lbNm(id)+'" ficou pronto.');const e=document.querySelector('#tc .toast:last-child');if(e&&!(window.DUO&&DUO.on))e.onclick=()=>{e.remove();labOpen()}}render()}
 function labPoll(){if(!C||MENU||!S||!S.lb)return;{const h=lbHead();if(h&&lbReady(h)){S.lcl=Date.now();S.lct=S.tick;labDone(h)}}
 document.querySelectorAll('.lbp').forEach(e=>{const id=e.dataset.id;if(S.lb[id]&&!S.an.includes(id)){e.style.width=lbPct(id)+'%';const t=e.parentNode.nextElementSibling;if(t)t.textContent=lbEta(id)}})}
-const lbEta=id=>{if(id!==lbHead())return 'Na fila: o Dr. José termina a prova anterior antes de começar esta.';const sec=Math.max(1,Math.ceil((1-Math.min(1,lbFrac(id)))*lbK(id)*12));return 'Em análise... pronto em cerca de '+sec+' s. Cada ação sua no caso adianta o laudo.'};
+const lbEta=id=>{if(id!==lbHead())return 'Na fila: o Dr. José termina a prova anterior antes de começar esta.';const f=Math.min(1,lbFrac(id)),e=S.lb[id],sec=Math.max(1,Math.min(Math.ceil((1-f)*lbK(id)*12),e&&e.i0?Math.ceil(10-(Date.now()-e.i0)/1000):1e9));return 'Em análise... pronto em cerca de '+sec+' s. '+(e&&e.i0?'Você já fez tudo o que dava por agora, então o Dr. José acelerou.':'Cada ação sua no caso adianta o laudo.')};
 setInterval(()=>{try{labPoll()}catch(e){}},1000);
 window.lbBack=()=>{LBO=0;if(!tabOpen(lbTab()))S.tab=tabOpen('lab')?'lab':'phone';render()};
 function labOpen(){const T=lbTab();if(!tabOpen(T)){if(!(S.lq||[]).length)return tst('🔒 '+(LK[T]||''));S.tab=T;CHO=0;LBO=1;S.lun=0;S.bd[T]=0;save();render();setTimeout(()=>{const c=$('#cl');if(c)c.scrollTop=c.scrollHeight},30);return}go(T);LBO=1;S.lun=0;S.bd[T]=0;save();render();setTimeout(()=>{const c=$('#cl');if(c)c.scrollTop=c.scrollHeight},30)}

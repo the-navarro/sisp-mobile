@@ -2,6 +2,18 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "backups": {
+      "$cod": {
+        ".read": "auth != null && $cod.length == 8",
+        ".write": "auth != null && $cod.length == 8 && (!data.exists() || data.child('u').val() == auth.uid)",
+        ".validate": "newData.hasChildren(['u', 't', 'd']) && newData.child('u').val() == auth.uid",
+        "u": { ".validate": "newData.isString()" },
+        "t": { ".validate": "newData.isNumber()" },
+        "d": { ".validate": "newData.isString() && newData.val().length <= 900000" },
+        "v": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
     "salas": {
       "$cod": {
         ".read": "auth != null && (data.child('p1').child('u').val() == auth.uid || data.child('p2').child('u').val() == auth.uid)",
