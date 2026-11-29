@@ -26,9 +26,9 @@ c2:[
  beatriz:'Faísca acesa! A chave de 17 mm estava na caixa do figurino, e a grade cedeu por causa de porcas soltas. Vale cruzar a chave com os parafusos da grade.'}}
 ],
 c3:[
-{id:'pa',tipo:'achado',quando:{ask:'q_h3'},ref:'Fala de Helena ("não saí do laboratório") × Planilha dos analisadores (31 amostras, de 21h00 às 21h50).',prova:'samples',texto:{
- marcos:'Sobre a Helena: a planilha dos analisadores mostra 31 amostras de 21h00 às 21h50, sem pausa. Isso cobre a hora do problema. Dá para riscar a Helena dessa janela. Cruza a fala dela com a planilha.',
- beatriz:'A Helena disse que não saiu do laboratório, e a planilha dos analisadores registra 31 amostras de 21h00 às 21h50 sem pausa. Isso cobre a hora do problema. Confere a fala dela com a planilha.'}},
+{id:'pa',tipo:'achado',quando:{an:'samples'},ref:'Fala de Helena ("não saí do laboratório") × Planilha dos analisadores (nenhuma amostra entre 21h03 e 21h11; exaustor desligado às 21h05).',prova:'samples',texto:{
+ marcos:'A Helena jurou que não saiu do laboratório. Mas a planilha dos analisadores tem uma pausa de 21h03 a 21h11, sem nenhuma amostra, e o exaustor foi desligado às 21h05. Meu faro quer saber onde ela estava nesses oito minutos. Cruza a fala dela com a planilha.',
+ beatriz:'Deixa que eu ilumino: a Helena disse que não saiu do laboratório, mas a planilha não tem nenhuma amostra entre 21h03 e 21h11, justo quando o exaustor foi desligado. Confere a fala dela com a planilha.'}},
 {id:'pb',tipo:'achado',quando:{ask:'q_r2'},ref:'Fala de Rui ("sempre desligo para limpar os filtros") × Registro do painel (exaustor 21h05) e Sensor de CO₂ da parede.',prova:'sensor',texto:{
  marcos:'O Rui falou em limpar filtros em plena festa. Mas o painel mostra o exaustor desligado às 21h05, e o sensor de CO₂ também foi desligado. Duas proteções desligadas quase juntas não parecem limpeza de filtro. Cruza o painel com o sensor.',
  beatriz:'Deixa que eu ilumino: o painel registra o exaustor desligado às 21h05, e o sensor de CO₂ também foi desligado. Duas proteções quase juntas. Filtro de ar não se limpa assim. Cruza o registro do painel com o sensor.'}}
@@ -42,9 +42,9 @@ c4:[
  beatriz:'Faísca acesa! A Lídia disse que ficou atendendo enjoo, mas o registro de atendimentos não tem nenhum paciente entre 01h20 e 02h25. Cruza a fala dela com o registro.'}}
 ],
 c5:[
-{id:'pa',tipo:'achado',quando:{ask:'q_a4'},ref:'Fala de Armando ("tranquei a porta às 18h, quem entrou tinha chave") × Fechadura da porta dos fundos (sem arrombamento). Vale procurar quem fez uma cópia da chave.',prova:'keyreceipt',texto:{
- marcos:'O Seu Armando trancou a porta às 18h e ela não foi arrombada. Então quem entrou tinha uma cópia da chave. Meu faro diz para procurar um recibo de chaveiro: alguém pode ter mandado copiar a chave dos fundos.',
- beatriz:'A porta dos fundos estava trancada e ninguém a arrombou. Deixa que eu ilumino: quem entrou tinha uma cópia da chave. Vale procurar um recibo de chaveiro.'}},
+{id:'pa',tipo:'achado',quando:{ask:'q_a4'},ref:'Fala de Armando ("tranquei a porta às 18h, quem entrou tinha chave") × Fechadura da porta dos fundos (sem arrombamento). Vale procurar quem fez uma cópia da chave.',prova:'backdoor',texto:{
+ marcos:'O Seu Armando trancou a porta às 18h e ela não foi arrombada. Então quem entrou tinha uma cópia da chave. Meu faro diz para descobrir quem mandou copiar a chave dos fundos.',
+ beatriz:'A porta dos fundos estava trancada e ninguém a arrombou. Deixa que eu ilumino: quem entrou tinha uma cópia da chave. Vale descobrir quem mandou fazer essa cópia.'}},
 {id:'pb',tipo:'achado',quando:{all:['q_l1','q_l3','q_a1']},ref:'Fala de Lúcia ("na academia desde as 18h30") × Proposta de compra (carimbo das 18h20, na loja do Quintela).',prova:'proposal',texto:{
  marcos:'A Lúcia mentiu sobre a academia, mas a proposta de compra tem o carimbo das 18h20, na loja do Quintela. O assalto foi às 18h45. Ela estava escondendo outra coisa. A mentira é feia, mas é de outro assunto. Cruza a fala dela com o carimbo.',
  beatriz:'A Lúcia mentiu sobre a academia, mas o carimbo da proposta mostra que ela estava assinando a venda na loja do Quintela às 18h20. Mentira, sim, mas de outro assunto. Cruza a fala dela com a proposta.'}}

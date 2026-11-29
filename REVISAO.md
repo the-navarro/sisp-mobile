@@ -5,7 +5,24 @@ Revisão completa feita em 29/11, lendo todas as falas, laudos, deduções, liga
 **O que entrou:** os 7 casos comuns, os 4 do Arquivo Reservado, os 4 casos rápidos e os 4 de linha do tempo.
 **O que não entrou:** os 3 casos da Corrida e os 2 da Dupla Online (só olhei por cima).
 
-Nada aqui foi alterado ainda. Cada item traz o problema, onde ele está e uma proposta.
+## Situação (atualizado em 29/11)
+
+Quase tudo foi corrigido. Ficou de fora ou mudou de plano:
+
+- **1.6 (Safra, "amanhã" × "segunda"):** não era erro. A gravação explica a mudança: "Já te dei até segunda pra se entregar. Mas agora chega: amanhã eu chamo a polícia." Só deixei mais clara uma dedução.
+- **Ligações espontâneas:** têm voz gravada, então não mudei o texto de nenhuma. Ficaram como estavam:
+  - a ligação da Clara (A Última Xícara), que ainda fala da colônia do Victor;
+  - as ligações repetidas da Dona Iracema (A Falsificação na Galeria) e do Seu Dalmo (O Tempo de Bastos).
+
+  Para mudar qualquer uma delas, é preciso gravar o áudio de novo.
+- **3.5 (Íris, A Voz da Madrugada):** não foi feito. Dar a ela um rastro pede uma prova nova (gravação).
+- **3.6 (Galeria):** as provas têm imagem e vídeo que já mostram a troca. Por isso as descrições continuam iguais ao que se vê. Corrigi a pergunta à Camila e tirei da vitória o colecionador que não aparecia em prova nenhuma.
+- **Gravação das gotas (A Voz da Madrugada):** cortei a palavra "Lia" do próprio áudio, sem mudar a duração. Vale ouvir para conferir o corte.
+
+Novidades que entraram para criar dúvida:
+- **A Última Xícara:** o livro de toxicologia da Eleanor virou prova, com uma pergunta nova para ela. A senha do diário passou a ser 1809, a data do primeiro envio no extrato.
+- **A Última Safra:** a planilha da Helena agora tem uma pausa das 21h03 às 21h11, com uma contradição nova e o achado do parceiro reescrito. A taça virou prova contra o Augusto, com uma pergunta nova para ele.
+- **A Última Travessia:** a transmissão mostra o Henrique fora da roleta das 01h57 às 02h03, com uma pergunta nova para ele. A ligação do comandante só chega depois do laudo do painel da câmara fria.
 
 ---
 

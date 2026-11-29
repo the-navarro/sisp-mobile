@@ -17,6 +17,11 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 - [ ] **Belo Horizonte:** mais 1 caso.
 - Antes de escrever, apresentar propostas de tema para a Laryssa escolher.
 
+### Revisão de coerência (ver REVISAO.md)
+- [ ] Ouvir a gravação das gotas em A Voz da Madrugada (cortei a palavra "Lia") e confirmar se o corte ficou bom.
+- [ ] Se quiser mudar as ligações com voz (Clara em A Última Xícara; Dona Iracema em A Falsificação na Galeria; Seu Dalmo em O Tempo de Bastos), é preciso gravar o áudio de novo.
+- [ ] Íris (A Voz da Madrugada) ainda só tem motivo: dar a ela um rastro pede uma gravação nova.
+
 ### Se a Laryssa encontrar mais problemas
 - [ ] Tela preta / "Continuar" volta ao mapa: **resolvido** (ligação espontânea de suspeito que ainda não chegou). Se voltar, abrir com `?diag=1` e mandar o print da caixa de erros.
 - [ ] A Laryssa joga todos os casos de ponta a ponta e relata o que encontrar.

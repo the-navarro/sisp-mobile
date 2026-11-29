@@ -16,7 +16,7 @@ const RQC=[
     "nome": "Rogério Tavares",
     "idade": 45,
     "papel": "Confeiteiro rival",
-    "aparencia": "Bigode fino, avental AZUL (único avental azul da confeitaria), mãos com farinha",
+    "aparencia": "Bigode fino, avental AZUL, mãos com farinha",
     "perfil": "Competitivo e vaidoso. Acha o próprio bolo o melhor da cidade."
    },
    {
@@ -196,8 +196,8 @@ const RQC=[
      "libera_prova": "p3"
     },
     {
-     "pergunta": "Quem usa capacete amarelo?",
-     "resposta": "Só o pessoal da obra. O Zé usa boné, e eu, touca de sorveteira.",
+     "pergunta": "Quem usa o quê aqui na praça?",
+     "resposta": "O Zé usa boné, eu, touca de sorveteira, e capacete amarelo é só o pessoal da obra.",
      "libera_prova": "p4"
     }
    ],
@@ -451,7 +451,7 @@ const RQC=[
     "nome": "Marisa Silveira",
     "idade": 24,
     "papel": "Garçonete",
-    "aparencia": "Avental BORDÔ (único avental bordô do restaurante), rabo de cavalo, tênis branco",
+    "aparencia": "Avental BORDÔ, rabo de cavalo, tênis branco",
     "perfil": "Simpática e rápida. Sorri muito, mesmo quando está nervosa."
    },
    {
