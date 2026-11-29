@@ -11,9 +11,9 @@ const st=()=>{META.dos=META.dos||{};const d=META.dos;d.vis=d.vis||{};d.ct=d.ct||
 const sv=()=>{try{msave()}catch(e){}};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
 const fmt=s=>E(s).replace(/\{T\}/g,tit());
-/* retrato da escrivã Odete Lins, no mesmo estilo da Regina e do Dr. José */
-PDX.odete={e:'hooded',n:'button',b:'arch',bt:.9,lp:1,mw:.95,sp:7.8,sk:'#c4906a',sh:'#a2724f',hc:'#a39d95',hs:'bob',bg:['#3a3046','#120f18'],deco:'ledger',out:'blazer',oc:'#5a3a4a',oc2:'#e8dcc8',ic:'#3a2a1c',age:56,g:'round',ex:['lanyard','earr','smile','lipstick:#9a4a5a'],ms:.5};
-try{VFEM.add('odete')}catch(e){}
+/* retrato da escrivã júnior Malu Rangel (25 anos): cabelo roxo, sardas e fones com fio */
+PDX.malu={e:'almond',n:'bulb',b:'arch',bt:.8,lp:1,mw:.95,sp:7.8,sk:'#d9b496',sh:'#b69273',hc:'#6a3a8a',hs:'bob',bg:['#2a1f3a','#0c0814'],deco:'ledger',out:'tee',oc:'#2a2a3a',oc2:'#e8dcc8',ic:'#3a2a1c',age:25,g:'',ex:['earbuds','earr','smile','lipstick:#a04a7a','freckles'],ms:.2};
+try{VFEM.add('malu')}catch(e){}
 const nodes=()=>{try{return trNodes()}catch(e){return []}};
 const feito=id=>{const n=nodes().find(x=>x.id===id);return !!(n&&n.done)};
 const noCaso=id=>nodes().find(x=>x.id===id)||null;
@@ -34,10 +34,10 @@ function face(k,s,cl){let h;
  return `<span class="dsfc ${cl||''}" style="width:${s}px;height:${s}px">${h}</span>`}
 const susN=k=>{const s=DOS.sus.find(x=>x.k===k);return s?fmt(s.n):k};
 const susC=k=>{const s=DOS.sus.find(x=>x.k===k);return s?s.c:''};
-/* na ficha de abertura dos casos comuns da trilha: quem autuou o inquérito (a Odete, ou o plantão durante a ausência dela) */
-const FERIAS=['r2']; // curso de dois dias da Odete em BH (só o caso rápido O Relógio da Praça, que não tem ficha de abertura)
+/* na ficha de abertura dos casos comuns da trilha: quem autuou o inquérito (a Malu, ou o plantão durante a ausência dela) */
+const FERIAS=['r2']; // curso de dois dias da Malu em BH (só o caso rápido O Relógio da Praça, que não tem ficha de abertura)
 window.odAut=()=>{try{if(!C||!nodes().some(n=>n.id===C.id))return '';const f=FERIAS.includes(C.id);
- return `<div class=odaut>${face('odete',30,f?'dim':'')}<span>${f?'Autuado pelo plantão<small>A escrivã Odete Lins está num curso</small>':'Autuado por Odete Lins<small>Escrivã da Superintendência</small>'}</span></div>`}catch(e){return ''}};
+ return `<div class=odaut>${face('malu',30,f?'dim':'')}<span>${f?'Autuado pelo plantão<small>A escrivã Malu Rangel está num curso</small>':'Autuado por Malu Rangel<small>Escrivã júnior da Superintendência</small>'}</span></div>`}catch(e){return ''}};
 
 let D=null; // {tab, sh:{v,k}} dossiê aberto | {msg:cidade} mensagem da Corregedoria
 window.dosAberto=aberto;

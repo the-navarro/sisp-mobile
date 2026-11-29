@@ -5,7 +5,7 @@
    pelo botão de mensagens na tela inicial. */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const QUEM={chefe:['Regina Vaz','Superintendente'],jose:['Dr. José','Perito criminal'],odete:['Odete Lins','Escrivã da Superintendência']};
+const QUEM={chefe:['Regina Vaz','Superintendente'],jose:['Dr. José','Perito criminal'],malu:['Malu Rangel','Escrivã júnior da Superintendência']};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
 const fmt=s=>E(s).replace(/\{T\}/g,tit());
 const rec=()=>{META.pon=META.pon||{};return META.pon};
@@ -16,8 +16,8 @@ let P=null; // {id,f} mensagem aberta | {arq:1} lista de mensagens aberta
 let ULT=null; // caso cuja mensagem nova está aberta (para a chamada de fim de cidade vir depois)
 
 window.ponTem=()=>lista().length>0;
-/* mensagens em sequência: quem manda a ponte, depois o Dr. José (achado da Boreal) e depois a Odete (escrivã) */
-const fases=p=>[{de:p.de,msgs:p.msgs}].concat(p.jm&&p.jm.length?[{de:'jose',msgs:p.jm}]:[],p.om&&p.om.length?[{de:'odete',msgs:p.om}]:[]);
+/* mensagens em sequência: quem manda a ponte, depois o Dr. José (achado da Boreal) e depois a Malu (escrivã júnior) */
+const fases=p=>[{de:p.de,msgs:p.msgs}].concat(p.jm&&p.jm.length?[{de:'jose',msgs:p.jm}]:[],p.om&&p.om.length?[{de:'malu',msgs:p.om}]:[]);
 const dupla=p=>fases(p).length>1;
 window.ponMaybe=id=>{const p=PONTES[id];if(!p||rec()[id]||!feito(id))return false;if(typeof amMode==='function'&&amMode()!=='solo')return false;
  rec()[id]=Date.now();try{msave()}catch(e){}ULT=id;P={id,f:0,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
