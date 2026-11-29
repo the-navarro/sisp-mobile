@@ -1,7 +1,8 @@
 /* Pontes entre os casos (ver js/52-pontes.js e HISTORIA_BOREAL.md).
    Chave = caso que acabou de ser concluído. A mensagem chega no celular do delegado ao voltar para a trilha.
    de: quem manda ('chefe' = Regina Vaz, 'jose' = Dr. José). {T} = Delegado/Delegada/Delegade.
-   b: cartão novo no Arquivo Boreal (só depois do caso, nunca durante).
+   b: cartão novo no Arquivo Boreal (só depois do caso, nunca durante). Quem entrega os cartões é sempre o Dr. José (perícia).
+   bi: frase do Dr. José que acompanha o cartão, quando a mensagem principal é da Regina (ela nunca fala da Boreal).
    Regra: a mensagem só fala do caso que terminou e apresenta o próximo pelo que o jogador vai ver na abertura dele. */
 const PONTES={
 /* ---------- Tiradentes ---------- */
@@ -9,6 +10,7 @@ c0:{de:'chefe',msgs:[
  '{T}, primeiro caso fechado, e sem arrombamento nenhum. Gostei.',
  'Amanhã tem coisa mais leve: o concurso do Bolo de Ouro, na Confeitaria Doce Vida. O bolo da favorita sumiu antes do julgamento.',
  'E, daqui pra frente, me mande o relatório antes de agir. Sempre.'],
+ bi:'{T}, fiz a perícia do troféu na loja onde ele foi achado. Tem uma coisa estranha lá.',
  b:{tit:'Boreal Penhores, Tiradentes',txt:'O troféu do Clube Alvorada estava na Boreal Penhores. O dono contou que, na manhã da busca, alguém ligou avisando: "a polícia vai passar aí". Ele separou o troféu "para não ter problema". Quem ligou não deu nome.'}},
 r1:{de:'jose',msgs:[
  '{T}, o bolo da Dona Cecília virou lenda aqui no laboratório.',
@@ -17,16 +19,19 @@ t1:{de:'chefe',msgs:[
  'O rolo Aurora voltou para o Cine Estrela. Bom trabalho.',
  'Agora a Praça do Pelicano: o relógio parou no meio da reforma e o bairro está revoltado.',
  'Antes de ir, me mande o relatório do cinema.'],
+ bi:'{T}, analisei o celular do Sr. Nélio. Achei um contato curioso.',
  b:{tit:'O contato do Sr. Nélio',txt:'No celular do Sr. Nélio, um contato salvo como "Boreal · compras". Ele recebeu uma ligação desse número 20 minutos depois de a polícia chegar ao cinema e não atendeu. O Sr. Nélio diz que só queria "uma avaliação" do filme.'}},
 r2:{de:'chefe',msgs:[
  'Relógio batendo de novo. A praça inteira comentou.',
  'Agora é sério: na noite da colheita, o dono da Vinícola Serra Dourada foi achado morto entre os tanques, sem nenhum ferimento.',
  'Vá com calma e me reporte cada passo.'],
+ bi:'{T}, fui buscar a engrenagem no antiquário. O nome da loja me chamou a atenção.',
  b:{tit:'Boreal Antiguidades',txt:'O antiquário que comprou a engrenagem do relógio se chama Boreal Antiguidades. Um comprador de São Paulo ia buscar a peça no sábado, mas desistiu na véspera, "depois de um telefonema".'}},
 c3:{de:'chefe',msgs:[
  'Caso da vinícola encerrado.',
  'Agora o Convento de Santa Clara. Numa noite de tempestade, a abadessa foi achada morta ao pé da escada do coro, e a única pessoa por perto não diz mais nenhuma palavra.',
  'É um Arquivo Reservado. Me mande o relatório da vinícola antes de subir até lá.'],
+ bi:'{T}, terminei a perícia na gráfica dos rótulos. Olhe isto.',
  b:{tit:'A gráfica sem registro',txt:'Na gráfica ilegal que imprimia os rótulos, a perícia achou também certificados de autenticidade em branco, com o timbre de uma tal "Boreal". A gráfica estava vazia quando a polícia chegou: tinha fechado na noite anterior.'}},
 e1:{de:'jose',msgs:[
  '{T}, terminei a perícia das peças do convento. Uma coisa me incomodou.',
@@ -41,6 +46,7 @@ c1:{de:'chefe',msgs:[
 r3:{de:'chefe',msgs:[
  'O Atlas voltou para a vitrine. A Dona Berta mandou agradecer.',
  'Hoje à noite tem estreia no Teatro Alvorada, e o dono acabou de despencar da passarela técnica. Preciso de você lá.'],
+ bi:'{T}, conversei com o leiloeiro do Atlas. A história dele não fecha.',
  b:{tit:'O leilão cancelado',txt:'O bilhete do professor falava em "Leilão Boreal". A casa de leilões cancelou a venda do Atlas três horas antes de a polícia chegar. O leiloeiro diz que "o vendedor desistiu", mas nessa hora o professor já estava na delegacia, sem falar com ninguém.'}},
 c2:{de:'chefe',msgs:[
  'Teatro resolvido. Um caso mais leve agora.',
@@ -54,6 +60,7 @@ e2:{de:'chefe',msgs:[
  'Bom trabalho em Bastos.',
  'Uma coisa me preocupa: a Noêmia sabia da alavanca. Esse detalhe estava no laudo do Dr. José.',
  'Fique de olho no laboratório. E continue me mandando tudo antes de agir.'],
+ bi:'{T}, sei que isto me coloca na lista. Mas você precisa ver.',
  b:{tit:'Quem contou à Noêmia?',txt:'As duas peças que o Teodoro empenhou estavam na Boreal Penhores de Nova Friburgo, a mesma rede da loja de Tiradentes. E a Noêmia sabia que a alavanca foi acionada por dentro. Esse detalhe só estava em dois papéis: o laudo do Dr. José e o relatório que você mandou à chefia.'}},
 /* ---------- Piracicaba ---------- */
 r4:{de:'chefe',msgs:[
@@ -68,6 +75,7 @@ t3:{de:'chefe',msgs:[
  'A mala azul voltou para a dona.',
  'Agora o Circo Esperança: no sábado de estreia, o dono foi achado dentro da caixa da Mulher Cortada. Uma testemunha é cega, a outra é surda.',
  'Relatório antes de agir, combinado?'],
+ bi:'{T}, analisei o celular do Cássio. O contato do Cine Estrela apareceu de novo.',
  b:{tit:'Uma loja que não pergunta',txt:'O Cássio contou que a mala ia "para uma loja que paga bem e não pergunta". No celular dele, o mesmo contato do Cine Estrela: "Boreal · compras".'}},
 e3:{de:'jose',msgs:[
  'Circo resolvido. Fiz um resumo para você.',
@@ -79,6 +87,7 @@ c6:{de:'chefe',msgs:[
  'A Dama do Lago verdadeira voltou para a Dona Iracema.',
  'Agora o Edifício Solar das Palmeiras: durante um apagão de 20 minutos, sumiu uma caixa da portaria.',
  'Me mande o relatório da galeria antes de ir.'],
+ bi:'{T}, terminei a perícia completa do celular do Heitor.',
  b:{tit:'Não vá à galeria hoje',txt:'Perícia completa no celular do Heitor: na manhã em que a perita chamou a polícia, um número desconhecido escreveu "Não vá à galeria hoje." É o número da "Boreal · compras". E o quadro verdadeiro estava embalado para envio, com etiqueta de uma transportadora de Santos.'}},
 t4:{de:'jose',msgs:[
  '{T}, chegou um caso só de gravações.',
@@ -86,8 +95,8 @@ t4:{de:'jose',msgs:[
  'Pegue os fones de ouvido.']},
 e4:{de:'chefe',msgs:[
  'Bom trabalho na rádio.',
- 'Santos está quase pronta. Quero você no porto: é por lá que essa tal Boreal tira as peças do país.',
- 'Me mande tudo o que você juntou sobre ela antes de ir.']},
+ 'Santos está quase pronta. Lá fica o maior porto da América Latina, e muita coisa passa por ele sem ninguém ver.',
+ 'Me mande o relatório da rádio antes de ir.']},
 /* ---------- Santos ---------- */
 c4:{de:'jose',msgs:[
  '{T}, o caso do cruzeiro está fechado.',

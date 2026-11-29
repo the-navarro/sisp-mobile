@@ -89,6 +89,7 @@ Legenda: 🔗 ponte (todos os casos) · 🧩 pista da Boreal (vira cartão)
 ## O que mudou nos casos que já existem
 
 Nada dentro dos casos. Todas as pistas da Boreal chegam **depois** do caso, na mensagem de ponte e no cartão do Arquivo Boreal. Assim nenhuma prova, fala ou áudio dos casos precisou mudar, e nenhuma pista aparece antes da hora.
+- **Quem fala da Boreal é só o Dr. José (perícia).** A Regina nunca menciona a Boreal: ela só fecha o caso, apresenta o próximo e pede "o relatório antes de agir". Quando a mensagem do caso é da Regina e há cartão, o cartão chega logo depois, numa segunda mensagem, do Dr. José.
 - A mensagem chega ao voltar de um caso concluído para a trilha. No último caso de cada cidade, a ligação da Regina espera a mensagem ser fechada.
 - Mensagens e cartões podem ser relidos pelo botão de mensagens na tela inicial (abas "Mensagens" e "Arquivo Boreal").
 - Quem já tinha casos concluídos recebe essas mensagens direto no arquivo, sem aviso.

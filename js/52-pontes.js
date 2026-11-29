@@ -15,23 +15,29 @@ const cartoes=()=>lista().filter(id=>PONTES[id].b);
 let P=null; // {id} mensagem nova aberta | {arq:1,tab} arquivo aberto
 
 window.ponTem=()=>lista().length>0;
+let ULT=null; // caso cuja mensagem nova está aberta (para a chamada de fim de cidade vir depois)
+/* quando a mensagem é da Regina e há cartão, o cartão chega numa segunda mensagem, do Dr. José (a Regina nunca fala da Boreal) */
+const dupla=p=>p.de!=='jose'&&!!p.b;
+const fase=(p,f)=>dupla(p)?(f?{de:'jose',msgs:[p.bi||'{T}, olhe isto.'],b:p.b}:{de:p.de,msgs:p.msgs}):{de:p.de,msgs:p.msgs,b:p.b};
 window.ponMaybe=id=>{const p=PONTES[id];if(!p||rec()[id]||!feito(id))return false;if(typeof amMode==='function'&&amMode()!=='solo')return false;
- rec()[id]=Date.now();try{msave()}catch(e){}P={id,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
+ rec()[id]=Date.now();try{msave()}catch(e){}ULT=id;P={id,f:0,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
 window.ponArq=tab=>{P={arq:1,tab:tab||'msg'};draw()};
 window.ponTab=t=>{if(P)P.tab=t;draw()};
-window.ponLer=id=>{P={id,volta:P&&P.arq?P.tab:null};draw()};
-window.ponFechar=()=>{const v=P&&P.volta;if(v){P={arq:1,tab:v};draw();return}const id=P&&P.id;P=null;draw();
+window.ponLer=id=>{P={id,f:0,volta:P&&P.arq?P.tab:null};draw()};
+window.ponProx=()=>{if(!P)return;P.f=1;P.novo=1;draw();try{AU.fx('chime')}catch(e){}};
+window.ponFechar=()=>{const v=P&&P.volta;if(v){P={arq:1,tab:v};draw();return}P=null;draw();
  /* a chamada de fim de cidade espera a mensagem ser lida */
- try{const ci=trCities().findIndex(c=>c.cs.some(x=>x[1]===id));if(ci>=0)trFinMaybe(ci)}catch(e){}};
+ const id=ULT;ULT=null;try{const ci=trCities().findIndex(c=>c.cs.some(x=>x[1]===id));if(ci>=0)trFinMaybe(ci)}catch(e){}};
 
-function bolhas(p){return p.msgs.map((m,i)=>`<div class=ponb style="animation-delay:${P.novo?(.35+i*.7):0}s">${fmt(m)}</div>`).join('')}
+function bolhas(m){return m.msgs.map((t,i)=>`<div class=ponb style="animation-delay:${P.novo?(.35+i*.7):0}s">${fmt(t)}</div>`).join('')}
 function cartao(id,b,novo){return `<div class="poncard${novo?' novo':''}"><small>${novo?'NOVO CARTÃO · ':''}ARQUIVO BOREAL</small><b>${E(b.tit)}</b><p>${E(b.txt)}</p><em>${E(nomeCaso(id))}</em></div>`}
 function nomeCaso(id){try{const n=trNodes().find(x=>x.id===id);return n?n.t+' · '+n.city.n:''}catch(e){return ''}}
-function telaMsg(){const p=PONTES[P.id],q=QUEM[p.de]||QUEM.chefe,n=p.msgs.length;
- return `<div class=ponwrap><div class=pontop><span class=ponav>${av(p.de,40,0)}</span><div><b>${q[0]}</b><small>${q[1]}${P.novo?' · agora':''}</small></div></div>
- <div class=ponth><div class=pondia>Depois de ${E(nomeCaso(P.id).split(' · ')[0])}</div>${bolhas(p)}
- ${p.b?`<div class=ponbx style="animation-delay:${P.novo?(.35+n*.7):0}s">${cartao(P.id,p.b,P.novo)}</div>`:''}</div>
- <div class=ponbt style="animation-delay:${P.novo?(.5+n*.7+(p.b?.6:0)):0}s">${p.b&&P.novo?`<button class="ponbtn gh" onclick="ponArq('bor')">Ver o Arquivo Boreal</button>`:''}<button class=ponbtn onclick="ponFechar()">${P.volta?'Voltar':'Fechar'}</button></div></div>`}
+function telaMsg(){const p=PONTES[P.id],m=fase(p,P.f),q=QUEM[m.de]||QUEM.chefe,n=m.msgs.length,mais=dupla(p)&&!P.f;
+ const bt=mais?`<button class=ponbtn onclick="ponProx()">Próxima mensagem</button>`:`${m.b&&!P.volta?`<button class="ponbtn gh" onclick="ponArq('bor')">Ver o Arquivo Boreal</button>`:''}<button class=ponbtn onclick="ponFechar()">${P.volta?'Voltar':'Fechar'}</button>`;
+ return `<div class=ponwrap><div class=pontop><span class=ponav>${av(m.de,40,0)}</span><div><b>${q[0]}</b><small>${q[1]}${P.novo?' · agora':''}</small></div></div>
+ <div class=ponth><div class=pondia>Depois de ${E(nomeCaso(P.id).split(' · ')[0])}</div>${bolhas(m)}
+ ${m.b?`<div class=ponbx style="animation-delay:${P.novo?(.35+n*.7):0}s">${cartao(P.id,m.b,P.novo)}</div>`:''}</div>
+ <div class=ponbt style="animation-delay:${P.novo?(.5+n*.7+(m.b?.6:0)):0}s">${bt}</div></div>`}
 function telaArq(){const L=lista().slice().reverse(),C=cartoes();
  const msg=L.length?L.map(id=>{const p=PONTES[id],q=QUEM[p.de]||QUEM.chefe;return `<button class=ponrow onclick="ponLer('${id}')"><span class=ponav>${av(p.de,38,0)}</span><span><b>${q[0]}</b><small>${fmt(p.msgs[p.msgs.length-1])}</small></span><em>${E(nomeCaso(id).split(' · ')[0])}</em></button>`}).join(''):'<p class=ponvz>Nenhuma mensagem ainda. Conclua um caso da trilha.</p>';
  const bor=C.length?`<p class=ponint>Cartões reunidos depois de cada caso. Nem tudo o que aparece aqui fecha. Compare as datas, os nomes e quem sabia o quê.</p>`+C.map(id=>cartao(id,PONTES[id].b)).join(''):'<p class=ponvz>Nenhum cartão ainda.</p>';
