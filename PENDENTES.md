@@ -27,12 +27,12 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 - [x] Vídeo de abertura do tutorial só começa a baixar 5 s depois de o jogo abrir.
 - [x] Teste automático dos casos (`tools/teste-casos.js`), rodando em todo pull request (`.github/workflows/teste-casos.yml`). Falha se houver erro de código, pergunta ou prova impossível de alcançar, ou ligação de suspeito que ainda não entrou no caso.
 - [x] Cada parte da tela é montada isolada: se uma janela falhar, o resto aparece e o erro fica registrado. Progresso salvo inválido é consertado ao abrir o caso.
-- [ ] Backup do progresso na nuvem (Firebase) ou código de backup.
-- [ ] Laudo mais rápido quando não há mais nada para fazer no caso.
-- [ ] Jogar sem internet (guardar no aparelho os arquivos do caso em andamento).
+- [x] Backup do progresso na nuvem com código (Ajustes > Backup do progresso; `js/50-backup.js`, regras em `database.rules.json`). Testado no modo local; falta conferir no Firebase de verdade.
+- [x] Laudo mais rápido (até 10 s) quando não há mais nada para coletar nem perguntar.
+- [x] Jogar sem internet: `sw.js` guarda a página, o código e as imagens/áudios já usados; atualizações continuam aparecendo na hora.
 - [ ] Carregar os dados de cada caso só ao abri-lo (abertura ainda mais rápida).
 - [ ] Registro anônimo de onde os jogadores travam (com aviso de privacidade).
-- [ ] Revisão de coerência da Corrida e da Dupla Online.
+- [x] Revisão de coerência da Corrida e da Dupla Online (corrigidos dois pontos em O Colar do Hotel Mirante).
 
 ### Se a Laryssa encontrar mais problemas
 - [ ] Tela preta / "Continuar" volta ao mapa: **resolvido** (ligação espontânea de suspeito que ainda não chegou). O painel `?diag=1` foi removido; os erros continuam registrados no aparelho (`sisp_errlog`).

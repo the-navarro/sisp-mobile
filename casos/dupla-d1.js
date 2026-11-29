@@ -234,7 +234,7 @@ DCC.push({
    {
     "id": "i3",
     "pergunta": "A senhora conhece o recepcionista da noite?",
-    "resposta": "O Tobias? Um moço gentil. Sempre me chama de Dona Ilda e traz chá. Está conosco há dois anos, e hoje carregou a minha bolsa até a porta do escritório quando fui guardar o colar, às 19h30. Digitei o código do cofre com ele ao meu lado, sem pensar, como faço com todo mundo de casa.",
+    "resposta": "O Tobias? Um moço gentil. Sempre me chama de Dona Ilda e traz chá. Está conosco há dois anos, e hoje carregou a minha bolsa até a porta do escritório quando fui guardar o colar, às 19h30. Digitei o código do cofre com ele ao meu lado, sem pensar, como faço com todo mundo de casa. E, desde a reforma do ano passado, o cartão da recepção da noite também abre o escritório, para o moço deixar o malote do caixa. A Helga nem deve lembrar disso.",
     "registra_afirmacao": "af_i3"
    }
   ]
@@ -242,7 +242,7 @@ DCC.push({
  "provas": [
   {
    "id": "p_cofre_vazio",
-   "nome": "Foto do cofre aberto",
+   "nome": "Foto do cofre vazio",
    "descricao": "O cofre do escritório está fechado e sem sinal de arrombamento. Dentro, a caixa de veludo azul está vazia. Teclado de 6 dígitos intacto.",
    "dono": "ambos",
    "disponivel": "inicio",
