@@ -30,7 +30,7 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 - [x] Backup do progresso na nuvem com código (Ajustes > Backup do progresso; `js/50-backup.js`, regras em `database.rules.json`). Testado no modo local; falta conferir no Firebase de verdade.
 - [x] Laudo mais rápido (até 10 s) quando não há mais nada para coletar nem perguntar.
 - [x] Jogar sem internet: `sw.js` guarda a página, o código e as imagens/áudios já usados; atualizações continuam aparecendo na hora.
-- [ ] Carregar os dados de cada caso só ao abri-lo (abertura ainda mais rápida).
+- [ ] (Adiado) Carregar os dados de cada caso só ao abri-lo. Medido em 29/11: os 4 casos do Arquivo Reservado somam ~80 KB comprimidos, cerca de 0,4 s em 3G lento e quase nada em 4G ou com o jogo já guardado no aparelho. O ganho não compensa o risco de mexer em como esses casos são montados.
 - [ ] Registro anônimo de onde os jogadores travam (com aviso de privacidade).
 - [x] Revisão de coerência da Corrida e da Dupla Online (corrigidos dois pontos em O Colar do Hotel Mirante).
 
