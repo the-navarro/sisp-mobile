@@ -1,0 +1,33 @@
+name: Testar os casos
+
+# Roda em todo pull request (e quando alguém pede em Actions).
+# Joga todos os casos do começo ao fim num navegador e falha se houver erro de código,
+# pergunta ou prova impossível de alcançar, ou ligação de suspeito que ainda não entrou no caso.
+# Depois testa de novo com o pacote que vai para a publicação.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar o navegador de teste
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Servidor local
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+      - name: Testar os casos (arquivos separados)
+        run: node tools/teste-casos.js http://localhost:8123
+      - name: Testar os casos (pacote da publicação)
+        run: |
+          node tools/build.mjs
+          node tools/teste-casos.js http://localhost:8123
