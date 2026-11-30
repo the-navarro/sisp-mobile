@@ -18,9 +18,24 @@ const vz=()=>R&&R.teste?DOS.vz:DOS.vz.filter(v=>feito(v.caso));
 const fora=k=>vz().some(v=>v.quem[k]&&!v.quem[k][0]);
 const susN=k=>{const s=DOS.sus.find(x=>x.k===k);return s?s.n:k};
 
+/* voz das ligações: parte 1 (com Delegado/Delegada) e parte 2, com o mesmo filtro de telefone das ligações de fim de cidade */
+let AUD=null,TM=[];
+function vozA(src){const a=new Audio(src);a.preload='auto';a.volume=.9;try{AU.init();const x=AU.x;if(x&&x.state==='suspended')x.resume();if(!x||!AU.mg)throw 0;const sc=x.createMediaElementSource(a),hp=x.createBiquadFilter(),lp=x.createBiquadFilter();hp.type='highpass';hp.frequency.value=260;lp.type='lowpass';lp.frequency.value=3600;sc.connect(hp);hp.connect(lp);lp.connect(AU.mg)}catch(e){a.volume=.9}return a}
+function pararVoz(){TM.forEach(clearTimeout);TM=[];if(AUD){try{AUD.pause();AUD.removeAttribute('src');AUD.load()}catch(e){}AUD=null}}
+function mostrar(i){if(!R)return;R.show=Math.max(R.show,i);const el=document.getElementById('rvb'+i);if(el)el.style.display='block';const th=document.querySelector('#revov .ponth');if(th)th.scrollTop=th.scrollHeight}
+function pronto(){if(!R)return;pararVoz();R.done=1;R.show=99;draw()}
+function semVoz(n){for(let i=0;i<n;i++)TM.push(setTimeout(()=>mostrar(i),300+i*1100));TM.push(setTimeout(pronto,300+n*1100))}
+function tocar(src,meta,fim,falha){const a=vozA(src);AUD=a;let ok=0;const fb=setTimeout(()=>{if(!ok){ok=1;falha()}},3000);
+ a.addEventListener('loadedmetadata',()=>{if(ok)return;ok=1;clearTimeout(fb);meta(a.duration)});
+ a.addEventListener('error',()=>{clearTimeout(fb);if(AUD===a)falha()});a.addEventListener('ended',()=>{if(AUD===a)fim()});
+ const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{clearTimeout(fb);if(AUD===a)falha()})}
+function iniciarVoz(pref,n){pararVoz();const fem=(typeof plv==='function'&&plv().g)==='f';let caiu=0;const falha=()=>{if(caiu)return;caiu=1;pararVoz();semVoz(n)};
+ mostrar(0);
+ tocar(`assets/voz/rev_${pref}_1${fem?'_a':''}.mp3`,()=>{},()=>tocar(`assets/voz/rev_${pref}_2.mp3`,d=>{const st=(isFinite(d)&&d>1?d:6)/Math.max(1,n-1);for(let i=1;i<n;i++)TM.push(setTimeout(()=>mostrar(i),(i-1)*st*1000))},()=>TM.push(setTimeout(pronto,600)),falha),falha)}
+window.revPular=()=>pronto();
 window.revAbrir=teste=>{R={st:'lig1',on:0,sel:null,att:[],msg:'',teste:!!teste};try{AU.fx('chime')}catch(e){}draw()};
-window.revAtender=()=>{if(!R)return;R.on=1;try{AU.fx('tick')}catch(e){}draw()};
-window.revIr=st=>{if(!R)return;R.st=st;R.on=st==='lig2'?0:R.on;R.msg='';if(st==='lig2'){try{AU.fx('chime')}catch(e){}}draw();const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0};
+window.revAtender=()=>{if(!R)return;R.on=1;R.show=-1;R.done=0;try{AU.fx('tick')}catch(e){}draw();const l=R.st==='lig1';iniciarVoz(l?'leonor':'regina',(l?REV.lig1:REV.lig2).length)};
+window.revIr=st=>{if(!R)return;pararVoz();R.done=0;R.show=-1;R.st=st;R.on=st==='lig2'?0:R.on;R.msg='';if(st==='lig2'){try{AU.fx('chime')}catch(e){}}draw();const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0};
 window.revSel=k=>{if(!R||fora(k))return;R.sel=k;R.msg='';draw()};
 window.revAnexo=id=>{if(!R)return;const i=R.att.indexOf(id);if(i>=0)R.att.splice(i,1);else if(R.att.length<3)R.att.push(id);R.msg='';draw()};
 window.revAcusar=()=>{if(!R)return;const A=REV.acu;setTimeout(()=>{const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0},0);
@@ -29,13 +44,13 @@ window.revAcusar=()=>{if(!R)return;const A=REV.acu;setTimeout(()=>{const b=docum
  if(R.sel!==A.certo){R.msg=A.errado[R.sel]||A.errado._;draw();return}
  if(!R.att.includes('cad')){R.msg=A.semCaderno;draw();return}
  META.rev={fim:Date.now()};try{msave()}catch(e){}revIr('lig2')};
-window.revFechar=()=>{R=null;draw()};
+window.revFechar=()=>{pararVoz();R=null;draw()};
 
 function ligacao(id,nome,cargo,txt,prox,rot){
  if(!R.on)return `<div class=rvcall><div class=mut>CHAMADA RECEBIDA</div><div class=rvring>${av(id,110,0)}</div><h2>${E(nome)}</h2><p class=mut>${E(cargo)}</p><button class=rvatn onclick="revAtender()">Atender</button></div>`;
  return `<div class=ponwrap><div class=pontop><span class=ponav>${av(id,44,0)}</span><div><b>${E(nome)}</b><small>${E(cargo)} · chamada em andamento</small></div></div>
- <div class=ponth>${txt.map((t,i)=>`<div class=ponb style="animation-delay:${.3+i*1.1}s">${fmt(t)}</div>`).join('')}</div>
- <div class=ponbt style="animation-delay:${.5+txt.length*1.1}s"><button class=ponbtn onclick="${prox}">${rot}</button></div></div>`}
+ <div class=ponth>${txt.map((t,i)=>`<div class=ponb id=rvb${i} style="display:${i<=R.show?'block':'none'}${i<=R.show?';animation:none':''}">${fmt(t)}</div>`).join('')}</div>
+ <div class=ponbt>${R.done?`<button class=ponbtn onclick="${prox}">${rot}</button>`:`<button class="ponbtn gh" onclick="revPular()">Pular ›</button>`}</div></div>`}
 function caderno(){const C=REV.cad,ids=DOS.vz.map(v=>v.caso);
  return `<div class=dsw><div class=dshd><b>${E(C.tit)}<small>${E(C.sub)}</small></b></div><div class="dsbd rvbd"><div class=rvpap>
  ${C.linhas.map(l=>{const i=ids.indexOf(l.caso),v=DOS.vz[i];return `<div class=rvln><div class=rvdt>${v?'aviso: '+E(v.tl[1]):''}</div><div class=rvtx>${E(l.txt)}<small>Vazamento ${i+1} · ${E(nomeCaso(l.caso))}</small></div><div class=rvvl>${E(l.val)}<b>${E(l.a)}</b></div></div>`}).join('')}
@@ -54,7 +69,7 @@ function fim(){return `<div class=ponwrap><div class=pontop><span class=ponav>${
  <div class=ponth>${REV.fim.map((t,i)=>`<div class=ponb style="animation-delay:${.3+i*1}s">${fmt(t)}</div>`).join('')}<div class=rvfim style="animation-delay:${.4+REV.fim.length}s">CASO BOREAL<br>ENCERRADO</div></div>
  <div class=ponbt style="animation-delay:${.8+REV.fim.length}s"><button class=ponbtn onclick="revFechar()">Fechar</button></div></div>`}
 function draw(){let el=document.getElementById('revov');
- if(!R||(typeof MENU!=='undefined'&&!MENU)){if(el)el.remove();R=null;return}
+ if(!R||(typeof MENU!=='undefined'&&!MENU)){if(el)el.remove();if(R||AUD)pararVoz();R=null;return}
  if(!el){el=document.createElement('div');el.id='revov';el.setAttribute('role','dialog');document.body.appendChild(el)}
  const C=REV.corr;
  el.innerHTML=R.st==='lig1'?ligacao(C.id,C.n,C.c,REV.lig1,"revIr('cad')",'Abrir o caderno'):R.st==='cad'?caderno():R.st==='acu'?acusacao():R.st==='lig2'?ligacao('chefe','Regina Vaz','Superintendente',REV.lig2,"revIr('fim')",'Encerrar a ligação'):fim()}

@@ -15,14 +15,15 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 ### Conteúdo novo (depois dos testes)
 Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6, Nova Friburgo 5, Piracicaba 4, Belo Horizonte 3, Santos 1. Faltam 7 casos.
 - [ ] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix, adaptado do "Grupo da Família").
-- [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado") e 1 caso rápido.
+- [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado").
+- [x] O Perfil Falso (caso rápido de BH). Falta trocar as 3 imagens provisórias (BRIEFING_IMAGENS_PERFIL_FALSO.md).
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
 - [x] Antes dos casos: a prova "celular apreendido" (js/51-celular.js, casos/celulares.js). Primeiro aparelho: o celular do Heitor em A Falsificação na Galeria.
 - [x] Pontes entre os casos (js/52-pontes.js, casos/pontes.js) e Dossiê dos Vazamentos (js/53-dossie.js, casos/dossie.js). História completa em HISTORIA_BOREAL.md.
 - [ ] Cada caso novo ganha a sua ponte em casos/pontes.js (e a ponte do caso anterior passa a apresentar o caso novo). O último caso de cada cidade não tem ponte. Se o caso novo tiver vazamento da Boreal, entra também em casos/dossie.js.
 - [x] Revelação da Regina (js/54-revelacao.js, casos/revelacao.js): ligação da Corregedora Leonor Bittencourt, caderno de pagamentos, acusação no Dossiê com os palpites "Desconfio", ligação final da Regina e encerramento.
 - [ ] Quando A Noite do Farol Branco existir: chamar revAbrir() ao fim dela e tirar o botão provisório "▶ Teste" do Dossiê (revBtn em js/54-revelacao.js).
-- [ ] Gravar as duas ligações da revelação (Leonor e Regina; versões Delegado e Delegada). Hoje o texto aparece digitado.
+- [x] Ligações da revelação gravadas e no jogo (30/11): Leonor e Regina, versões Delegado e Delegada. Falta só ouvir se a voz da Regina bate com a das ligações de fim de cidade.
 - [ ] Dois personagens chamados Cássio em Piracicaba: Cássio Matos (A Mala na Estação) e Cássio Ventura (O Último Número, dupla). Renomear um deles.
 
 ### Revisão de coerência (ver REVISAO.md)
