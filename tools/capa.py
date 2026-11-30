@@ -22,7 +22,8 @@ SANS_B = FD + 'DejaVuSans-Bold.ttf'
 CREME = (241, 233, 214)
 CINZA = (138, 143, 152)
 TAG = {'comum': ('CASO COMUM', (224, 166, 64), (42, 32, 16)),
-       'rapido': ('CASO RÁPIDO', (60, 200, 180), (14, 42, 42))}
+       'rapido': ('CASO RÁPIDO', (60, 200, 180), (14, 42, 42)),
+       'tempo': ('LINHA DO TEMPO', (167, 139, 250), (30, 24, 52))}
 
 
 def cobre(im, w, h, zoom=1.0, foco=(.5, .5)):
@@ -148,7 +149,7 @@ if __name__ == '__main__':
     p.add_argument('saida')
     p.add_argument('--titulo', required=True)
     p.add_argument('--local', required=True)
-    p.add_argument('--tipo', choices=['comum', 'rapido'], default='comum')
+    p.add_argument('--tipo', choices=['comum', 'rapido', 'tempo'], default='comum')
     p.add_argument('--num', default='')
     p.add_argument('--pronta', action='store_true', help='a cena já veio em tom noir: só escreve o texto')
     p.add_argument('--fx', type=float, default=.5, help='foco horizontal do recorte (0 a 1)')
