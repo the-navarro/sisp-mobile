@@ -26,7 +26,7 @@ cad:{tit:'Caderno de pagamentos da Boreal',sub:'Achado no túnel do contrabando,
 /* 3. Acusação: suspeito certo + o caderno entre as 3 provas */
 acu:{certo:'chefe',
  errado:{jose:'O nome do Dr. José não aparece em nenhuma linha do caderno. E o detalhe da alavanca foi pago a "R.V." no dia seguinte ao relatório de Bastos, não ao laudo.',
-  _:'Essa pessoa já saiu da sua lista. Volte ao dossiê.'},
+  _:'Essa pessoa não sabia de um dos vazamentos. Confira o seu dossiê.'},
  semCaderno:'Sem o caderno, é a sua palavra contra a da Superintendência. Anexe a contabilidade da Boreal.'},
 /* 4. A última ligação da Regina */
 lig2:['Então foi você, {T}. A Corregedoria disse que ia mandar alguém bom. Eu mesma repeti isso no seu primeiro dia.',

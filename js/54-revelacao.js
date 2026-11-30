@@ -15,7 +15,8 @@ const feito=id=>{const n=nodes().find(x=>x.id===id);return !!(n&&n.done)};
 const nomeCaso=id=>{const n=nodes().find(x=>x.id===id);return n?n.t:''};
 let R=null; // {st, on, sel, att:[], msg, teste}
 const vz=()=>R&&R.teste?DOS.vz:DOS.vz.filter(v=>feito(v.caso));
-const fora=k=>vz().some(v=>v.quem[k]&&!v.quem[k][0]);
+/* apagado na acusação: quem o jogador riscou no dossiê (continua podendo ser escolhido) */
+const fora=k=>!!(META.dos&&META.dos.risc&&META.dos.risc[k]);
 const susN=k=>{const s=DOS.sus.find(x=>x.k===k);return s?s.n:k};
 
 /* voz das ligações: parte 1 (com Delegado/Delegada) e parte 2, com o mesmo filtro de telefone das ligações de fim de cidade */
@@ -36,7 +37,7 @@ window.revPular=()=>pronto();
 window.revAbrir=teste=>{R={st:'lig1',on:0,sel:null,att:[],msg:'',teste:!!teste};try{AU.fx('chime')}catch(e){}draw()};
 window.revAtender=()=>{if(!R)return;R.on=1;R.show=-1;R.done=0;try{AU.fx('tick')}catch(e){}draw();const l=R.st==='lig1';iniciarVoz(l?'leonor':'regina',(l?REV.lig1:REV.lig2).length)};
 window.revIr=st=>{if(!R)return;pararVoz();R.done=0;R.show=-1;R.st=st;R.on=st==='lig2'?0:R.on;R.msg='';if(st==='lig2'){try{AU.fx('chime')}catch(e){}}draw();const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0};
-window.revSel=k=>{if(!R||fora(k))return;R.sel=k;R.msg='';draw()};
+window.revSel=k=>{if(!R)return;R.sel=k;R.msg='';draw()};
 window.revAnexo=id=>{if(!R)return;const i=R.att.indexOf(id);if(i>=0)R.att.splice(i,1);else if(R.att.length<3)R.att.push(id);R.msg='';draw()};
 window.revAcusar=()=>{if(!R)return;const A=REV.acu;setTimeout(()=>{const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0},0);
  if(!R.sel){R.msg='Escolha quem avisava a Boreal.';draw();return}
@@ -61,7 +62,7 @@ function acusacao(){const dz=(META.dos&&META.dos.dz)||{},cids=(typeof trCities==
  return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Quem avisava a Boreal?<small>Santos · acusação final</small></b></div><div class="dsbd rvbd">
  <p class=ponint>Escolha o suspeito e anexe 3 provas do seu dossiê (${R.att.length} de 3).</p>
  ${R.msg?`<div class=rvmsg style="margin:0 0 12px">${E(R.msg)}</div>`:''}
- <div class=rvsus>${DOS.sus.map(s=>{const f=fora(s.k);return `<button class="${f?'off':''}${R.sel===s.k?' sel':''}" onclick="revSel('${s.k}')" ${f?'disabled':''}>${face(s.k,54,f?'off':'')}<span>${E(s.n.startsWith('Dr.')?s.n:s.n.split(' ')[0])}</span></button>`}).join('')}</div>
+ <div class=rvsus>${DOS.sus.map(s=>{const f=fora(s.k);return `<button class="${f?'off':''}${R.sel===s.k?' sel':''}" onclick="revSel('${s.k}')">${face(s.k,54,f?'off':'')}<span>${E(s.n.startsWith('Dr.')?s.n:s.n.split(' ')[0])}</span></button>`}).join('')}</div>
  ${prov.map(p=>`<button class="rvslot${R.att.includes(p.id)?' on':''}" onclick="revAnexo('${p.id}')"><span>${p.ic}</span><span><b>${E(p.t)}</b><small>${E(p.s)}</small></span><i>${R.att.includes(p.id)?'✓':'+'}</i></button>`).join('')}
  ${pal.length?`<div class=rvhist><b>Os seus palpites</b><br>${pal.join(' · ')}</div>`:''}
  <button class=rvacu onclick="revAcusar()">ACUSAR</button></div></div>`}

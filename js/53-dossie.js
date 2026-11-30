@@ -4,10 +4,11 @@
    - Abas: Vazamentos (ficha com linha do tempo e quem sabia; tocar num rosto explica), Suspeitos (polaroides,
      "Desconfio" uma vez por cidade), A rede (por onde as peças passaram) e Contato (mensagens da Corregedoria).
    Estado em META.dos: ini (dossiê aberto), vis (vazamentos já vistos), ct (mensagens da Corregedoria recebidas),
-   ctl (quantas já lidas), dz (palpite "Desconfio" por cidade). */
+   ctl (quantas já lidas), dz (palpite "Desconfio" por cidade), risc (suspeitos que o jogador riscou: k → vazamento).
+   Quem risca é o jogador: ele escolhe o vazamento que prova que a pessoa não sabia. */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const st=()=>{META.dos=META.dos||{};const d=META.dos;d.vis=d.vis||{};d.ct=d.ct||{};d.dz=d.dz||{};d.ctl=d.ctl||0;return d};
+const st=()=>{META.dos=META.dos||{};const d=META.dos;d.vis=d.vis||{};d.ct=d.ct||{};d.dz=d.dz||{};d.risc=d.risc||{};d.ctl=d.ctl||0;return d};
 const sv=()=>{try{msave()}catch(e){}};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
 const fmt=s=>E(s).replace(/\{T\}/g,tit());
@@ -20,7 +21,8 @@ const noCaso=id=>nodes().find(x=>x.id===id)||null;
 const aberto=()=>!!st().ini;
 /* vazamentos registrados, na ordem da trilha */
 const regs=()=>aberto()?DOS.vz.filter(v=>feito(v.caso)):[];
-const excl=k=>regs().find(v=>v.quem[k]&&!v.quem[k][0])||null;
+/* quem o jogador riscou da lista, e por qual vazamento */
+const excl=k=>{const c=st().risc[k];return c?DOS.vz.find(v=>v.caso===c)||null:null};
 const novos=()=>regs().filter(v=>!st().vis[v.caso]).length;
 const ctNaoLidas=()=>{const L=ctLista();return Math.max(0,L.length-st().ctl)};
 const ctLista=()=>{const d=st(),L=[];['tir','nf','pir','bh'].forEach(c=>{if(d.ct[c]&&DOS.contato[c])L.push(c)});return L};
@@ -46,6 +48,14 @@ window.dosTab=t=>{if(!D)return;D.tab=t;D.sh=null;if(t==='ct'){st().ctl=ctLista()
 window.dosFace=(i,k)=>{if(!D)return;D.sh={v:i,k};draw()};
 window.dosSh=()=>{if(D){D.sh=null;draw()}};
 window.dosDz=k=>{const c=cidAtual();if(!c)return;const d=st();if(d.dz[c.id]===k)delete d.dz[c.id];else d.dz[c.id]=k;sv();draw()};
+window.dosRisc=k=>{if(!D)return;D.rk={k,msg:''};draw()};
+window.dosRiscX=()=>{if(D){D.rk=null;draw()}};
+window.dosRiscar=(k,caso)=>{if(!D)return;const v=DOS.vz.find(x=>x.caso===caso),q=v&&v.quem[k];
+ if(q&&!q[0]){st().risc[k]=caso;const d=st();Object.keys(d.dz).forEach(c=>{if(d.dz[c]===k)delete d.dz[c]});sv();D.rk=null;D.sh=null;D.ok=k;try{AU.fx('chime')}catch(e){}}
+ else{if(D.rk)D.rk.msg=`No vazamento "${v?v.tit:''}", ${susN(k).split(' ')[0]} sabia: ${q?q[1]:''}`;else{D.sh=null}}
+ draw()};
+window.dosVolta=k=>{delete st().risc[k];sv();draw()};
+window.dosVerVz=caso=>{if(!D)return;D.tab='vz';D.sh=null;draw();setTimeout(()=>{const el=document.getElementById('dsv_'+caso);if(el){el.scrollIntoView({block:'center'});el.classList.add('dspulse');setTimeout(()=>el.classList.remove('dspulse'),1600)}},60)};
 window.dosFechar=()=>{if(D&&!D.msg){regs().forEach(v=>st().vis[v.caso]=1);sv()}D=null;draw();try{render()}catch(e){}};
 /* aviso no fim da mensagem do Dr. José: o vazamento do caso entrou no dossiê */
 window.dosChip=id=>{if(!aberto())return '';const i=DOS.vz.findIndex(v=>v.caso===id);if(i<0)return '';
@@ -63,32 +73,35 @@ function telaMsg(){const c=D.msg,L=DOS.contato[c],n=L.length;
 
 function linha(v){return `<div class=dstl><div class=a><b>${E(v.tl[0])}</b>Relatório enviado</div><div class=b><b>${E(v.tl[1])}</b>Aviso à Boreal</div><div class=c><b>${E(v.tl[2])}</b>Polícia chega</div></div>`}
 function ficha(v){const i=DOS.vz.indexOf(v),n=noCaso(v.caso),nv=!st().vis[v.caso];
- const rost=DOS.sus.map(s=>{const q=v.quem[s.k],off=q&&!q[0],sel=D.sh&&D.sh.v===i&&D.sh.k===s.k;return `<button class=dsbf onclick="dosFace(${i},'${s.k}')" aria-label="${E(susN(s.k))}">${face(s.k,30,(off?'off ':'')+(sel?'sel':''))}</button>`}).join('');
- return `<div class=dslk>${nv?'<span class=dsnovo>NOVO</span>':''}<b class=dst>${i+1} · ${E(v.tit)}</b><em class=dsc>${E(n?n.t:'')}</em>${linha(v)}
+ const rost=DOS.sus.map(s=>{const q=v.quem[s.k],off=q&&!q[0],sel=D.sh&&D.sh.v===i&&D.sh.k===s.k;return `<button class=dsbf onclick="dosFace(${i},'${s.k}')" aria-label="${E(susN(s.k))}">${face(s.k,30,(off?'dim ':'')+(sel?'sel':''))}</button>`}).join('');
+ return `<div class=dslk id=dsv_${v.caso}>${nv?'<span class=dsnovo>NOVO</span>':''}<b class=dst>${i+1} · ${E(v.tit)}</b><em class=dsc>${E(n?n.t:'')}</em>${linha(v)}
  <div class=dsrw><i>O que vazou</i><span>${E(v.o)}</span><i>Quem sabia</i><span class=dsfs>${rost}</span><i>Resultado</i><span>${E(v.r)}</span></div></div>`}
 function abaVz(){const R=regs();if(!R.length)return '<p class=ponvz>Nenhum vazamento registrado ainda.</p>';
  const g=[];R.slice().reverse().forEach(v=>{const n=noCaso(v.caso),c=n&&n.city?n.city:{id:'?',n:'?'};let x=g.find(y=>y.id===c.id);if(!x){x={id:c.id,n:c.n,L:[]};g.push(x)}x.L.push(v)});
  return `<p class=ponint>Toque num rosto para ver por que a pessoa sabia, ou não sabia, daquele vazamento.</p>`+g.map(x=>`<div class=dsct><span>${E(x.n.toUpperCase())}</span><span>${x.L.length} ${x.L.length>1?'vazamentos':'vazamento'}</span></div>${x.L.map(ficha).join('')}`).join('')}
 function sheet(){if(!D.sh)return '';const v=DOS.vz[D.sh.v],k=D.sh.k,q=v.quem[k]||[1,''],ok=!!q[0];
  return `<div class=dsshbg onclick="dosSh()"></div><div class=dssh><div class=dsg></div><div class=dsshp>${face(k,52)}<div><b>${E(susN(k))}</b><small>${E(susC(k))} · ${E(v.tit)}</small></div></div>
- <div class="dsok ${ok?'':'no'}"><em>${ok?'SABIA':'NÃO SABIA · FORA DA LISTA'}</em>${E(q[1])}</div><button class="ponbtn gh" style="width:100%;margin-top:12px" onclick="dosSh()">Fechar</button></div>`}
+ <div class="dsok ${ok?'':'no'}"><em>${ok?'SABIA':'NÃO SABIA'}</em>${E(q[1])}</div>
+ ${!ok&&!st().risc[k]?`<button class=ponbtn style="width:100%;margin-top:12px;background:#c0392b;color:#fff" onclick="dosRiscar('${k}','${v.caso}')">Riscar ${E(susN(k).split(' ')[0])} da lista</button>`:''}<button class="ponbtn gh" style="width:100%;margin-top:8px" onclick="dosSh()">Fechar</button></div>`}
 function abaSu(){const R=regs(),c=cidAtual(),dz=c&&st().dz[c.id];
  const po=s=>{const x=excl(s.k),k=R.filter(v=>v.quem[s.k]&&v.quem[s.k][0]).length;
   return `<div class="dspo${x?' out':''}"><span class=dspin></span><span class=dsph>${face(s.k,150)}</span><b>${E(susN(s.k))}</b><small>${E(susC(s.k))}</small>
   <div class=dsn>${x?`<span class=dswhy>Fora: ${E(x.quem[s.k][2]||x.quem[s.k][1])}</span>`:`Sabia de ${k} de ${R.length}`}</div>
-  ${x?'':`<button class="dsdz${dz===s.k?' on':''}" onclick="dosDz('${s.k}')">${dz===s.k?'● Desconfio':'○ Desconfio'}</button>`}</div>`};
- return `<p class=ponint>Quem lê os relatórios antes de cada operação. Quem não sabia de algum vazamento sai da lista.${c?` Toque em "Desconfio" em quem você acha que é, uma vez por cidade. Por enquanto, isso não muda nada.`:''}</p><div class=dspg>${DOS.sus.map(po).join('')}</div>`}
-function abaRede(){const S=[[65,70],[180,50],[295,70],[60,175],[300,175],[55,300],[305,300],[60,425],[300,425],[65,530],[180,550],[295,530]];
- const R=aberto()?DOS.rede.filter(r=>feito(r.caso)):[];
- const nx=cidAtual(),cs=R.map(r=>r.c),q=nx&&!R.some(r=>{const n=noCaso(r.caso);return n&&n.city&&n.city.id===nx.id})?nx.n:null;
- const L=R.map((r,i)=>({r,x:S[i%S.length][0],y:S[i%S.length][1]}));const qi=L.length<S.length?S[L.length]:null;
- const ln=(x,y,dim)=>`<line x1=180 y1=300 x2=${x} y2=${y} stroke="${dim?'#ffffff22':'#f0c75e66'}" stroke-width=1.6 stroke-dasharray="5 4"/>`;
- return `<p class=ponint>Todas as peças passaram pelo mesmo número: <b style="color:#f0c75e">Boreal · compras</b>.</p>
- <svg viewBox="0 0 360 600" width="100%" style="display:block;max-height:calc(100vh - 230px)"><defs><radialGradient id=dsgr><stop offset=0 stop-color="#f0c75e"/><stop offset=1 stop-color="#b88a2a"/></radialGradient></defs>
- ${L.map(o=>ln(o.x,o.y)).join('')}${q&&qi?ln(qi[0],qi[1],1):''}
- <circle cx=180 cy=300 r=46 fill="url(#dsgr)"/><text x=180 y=294 text-anchor=middle font-size=13 font-weight=800 fill="#1a1408">📞 Boreal</text><text x=180 y=312 text-anchor=middle font-size=12 font-weight=700 fill="#1a1408">· compras ·</text>
- ${L.map(({r,x,y})=>`<g><rect x=${x-54} y=${y-28} width=108 height=56 rx=12 fill="#1c1a12" stroke="#f0c75e88"/><text x=${x} y=${y-8} text-anchor=middle font-size=12.5 font-weight=700 fill="#fff3d0">${E(r.n)}</text><text x=${x} y=${y+8} text-anchor=middle font-size=10.5 fill="#b9a77a">${E(r.c)}</text><text x=${x} y=${y+21} text-anchor=middle font-size=10.5 fill="#9fb3c0">${E(r.o)}</text></g>`).join('')}
- ${q&&qi?`<g><rect x=${qi[0]-50} y=${qi[1]-28} width=100 height=56 rx=12 fill="#0f141a" stroke="#ffffff33" stroke-dasharray="4 4"/><text x=${qi[0]} y=${qi[1]-1} text-anchor=middle font-size=20 fill="#ffffff55">?</text><text x=${qi[0]} y=${qi[1]+18} text-anchor=middle font-size=10.5 fill="#9fb3c0">${E(q)}</text></g>`:''}</svg>`}
+  ${x?`<button class=dsvolta onclick="dosVolta('${s.k}')">↺ Voltar à lista</button>`:`<div class=dsbts><button class="dsdz${dz===s.k?' on':''}" onclick="dosDz('${s.k}')">${dz===s.k?'● Desconfio':'○ Desconfio'}</button><button class=dsrs onclick="dosRisc('${s.k}')">✕ Riscar</button></div>`}</div>`};
+ const rk=D.rk,ok=D.ok;D.ok=null;
+ const pick=rk?`<div class=dsshbg onclick="dosRiscX()"></div><div class=dssh><div class=dsg></div><div class=dsshp>${face(rk.k,52)}<div><b>Riscar ${E(susN(rk.k))}?</b><small>Escolha o vazamento que prova que essa pessoa não sabia.</small></div></div>
+  ${rk.msg?`<div class="dsok" style="margin-top:12px;background:#2a2414;border-color:#f0c75e66"><em style="color:#f0c75e">NÃO É ESSE</em>${E(rk.msg)}</div>`:''}
+  <div class=dsrl>${R.map(v=>`<button onclick="dosRiscar('${rk.k}','${v.caso}')"><b>${DOS.vz.indexOf(v)+1} · ${E(v.tit)}</b><small>${E(v.tl[0])} · ${E((noCaso(v.caso)||{}).t||'')}</small></button>`).join('')}</div>
+  <button class="ponbtn gh" style="width:100%;margin-top:10px" onclick="dosRiscX()">Cancelar</button></div>`:'';
+ return `<p class=ponint>Quem lê os relatórios antes de cada operação. Se um vazamento prova que alguém não sabia, risque essa pessoa.${c?` Em "Desconfio", marque quem você acha que é, uma vez por cidade.`:''}</p>${ok?`<div class="dsok no" style="margin:0 0 12px"><em>RISCADO DA LISTA</em>${E(susN(ok))} não sabia de um dos vazamentos.</div>`:''}<div class=dspg>${DOS.sus.map(po).join('')}</div>${pick}`}
+function abaRede(){const R=aberto()?DOS.rede.filter(r=>feito(r.caso)):[];
+ if(!R.length)return '<p class=ponvz>Nenhum contato da Boreal ainda.</p>';
+ const g=[];R.forEach(r=>{const n=noCaso(r.caso),c=n&&n.city?n.city:{id:'?',n:r.c};let x=g.find(y=>y.id===c.id);if(!x){x={id:c.id,n:c.n,L:[]};g.push(x)}x.L.push(r)});
+ const nx=cidAtual(),prox=nx&&!g.some(x=>x.id===nx.id)?nx.n:null;
+ const temVz=c=>DOS.vz.some(v=>v.caso===c);
+ return `<div class=dsrhub><span class=dsrph>📞</span><div><b>Boreal · compras</b><small>${R.length} contatos em ${g.length} ${g.length>1?'cidades':'cidade'} · o mesmo número em todos</small></div></div>
+ <div class=dsrd>${g.map(x=>`<div class=dsrcid><span>${E(x.n)}</span></div>${x.L.map(r=>`<button class=dsrno ${temVz(r.caso)?`onclick="dosVerVz('${r.caso}')"`:''}><i>${r.ic||'📍'}</i><span><b>${E(r.n)}</b><small>${E(r.o)}${r.c!==x.n?' · '+E(r.c):''}</small><em>${E((noCaso(r.caso)||{}).t||'')}</em></span>${temVz(r.caso)?'<u>ver vazamento ›</u>':''}</button>`).join('')}`).join('')}
+ ${prox?`<div class="dsrcid prox"><span>${E(prox)}</span></div><div class="dsrno vz"><i>?</i><span><b>Próxima parada</b><small>A Boreal deve aparecer de novo.</small></span></div>`:''}</div>`}
 function abaCt(){const L=ctLista();if(!L.length)return '<p class=ponvz>Nenhuma mensagem.</p>';
  return `<div class=dsctt><span class=dsini style="width:34px;height:34px;background:#2a2f36;font-size:15px">?</span><div><b>Número desconhecido</b><small>Só escreve depois do fim de cada cidade</small></div></div>`+
   L.map(c=>`<div class=pondia style="display:table;margin:10px auto 6px">Depois de ${E(cidN(c))}</div>${DOS.contato[c].map(t=>`<div class=ponb style="animation:none;margin-bottom:6px">${fmt(t)}</div>`).join('')}`).join('')}
@@ -114,7 +127,7 @@ const cidDe=ci=>{try{return trCities()[ci].id}catch(e){return null}};
    as mensagens das cidades seguintes já concluídas entram direto na aba Contato */
 let PEND=0;
 window.addEventListener('load',()=>{try{if((META.trfin||{}).tir&&!st().ini)PEND=1}catch(e){}});
-setInterval(()=>{if(!PEND)return;try{if(typeof MENU!=='undefined'&&MENU&&!D&&!document.getElementById('ponov')&&!document.getElementById('trfin')&&document.querySelector('.hcard,#trc,#trsvg')){
+setInterval(()=>{if(!PEND)return;try{if(typeof MENU!=='undefined'&&MENU&&(typeof ONS==='undefined'||!ONS)&&!D&&!document.getElementById('ponov')&&!document.getElementById('trfin')&&document.querySelector('.hcard,#trc,#trsvg')){
  PEND=0;const f=META.trfin||{},d=st();dosCidade('tir');['nf','pir','bh'].forEach(c=>{if(f[c]&&!d.ct[c])d.ct[c]=Date.now()});sv()}}catch(e){}},1500);
 
 /* botão do dossiê na barra da tela inicial, com um ponto quando há novidade */
@@ -170,6 +183,25 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dschip{display:flex;gap:10px;align-items:center;background:linear-gradient(160deg,#2a2412,#15130c);border:1px solid #f0c75e66;border-radius:12px;padding:10px 12px;font-size:20px}
 .dschip span{font-size:13px;color:#e9dfc4}.dschip b{display:block;color:#f0c75e;font-size:13.5px}
 .odaut{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 10px;border-radius:12px;background:#ffffff08;font-size:13px}.odaut small{display:block;font-size:11.5px;opacity:.7}
+.dsbts{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.dsbts .dsdz{margin-top:0}
+.dsrs{font:700 11px system-ui;border:1.5px solid #b03a35;color:#b03a35;background:none;border-radius:20px;padding:4px 9px;cursor:pointer}
+.dsvolta{margin-top:6px;font:700 11px system-ui;border:0;background:#0001;color:#4a4232;border-radius:20px;padding:4px 9px;cursor:pointer;position:relative;z-index:2}
+.dsrl{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:40vh;overflow:auto}
+.dsrl button{text-align:left;border:1px solid #ffffff1a;background:#ffffff08;color:inherit;border-radius:12px;padding:9px 11px;font:inherit;cursor:pointer}.dsrl b{display:block;font-size:14px}.dsrl small{color:#9fb3c0;font-size:12px}
+.dslk.dspulse{box-shadow:0 0 0 3px #f0c75e;transition:box-shadow .3s}
+.dsrhub{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#f0c75e,#b88a2a);color:#1a1408;border-radius:16px;padding:12px 14px;margin:2px 0 4px}
+.dsrhub b{display:block;font-size:17px}.dsrhub small{font-size:12px;opacity:.8}.dsrph{font-size:26px}
+.dsrd{position:relative;padding-left:26px;margin-left:8px}
+.dsrd:before{content:'';position:absolute;left:8px;top:0;bottom:16px;border-left:2px dashed #f0c75e88}
+.dsrcid{position:relative;margin:16px 0 8px}.dsrcid span{display:inline-block;font:800 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#1a1408;background:#f0c75e;border-radius:20px;padding:4px 10px}
+.dsrcid:before{content:'';position:absolute;left:-24px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#f0c75e;box-shadow:0 0 0 4px #0b1016}
+.dsrcid.prox span{background:#2a2f36;color:#9fb3c0}.dsrcid.prox:before{background:#2a2f36}
+.dsrno{position:relative;display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#1c1a12;border:1px solid #f0c75e44;border-radius:12px;padding:9px 11px;margin-bottom:7px;color:inherit;font:inherit;cursor:pointer}
+.dsrno:before{content:'';position:absolute;left:-18px;top:50%;width:17px;border-top:2px dashed #f0c75e66}
+.dsrno i{font-style:normal;font-size:22px;width:30px;text-align:center}.dsrno span{flex:1;min-width:0}.dsrno b{display:block;font-size:14.5px;color:#fff3d0}
+.dsrno small{display:block;color:#b9a77a;font-size:12px}.dsrno em{display:block;font-style:normal;color:#9fb3c0;font-size:11px;margin-top:2px}
+.dsrno u{text-decoration:none;font-size:11px;color:#f0c75e;white-space:nowrap}
+.dsrno.vz{background:none;border-style:dashed;border-color:#ffffff33;cursor:default}.dsrno.vz i{color:#ffffff55}
 .dsctt{display:flex;gap:10px;align-items:center;padding:4px 2px 6px}.dsctt b{display:block;font-size:15px}.dsctt small{color:#9fb3c0;font-size:12px}
 </style>`);
 })();
