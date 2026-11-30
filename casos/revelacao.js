@@ -1,7 +1,8 @@
 /* Revelação da informante (ver js/54-revelacao.js e HISTORIA_BOREAL.md).
    Acontece em Santos, depois de A Noite do Farol Branco, quando o delegado acha o caderno de pagamentos da Boreal
    no túnel do contrabando. Enquanto o Farol não existe, abre pelo botão provisório "▶ Teste" no Dossiê.
-   As ligações ainda não têm voz: o texto aparece digitado. {T} = Delegado/Delegada/Delegade. */
+   As ligações têm voz (assets/voz/rev_leonor_* e rev_regina_*); se o áudio falhar, o texto aparece sozinho.
+   {T} = Delegado/Delegada/Delegade. */
 const REV={
 corr:{id:'leonor',n:'Leonor Bittencourt',c:'Corregedora da Polícia Civil'},
 /* 1. A Corregedora liga e se identifica */

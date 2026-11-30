@@ -76,11 +76,16 @@ t3:{de:'chefe',msgs:[
 /* ---------- Belo Horizonte ---------- */
 c6:{de:'chefe',msgs:[
  'A Dama do Lago verdadeira voltou para a Dona Iracema.',
- 'Agora o Edifício Solar das Palmeiras: durante um apagão de 20 minutos, sumiu uma caixa da portaria.',
+ 'Agora um caso diferente: num cursinho da Savassi, um perfil anônimo está humilhando a primeira colocada do simulado. Ela parou de ir às aulas.',
  'Me mande o relatório da galeria antes de ir.'],
  om:['{T}, o laudo da perita chegou e já tá no sistema. Protocolei às 9h25.'],
  jm:['{T}, terminei a perícia completa do celular do Heitor.',
   'Na manhã em que a perita chamou a polícia, o número da "Boreal · compras" escreveu para ele: "Não vá à galeria hoje." E o quadro verdadeiro estava embalado, com etiqueta de uma transportadora de Santos.']},
+r5:{de:'chefe',msgs:[
+ 'Perfil derrubado e a Duda de volta às aulas. Bom trabalho.',
+ 'Agora o Edifício Solar das Palmeiras: durante um apagão de 20 minutos, sumiu uma caixa da portaria.',
+ 'Relatório antes de agir, como sempre.'],
+ om:['{T}, protocolei a ocorrência da Duda. Perfil falso é pior do que parece, viu? Já criaram um de mim na faculdade.']},
 t4:{de:'jose',msgs:[
  '{T}, chegou um caso só de gravações.',
  'Na madrugada de quinta, a Voz de Veludo foi achada sem vida na Rádio Nova Madrugada, e o programa seguiu no ar como se nada tivesse acontecido.',

@@ -276,3 +276,10 @@ Foram regravadas a gravação `e4_xarope` (em `assets/audio`) (sem o nome "Lia" 
 - No `e4_xarope`, os sons de fundo (ar-condicionado, tampa, três batidinhas de anel e copo) foram sintetizados por código.
 - Uso comercial com anúncios: a confirmar nos termos atuais da Gemini API antes de publicar.
 - Não verificado por escuta: os sotaques, a clareza das batidinhas e o "uai" da Dona Iracema. Pela transcrição automática, o Davi diz "tá com um gosto amargo"; o texto do jogo foi ajustado para "tá".
+
+## Ligações da revelação (30/11/2026)
+`rev_leonor_1`, `rev_leonor_1_a`, `rev_leonor_2`, `rev_regina_1`, `rev_regina_1_a` e `rev_regina_2`: a ligação da Corregedora Leonor Bittencourt e a última ligação da Regina.
+- Mesma ferramenta: Gemini API, modelo `gemini-2.5-flash-preview-tts`, com as vozes pré-definidas do Google: Leonor Bittencourt = Vindemiatrix (voz nova); Regina Vaz = Erinome, a mesma das ligações de fim de cidade.
+- Mesmo formato: MP3 mono, 44,1 kHz, 128 kbps, cerca de -16 LUFS, pico abaixo de -1 dB. Sem efeito de telefone; o chiado de linha é aplicado pelo jogo.
+- Uso comercial com anúncios: a confirmar nos termos atuais da Gemini API antes de publicar.
+- Não verificado por escuta: se o timbre da Regina bate com o das ligações de fim de cidade (o tom medido ficou um pouco mais grave), a diferença de tom entre `rev_leonor_1_a` e as outras falas da Leonor, e se a Leonor diz "Corregedoria" com clareza.

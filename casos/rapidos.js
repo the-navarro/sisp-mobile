@@ -585,5 +585,167 @@ const RQC=[
    "acerto": "Marisa confessou. O caderno ficou com Dona Nair, e a prima de Marisa não abriu o restaurante com o molho.",
    "erro": "Sem a prova certa, a receita já estava nas mãos de outra cozinha. Releia o que cada um disse e o recibo da copiadora."
   }
+ },
+ {
+  "id": "r5",
+  "tipo": "rapido",
+  "titulo": "O Perfil Falso",
+  "cenario": {
+   "local": "Cursinho Pré-Vestibular Savassi, na semana do simulado",
+   "horario_do_crime": "terça-feira, por volta das 13h50",
+   "resumo": "Um perfil anônimo, @verdadesobreaduda, passou três dias postando montagens e \"segredos\" sobre a aluna Duda Mendes, de 19 anos, primeira colocada no simulado. Ela parou de ir às aulas, e a família registrou a ocorrência."
+  },
+  "abertura_chefe": "Uma aluna de cursinho está sendo humilhada por um perfil falso. Não tem sangue, mas tem estrago. Três pessoas tinham acesso às fotos da turma. Descubra quem está por trás do perfil.",
+  "suspeitos": [
+   {
+    "id": "kaue",
+    "nome": "Kauê Seixas",
+    "idade": 19,
+    "papel": "Ex-namorado da Duda, mesma turma",
+    "aparencia": "Moletom de time, boné virado para trás",
+    "perfil": "Magoado com o fim do namoro. Respondeu mal num story."
+   },
+   {
+    "id": "bruna",
+    "nome": "Bruna Coelho",
+    "idade": 23,
+    "papel": "Monitora de redação",
+    "aparencia": "Óculos redondos, crachá, pilha de redações",
+    "perfil": "Organizada e cansada. Guarda as fotos da turma no notebook."
+   },
+   {
+    "id": "lara",
+    "nome": "Lara Fontana",
+    "idade": 18,
+    "papel": "Colega de turma, segunda colocada no simulado",
+    "aparencia": "Rabo de cavalo alto, caderno cheio de post-its",
+    "perfil": "Educada e competitiva. Diz que mal conhece a Duda."
+   }
+  ],
+  "interrogatorio": {
+   "kaue": [
+    {
+     "pergunta": "Você tem raiva da Duda?",
+     "resposta": "Tive, né. Postei um story bravo quando a gente terminou. Mas montagem? Eu nem sei mexer nisso. Terça à tarde eu tava no trabalho, na loja do meu tio. Bati o ponto e tudo.",
+     "libera_prova": "p3",
+     "registra_afirmacao": "A0"
+    },
+    {
+     "pergunta": "Quem mais podia ter as fotos?",
+     "resposta": "As fotos da turma ficam com a monitora. Mas aquela foto da prova do simulado, no primeiro post? Só tirou quem tava na sala 3, no fundão. Dá pra ver a janela.",
+     "libera_prova": "p4"
+    }
+   ],
+   "bruna": [
+    {
+     "pergunta": "As fotos da turma ficam com você?",
+     "resposta": "Ficam no meu notebook e no grupo da turma. Qualquer aluno do grupo baixa o que quiser. Eu só organizo."
+    },
+    {
+     "pergunta": "Onde você estava na terça à tarde?",
+     "resposta": "Em reunião de correção, das 13h30 às 14h30, com a coordenação. Tem ata assinada, pode pedir.",
+     "libera_prova": "p5",
+     "registra_afirmacao": "A2"
+    }
+   ],
+   "lara": [
+    {
+     "pergunta": "Você conhece bem a Duda?",
+     "resposta": "Mal, a gente nem conversa. E terça à tarde eu nem tava no cursinho, fiquei estudando em casa.",
+     "registra_afirmacao": "A1"
+    },
+    {
+     "pergunta": "Como foi o simulado?",
+     "resposta": "Fui bem. Segunda colocada. Por pouco, mas tudo bem, né? Ainda tem o semestre inteiro.",
+     "libera_prova": "p6"
+    }
+   ]
+  },
+  "provas": [
+   {
+    "id": "p1",
+    "nome": "Prints do perfil",
+    "descricao": "O perfil @verdadesobreaduda foi criado na terça, às 13h52. O primeiro post é uma foto da prova do simulado, tirada de uma carteira do fundo, com a janela à esquerda.",
+    "ilustracao_nova": "Tela de celular com o perfil anônimo e a foto da prova",
+    "disponivel": "inicio"
+   },
+   {
+    "id": "p2",
+    "nome": "Registro do Wi-Fi",
+    "descricao": "Terça, das 13h48 às 14h20: o celular cadastrado como \"LA-cel\" usou a rede Alunos_Savassi, no roteador da sala 3.",
+    "ilustracao_nova": "Lista do roteador com a linha do LA-cel destacada",
+    "disponivel": "inicio"
+   },
+   {
+    "id": "p3",
+    "nome": "Ponto do Kauê",
+    "descricao": "Na terça, Kauê bateu o ponto na loja do tio às 13h00 e saiu às 18h00.",
+    "ilustracao_nova": "Cartão de ponto com 13:00 e 18:00",
+    "disponivel": "apos_kaue_q1"
+   },
+   {
+    "id": "p4",
+    "nome": "Mapa da sala 3",
+    "descricao": "No dia do simulado, a janela fica à esquerda. Na última fileira sentaram Lara Fontana, Iago Matos e Tainá Lins.",
+    "ilustracao_nova": "Mapa das carteiras da sala 3 com a última fileira destacada",
+    "disponivel": "apos_kaue_q2"
+   },
+   {
+    "id": "p5",
+    "nome": "Ata da reunião",
+    "descricao": "Reunião de correção das 13h30 às 14h30 de terça, assinada por Bruna Coelho e pela coordenação.",
+    "ilustracao_nova": "Folha de ata com horários e duas assinaturas",
+    "disponivel": "apos_bruna_q2"
+   },
+   {
+    "id": "p6",
+    "nome": "Ranking da bolsa",
+    "descricao": "1º lugar: Duda Mendes, 742 pontos. 2º lugar: Lara Fontana, 739 pontos. A bolsa integral fica com quem estiver em 1º no fim do semestre.",
+    "ilustracao_nova": "Quadro do ranking com os dois primeiros nomes",
+    "disponivel": "apos_lara_q2"
+   }
+  ],
+  "contradicao": {
+   "suspeito": "lara",
+   "afirmacao": "A1",
+   "prova": "p2",
+   "explicacao": "Lara disse que não estava no cursinho na terça à tarde, mas o celular dela, \"LA-cel\", estava na rede da sala 3 das 13h48 às 14h20, e o perfil foi criado às 13h52."
+  },
+  "solucao": {
+   "culpado": "lara",
+   "motivo": "Queria que a Duda desistisse do semestre para a bolsa integral ficar com ela, 3 pontos atrás.",
+   "como": "Na terça, entrou no Wi-Fi da sala 3, criou o perfil às 13h52 e postou a foto do simulado tirada da carteira dela, na última fileira."
+  },
+  "dicas": [
+   "Compare onde cada um diz que estava com o que as provas mostram.",
+   "Repare de onde foi tirada a foto do primeiro post.",
+   "Kauê e Bruna têm papéis que cobrem a hora em que o perfil foi criado."
+  ],
+  "palpites_parceiro": [
+   {
+    "id": "pa",
+    "quando": "apos_abrir_caderno",
+    "aponta_para": "kaue",
+    "correto": false,
+    "texto": {
+     "marcos": "Ex-namorado bravo, story atravessado... Isso tem cheiro de vingança, igual pão de queijo queimado tem cheiro de pão de queijo queimado. É o Kauê.",
+     "beatriz": "Ex magoado e um story raivoso? Faísca acesa! Eu apostaria no Kauê."
+    }
+   },
+   {
+    "id": "pb",
+    "quando": "apos_p4",
+    "aponta_para": "lara",
+    "correto": true,
+    "texto": {
+     "marcos": "Espera aí. A foto foi tirada do fundão, e quem senta lá é a Lara. E ela jurou que nem tava no cursinho? Meu faro diz que essa conta não fecha.",
+     "beatriz": "A foto saiu da última fileira, e a Lara senta lá. Junta isso com o Wi-Fi e a história dela desmancha."
+    }
+   }
+  ],
+  "final": {
+   "acerto": "O perfil saiu do ar no mesmo dia. Lara foi desligada do cursinho e vai responder por perseguição e crime contra a honra. Duda voltou às aulas na segunda e mantém a bolsa.",
+   "erro": "A pessoa que você acusou tem como provar onde estava quando o perfil foi criado. O perfil continua no ar. Releia o registro do Wi-Fi."
+  }
  }
 ];
