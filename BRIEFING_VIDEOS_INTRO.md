@@ -1,6 +1,6 @@
 # Briefing de vídeos: intro dos casos comuns (para o Claude, fora do Code)
 
-Cada caso comum abre com uma intro curta, que toca antes do caso. Preciso de **2 intros agora**: O Número Novo e O Celular Encontrado. Os próximos casos comuns (O Acervo da Lia e A Noite do Farol Branco) seguem o mesmo pedido, e eu mando o briefing de cada um quando chegar a vez.
+Cada caso comum abre com uma intro curta, que toca antes do caso. Preciso de **2 intros agora**: O Número Novo e O Celular Encontrado. Os próximos casos comuns (A Sala Trancada e A Noite do Farol Branco) seguem o mesmo pedido, e eu mando o briefing de cada um quando chegar a vez.
 
 ## O que enviar
 

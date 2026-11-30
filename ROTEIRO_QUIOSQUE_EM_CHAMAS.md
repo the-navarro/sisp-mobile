@@ -83,7 +83,7 @@ São 9 fatos. O Dirceu é afastado só pelo bilhete do ônibus.
 - **Ponte (depois de Carga Desviada):**
   - A mensagem hoje diz "os próximos casos de Santos chegam em breve" e passa a apresentar O Quiosque em Chamas, pela Regina.
   - Ela só fala do que o jogador vai ver na abertura: o quiosque queimado, o seguro novo e as três chaves.
-- **Ponte (depois de O Quiosque em Chamas):** diz que o próximo caso de Santos chega em breve, até O Acervo da Lia existir.
+- **Ponte (depois de O Quiosque em Chamas):** diz que o próximo caso de Santos chega em breve, até A Sala Trancada existir.
 - **Malu:** "{T}, protocolei o caso do quiosque. Minha tia tinha um quiosque em Ubatuba. Pedi pra ela conferir a apólice."
 - **Boreal:** não tem. Não entra no Dossiê nem na rede.
 

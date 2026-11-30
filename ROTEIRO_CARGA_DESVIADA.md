@@ -1,6 +1,6 @@
 # Roteiro: Carga Desviada (caso rápido, Santos)
 
-Abre os casos novos de Santos. Fica entre A Última Travessia e O Acervo da Lia. Não tem morte: é furto de carga.
+Abre os casos novos de Santos. Fica entre A Última Travessia e A Sala Trancada. Não tem morte: é furto de carga.
 
 ## O caso
 
@@ -89,8 +89,8 @@ Todos são adultos e diferentes dos personagens dos outros casos.
 
 - **Ponte (depois de A Última Travessia):** hoje termina com "Os próximos casos de Santos chegam em breve". Passa a apresentar Carga Desviada. A mensagem continua sendo do Dr. José e não muda o que ele já conta sobre as caixas "B".
 - **Ponte (depois de Carga Desviada):**
-  - A Regina apresenta O Acervo da Lia.
-  - Até O Acervo da Lia existir, a mensagem diz que o próximo caso chega em breve.
+  - A Regina apresenta A Sala Trancada.
+  - Até A Sala Trancada existir, a mensagem diz que o próximo caso chega em breve.
 - **Mensagem do Dr. José (a Boreal):**
   - "Achei o contêiner vazio: ele foi lacrado de novo e voltou para a lista de embarque de sexta, com outro peso. Ia sair do país como café, já liberado, sem ninguém abrir."
   - "Pus no relatório que a gente abriria o contêiner às 6h, no cais. Às 2h, ele foi tirado da lista do navio."

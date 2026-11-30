@@ -31,7 +31,7 @@ O "Sem nome" sabe onde a Yasmin está porque escondeu um **rastreador de localiz
 | **Igor Viana** | 27 | Namorado | Ia pedir a Yasmin em casamento. É ciumento e já olhou o celular dela escondido. Pista falsa. |
 | **Breno Saulo** | 29 | Ex-colega de faculdade | Mandou mensagens insistentes no ano passado e foi bloqueado. Pista falsa. |
 | **Jordana Lacerda** | 26 | Motorista de aplicativo que achou o celular | Testemunha. Viu um carro escuro parado perto do ponto. |
-| **Gustavo Paiva** | 33 | Personal trainer da academia onde a Yasmin treina | **Culpado.** Há duas semanas, escondeu um rastreador no forro da bolsa dela, que fica no armário durante o treino. Tem um carro escuro. |
+| **Gustavo Arantes** | 33 | Personal trainer da academia onde a Yasmin treina | **Culpado.** Há duas semanas, escondeu um rastreador no forro da bolsa dela, que fica no armário durante o treino. Tem um carro escuro. |
 
 O sobrenome Lacerda já aparece em outro caso; troco na montagem, se preferir.
 
@@ -60,10 +60,10 @@ O sobrenome Lacerda já aparece em outro caso; troco na montagem, se preferir.
 | Celular da Yasmin | Conversas e galeria. O "Sem nome" sempre cita onde ela está, mas nunca o que ela escreveu: ele sabe a localização, não lê o celular. |
 | Notas da Yasmin | Em 14 dias, 6 anotações sobre um carro escuro. Uma traz parte da placa: "começa com QPF". |
 | Mensagens do "Sem nome" | O número é de um chip pré-pago. Cada mensagem chega minutos depois de a Yasmin mudar de lugar. |
-| Rastreador da bolsa | Tag de localização pareada a um celular desconhecido há 15 dias. As digitais na tampa são do Gustavo Paiva. |
+| Rastreador da bolsa | Tag de localização pareada a um celular desconhecido há 15 dias. As digitais na tampa são do Gustavo Arantes. |
 | Câmera da farmácia | Às 22h41 o celular cai. Às 22h43 passa um carro escuro, placa QPF-…7. |
-| Livro da recepção | Há 15 dias, 19h10: chave reserva do armário 14 retirada por "G. Paiva", devolvida 19h25. A Yasmin estava na aula de spinning. |
-| Ficha do funcionário | Gustavo Paiva, personal trainer. Carro: sedã escuro, placa QPF-2B17. |
+| Livro da recepção | Há 15 dias, 19h10: chave reserva do armário 14 retirada por "G. Arantes", devolvida 19h25. A Yasmin estava na aula de spinning. |
+| Ficha do funcionário | Gustavo Arantes, personal trainer. Carro: sedã escuro, placa QPF-2B17. |
 | Câmera do estacionamento | Toda terça e quinta, o carro do Gustavo sai do estacionamento um minuto depois da Yasmin. |
 
 ## Contradições
@@ -87,13 +87,13 @@ São 2 ligações, cada uma nas versões Delegado e Delegada: 4 áudios. Mando o
 
 ## Solução
 
-- **Culpado:** Gustavo Paiva.
+- **Culpado:** Gustavo Arantes.
 - **Como:** há duas semanas, durante a aula de spinning, ele pegou a chave reserva do armário da Yasmin e costurou um rastreador de localização no forro da bolsa dela. Com ele, sabia sempre onde ela estava. Seguia a Yasmin de carro e mandava mensagens de um chip pré-pago. Na quinta, ela percebeu o carro, correu até a casa da avó e o celular caiu no ponto.
 - **Motivo:** obsessão. Ele achava que ela "ia perceber que ele era a pessoa certa" antes de ficar noiva.
 
 ## Final
 
-- **Prisão:** "Gustavo Paiva foi preso por perseguição. O rastreador foi apreendido e a academia o demitiu. Duas semanas depois, o Igor fez o pedido, num lugar que só os dois sabem."
+- **Prisão:** "Gustavo Arantes foi preso por perseguição. O rastreador foi apreendido e a academia o demitiu. Duas semanas depois, o Igor fez o pedido, num lugar que só os dois sabem."
 
 ## Ligações com o resto do jogo
 

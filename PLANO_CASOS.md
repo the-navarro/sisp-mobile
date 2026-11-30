@@ -10,9 +10,9 @@ O último caso de cada cidade continua sendo o Arquivo Reservado (premium). Os c
 |---|---|
 | Piracicaba | A Receita Roubada → A Última Vitrine → A Mala na Estação → **O Número Novo** → O Último Número |
 | Belo Horizonte | A Falsificação na Galeria → **O Perfil Falso** → A Noite do Blackout → **O Celular Encontrado** → A Voz da Madrugada |
-| Santos | A Última Travessia → **Carga Desviada** → **O Acervo da Lia** → **O Quiosque em Chamas** → **A Noite do Farol Branco** |
+| Santos | A Última Travessia → **Carga Desviada** → **A Sala Trancada** → **O Quiosque em Chamas** → **A Noite do Farol Branco** |
 
-Os nomes de O Perfil Falso, Carga Desviada, O Acervo da Lia e O Quiosque em Chamas são provisórios.
+Os nomes de O Perfil Falso, Carga Desviada, A Sala Trancada e O Quiosque em Chamas são provisórios.
 
 ## Os 7 casos, por tipo de crime
 
@@ -22,7 +22,7 @@ Os nomes de O Perfil Falso, Carga Desviada, O Acervo da Lia e O Quiosque em Cham
 | O Número Novo (Piracicaba) | Comum | Golpe do Pix: "mãe, troquei de número" | Não. A Malu aparece. |
 | O Celular Encontrado (BH) | Comum | Roubo de celulares e extorsão com fotos | Sim: os celulares iam para a Boreal |
 | Carga Desviada (Santos) | Rápido | Furto de carga no porto, com caminhão clonado | Sim: vazamento novo no Dossiê |
-| O Acervo da Lia (Santos) | Comum | Furto de obras raras da biblioteca | Sim: o acervo ia para o leilão da Boreal |
+| A Sala Trancada (Santos) | Comum | Furto de obras raras da biblioteca | Sim: o acervo ia para o leilão da Boreal |
 | O Quiosque em Chamas (Santos) | Linha do tempo | Incêndio criminoso para receber o seguro | Não |
 | A Noite do Farol Branco (Santos) | Premium | O artifact do Farol, adaptado: o túnel do contrabando e o caderno de pagamentos | Sim: abre a revelação da Regina |
 
@@ -35,10 +35,10 @@ Quatro dos sete casos não têm morte: são golpe, bullying, roubo e furto.
 3. **O Celular Encontrado.** Fecha Belo Horizonte e também usa o celular apreendido.
 4. **Carga Desviada.** Abre Santos e traz um vazamento novo para o Dossiê.
 5. **O Quiosque em Chamas.** Linha do tempo, rápido de montar.
-6. **O Acervo da Lia.** Último caso comum de Santos, com vazamento da Boreal.
+6. **A Sala Trancada.** Último caso comum de Santos, com vazamento da Boreal.
 7. **A Noite do Farol Branco.** Por último, porque é o maior e fecha a história: termina na revelação da Regina e tira o botão "▶ Teste" do Dossiê.
 
-Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes dos maiores. Mando os briefings do Farol e do Acervo da Lia cedo, para a produção correr em paralelo.
+Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes dos maiores. Mando os briefings do Farol e do Sala Trancada cedo, para a produção correr em paralelo.
 
 ## Regra de arte e interação (pedido da Laryssa, 30/11)
 
