@@ -9,7 +9,7 @@ const CT=[
 {id:'nf',n:'Nova Friburgo',uf:'RJ',reg:'Região Serrana',x:342.6,y:311.1,side:'r',pin:'e2',cs:[['c','c1'],['r','r3'],['c','c2'],['t','t2'],['e','e2']]},
 {id:'pir',n:'Piracicaba',uf:'SP',reg:'Interior paulista',x:287.2,y:316.2,side:'l',pin:'e3',cs:[['r','r4'],['c','c5'],['t','t3'],['c','c7'],['e','e3']]},
 {id:'bh',n:'Belo Horizonte',uf:'MG',reg:'Capital mineira',x:327.4,y:284.7,side:'l',pin:'e4',cs:[['c','c6'],['r','r5'],['t','t4'],['c','c8'],['e','e4']]},
-{id:'san',n:'Santos',uf:'SP',reg:'Litoral paulista',x:301.5,y:329.9,side:'l',pin:'c4',soon:1,cs:[['c','c4']]}];
+{id:'san',n:'Santos',uf:'SP',reg:'Litoral paulista',x:301.5,y:329.9,side:'l',pin:'c4',soon:1,cs:[['c','c4'],['r','r6']]}];
 /* os casos comuns passam a mostrar a cidade onde acontecem (os premium já mostram) */
 /* casos rápidos e de linha do tempo também mostram a cidade no local (Local, Cidade (UF), contexto) */
 CT.forEach(ct=>ct.cs.forEach(([k,id])=>{if(k!=='r'&&k!=='t')return;const c=(k==='r'?RQC:TLC).find(x=>x.id===id);if(!c||!c.cenario||c.cenario._cid)return;const cid=ct.n+' ('+ct.uf+')',p=String(c.cenario.local).split(','),f=p.shift();c.cenario._cid=cid;c.cenario.local=f+', '+cid+(p.length?','+p.join(','):'')}));

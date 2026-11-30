@@ -747,5 +747,166 @@ const RQC=[
    "acerto": "O perfil saiu do ar no mesmo dia. Lara foi desligada do cursinho e vai responder por perseguição e crime contra a honra. Duda voltou às aulas na segunda e mantém a bolsa.",
    "erro": "A pessoa que você acusou tem como provar onde estava quando o perfil foi criado. O perfil continua no ar. Releia o registro do Wi-Fi."
   }
+ },
+ {
+  "id": "r6",
+  "tipo": "rapido",
+  "titulo": "Carga Desviada",
+  "cenario": {
+   "local": "Terminal Valongo, Porto de Santos, portão 4, na noite de quarta-feira",
+   "horario_do_crime": "quarta-feira, às 22h17",
+   "resumo": "Um caminhão com a placa FTR-6C41, igual à de um caminhão da Transportadora Rota Azul, retirou do terminal um contêiner de café especial pronto para exportação. Na quinta de manhã, o caminhão verdadeiro chegou para buscar o mesmo contêiner, e ele já não estava lá."
+  },
+  "abertura_chefe": "Sumiu um contêiner inteiro do Terminal Valongo. Saiu pela porta da frente, num caminhão com placa certa e senha certa. Três pessoas sabiam dessa retirada. Descubra quem entregou o caminho.",
+  "suspeitos": [
+   {
+    "id": "severino",
+    "nome": "Severino Paixão",
+    "idade": 61,
+    "papel": "Motorista da Rota Azul, dono do caminhão verdadeiro",
+    "aparencia": "Bigode grisalho, boné desbotado, camisa xadrez de manga curta",
+    "perfil": "Calmo e desconfiado. Está endividado com a reforma do caminhão."
+   },
+   {
+    "id": "akemi",
+    "nome": "Akemi Okamura",
+    "idade": 29,
+    "papel": "Conferente do portão 4, que liberou a saída",
+    "aparencia": "Cabelo preto curto com franja reta, colete refletivo laranja, rádio no ombro",
+    "perfil": "Rápida e direta. Segue o procedimento à risca e não aceita a culpa."
+   },
+   {
+    "id": "adalberto",
+    "nome": "Adalberto Freire",
+    "idade": 47,
+    "papel": "Despachante aduaneiro do exportador",
+    "aparencia": "Cabelo grisalho penteado para trás, óculos de aro dourado, terno azul-marinho, pasta de couro",
+    "perfil": "Simpático e falante. Cuida de toda a papelada do contêiner."
+   }
+  ],
+  "interrogatorio": {
+   "severino": [
+    {
+     "pergunta": "O caminhão é seu. Onde ele estava na quarta à noite?",
+     "resposta": "No pátio da Rota Azul, em Cubatão, com a chave no meu bolso. Eu tava em casa vendo o jogo. Põe o rastreador pra provar, que eu não tenho o que esconder.",
+     "libera_prova": "p3"
+    },
+    {
+     "pergunta": "Quem sabia que você ia buscar esse contêiner?",
+     "resposta": "Eu só recebo a placa e o horário. O PIN vem depois, e quem passa é o despachante, por e-mail. Eu nem chego a ver.",
+     "libera_prova": "p4"
+    }
+   ],
+   "akemi": [
+    {
+     "pergunta": "Como o caminhão passou pelo portão?",
+     "resposta": "Placa certa, PIN certo, lacre certo. O sistema liberou e eu abri a cancela. Eu não vejo o PIN, só a luz verde. Tem foto de tudo que sai.",
+     "libera_prova": "p5"
+    },
+    {
+     "pergunta": "Onde você estava às 22h17?",
+     "resposta": "Na guarita do portão 4, das 18h às 6h. Tem câmera em cima de mim, pode ver."
+    }
+   ],
+   "adalberto": [
+    {
+     "pergunta": "Quem recebeu o PIN da retirada?",
+     "resposta": "Eu, como sempre. Repasso para a transportadora de manhã. Mas quarta à noite eu estava em São Paulo, num jantar com cliente. Nem cheguei perto do porto.",
+     "registra_afirmacao": "A1"
+    },
+    {
+     "pergunta": "Por que esse contêiner era tão importante?",
+     "resposta": "Café especial, quase um milhão de reais. E já estava liberado pela Receita, pronto para embarcar na sexta. Um carregamento desses a gente cuida com muito carinho.",
+     "libera_prova": "p6"
+    }
+   ]
+  },
+  "provas": [
+   {
+    "id": "p1",
+    "nome": "Ficha do contêiner",
+    "descricao": "Contêiner VLGU 482 113-7: 320 sacas de café especial, liberado pela Receita, embarque marcado para sexta, às 6h. Retirado na quarta, às 22h17, pela placa FTR-6C41.",
+    "ilustracao_nova": "Ficha do terminal com os dados do contêiner e a hora da retirada",
+    "disponivel": "inicio"
+   },
+   {
+    "id": "p2",
+    "nome": "Câmera do pátio",
+    "descricao": "Às 22h17, o caminhão sai pelo portão 4. O motorista usa capuz e não olha para a câmera.",
+    "ilustracao_nova": "Quadro da câmera do portão com o caminhão saindo",
+    "disponivel": "inicio"
+   },
+   {
+    "id": "p3",
+    "nome": "Rastreador do caminhão verdadeiro",
+    "descricao": "O caminhão FTR-6C41 da Rota Azul ficou parado no pátio de Cubatão das 19h de quarta às 5h40 de quinta.",
+    "ilustracao_nova": "Mapa do rastreador com o caminhão parado em Cubatão",
+    "disponivel": "apos_severino_q1"
+   },
+   {
+    "id": "p4",
+    "nome": "E-mail da ordem de retirada",
+    "descricao": "O PIN 7720 foi enviado na quarta, às 16h03, para um único endereço: o do despachante Adalberto Freire.",
+    "ilustracao_nova": "E-mail com o PIN e um único destinatário",
+    "disponivel": "apos_severino_q2"
+   },
+   {
+    "id": "p5",
+    "nome": "Foto do portão 4",
+    "descricao": "A foto da saída mostra o caminhão com a placa FTR-6C41 e o adesivo azul da Rota Azul na porta, idêntico ao do caminhão verdadeiro. Da guarita, não dava para perceber a clonagem.",
+    "ilustracao_nova": "Foto do portão com o caminhão, a placa e o adesivo",
+    "disponivel": "apos_akemi_q1"
+   },
+   {
+    "id": "p6",
+    "nome": "Registro da cancela do estacionamento",
+    "descricao": "O carro do Adalberto, pela tag do pedágio, entrou no estacionamento do terminal às 21h58 e saiu às 22h40 na quarta.",
+    "ilustracao_nova": "Lista da cancela com a linha da tag do Adalberto destacada",
+    "disponivel": "apos_adalberto_q2"
+   }
+  ],
+  "contradicao": {
+   "suspeito": "adalberto",
+   "afirmacao": "A1",
+   "prova": "p6",
+   "explicacao": "Adalberto disse que na quarta à noite estava em São Paulo, num jantar, mas a tag do carro dele entrou no estacionamento do terminal às 21h58 e só saiu às 22h40, na hora exata da retirada do contêiner."
+  },
+  "solucao": {
+   "culpado": "adalberto",
+   "motivo": "O contêiner valia pelo café e, mais ainda, por já estar liberado pela Receita: podia sair do país sem ninguém abrir.",
+   "como": "Recebeu o PIN às 16h03, passou a placa e o PIN para o motorista do caminhão clonado e esperou no estacionamento do terminal até o contêiner sair."
+  },
+  "dicas": [
+   "Procure quem recebeu o PIN da retirada.",
+   "Um caminhão pode ter a placa certa e não ser o caminhão verdadeiro. Veja onde o verdadeiro estava.",
+   "Compare onde cada pessoa diz que estava às 22h17 com o que os registros mostram."
+  ],
+  "palpites_parceiro": [
+   {
+    "id": "pa",
+    "quando": "apos_abrir_caderno",
+    "aponta_para": "severino",
+    "correto": false,
+    "texto": {
+     "marcos": "A placa é do caminhão dele e ele está devendo. Tem cheiro de desespero, igual panela esquecida no fogo tem cheiro de panela esquecida no fogo. É o Severino.",
+     "beatriz": "Dono do caminhão, cheio de dívida? Faísca acesa! Eu apostaria no Severino."
+    }
+   },
+   {
+    "id": "pb",
+    "quando": "apos_p6",
+    "aponta_para": "adalberto",
+    "correto": true,
+    "texto": {
+     "marcos": "Espera aí. O PIN só foi para o Adalberto, e o carro dele estava dentro do terminal na hora? E ele jurou que estava em São Paulo? Meu faro diz que essa conta não fecha.",
+     "beatriz": "O PIN foi só para ele, e a tag do carro dele estava no estacionamento às 22h17. O jantar em São Paulo desmancha."
+    }
+   }
+  ],
+  "final": {
+   "acerto": "Adalberto foi preso no escritório, com a pasta cheia de ordens de retirada. As 320 sacas foram achadas num galpão do Guarujá. O contêiner vazio, não.",
+   "erro": "A pessoa que você acusou tem como provar onde estava às 22h17. O contêiner continua sumido. Releia o e-mail do PIN e o registro da cancela."
+  }
  }
+
 ];
