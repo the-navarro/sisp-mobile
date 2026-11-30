@@ -68,11 +68,16 @@ c5:{de:'jose',msgs:[
  'E já chegou outra: uma mala azul com joias sumiu do guarda-volumes da Estação Central, em plena tarde.']},
 t3:{de:'chefe',msgs:[
  'A mala azul voltou para a dona.',
- 'Agora o Circo Esperança: no sábado de estreia, o dono foi achado dentro da caixa da Mulher Cortada. Uma testemunha é cega, a outra é surda.',
+ 'Agora um golpe: uma senhora de 78 anos mandou quase cinco mil reais para um "número novo" que dizia ser o neto. O golpista sabia demais sobre a família.',
  'Relatório antes de agir, combinado?'],
  om:['{T}, protocolei o termo de entrega da mala. A dona veio buscar pessoalmente e chorou no balcão. Quase chorei junto.'],
- jm:['{T}, analisei o celular do Cássio. O contato do Cine Estrela apareceu de novo: "Boreal · compras".',
+ jm:['{T}, analisei o celular do Cláudio. O contato do Cine Estrela apareceu de novo: "Boreal · compras".',
   'Ele contou que a mala ia "para uma loja que paga bem e não pergunta".']},
+c7:{de:'chefe',msgs:[
+ 'A Dona Lurdes recuperou boa parte do dinheiro. A família criou até uma senha para pedidos de dinheiro.',
+ 'Agora o Circo Esperança: no sábado de estreia, o dono foi achado dentro da caixa da Mulher Cortada. Uma testemunha é cega, a outra é surda.',
+ 'Me mande o relatório antes de agir.'],
+ om:['{T}, protocolei o caso da Dona Lurdes. Já mandei pra minha avó: se alguém pedir Pix de número novo, liga pro número velho antes.']},
 /* ---------- Belo Horizonte ---------- */
 c6:{de:'chefe',msgs:[
  'A Dama do Lago verdadeira voltou para a Dona Iracema.',

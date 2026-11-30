@@ -42,7 +42,7 @@ rede:[
  {caso:'r3',n:'Leilões',tipo:'leilões',ic:'🔨',c:'Nova Friburgo',o:'Atlas'},
  {caso:'e2',n:'Penhores',tipo:'penhores',ic:'🏪',c:'Nova Friburgo',o:'peças do museu'},
  {caso:'c5',n:'Celular',ic:'📱',c:'Piracicaba',o:'relógios e anéis'},
- {caso:'t3',n:'Cássio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
+ {caso:'t3',n:'Cláudio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
  {caso:'c6',n:'Heitor',ic:'🖼️',c:'Belo Horizonte',o:'Dama do Lago'},
  {caso:'c4',n:'Porão',tipo:'contrabando no porto',ic:'🚢',c:'Santos',o:'caixas "B"'}],
 /* Mensagens da Corregedoria (número desconhecido), depois da ligação de fim de cada cidade */

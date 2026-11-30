@@ -56,7 +56,7 @@ Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes do
 
 ## Ajustes que entram junto
 
-- **Dois Cássios em Piracicaba:** renomeio o Cássio Ventura (O Último Número, modo dupla) quando montar O Número Novo.
+- **Dois Cássios em Piracicaba:** resolvido. O fiscal de A Mala na Estação virou Cláudio Matos, porque o laudo do modo dupla tem o nome "Cássio Ventura" escrito na imagem.
 - **Santos "em breve":** quando o Farol entrar, Santos deixa de aparecer como "em breve" e ganha a ligação de fim de cidade, também com briefing de voz.
 - **Mensagens de ponte que mudam:**
   - a de A Mala na Estação passa a apresentar O Número Novo, e a de O Número Novo apresenta O Último Número;

@@ -14,7 +14,7 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 
 ### Conteúdo novo (depois dos testes)
 Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6, Nova Friburgo 5, Piracicaba 4, Belo Horizonte 3, Santos 1. Faltam 7 casos.
-- [ ] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix, adaptado do "Grupo da Família").
+- [x] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix), com áudios e imagens. Piracicaba está completa.
 - [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado").
 - [x] O Perfil Falso (caso rápido de BH), com as imagens definitivas.
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
@@ -24,7 +24,7 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [x] Revelação da Regina (js/54-revelacao.js, casos/revelacao.js): ligação da Corregedora Leonor Bittencourt, caderno de pagamentos, acusação no Dossiê com os palpites "Desconfio", ligação final da Regina e encerramento.
 - [ ] Quando A Noite do Farol Branco existir: chamar revAbrir() ao fim dela e tirar o botão provisório "▶ Teste" do Dossiê (revBtn em js/54-revelacao.js).
 - [x] Ligações da revelação gravadas e no jogo (30/11): Leonor e Regina, versões Delegado e Delegada. Falta só ouvir se a voz da Regina bate com a das ligações de fim de cidade.
-- [ ] Dois personagens chamados Cássio em Piracicaba: Cássio Matos (A Mala na Estação) e Cássio Ventura (O Último Número, dupla). Renomear um deles.
+- [x] Dois Cássios em Piracicaba: o fiscal de A Mala na Estação virou Cláudio Matos (o alarme mostra só "C. Matos").
 
 ### Revisão de coerência (ver REVISAO.md)
 - [x] Gravação das gotas em A Voz da Madrugada regravada sem o nome "Lia" (30/11). Falta só ouvir as batidinhas de anel no celular.
