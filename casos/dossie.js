@@ -31,7 +31,9 @@ vz:[
  {caso:'c6',tit:'A Dama do Lago',o:'O resultado da perita sobre o quadro',tl:['Sex 9h20','Sex 9h40','Sex 11h00'],r:'O Heitor recebeu "Não vá à galeria hoje". O quadro verdadeiro já estava embalado para Santos.',quem:{
   chefe:[1,'Recebeu o resultado às 9h20.'],jose:[1,'Conferiu o laudo da perita.'],marcos:[1,'Leu o relatório no sistema às 9h30.'],beatriz:[1,'Leu o relatório no sistema às 9h35.'],malu:[1,'Protocolou o resultado às 9h25.']}},
  {caso:'c4',tit:'As caixas do porão',o:'A vistoria do porão do Aurora do Sul',tl:['Ter 20h00','Ter 23h30','Qua 8h00'],r:'As caixas marcadas com "B" foram retiradas de madrugada.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],marcos:[1,'Leu o relatório no sistema às 20h30.'],beatriz:[1,'Leu o relatório no sistema às 20h40.'],malu:[1,'Protocolou o relatório às 20h15.']}}],
+  chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],marcos:[1,'Leu o relatório no sistema às 20h30.'],beatriz:[1,'Leu o relatório no sistema às 20h40.'],malu:[1,'Protocolou o relatório às 20h15.']}},
+ {caso:'r6',tit:'O contêiner de café',o:'A abertura do contêiner no cais',tl:['Qui 19h00','Sex 2h00','Sex 6h00'],r:'O contêiner foi tirado da lista do navio quatro horas antes de a polícia chegar ao cais.',quem:{
+  chefe:[1,'Recebeu o seu relatório às 19h00.'],jose:[1,'Rastreou o contêiner e assinou o pedido de abertura.'],marcos:[1,'Leu o relatório no sistema às 19h20.'],beatriz:[1,'Leu o relatório no sistema às 19h30.'],malu:[1,'Protocolou o relatório às 19h10.']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
  {caso:'c0',n:'Penhores',tipo:'penhores',ic:'🏪',c:'Tiradentes',o:'troféu'},
@@ -44,7 +46,8 @@ rede:[
  {caso:'c5',n:'Celular',ic:'📱',c:'Piracicaba',o:'relógios e anéis'},
  {caso:'t3',n:'Cláudio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
  {caso:'c6',n:'Heitor',ic:'🖼️',c:'Belo Horizonte',o:'Dama do Lago'},
- {caso:'c4',n:'Porão',tipo:'contrabando no porto',ic:'🚢',c:'Santos',o:'caixas "B"'}],
+ {caso:'c4',n:'Porão',tipo:'contrabando no porto',ic:'🚢',c:'Santos',o:'caixas "B"'},
+ {caso:'r6',n:'Terminal',tipo:'terminal portuário',ic:'📦',c:'Santos',o:'contêiner de café'}],
 /* Mensagens da Corregedoria (número desconhecido), depois da ligação de fim de cada cidade */
 contato:{
  tir:['{T}, não responda pelo rádio nem comente com a equipe.',

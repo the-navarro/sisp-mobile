@@ -104,5 +104,12 @@ c8:{de:'jose',msgs:[
 c4:{de:'jose',msgs:[
  '{T}, o caso do cruzeiro está fechado.',
  'No porão do Aurora do Sul havia caixas lacradas, marcadas com um "B". Quando voltamos para abrir, já tinham sido retiradas.',
- 'Os próximos casos de Santos chegam em breve.']}
+ 'Agora um furto de carga no Terminal Valongo: um contêiner de café saiu pelo portão 4 num caminhão com placa e senha certas.',
+ 'Vá até o porto e me mande o relatório antes de agir.']},
+r6:{de:'jose',msgs:[
+ '{T}, as 320 sacas de café foram achadas num galpão do Guarujá. O contêiner vazio, não.',
+ 'Os próximos casos de Santos chegam em breve.'],
+ om:['{T}, protocolei o caso do contêiner. Nunca imaginei que dava pra clonar um caminhão inteiro. Agora olho a placa de todo caminhão na estrada.'],
+ jm:['{T}, rastreei o contêiner vazio: foi lacrado de novo e entrou na lista do navio de sexta, com outro peso. Ia sair do país como café já liberado, sem ninguém abrir.',
+  'Pus no relatório que a gente abriria o contêiner às 6h, no cais. Às 2h, ele foi tirado da lista.']}
 };
