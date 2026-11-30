@@ -48,6 +48,7 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [ ] A Laryssa joga todos os casos de ponta a ponta e relata o que encontrar.
 
 ## Regras e combinados
+- Personagens sempre diferentes dos de outros casos: nome, idade, cabelo, roupa e cor de fundo do retrato, para não confundir.
 - Nada de imagem realista: o SISP é ilustrado. Fotos dentro do jogo (galerias, porta-retratos) são desenhadas no código.
 - Cenários sempre novos em cada caso; provas com desenho próprio na maioria e pelo menos três provas interativas (vídeo, livro, digitais/DNA, detalhe escondido), além do celular apreendido. Ver PLANO_CASOS.md.
 - **Fluxo de trabalho:** implementar, testar no navegador (Playwright), enviar para a branch `ccr-0b61aa4e-vagv85`, mostrar e perguntar. Só abrir PR e fazer squash merge quando ela disser para aplicar. Depois de cada merge: `git fetch origin main && git reset --hard origin/main && git push --force-with-lease`.

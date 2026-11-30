@@ -60,7 +60,7 @@ Um sedã escuro, grafite ou preto, de lado, estacionado numa vaga de estacioname
 São fotos que aparecem dentro do celular da personagem. Devem parecer fotos de celular, mas **desenhadas no estilo do SISP**.
 
 ### `c8_galeria_coreto.webp` · 720 × 960 (vertical)
-Uma praça à noite com um **coreto azul** iluminado no centro, bancos e árvores. Foto tirada de perto do coreto, como quem chega correndo.
+Uma praça ao anoitecer com um **coreto azul** iluminado no centro, bancos e árvores. Foto tranquila de domingo, tirada de um banco da praça.
 
 ### `c8_galeria_praia.webp` · 720 × 960 (vertical)
 Um casal jovem de costas, sentado na areia, olhando o mar ao pôr do sol. Ela tem cabelo cacheado preso, ele usa boné. É a foto de fundo de tela da Yasmin.
