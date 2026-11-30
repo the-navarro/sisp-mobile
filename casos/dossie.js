@@ -34,17 +34,17 @@ vz:[
   chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],marcos:[1,'Leu o relatório no sistema às 20h30.'],beatriz:[1,'Leu o relatório no sistema às 20h40.'],malu:[1,'Protocolou o relatório às 20h15.']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
- {caso:'c0',n:'Penhores',ic:'🏪',c:'Tiradentes',o:'troféu'},
+ {caso:'c0',n:'Penhores',tipo:'penhores',ic:'🏪',c:'Tiradentes',o:'troféu'},
  {caso:'t1',n:'Sr. Nélio',ic:'🎞️',c:'Tiradentes',o:'rolo Aurora'},
- {caso:'r2',n:'Antiguidades',ic:'🕰️',c:'Tiradentes',o:'engrenagem'},
- {caso:'c3',n:'Gráfica',ic:'🖨️',c:'Tiradentes',o:'certificados'},
- {caso:'e1',n:'Leilões',ic:'🔨',c:'São Paulo',o:'lote 214'},
- {caso:'r3',n:'Leilões',ic:'🔨',c:'Nova Friburgo',o:'Atlas'},
- {caso:'e2',n:'Penhores',ic:'🏪',c:'Nova Friburgo',o:'peças do museu'},
+ {caso:'r2',n:'Antiguidades',tipo:'antiquário',ic:'🕰️',c:'Tiradentes',o:'engrenagem'},
+ {caso:'c3',n:'Gráfica',tipo:'gráfica de certificados',ic:'🖨️',c:'Tiradentes',o:'certificados'},
+ {caso:'e1',n:'Leilões',tipo:'leilões',ic:'🔨',c:'São Paulo',o:'lote 214'},
+ {caso:'r3',n:'Leilões',tipo:'leilões',ic:'🔨',c:'Nova Friburgo',o:'Atlas'},
+ {caso:'e2',n:'Penhores',tipo:'penhores',ic:'🏪',c:'Nova Friburgo',o:'peças do museu'},
  {caso:'c5',n:'Celular',ic:'📱',c:'Piracicaba',o:'relógios e anéis'},
- {caso:'t3',n:'Cássio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
+ {caso:'t3',n:'Cláudio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
  {caso:'c6',n:'Heitor',ic:'🖼️',c:'Belo Horizonte',o:'Dama do Lago'},
- {caso:'c4',n:'Porão',ic:'🚢',c:'Santos',o:'caixas "B"'}],
+ {caso:'c4',n:'Porão',tipo:'contrabando no porto',ic:'🚢',c:'Santos',o:'caixas "B"'}],
 /* Mensagens da Corregedoria (número desconhecido), depois da ligação de fim de cada cidade */
 contato:{
  tir:['{T}, não responda pelo rádio nem comente com a equipe.',

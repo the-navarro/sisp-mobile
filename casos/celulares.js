@@ -28,3 +28,56 @@ cela('c6','celular',{dono:'Heitor Brandão',tela:'Celular esquecido no ateliê',
   galeria:{fotos:[
    {src:'assets/provas/c6_seguro_foto.png',leg:'Canto inferior esquerdo da Dama do Lago, fotografado no restauro de março.',h:'Março',nota:'Foto de março no celular de Heitor: o furinho de alfinete no canto inferior esquerdo do original.'}]}
  }});
+
+/* O Número Novo: o celular da Dona Lurdes */
+cela('c7','celvo',{dono:'Lurdes Souza',tela:'Celular da Dona Lurdes',
+ aviso:'Ela mesma desbloqueou o celular para a polícia.',
+ apps:{
+  conversas:{lista:[
+   {n:'Kaique (número novo)',av:'K',cor:'#55606c',msgs:[
+    {dia:'Domingo'},
+    {t:'vó é o Kaique, tô com número novo, o outro caiu no rio 😭',h:'9:20',nota:'"Kaique (número novo)", domingo 9h20: diz que o celular antigo caiu no rio.'},
+    {eu:1,t:'Ai meu filho, você tá bem? E o jogo?',h:'9:22'},
+    {t:'tô sim vó. vou jogar já já em Campinas, assiste lá 😘',h:'9:23'},
+    {t:'vó, preciso de uma ajuda. tenho que pagar um boleto hoje senão vou pro SPC',h:'9:31'},
+    {t:'me faz um pix de 1.800 que eu te devolvo amanhã. e dá comida pro Paçoca que ele vai comer teu chinelo kkk',h:'9:33',nota:'O "neto" cita o Paçoca e o chinelo, às 9h33.'},
+    {eu:1,t:'Fiz, meu filho.',h:'9:40'},
+    {t:'faltou um pouco ainda vó, olha o comprovante do que eu já paguei',h:'9:55'},
+    {t:'manda mais 1.800 e depois 1.200, por favor, é urgente',h:'10:02'},
+    {eu:1,t:'Mandei tudo. Te amo.',h:'10:31'},
+    {t:'te amo vó ❤️ não conta pra minha mãe tá',h:'10:32'}]},
+   {n:'Família Souza ❤️',av:'F',cor:'#e0a020',msgs:[
+    {dia:'Sábado'},
+    {t:'Rô: 🎤 áudio · 7:42',h:'16:05',nota:'Sábado, 16h05: a Tia Rô manda um áudio de 7 minutos e 42 segundos no grupo da família.'},
+    {t:'Kaique: tia ninguém vai ouvir 7 minutos de áudio kkkk',h:'16:09'},
+    {t:'Kaique: valeu vó pelos 300 da viagem!! amanhã tem jogo em Campinas ⚽',h:'18:40'},
+    {dia:'Domingo'},
+    {t:'Kaique (número novo): gente salvem esse número, é meu novo. o outro caiu no rio',h:'9:12',nota:'Domingo, 9h12: o "número novo" entra no grupo da família.'}]}]},
+  banco:{banco:'Banco do Interior',titular:'Lurdes Souza',saldo:'R$ 312,40',extrato:[
+   {desc:'Pix enviado · Márcio V. Lima',d:'Domingo, 9h40',v:'- R$ 1.800,00',nota:'Pix de R$ 1.800 para Márcio V. Lima, domingo 9h40.'},
+   {desc:'Pix enviado · Márcio V. Lima',d:'Domingo, 10h05',v:'- R$ 1.800,00'},
+   {desc:'Pix enviado · Márcio V. Lima',d:'Domingo, 10h31',v:'- R$ 1.200,00',nota:'Três Pix para Márcio V. Lima no domingo: R$ 4.800 no total.'},
+   {desc:'Pix enviado · Kaique Souza',d:'Sexta, 19h12',v:'- R$ 300,00'}]}
+ }});
+
+/* O Número Novo: o celular do Márcio */
+cela('c7','celm',{dono:'Márcio Vieira Lima',tela:'Celular do Márcio',
+ aviso:'Apreendido na casa dele, carregando na tomada.',
+ apps:{
+  conversas:{lista:[
+   {n:'Dan Cell',av:'D',cor:'#1f6a8a',msgs:[
+    {dia:'Quinta'},
+    {t:'e aí, aquele lance da conta. te pago 300 pra usar tua conta uma semana',h:'18:10',nota:'"Dan Cell", quinta 18h10: oferece R$ 300 para usar a conta do Márcio por uma semana.'},
+    {t:'vai cair uns pagamentos da loja. depois tu me passa tudo, menos os teus 300',h:'18:11'},
+    {eu:1,t:'fechou. passa lá no domingo?',h:'18:20'},
+    {dia:'Domingo'},
+    {t:'caiu. passa pra conta da loja agora',h:'10:45',nota:'"Dan Cell", domingo 10h45: manda repassar o dinheiro para a conta da loja.'},
+    {eu:1,t:'passei',h:'10:51'}]},
+   {n:'Mãe',av:'M',cor:'#9a6ad0',msgs:[
+    {dia:'Domingo'},
+    {t:'filho, vem almoçar?',h:'12:30'},
+    {eu:1,t:'tô indo',h:'12:41'}]}]},
+  contatos:{lista:[
+   {n:'Dan Cell',num:'(19) 3412-4477',obs:'Cell Fix, assistência técnica',cor:'#1f6a8a',nota:'O contato "Dan Cell" é o telefone comercial da Cell Fix.'},
+   {n:'Mãe',num:'(19) 99821-3301',cor:'#9a6ad0'}]}
+ }});

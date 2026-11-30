@@ -55,7 +55,7 @@ Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, en
 | Belo Horizonte | A Falsificação na Galeria | Resultado da perita | ninguém |
 | Santos | A Última Travessia | Vistoria do porão do navio | ninguém |
 
-Na rede também entram, sem vazamento, o Sr. Nélio (O Sumiço do Rolo) e o Cássio (A Mala na Estação), que tinham o contato "Boreal · compras".
+Na rede também entram, sem vazamento, o Sr. Nélio (O Sumiço do Rolo) e o Cláudio (A Mala na Estação), que tinham o contato "Boreal · compras".
 
 ## A revelação (fim de Santos)
 
