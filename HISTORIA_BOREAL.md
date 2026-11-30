@@ -57,7 +57,9 @@ Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, en
 
 Na rede também entram, sem vazamento, o Sr. Nélio (O Sumiço do Rolo) e o Cássio (A Mala na Estação), que tinham o contato "Boreal · compras".
 
-## A revelação (fim de Santos, ainda não feita)
+## A revelação (fim de Santos)
+
+Já está no jogo (js/54-revelacao.js, casos/revelacao.js). Enquanto A Noite do Farol Branco não existe, abre pelo botão provisório "▶ Teste" no Dossiê. A Corregedora se chama **Leonor Bittencourt**. As ligações ainda não têm voz.
 
 1. Depois de A Noite do Farol Branco, no túnel do contrabando, o delegado acha o **caderno de pagamentos da Boreal**.
 2. A Corregedoria se identifica e liga.
