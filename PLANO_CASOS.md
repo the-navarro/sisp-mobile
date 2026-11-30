@@ -9,7 +9,7 @@ O último caso de cada cidade continua sendo o Arquivo Reservado (premium). Os c
 | Cidade | Ordem na trilha (novos em **negrito**) |
 |---|---|
 | Piracicaba | A Receita Roubada → A Última Vitrine → A Mala na Estação → **O Número Novo** → O Último Número |
-| Belo Horizonte | A Falsificação na Galeria → **O Perfil Falso** → A Noite do Blackout → **Celular Achado** → A Voz da Madrugada |
+| Belo Horizonte | A Falsificação na Galeria → **O Perfil Falso** → A Noite do Blackout → **O Celular Encontrado** → A Voz da Madrugada |
 | Santos | A Última Travessia → **Carga Desviada** → **O Acervo da Lia** → **O Quiosque em Chamas** → **A Noite do Farol Branco** |
 
 Os nomes de O Perfil Falso, Carga Desviada, O Acervo da Lia e O Quiosque em Chamas são provisórios.
@@ -20,7 +20,7 @@ Os nomes de O Perfil Falso, Carga Desviada, O Acervo da Lia e O Quiosque em Cham
 |---|---|---|---|
 | O Perfil Falso (BH) | Rápido | Cyberbullying: um perfil falso humilha uma aluna de cursinho | Não. Só ponte. |
 | O Número Novo (Piracicaba) | Comum | Golpe do Pix: "mãe, troquei de número" | Não. A Malu aparece. |
-| Celular Achado (BH) | Comum | Roubo de celulares e extorsão com fotos | Sim: os celulares iam para a Boreal |
+| O Celular Encontrado (BH) | Comum | Roubo de celulares e extorsão com fotos | Sim: os celulares iam para a Boreal |
 | Carga Desviada (Santos) | Rápido | Furto de carga no porto, com caminhão clonado | Sim: vazamento novo no Dossiê |
 | O Acervo da Lia (Santos) | Comum | Furto de obras raras da biblioteca | Sim: o acervo ia para o leilão da Boreal |
 | O Quiosque em Chamas (Santos) | Linha do tempo | Incêndio criminoso para receber o seguro | Não |
@@ -32,7 +32,7 @@ Quatro dos sete casos não têm morte: são golpe, bullying, roubo e furto.
 
 1. **O Perfil Falso.** É o menor. Serve para testar o caminho completo de um caso novo: trilha, ponte, teste automático e capa.
 2. **O Número Novo.** Fecha Piracicaba com 5 casos e usa o celular apreendido (as conversas do golpe).
-3. **Celular Achado.** Fecha Belo Horizonte e também usa o celular apreendido.
+3. **O Celular Encontrado.** Fecha Belo Horizonte e também usa o celular apreendido.
 4. **Carga Desviada.** Abre Santos e traz um vazamento novo para o Dossiê.
 5. **O Quiosque em Chamas.** Linha do tempo, rápido de montar.
 6. **O Acervo da Lia.** Último caso comum de Santos, com vazamento da Boreal.

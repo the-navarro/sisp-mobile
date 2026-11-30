@@ -91,10 +91,15 @@ r5:{de:'chefe',msgs:[
  'Agora o Edifício Solar das Palmeiras: durante um apagão de 20 minutos, sumiu uma caixa da portaria.',
  'Relatório antes de agir, como sempre.'],
  om:['{T}, protocolei a ocorrência da Duda. Perfil falso é pior do que parece, viu? Já criaram um de mim na faculdade.']},
-t4:{de:'jose',msgs:[
- '{T}, chegou um caso só de gravações.',
- 'Na madrugada de quinta, a Voz de Veludo foi achada sem vida na Rádio Nova Madrugada, e o programa seguiu no ar como se nada tivesse acontecido.',
- 'Pegue os fones de ouvido.']},
+t4:{de:'chefe',msgs:[
+ 'O relógio do Sr. Ícaro voltou para o 501.',
+ 'Agora é urgente: uma motorista de aplicativo encontrou um celular num ponto da Av. Brasil. A dona, de 24 anos, sumiu, e alguém está mandando mensagens como se a estivesse vendo.',
+ 'Me mande cada relatório antes de agir.']},
+c8:{de:'jose',msgs:[
+ '{T}, que alívio a Yasmin estar bem. O rastreador já está no laboratório.',
+ 'Agora chegou um caso só de gravações: na madrugada de quinta, a Voz de Veludo foi achada sem vida na Rádio Nova Madrugada, e o programa seguiu no ar como se nada tivesse acontecido.',
+ 'Pegue os fones de ouvido.'],
+ om:['{T}, protocolei o caso da Yasmin. Fui revirar a minha bolsa inteira quando li o laudo do rastreador. Nada, graças a Deus.']},
 /* ---------- Santos ---------- */
 c4:{de:'jose',msgs:[
  '{T}, o caso do cruzeiro está fechado.',

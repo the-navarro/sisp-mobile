@@ -81,3 +81,37 @@ cela('c7','celm',{dono:'Márcio Vieira Lima',tela:'Celular do Márcio',
    {n:'Dan Cell',num:'(19) 3412-4477',obs:'Cell Fix, assistência técnica',cor:'#1f6a8a',nota:'O contato "Dan Cell" é o telefone comercial da Cell Fix.'},
    {n:'Mãe',num:'(19) 99821-3301',cor:'#9a6ad0'}]}
  }});
+
+/* O Celular Encontrado: o celular da Yasmin, encontrado no ponto de ônibus */
+cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fundo:'assets/provas/c8_galeria_praia.webp',
+ aviso:'Encontrado desbloqueado no banco do ponto. A galeria tem senha.',
+ apps:{
+  conversas:{lista:[
+   {n:'Sem nome',av:'?',cor:'#3a3446',msgs:[
+    {dia:'Quinta'},
+    {t:'você esqueceu o celular, Yasmin',h:'22:44',nota:'"Sem nome", 22h44: "você esqueceu o celular, Yasmin". Ele viu o celular cair.'},
+    {t:'eu vi você deixar cair',h:'22:44'},
+    {t:'tá com frio? você saiu sem casaco hoje',h:'22:47'},
+    {t:'me fala onde você tá que eu levo pra você',h:'22:52'},
+    {t:'...',h:'23:10'},
+    {t:'você tá na praça, né',h:'23:21',nota:'"Sem nome", 23h21: "você tá na praça, né". Ele sabe onde ela está sem ela escrever nada.'}]},
+   {n:'Mãe ❤️',av:'M',cor:'#d94f8a',msgs:[
+    {dia:'Quinta'},
+    {t:'filha cadê você?? o Igor me ligou',h:'21:48'},
+    {t:'você saiu do trabalho faz 3 horas',h:'22:15'},
+    {t:'tô ligando e não atende',h:'22:50'},
+    {t:'uma senhora de Piracicaba, Dona Lurdes, me mandou mensagem. ouviu na rádio que você sumiu e tá rezando por você',h:'23:42'},
+    {t:'não conheço. mas me fez bem',h:'23:43'}]},
+   {n:'Igor 💍',av:'I',cor:'#3a74d0',msgs:[
+    {dia:'Quinta'},
+    {t:'já tô aqui no Dom Amaro, mesa 12 😊',h:'20:55'},
+    {t:'amor? tá vindo?',h:'21:30'},
+    {t:'Yasmin, me responde por favor',h:'22:20'},
+    {t:'eu ia te pedir em casamento hoje',h:'23:05'}]}]},
+  notas:{lista:[
+   {tit:'Carro',h:'Ontem',txt:'Mudei o caminho e ele apareceu igual.\nComo ele sabe???',nota:'Nota da Yasmin, ontem: mudou o caminho e o carro apareceu igual.'},
+   {tit:'Placa',h:'10 dias',txt:'Mesmo carro na frente de casa, 22h.\nComeça com QPF.',nota:'Nota da Yasmin: a placa do carro escuro começa com QPF.'}]},
+  galeria:{pin:'1403',dica:'Senha de 4 números: dia e mês de uma data importante.',fotos:[
+   {src:'assets/provas/c8_galeria_praia.webp',leg:'Eu e o Igor na praia, em março. Fundo de tela.',h:'Março'},
+   {src:'assets/provas/c8_galeria_coreto.webp',leg:'"Domingo na vó 💙" · uma praça com um coreto azul.',h:'Domingo, 19h12',nota:'Última foto da galeria da Yasmin, domingo: "Domingo na vó", numa praça com um coreto azul.'}]}
+ }});

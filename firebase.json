@@ -7,6 +7,7 @@
       ".firebaserc",
       "database.rules.json",
       "README.md",
+      "*.md",
       "original/**",
       ".github/**",
       "tools/**",

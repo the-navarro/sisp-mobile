@@ -15,7 +15,7 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 ### Conteúdo novo (depois dos testes)
 Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6, Nova Friburgo 5, Piracicaba 4, Belo Horizonte 3, Santos 1. Faltam 7 casos.
 - [x] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix), com áudios e imagens. Piracicaba está completa.
-- [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado").
+- [ ] **Belo Horizonte (+2):** O Celular Encontrado (caso comum, adaptado do "O Celular Encontrado").
 - [x] O Perfil Falso (caso rápido de BH), com as imagens definitivas.
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
 - [x] Antes dos casos: a prova "celular apreendido" (js/51-celular.js, casos/celulares.js). Primeiro aparelho: o celular do Heitor em A Falsificação na Galeria.
@@ -48,6 +48,8 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [ ] A Laryssa joga todos os casos de ponta a ponta e relata o que encontrar.
 
 ## Regras e combinados
+- Personagens sempre diferentes dos de outros casos: nome, idade, cabelo, roupa e cor de fundo do retrato, para não confundir.
+- Nada de imagem realista: o SISP é ilustrado. Fotos dentro do jogo (galerias, porta-retratos) são desenhadas no código.
 - Cenários sempre novos em cada caso; provas com desenho próprio na maioria e pelo menos três provas interativas (vídeo, livro, digitais/DNA, detalhe escondido), além do celular apreendido. Ver PLANO_CASOS.md.
 - **Fluxo de trabalho:** implementar, testar no navegador (Playwright), enviar para a branch `ccr-0b61aa4e-vagv85`, mostrar e perguntar. Só abrir PR e fazer squash merge quando ela disser para aplicar. Depois de cada merge: `git fetch origin main && git reset --hard origin/main && git push --force-with-lease`.
 - **Deploy:** só sai quando entra na `main` (Firebase). Imagens e vídeos ficam em cache por 7 dias, então arquivos trocados precisam de `?v=N`.
