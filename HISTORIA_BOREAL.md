@@ -32,7 +32,7 @@ Abas:
    
    Tocar num rosto explica por que a pessoa sabia ou não sabia. Ficha nova chega com o carimbo NOVO.
 2. **Suspeitos:** polaroides dos 5 que leem os relatórios: Regina, Dr. José, Marcos, Beatriz e a escrivã júnior Malu Rangel. Quem não sabia de algum vazamento sai da lista, riscado e com o motivo. O botão "Desconfio" guarda um palpite por cidade.
-3. **A rede:** o número "Boreal · compras" no centro, ligado a cada lugar ou pessoa por onde as peças passaram. A próxima cidade aparece como "?".
+3. **A rede:** o número "Boreal · compras" no topo e uma linha por cidade, com cada lugar ou pessoa por onde as peças passaram. Tocar num ponto abre o vazamento ligado a ele. A próxima cidade aparece como "Próxima parada".
 4. **Contato:** as mensagens da Corregedoria.
 
 Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, então os motivos nunca dependem de quem acompanhou o caso: todos falam do momento em que o relatório foi enviado, depois do caso.

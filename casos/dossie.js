@@ -4,7 +4,7 @@
    Suspeitos: chefe (Regina), jose (Dr. José), marcos, beatriz (os dois parceiros: o jogador pode trocar de parceiro
    a cada caso, então os motivos nunca dependem de quem acompanhou o caso) e malu (Malu Rangel, escrivã júnior).
    quem[k] = [1 sabia | 0 não sabia, motivo, motivo curto para a polaroide]. Quem não sabia de algum vazamento sai da lista.
-   Ordem de saída: Malu em Tiradentes (curso de dois dias em BH, só no vazamento do relógio), Beatriz em Nova Friburgo, Marcos em Piracicaba.
+   Quem risca é o jogador, no Dossiê. Ordem em que cada um pode ser riscado: Malu em Tiradentes (curso de dois dias em BH, só no vazamento do relógio), Beatriz em Nova Friburgo, Marcos em Piracicaba.
    Chegam a Santos a Regina e o Dr. José. */
 const DOS={
 sus:[
@@ -34,27 +34,27 @@ vz:[
   chefe:[1,'Recebeu o seu relatório às 20h00.'],jose:[1,'Organizou a perícia no navio.'],marcos:[1,'Leu o relatório no sistema às 20h30.'],beatriz:[1,'Leu o relatório no sistema às 20h40.'],malu:[1,'Protocolou o relatório às 20h15.']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
- {caso:'c0',n:'Penhores',c:'Tiradentes',o:'troféu'},
- {caso:'t1',n:'Sr. Nélio',c:'Tiradentes',o:'rolo Aurora'},
- {caso:'r2',n:'Antiguidades',c:'Tiradentes',o:'engrenagem'},
- {caso:'c3',n:'Gráfica',c:'Tiradentes',o:'certificados'},
- {caso:'e1',n:'Leilões',c:'São Paulo',o:'lote 214'},
- {caso:'r3',n:'Leilões',c:'Nova Friburgo',o:'Atlas'},
- {caso:'e2',n:'Penhores',c:'Nova Friburgo',o:'peças do museu'},
- {caso:'c5',n:'Celular',c:'Piracicaba',o:'relógios e anéis'},
- {caso:'t3',n:'Cássio',c:'Piracicaba',o:'mala de joias'},
- {caso:'c6',n:'Heitor',c:'Belo Horizonte',o:'Dama do Lago'},
- {caso:'c4',n:'Porão',c:'Santos',o:'caixas "B"'}],
+ {caso:'c0',n:'Penhores',ic:'🏪',c:'Tiradentes',o:'troféu'},
+ {caso:'t1',n:'Sr. Nélio',ic:'🎞️',c:'Tiradentes',o:'rolo Aurora'},
+ {caso:'r2',n:'Antiguidades',ic:'🕰️',c:'Tiradentes',o:'engrenagem'},
+ {caso:'c3',n:'Gráfica',ic:'🖨️',c:'Tiradentes',o:'certificados'},
+ {caso:'e1',n:'Leilões',ic:'🔨',c:'São Paulo',o:'lote 214'},
+ {caso:'r3',n:'Leilões',ic:'🔨',c:'Nova Friburgo',o:'Atlas'},
+ {caso:'e2',n:'Penhores',ic:'🏪',c:'Nova Friburgo',o:'peças do museu'},
+ {caso:'c5',n:'Celular',ic:'📱',c:'Piracicaba',o:'relógios e anéis'},
+ {caso:'t3',n:'Cássio',ic:'🧳',c:'Piracicaba',o:'mala de joias'},
+ {caso:'c6',n:'Heitor',ic:'🖼️',c:'Belo Horizonte',o:'Dama do Lago'},
+ {caso:'c4',n:'Porão',ic:'🚢',c:'Santos',o:'caixas "B"'}],
 /* Mensagens da Corregedoria (número desconhecido), depois da ligação de fim de cada cidade */
 contato:{
  tir:['{T}, não responda pelo rádio nem comente com a equipe.',
   'Há anos alguém da polícia avisa uma rede de receptação antes de cada operação. Você já viu o nome dela: Boreal.',
   'Você é de fora. Por isso confio em você. Registre cada vazamento: o que vazou, quando, e quem sabia.',
-  'Abri um dossiê no seu celular, com o que aconteceu em Tiradentes. Comece pela Malu: na noite da engrenagem, ela estava num curso em Belo Horizonte. Eu volto a falar quando for seguro.'],
+  'Abri um dossiê no seu celular, com o que aconteceu em Tiradentes. Comece pelo vazamento da engrenagem e veja quem estava fora naquela noite. Eu volto a falar quando for seguro.'],
  nf:['Recebi o seu dossiê de Nova Friburgo.',
-  'Confirmei com a polícia de Petrópolis: na quarta, a Beatriz saiu às 15h para uma operação com eles e ficou sem acesso ao sistema até a noite. Pode riscar.'],
- pir:['Sei que o Marcos trabalha com você. Na segunda da campana, ele estava num casamento, a 300 km daqui. Pode riscar com tranquilidade.',
-  'Sobram dois. Não comente com nenhum deles.'],
+  'Confirmei com a polícia de Petrópolis: na quarta, teve uma operação com gente da Superintendência, sem acesso ao sistema. Confira no seu dossiê quem estava lá.'],
+ pir:['Na segunda da campana, alguém da sua equipe estava num casamento, a 300 km daqui. Olhe o vazamento dos relógios com atenção.',
+  'Se você riscou quem devia, sobram poucos. Não comente com nenhum deles.'],
  bh:['O quadro estava embalado para Santos. É lá que tudo termina.',
-  'A Superintendente e o perito sabiam do laudo da perita. A resposta está no porto.']}
+  'Quem ainda está na sua lista sabia do laudo da perita. A resposta está no porto.']}
 };
