@@ -26,8 +26,8 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [ ] Dois personagens chamados Cássio em Piracicaba: Cássio Matos (A Mala na Estação) e Cássio Ventura (O Último Número, dupla). Renomear um deles.
 
 ### Revisão de coerência (ver REVISAO.md)
-- [ ] Ouvir a gravação das gotas em A Voz da Madrugada (cortei a palavra "Lia") e confirmar se o corte ficou bom.
-- [ ] Se quiser mudar as ligações com voz (Clara em A Última Xícara; Dona Iracema em A Falsificação na Galeria; Seu Dalmo em O Tempo de Bastos), é preciso gravar o áudio de novo.
+- [x] Gravação das gotas em A Voz da Madrugada regravada sem o nome "Lia" (30/11). Falta só ouvir as batidinhas de anel no celular.
+- [x] Ligações regravadas com o texto novo (30/11): Clara em A Última Xícara, Dona Iracema em A Falsificação na Galeria e Seu Dalmo em O Tempo de Bastos.
 - [ ] Íris (A Voz da Madrugada) ainda só tem motivo: dar a ela um rastro pede uma gravação nova.
 
 ### Melhorias técnicas (propostas em 29/11)

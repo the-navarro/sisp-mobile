@@ -268,3 +268,11 @@ Os 53 nomes de arquivo seguem exatamente a tabela do briefing. As ligações (`r
 
 ## Regravação das ligações com sotaque regional (23/11/2026)
 Foram regravadas, com o texto novo do jogo (toque regional de MG, RJ e SP), as ligações `c0_r_m`, `c1_r_c`, `c5_r_a`, `e1_r_b`, `e2_r_d`, `e3_r_r`, `e4_r_b` e `e4_r_t`, cada uma nas versões normal e `_a` (16 arquivos), mantendo a voz de cada personagem e o mesmo formato (MP3 mono, 44,1 kHz, cerca de -16 LUFS). As durações da tabela acima dessas faixas mudaram ligeiramente.
+
+## Regravações da revisão de coerência (30/11/2026)
+Foram regravadas a gravação `e4_xarope` (em `assets/audio`) (sem o nome "Lia" na fala do Davi) e as ligações `c1_r_c` (Clara), `c6_r_iracema` (Dona Iracema) e `e2_r_d` (Seu Dalmo), nas versões normal e `_a`, com o texto novo do jogo.
+- Mesma ferramenta: Gemini API, modelo `gemini-2.5-flash-preview-tts`, com as vozes pré-definidas do Google: Clara = Kore, Dona Iracema = Gacrux, Seu Dalmo = Umbriel, Davi = Algieba, Lia = Achernar.
+- Mesmo formato: MP3 mono, 44,1 kHz, 128 kbps, cerca de -16 LUFS, pico abaixo de -1 dB. As ligações vêm sem efeito de telefone; o chiado de linha é aplicado pelo jogo.
+- No `e4_xarope`, os sons de fundo (ar-condicionado, tampa, três batidinhas de anel e copo) foram sintetizados por código.
+- Uso comercial com anúncios: a confirmar nos termos atuais da Gemini API antes de publicar.
+- Não verificado por escuta: os sotaques, a clareza das batidinhas e o "uai" da Dona Iracema. Pela transcrição automática, o Davi diz "tá com um gosto amargo"; o texto do jogo foi ajustado para "tá".
