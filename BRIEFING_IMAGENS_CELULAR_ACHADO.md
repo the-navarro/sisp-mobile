@@ -1,4 +1,4 @@
-# Briefing de imagens: Celular Achado (caso comum, Belo Horizonte)
+# Briefing de imagens: O Celular Encontrado (caso comum, Belo Horizonte)
 
 São 10 imagens: capa, miniatura e cartão, 4 cenários, o carro do culpado e 2 fotos da galeria da Yasmin.
 
@@ -17,7 +17,7 @@ São 10 imagens: capa, miniatura e cartão, 4 cenários, o carro do culpado e 2 
 
 | Arquivo | Tamanho | O que leva |
 |---|---|---|
-| `capa_c8.webp` | 600 × 900 (vertical) | Cena, com o texto escrito na imagem, como nas outras capas: no topo, "SISP · SISTEMA DE INVESTIGAÇÃO POLICIAL"; embaixo, o selo "CASO", o título "Celular Achado" e "PONTO DE ÔNIBUS DA AV. BRASIL". |
+| `capa_c8.webp` | 600 × 900 (vertical) | Cena, com o texto escrito na imagem, como nas outras capas: no topo, "SISP · SISTEMA DE INVESTIGAÇÃO POLICIAL"; embaixo, o selo "CASO", o título "O Celular Encontrado" e "PONTO DE ÔNIBUS DA AV. BRASIL". |
 | `mini_c8.webp` | 960 × 540 (horizontal) | Só a cena, sem texto. |
 | `cartao_c8.webp` | 1152 × 375 (faixa larga) | Cena à direita. À esquerda, fundo escuro com o selo "CASO", o título e o local. |
 

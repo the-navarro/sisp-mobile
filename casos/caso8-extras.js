@@ -1,4 +1,4 @@
-/* Celular Achado: retratos */
+/* O Celular Encontrado: retratos */
 PDX.yasmin={e:'almond',n:'button',b:'arch',bt:.8,lp:1,mw:.92,sp:7.8,sk:'#a8754f',sh:'#8a5a3a',hc:'#1e1410',hs:'curly',bg:['#2a2440','#0c0a14'],deco:'posters',out:'blazer',oc:'#c9a44a',oc2:'#f2efe8',ic:'#2a1c12',age:24,g:'',ex:['earrg','lipstick:#a0384c'],ms:-.2};
 PDX.fatima={e:'down',n:'wide',b:'arch',bt:.9,lp:1,mw:1,sp:7.9,sk:'#a8754f',sh:'#8a5a3a',hc:'#3a2a20',hs:'bob',bg:['#3a2a34','#120c10'],deco:'shelf',out:'sweater',oc:'#7a4a5a',oc2:'#e8dcc8',ic:'#3a2a1c',age:55,g:'round',ex:['earr','bags'],ms:-.3};
 PDX.igor={e:'round',n:'button',b:'straight',bt:1.1,lp:.9,mw:1,sp:8,sk:'#e8c8b0',sh:'#c8a890',hc:'#8a5a2a',hs:'wavy',bg:['#1f2a3a','#080c14'],deco:'',out:'blazer',oc:'#2a3a5a',oc2:'#efe9d8',ic:'#2a1c12',age:27,g:'',ex:['trim'],ms:-.2};

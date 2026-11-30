@@ -15,7 +15,7 @@ Arquivo de acompanhamento. Atualizado a cada mudança combinada.
 ### Conteúdo novo (depois dos testes)
 Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6, Nova Friburgo 5, Piracicaba 4, Belo Horizonte 3, Santos 1. Faltam 7 casos.
 - [x] **Piracicaba (+1):** O Número Novo (caso comum, golpe do Pix), com áudios e imagens. Piracicaba está completa.
-- [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado").
+- [ ] **Belo Horizonte (+2):** O Celular Encontrado (caso comum, adaptado do "O Celular Encontrado").
 - [x] O Perfil Falso (caso rápido de BH), com as imagens definitivas.
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
 - [x] Antes dos casos: a prova "celular apreendido" (js/51-celular.js, casos/celulares.js). Primeiro aparelho: o celular do Heitor em A Falsificação na Galeria.

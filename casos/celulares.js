@@ -82,9 +82,9 @@ cela('c7','celm',{dono:'Márcio Vieira Lima',tela:'Celular do Márcio',
    {n:'Mãe',num:'(19) 99821-3301',cor:'#9a6ad0'}]}
  }});
 
-/* Celular Achado: o celular da Yasmin, achado no ponto de ônibus */
-cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular achado no ponto',fundo:'assets/provas/c8_galeria_praia.webp',
- aviso:'Achado desbloqueado no banco do ponto. A galeria tem senha.',
+/* O Celular Encontrado: o celular da Yasmin, encontrado no ponto de ônibus */
+cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fundo:'assets/provas/c8_galeria_praia.webp',
+ aviso:'Encontrado desbloqueado no banco do ponto. A galeria tem senha.',
  apps:{
   conversas:{lista:[
    {n:'Sem nome',av:'?',cor:'#3a3446',msgs:[

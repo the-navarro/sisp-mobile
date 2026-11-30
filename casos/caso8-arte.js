@@ -1,4 +1,4 @@
-/* Celular Achado: cenários (desenhados até chegarem as imagens), provas desenhadas e provas interativas.
+/* O Celular Encontrado: cenários (desenhados até chegarem as imagens), provas desenhadas e provas interativas.
    Carrega depois de js/23-minijogos.js e casos/reservado-interativo.js. */
 (function(){
 const T=(x,y,s,t,f,o)=>`<text x=${x} y=${y} font-size=${s} fill="${f||'#2b2b30'}" font-family="Arial,Helvetica,sans-serif" ${o||''}>${t}</text>`;

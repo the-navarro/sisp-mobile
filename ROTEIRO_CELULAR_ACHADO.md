@@ -1,6 +1,6 @@
-# Roteiro: Celular Achado (caso comum, Belo Horizonte)
+# Roteiro: O Celular Encontrado (caso comum, Belo Horizonte)
 
-Adaptado do "Celular Achado", do seu Só Pra Você. Entra entre A Noite do Blackout e A Voz da Madrugada. Não tem morte: o crime é **perseguição** (stalking, crime desde 2021).
+Adaptado do "O Celular Encontrado", do seu Só Pra Você. Entra entre A Noite do Blackout e A Voz da Madrugada. Não tem morte: o crime é **perseguição** (stalking, crime desde 2021).
 
 **Uma mudança em relação ao plano:** no plano, este caso era um roubo de celulares ligado à Boreal. Para ficar fiel ao seu capítulo, ele virou perseguição e não tem ligação com a Boreal. Os casos de Santos continuam levando a história da rede.
 
@@ -13,7 +13,7 @@ Adaptado do "Celular Achado", do seu Só Pra Você. Entra entre A Noite do Black
 - O celular é de **Yasmin Rezende**, 24 anos, analista de uma agência de publicidade. Ela não chegou ao jantar em que o namorado ia pedi-la em casamento, e a mãe está desesperada.
 - No celular, as mensagens não param. Uma delas é de um contato **"Sem nome"**: "você esqueceu o celular, Yasmin. eu vi você deixar cair."
 
-**Abertura (Regina):** "Uma moça sumiu e o celular dela foi achado num ponto de ônibus. Tem alguém mandando mensagem como se soubesse exatamente onde ela está. Ache a Yasmin, e depois ache quem está atrás dela."
+**Abertura (Regina):** "Uma moça sumiu e o celular dela foi encontrado num ponto de ônibus. Tem alguém mandando mensagem como se soubesse exatamente onde ela está. Ache a Yasmin, e depois ache quem está atrás dela."
 
 **As duas perguntas do caso:**
 1. Onde está a Yasmin?
@@ -97,8 +97,8 @@ São 2 ligações, cada uma nas versões Delegado e Delegada: 4 áudios. Mando o
 
 ## Ligações com o resto do jogo
 
-- **Ponte (depois de A Noite do Blackout):** passa a apresentar Celular Achado. Hoje apresenta A Voz da Madrugada.
-- **Ponte (depois de Celular Achado):** apresenta A Voz da Madrugada.
+- **Ponte (depois de A Noite do Blackout):** passa a apresentar O Celular Encontrado. Hoje apresenta A Voz da Madrugada.
+- **Ponte (depois de O Celular Encontrado):** apresenta A Voz da Madrugada.
 - **Dona Lurdes, de O Número Novo:** no celular da Yasmin, há uma mensagem da Dona Lurdes para a mãe: "Ouvi na rádio que a sua filha sumiu. Tô rezando por ela." É uma pequena ponte entre os dois casos, como no seu capítulo original.
 - **Malu:** "Protocolei o caso da Yasmin. Fui revirar a minha bolsa inteira quando li o laudo do rastreador. Nada, graças a Deus."
 
