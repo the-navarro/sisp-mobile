@@ -4,7 +4,7 @@ Segundo caso novo de Santos, depois de Carga Desviada. Não tem morte: é incên
 
 ## Como joga
 
-É uma linha do tempo, como A Noite do Blackout: o jogador monta a noite na ordem certa, com 8 fatos. Cada fato tem uma prova ou um depoimento. Um dos fatos é falso, e é nele que o culpado se entrega.
+É uma linha do tempo, como A Noite do Blackout: o jogador monta a noite na ordem certa, com 9 fatos. Cada fato tem uma prova ou um depoimento. Um dos fatos é falso, e é nele que o culpado se entrega.
 
 ## O caso
 
@@ -31,20 +31,21 @@ Segundo caso novo de Santos, depois de Carga Desviada. Não tem morte: é incên
 - Dirceu se recusava a vender o quiosque.
 - Com o fogo, o seguro pagaria R$ 380 mil, e Rubens ficaria com 40%.
 
-## Os 8 fatos da noite
+## Os 9 fatos da noite
 
 | # | Hora | Fato | Fonte |
 |---|---|---|---|
-| f1 | 19:50 | Dirceu embarca num ônibus para São Paulo, onde faz uma consulta marcada. Fica longe do quiosque a noite toda. | **Prova:** bilhete do ônibus e registro da rodoviária, saída às 19h50 |
-| f2 | 21:34 | Zuleica, que passou pelo quiosque para pegar o último pagamento, vai embora de carro de aplicativo para o Boqueirão. | **Prova:** corrida do aplicativo, saída da Praia do Gonzaga às 21h34 |
-| f3 | 22:00 | Rubens fecha o quiosque e manda os dois funcionários do turno embora. | **Depoimento do Rubens:** "Fechei às 22h, mandei o pessoal embora e tranquei tudo." |
-| f4 | 22:24 | Rubens compra gasolina num galão, num posto de Santos. | **Prova:** nota fiscal do posto, 5 litros em galão, às 22h24 |
-| f5 | 22:45 | Uma figura entra pela porta dos fundos do quiosque com um galão. | **Prova:** câmera do prédio em frente, vídeo de 8 segundos |
-| f6 | 22:52 | O fogo começa pela cozinha. Os bombeiros são chamados às 22h58. | **Prova:** registro do Corpo de Bombeiros, com o laudo: foco na cozinha, acelerante, porta dos fundos aberta com chave |
-| f7 | 23:20 | O carro de Rubens entra no condomínio dele, em São Vicente. | **Prova:** registro do portão do condomínio, entrada às 23h20 |
-| f8 | 22:30 | Rubens diz que chegou em casa, em São Vicente, às 22h30. | **Depoimento do Rubens (falso):** "Eu fechei às 22h e fui direto pra casa, em São Vicente. Cheguei às 22h30 e não saí mais." |
+| f1 | 19:50 | Dirceu embarca num ônibus para São Paulo, onde faz uma consulta marcada. | **Prova:** bilhete do ônibus |
+| f2 | 21:15 | Zuleica passa pelo quiosque para pegar o último pagamento. | **Depoimento da Zuleica** |
+| f3 | 21:34 | Zuleica vai embora num carro de aplicativo, para o Boqueirão. | **Prova:** corrida do aplicativo |
+| f4 | 22:00 | Rubens fecha o quiosque e tranca tudo. | **Depoimento do Rubens** |
+| f5 | 22:24 | Rubens compra gasolina num galão, num posto de Santos. | **Prova:** nota fiscal do posto |
+| f6 | 22:45 | Uma figura entra pela porta dos fundos com um galão. | **Prova:** câmera do prédio em frente (vídeo) |
+| f7 | 22:52 | O fogo começa pela cozinha. Os bombeiros são chamados às 22h58. | **Prova:** registro do Corpo de Bombeiros |
+| f8 | 23:20 | O carro de Rubens entra no condomínio dele, em São Vicente. | **Prova:** registro do portão do condomínio |
+| f9 | 23:30 | Rubens diz que chegou em casa às 22h30 e não saiu mais. | **Depoimento do Rubens (falso)** |
 
-A Zuleica e o Dirceu não têm fato próprio de depoimento: eles são afastados só pelas provas.
+São 9 fatos. O Dirceu é afastado só pelo bilhete do ônibus.
 
 ## Provas
 
@@ -59,7 +60,7 @@ A Zuleica e o Dirceu não têm fato próprio de depoimento: eles são afastados 
 
 ## A contradição
 
-- **Rubens disse (f8):** "Cheguei em casa às 22h30 e não saí mais."
+- **Rubens disse (f9):** "Cheguei em casa às 22h30 e não saí mais."
 - **O registro do portão mostra:** a entrada do carro dele às 23h20. A nota do posto e a câmera mostram que, no horário em que disse estar em casa, ele estava comprando gasolina e entrando no quiosque.
 
 ## Pistas falsas
