@@ -114,7 +114,8 @@ def textos(im, titulo, local, tipo=None, num=None, alpha=1.0, k=1.0, seg=None):
 
 
 def capa(a):
-    im = noir(cobre(Image.open(a.cena), 600, 900, foco=(a.fx, a.fy)))
+    im = cobre(Image.open(a.cena).convert('RGB'), 600, 900, foco=(a.fx, a.fy))
+    im = im if a.pronta else noir(im)
     textos(im, a.titulo, a.local, tipo=a.tipo).save(a.saida, 'WEBP', quality=88, method=6)
 
 
@@ -149,6 +150,7 @@ if __name__ == '__main__':
     p.add_argument('--local', required=True)
     p.add_argument('--tipo', choices=['comum', 'rapido'], default='comum')
     p.add_argument('--num', default='')
+    p.add_argument('--pronta', action='store_true', help='a cena já veio em tom noir: só escreve o texto')
     p.add_argument('--fx', type=float, default=.5, help='foco horizontal do recorte (0 a 1)')
     p.add_argument('--fy', type=float, default=.5, help='foco vertical do recorte (0 a 1)')
     a = p.parse_args()
