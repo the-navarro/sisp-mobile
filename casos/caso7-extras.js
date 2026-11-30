@@ -1,6 +1,6 @@
 Object.assign(EVA,{
 celvo:['phone',{m:['vó é o Kaique','faz o pix','te amo vó']}],
-ligacao:['recorder'],
+ligacao:['recorder',{tm:'00:19'}],
 comprov:['receipt',{h:'COMPROVANTE',s:'Pagamento de boleto',l:[['Data','31/11'],['Valor','R$ 2.300'],['Status','PAGO']],r:2}],
 agendav:['book',{c:'#7a3a4a',t1:'AGENDA',t2:'telefones da família',band:1}],
 jogo:['monitor',{l:['AO VIVO · DOMINGO 9:00','PIRACICABANO x CAMPINAS','CAMISA 10: KAIQUE SOUZA','2º TEMPO · 10:41']}],
