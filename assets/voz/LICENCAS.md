@@ -295,3 +295,10 @@ Foram regravadas a gravação `e4_xarope` (em `assets/audio`) (sem o nome "Lia" 
 
 - Não verificado (ninguém ouviu): o sotaque de Piracicaba, se o falso Kaique soa "forçado" e mais velho, e a frase da voz ao fundo, que a transcrição automática ouviu como "próximo duelo" por estar baixa e abafada de propósito (o texto gerado é "próximo número").
 - Diferenças de texto: nas ligações da Tia Rô a fala pode soar "pra manicure"/"pra ela" numa versão e "para a manicure" na outra; ajuste o texto do jogo ao áudio, se preciso.
+
+## O Celular Encontrado (30/11/2026)
+`c8_r_fatima`, `c8_r_fatima_a`, `c8_r_yasmin`, `c8_r_yasmin_a` (em `assets/voz`).
+- Ferramenta: Google Gemini API, modelo `gemini-2.5-flash-preview-tts` (voz por IA). Uso comercial com anúncios: a confirmar nos termos atuais antes de publicar.
+- Pós-processamento: ffmpeg. MP3 mono, 44,1 kHz, 128 kbps, cerca de -16 LUFS, sem efeito de telefone.
+- Vozes: Fátima = Despina; Yasmin = Leda.
+- Durações: Fátima 9,0 s e 9,2 s; Yasmin 10,3 s e 9,9 s.

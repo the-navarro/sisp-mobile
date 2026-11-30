@@ -83,7 +83,7 @@ cela('c7','celm',{dono:'Márcio Vieira Lima',tela:'Celular do Márcio',
  }});
 
 /* O Celular Encontrado: o celular da Yasmin, encontrado no ponto de ônibus */
-cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fundo:'assets/provas/c8_galeria_praia.webp',
+cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fundo:'assets/provas/c8_galeria_praia.webp?v=2',
  aviso:'Encontrado desbloqueado no banco do ponto. A galeria tem senha.',
  apps:{
   conversas:{lista:[
@@ -112,6 +112,6 @@ cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fund
    {tit:'Carro',h:'Ontem',txt:'Mudei o caminho e ele apareceu igual.\nComo ele sabe???',nota:'Nota da Yasmin, ontem: mudou o caminho e o carro apareceu igual.'},
    {tit:'Placa',h:'10 dias',txt:'Mesmo carro na frente de casa, 22h.\nComeça com QPF.',nota:'Nota da Yasmin: a placa do carro escuro começa com QPF.'}]},
   galeria:{pin:'1403',dica:'Senha de 4 números: dia e mês de uma data importante.',fotos:[
-   {src:'assets/provas/c8_galeria_praia.webp',leg:'Eu e o Igor na praia, em março. Fundo de tela.',h:'Março'},
-   {src:'assets/provas/c8_galeria_coreto.webp',leg:'"Domingo na vó 💙" · uma praça com um coreto azul.',h:'Domingo, 19h12',nota:'Última foto da galeria da Yasmin, domingo: "Domingo na vó", numa praça com um coreto azul.'}]}
+   {src:'assets/provas/c8_galeria_praia.webp?v=2',leg:'Eu e o Igor na praia, em março. Fundo de tela.',h:'Março'},
+   {src:'assets/provas/c8_galeria_coreto.webp?v=2',leg:'"Domingo na vó 💙" · uma praça com um coreto azul.',h:'Domingo, 19h12',nota:'Última foto da galeria da Yasmin, domingo: "Domingo na vó", numa praça com um coreto azul.'}]}
  }});
