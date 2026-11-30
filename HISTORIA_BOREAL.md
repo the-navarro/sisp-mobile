@@ -15,7 +15,7 @@ A informante é a **Superintendente Regina Vaz**. A revelação acontece só em 
 
 - **Regina:** fecha cada caso, apresenta o próximo e pede "o relatório antes de agir". Nunca fala da Boreal. Em Piracicaba, planta a suspeita no Dr. José ("a Noêmia sabia da alavanca, e isso estava no laudo dele").
 - **Dr. José:** traz o que a perícia achou da Boreal depois de cada caso, numa segunda mensagem.
-- **Malu Rangel (escrivã júnior da Superintendência, 25 anos, cabelo roxo e fones com fio):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Malu Rangel") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa do curso de dois dias em BH depois de O Sumiço do Rolo, dá as boas-vindas em Nova Friburgo depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
+- **Malu Rangel (escrivã júnior da Superintendência, 25 anos, coque duplo castanho, sardas, fones com fio e jaqueta jeans):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Malu Rangel") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa do curso de dois dias em BH depois de O Sumiço do Rolo, dá as boas-vindas em Nova Friburgo depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
 - **Corregedoria (número desconhecido):** depois da ligação de fim de Tiradentes, pede ao delegado que registre cada vazamento em segredo e abre o Dossiê. Volta a escrever depois do fim de cada cidade. Só se identifica em Santos.
 
 ## Pontes

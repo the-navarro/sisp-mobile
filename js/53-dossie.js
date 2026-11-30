@@ -11,8 +11,8 @@ const st=()=>{META.dos=META.dos||{};const d=META.dos;d.vis=d.vis||{};d.ct=d.ct||
 const sv=()=>{try{msave()}catch(e){}};
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
 const fmt=s=>E(s).replace(/\{T\}/g,tit());
-/* retrato da escrivã júnior Malu Rangel (25 anos): coque duplo roxo, sardas, fones com fio, jaqueta jeans e camiseta branca */
-PDX.malu={e:'almond',n:'button',b:'arch',bt:.7,lp:1,mw:.85,sp:7.8,sk:'#d9b496',sh:'#b69273',hc:'#6a3a8a',hs:'coques',bg:['#2a1f3a','#0c0814'],deco:'ledger',out:'jjeansb',oc:'#4f74a8',oc2:'#f2c14e',ic:'#3a2a1c',age:22,g:'',ex:['earbuds','blush','freckles','sorriso','lipstick:#d8648a'],ms:0};
+/* retrato da escrivã júnior Malu Rangel (25 anos): coque duplo castanho, sardas, fones com fio, jaqueta jeans e camiseta branca */
+PDX.malu={e:'almond',n:'button',b:'arch',bt:.7,lp:1,mw:.85,sp:7.8,sk:'#d9b496',sh:'#b69273',hc:'#5a3622',hs:'coques',bg:['#2a1f3a','#0c0814'],deco:'ledger',out:'jjeansb',oc:'#4f74a8',oc2:'#f2c14e',ic:'#3a2a1c',age:22,g:'',ex:['earbuds','blush','freckles','sorriso','lipstick:#d8648a'],ms:0};
 try{VFEM.add('malu')}catch(e){}
 const nodes=()=>{try{return trNodes()}catch(e){return []}};
 const feito=id=>{const n=nodes().find(x=>x.id===id);return !!(n&&n.done)};
