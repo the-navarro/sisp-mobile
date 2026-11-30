@@ -1,10 +1,6 @@
-# Briefing: O Número Novo (caso comum, Piracicaba)
+# Briefing de áudios: O Número Novo (caso comum, Piracicaba)
 
-São 5 áudios e 3 imagens. Os locais e as provas eu desenho no código, como em A Última Vitrine. Não precisam de imagem.
-
----
-
-# Parte 1 · Áudios
+São 5 áudios: 2 ligações espontâneas, cada uma nas versões Delegado e Delegada, e a gravação da ligação do falso neto, que é uma prova do caso.
 
 ## Formato
 
@@ -66,29 +62,16 @@ A Dona Lurdes gravou a única ligação que o golpista fez. O jogador ouve essa 
 
 ---
 
-# Parte 2 · Imagens
+## Depois de gravar
 
-Mesmo estilo pintado das capas dos outros casos comuns, por exemplo A Última Vitrine.
+Me envie os 5 arquivos com esses nomes, pode ser num zip:
 
-## A cena
+| Arquivo | O que é |
+|---|---|
+| `c7_r_ro.mp3` | Tia Rô, "Delegado" |
+| `c7_r_ro_a.mp3` | Tia Rô, "Delegada" |
+| `c7_r_lurdes.mp3` | Dona Lurdes, "Delegado" |
+| `c7_r_lurdes_a.mp3` | Dona Lurdes, "Delegada" |
+| `c7_ligacao.mp3` | Gravação da ligação do falso neto |
 
-Sala de uma casa simples e acolhedora em Piracicaba, num domingo de manhã:
-- sofá com manta de crochê, porta-retratos da família e uma tigela de cachorro escrito "Paçoca";
-- em cima da mesinha, um celular aceso com uma conversa aberta e um aviso de Pix enviado;
-- pela janela, um pedaço de rua de interior, com o rio ao longe.
-
-O clima é de tensão em lugar tranquilo, sem pessoas na cena.
-
-## Arquivos
-
-| Arquivo | Tamanho | O que leva |
-|---|---|---|
-| `capa_c7.webp` | 600 × 900 (vertical) | Cena, com o texto escrito na imagem, como nas outras capas: no topo, "SISP · SISTEMA DE INVESTIGAÇÃO POLICIAL"; embaixo, o selo "CASO", o título "O Número Novo" e "CASA DA VÓ LURDES". |
-| `mini_c7.webp` | 960 × 540 (horizontal) | Só a cena, sem texto. |
-| `cartao_c7.webp` | 1152 × 375 (faixa larga) | Cena à direita. À esquerda, fundo escuro com o selo "CASO", o título "O Número Novo" e "CASA DA VÓ LURDES". |
-
----
-
-## Depois de produzir
-
-Me envie os 8 arquivos com esses nomes, pode ser num zip. Enquanto isso, eu monto o caso com o texto das ligações aparecendo digitado e imagens provisórias. Quando os arquivos chegarem, eu troco.
+Até os áudios chegarem, o texto das ligações aparece digitado no jogo.
