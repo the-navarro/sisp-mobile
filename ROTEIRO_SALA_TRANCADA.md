@@ -4,7 +4,7 @@ Quarto caso novo de Santos, depois de O Quiosque em Chamas. Não tem morte: é f
 
 ## O caso
 
-**Local:** Casarão do Valongo, uma biblioteca de obras raras sobre o porto e a navegação, num sobrado histórico do Valongo, em Santos (SP). A coleção foi reunida pela Dona Eunice Paiva e doada à cidade.
+**Local:** Biblioteca Náutica Eunice Paiva, um acervo de obras raras sobre o porto e a navegação, num sobrado histórico do Valongo, em Santos (SP). A coleção foi reunida pela Dona Eunice Paiva e doada à cidade.
 
 **A Dona Eunice:** Eunice Paiva foi a historiadora que reuniu a coleção em 40 anos e a doou à cidade, antes de morrer. O neto dela, Caetano Paiva, é o herdeiro da casa.
 
@@ -13,7 +13,7 @@ Quarto caso novo de Santos, depois de O Quiosque em Chamas. Não tem morte: é f
 - Sumiram **quatro mapas náuticos do século XVIII** e o **Diário de bordo do Capitão Aurélio**, a peça mais valiosa do acervo.
 - Nada foi arrombado: a porta da sala estava trancada, o alarme foi desligado às 1h52 de domingo para segunda, com um código correto, e religado às 2h40.
 
-**Abertura (Regina):** "Roubaram o Casarão do Valongo. Cinco peças, uma sala trancada e um alarme desligado com o código certo. Quem entrou conhecia a casa. Ache quem foi, e para onde foram os mapas."
+**Abertura (Regina):** "Roubaram a Biblioteca Náutica Eunice Paiva. Cinco peças, uma sala trancada e um alarme desligado com o código certo. Quem entrou conhecia a casa. Ache quem foi, e para onde foram os mapas."
 
 **As duas perguntas do caso:**
 1. Quem entrou na Sala Rara, e com o código de quem?
@@ -39,7 +39,7 @@ O código usado era o do **Leandro Sabino**, o restaurador, e por isso ele parec
 1. **Delegacia, mesa de provas** (onde o caso começa):
    - **Celular apreendido (do Ernesto):** mensagens com um contato "Salão 7" sobre "as peças da Eunice", sem nomes e sem datas.
    - **Livro de registro da Sala Rara** (para folhear): as retiradas e conferências, com a letra de cada pessoa. Uma linha de domingo, "E.V. conferência 19h", está na caligrafia do Ernesto.
-2. **Sala Rara do Casarão** (a cena do crime): vitrine vazia, teclado do alarme, estantes com mapas.
+2. **Sala Rara da Biblioteca** (a cena do crime): vitrine vazia, teclado do alarme, estantes com mapas.
    - **Vitrine** (digitais): digitais na borda do vidro, comparadas com os suspeitos.
    - **Teclado do alarme:** o registro mostra o código do Leandro às 1h52.
    - **Detalhe escondido:** o forro da pasta de couro preta do Ernesto, esquecida numa estante, tem uma etiqueta de "Lote 31" costurada.
