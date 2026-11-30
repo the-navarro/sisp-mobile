@@ -1,101 +1,74 @@
 # A Rede Boreal: a história que liga todos os casos
 
-Aprovada em 29/11. As pontes e o Arquivo Boreal já estão no jogo (casos/pontes.js e js/52-pontes.js). Falta a revelação em Santos.
+Aprovada em 29/11. As pontes e o Dossiê dos Vazamentos já estão no jogo. Falta a revelação em Santos.
 
-O texto exato de cada mensagem e de cada cartão está em casos/pontes.js. Este arquivo guarda a história e o plano.
+- Mensagens de ponte: `casos/pontes.js` (dados) e `js/52-pontes.js` (tela).
+- Dossiê: `casos/dossie.js` (vazamentos, suspeitos, rede e mensagens da Corregedoria) e `js/53-dossie.js` (tela).
 
-## A ideia em poucas linhas
+## A ideia
 
-Em vários casos, o objeto roubado termina vendido: num penhor, num antiquário ou num leilão. Por trás disso está a **Rede Boreal**, uma rede de receptação que compra peças roubadas e as revende por leilões e pelo porto de Santos. A cada vez que o delegado chega perto da Boreal, a peça some uma hora antes. **Alguém de dentro avisa.**
+Em vários casos, o objeto roubado termina vendido: num penhor, num antiquário, num leilão. Por trás disso está a **Rede Boreal**, que compra peças roubadas e as tira do país pelo porto de Santos. Toda vez que a polícia chega perto, a Boreal já foi avisada. **Alguém da polícia avisa.**
 
-O jogador vai juntando esses avisos num quadro próprio, cidade por cidade. Em Santos descobre a verdade: **a informante é a Superintendente Regina Vaz.** Ela sempre pede "o relatório antes de agir" e repassa tudo para a Boreal.
+A informante é a **Superintendente Regina Vaz**. A revelação acontece só em Santos.
 
-O primeiro suspeito do jogador vai ser o **Dr. José**, porque um dos vazamentos envolve um detalhe que "só a polícia e a perícia sabiam". É a pista falsa da história.
+## Quem fala o quê
 
-## Como entra no jogo
+- **Regina:** fecha cada caso, apresenta o próximo e pede "o relatório antes de agir". Nunca fala da Boreal. Em Piracicaba, planta a suspeita no Dr. José ("a Noêmia sabia da alavanca, e isso estava no laudo dele").
+- **Dr. José:** traz o que a perícia achou da Boreal depois de cada caso, numa segunda mensagem.
+- **Malu Rangel (escrivã júnior da Superintendência, 25 anos, coque duplo castanho, sardas, fones com fio e jaqueta jeans):** protocola os relatórios e põe no sistema. Aparece na ficha de abertura dos casos comuns ("Autuado por Malu Rangel") e em algumas mensagens de ponte: apresenta-se depois de O Sumiço do Troféu, avisa do curso de dois dias em BH depois de O Sumiço do Rolo, dá as boas-vindas em Nova Friburgo depois de A Última Xícara e aparece depois de A Mala na Estação e de A Falsificação na Galeria.
+- **Corregedoria (número desconhecido):** depois da ligação de fim de Tiradentes, pede ao delegado que registre cada vazamento em segredo e abre o Dossiê. Volta a escrever depois do fim de cada cidade. Só se identifica em Santos.
 
-1. **Ponte entre todos os casos.** Ao fechar um caso, chega uma mensagem no celular do delegado, de alguém do jogo (Regina, Dr. José, um suspeito, a imprensa), que fecha o caso e puxa o próximo. São 2 ou 3 frases, só texto, sem áudio novo.
-2. **Pistas da Boreal.** Nos casos ligados à rede, a ponte traz um detalhe que não fecha: "a loja fechou uma hora antes de a polícia chegar". Esse detalhe vira um cartão num app novo do celular do delegado, o **Arquivo Boreal**.
-3. **Um padrão repetido nas mensagens da Regina.** Em várias pontes, ela pede: "Me manda o relatório antes de agir". Quem prestar atenção percebe, no fim, que todo vazamento aconteceu logo depois de um relatório para ela.
-4. **A revelação acontece só em Santos**, depois do caso premium (A Noite do Farol Branco).
+## Pontes
 
-## Caso a caso, na ordem da trilha
+- Ao voltar de um caso concluído para a trilha, chega a mensagem de ponte.
+- O **último caso de cada cidade não tem ponte**: a ligação da Regina de fim de cidade já faz essa passagem.
 
-Legenda: 🔗 ponte (todos os casos) · 🧩 pista da Boreal (vira cartão)
+## O Dossiê dos Vazamentos
 
-### Tiradentes
-1. **O Sumiço do Troféu → O Bolo Desaparecido**
-   🔗 Regina: "Primeiro caso fechado. Tenho um leve para você amanhã, numa confeitaria. Me manda o relatório antes de agir, como sempre."
-   🧩 O troféu foi achado na **Boreal Penhores**. O dono diz que "alguém ligou avisando que a polícia vinha" e que separou a peça para não ter problema. *Quem ligou?*
-2. **O Bolo Desaparecido → O Sumiço do Rolo**
-   🔗 Dr. José: "Bolo salvo, delegado. Agora me ajude com outra coisa: o cinema da praça perdeu um filme raro durante um apagão."
-3. **O Sumiço do Rolo → O Relógio da Praça**
-   🔗 Regina sobre a praça do relógio parado.
-   🧩 No celular do Sr. Nélio (o culpado), um contato salvo como "Boreal · compras", com uma ligação perdida 20 minutos depois de a polícia chegar ao cinema.
-4. **O Relógio da Praça → A Última Safra**
-   🧩 O antiquário que comprou a engrenagem é a **Boreal Antiguidades**. Quando a polícia chega, a peça já tinha sido despachada "na véspera, depois de um telefonema".
-   🔗 Regina manda para a vinícola.
-5. **A Última Safra → O Silêncio de Santa Clara**
-   🧩 A gráfica ilegal dos rótulos também imprimia certificados de autenticidade com o timbre da Boreal.
-   🔗 Frei Anselmo (antes de virar suspeito) pede ajuda com o convento.
-6. **O Silêncio de Santa Clara → fim de Tiradentes**
-   🧩 O "leilão em São Paulo, lote 214" do Livro de Tombo passa a ser o **Leilão Boreal, lote 214**. O lote foi retirado do leilão um dia antes de a polícia pedir.
-   (A ligação da Regina no fim da cidade continua igual.)
+Abas:
+1. **Vazamentos:** uma ficha por vazamento, agrupada por cidade, com:
+   - uma linha do tempo (relatório enviado, aviso à Boreal, polícia chega);
+   - o que vazou, quem sabia e o resultado.
+   
+   Tocar num rosto explica por que a pessoa sabia ou não sabia. Ficha nova chega com o carimbo NOVO.
+2. **Suspeitos:** polaroides dos 5 que leem os relatórios: Regina, Dr. José, Marcos, Beatriz e a escrivã júnior Malu Rangel. Quem não sabia de algum vazamento sai da lista, riscado e com o motivo. O botão "Desconfio" guarda um palpite por cidade.
+3. **A rede:** o número "Boreal · compras" no centro, ligado a cada lugar ou pessoa por onde as peças passaram. A próxima cidade aparece como "?".
+4. **Contato:** as mensagens da Corregedoria.
 
-### Nova Friburgo
-7. **A Última Xícara → O Livro Raro**
-   🔗 Ponte simples: a biblioteca da cidade pede ajuda.
-8. **O Livro Raro → O Último Ato**
-   🧩 O bilhete já diz "Leilão Boreal". A casa de leilões cancela a venda do Atlas três horas antes de a polícia chegar.
-9. **O Último Ato → A Orquídea Cortada** (ponte simples)
-10. **A Orquídea Cortada → O Tempo de Bastos** (ponte simples)
-11. **O Tempo de Bastos → fim de Nova Friburgo**
-    🧩 Duas pistas que já existem no caso:
-    - As duas peças que o Teodoro empenhou estão na **Boreal Penhores** de Nova Friburgo.
-    - A Noêmia sabia que "a alavanca só se solta por dentro", um detalhe que só a polícia e a perícia conheciam. Quem levanta isso é a **Regina**, na mensagem dela, apontando para o laudo do Dr. José. O Dr. José não comenta o assunto: o cartão dele fala só das peças na Boreal Penhores. Aqui o jogador começa a desconfiar do Dr. José.
+Ordem de saída dos suspeitos. O jogador pode trocar de parceiro a cada caso, então os motivos nunca dependem de quem acompanhou o caso: todos falam do momento em que o relatório foi enviado, depois do caso.
+- **Tiradentes:** a Malu (num curso de dois dias em BH, só na noite do vazamento do relógio).
+- **Nova Friburgo:** a Beatriz (saiu para uma operação em Petrópolis antes do relatório).
+- **Piracicaba:** o Marcos (de folga, num casamento, na noite do relatório).
+- **Chegam a Santos:** a Regina e o Dr. José.
 
-### Piracicaba
-12. **A Receita Roubada → A Última Vitrine** (ponte simples)
-13. **A Última Vitrine → A Mala na Estação**
-    🧩 No celular descartável, uma mensagem a mais: "Boreal recebe na segunda". Os 14 relógios e a bandeja de anéis nunca apareceram.
-14. **A Mala na Estação → O Último Número**
-    🧩 O Cássio confessa que a mala de joias ia "para uma loja que paga bem e não pergunta".
-15. **O Último Número → O Número Novo (novo)** (ponte simples)
-16. **O Número Novo → fim de Piracicaba**
-    🧩 A loja de usados vendia os "kits" das famílias, e o dinheiro passava pela Boreal.
+## Vazamentos, caso a caso
 
-### Belo Horizonte
-17. **A Falsificação na Galeria → A Noite do Blackout**
-    🧩 **No celular do Heitor**, uma mensagem nova, de número desconhecido, enviada minutos depois de o resultado da perita chegar à polícia: "Deu titânio. Não vá à galeria hoje." Naquela hora, só a polícia tinha o laudo. *O vazamento é de dentro.*
-18. **A Noite do Blackout → A Voz da Madrugada** (ponte simples)
-19. **A Voz da Madrugada → Celular Achado (novo)** (ponte simples)
-20. **Celular Achado → caso rápido de BH (novo) → fim de Belo Horizonte** (pontes simples)
+| Cidade | Caso | O que vazou | Quem sai |
+|---|---|---|---|
+| Tiradentes | O Sumiço do Troféu | Busca na Boreal Penhores | ninguém |
+| Tiradentes | O Relógio da Praça | Apreensão no antiquário | Malu |
+| Tiradentes | A Última Safra | Batida na gráfica sem registro | ninguém |
+| Tiradentes | O Silêncio de Santa Clara | Pedido de apreensão do lote 214 | ninguém |
+| Nova Friburgo | O Livro Raro | Apreensão do Atlas no leilão | ninguém |
+| Nova Friburgo | O Tempo de Bastos | Busca na Boreal Penhores de Nova Friburgo | Beatriz |
+| Piracicaba | A Última Vitrine | Campana na entrega de segunda | Marcos |
+| Belo Horizonte | A Falsificação na Galeria | Resultado da perita | ninguém |
+| Santos | A Última Travessia | Vistoria do porão do navio | ninguém |
 
-### Santos
-21. **A Última Travessia → caso da Lia (novo)**
-    🧩 A biblioteca da Lia teve peças do acervo vendidas pela Boreal.
-22. **caso da Lia → caso rápido → linha do tempo** (pontes simples)
-23. **A Noite do Farol Branco (premium)**
-    🧩 O túnel do tempo do contrabando ainda é usado: ali ficava o **depósito da Boreal** antes de as peças saírem pelo porto. No fundo do túnel, o jogador acha o **caderno de pagamentos da Boreal**.
+Na rede também entram, sem vazamento, o Sr. Nélio (O Sumiço do Rolo) e o Cássio (A Mala na Estação), que tinham o contato "Boreal · compras".
 
-## A revelação (fim de Santos)
+## A revelação (fim de Santos, ainda não feita)
 
-1. Depois do Farol, quem liga não é a Regina. É a **Corregedoria**, a mesma que indicou o jogador na apresentação do jogo. A Corregedoria suspeitava de um vazamento na Superintendência e trouxe alguém de fora para investigar sem saber.
-2. O jogador abre o **Arquivo Boreal** e cruza os cartões com o caderno de pagamentos. Cada pagamento a "R.V." cai no dia seguinte a um relatório que ele mandou para a Regina.
-3. Pergunta final: **quem avisava a Boreal?** As opções são a Regina, o Dr. José e o dono da Boreal (falso, porque ele só recebia o aviso). O Dr. José fica inocentado: o detalhe de Bastos saiu do relatório que a Regina pediu, não do laudo.
-4. **Última ligação:** a Regina, sem negar. Uma fala curta e firme, explicando o porquê. Esse é o único áudio novo grande.
-5. Depois, uma nova chefia assume, como você comentou, o que abre espaço para a continuação.
+1. Depois de A Noite do Farol Branco, no túnel do contrabando, o delegado acha o **caderno de pagamentos da Boreal**.
+2. A Corregedoria se identifica e liga.
+3. **Acusação final no Dossiê:** "Quem avisava a Boreal?"
+   - O jogador escolhe entre a Regina e o Dr. José.
+   - Anexa 3 provas do dossiê, por exemplo o caderno e as fichas.
+   - O jogo mostra os palpites de "Desconfio" de cada cidade.
+4. Os pagamentos a "R.V." caem sempre logo depois de um relatório. O detalhe da alavanca (Bastos) saiu do relatório que a Regina pediu, não do laudo do Dr. José.
+5. **Última ligação:** a Regina, sem negar. É um áudio novo, com versões Delegado e Delegada.
+6. Uma nova chefia assume, o que abre espaço para a continuação.
 
 ## O que mudou nos casos que já existem
 
-Nada dentro dos casos. Todas as pistas da Boreal chegam **depois** do caso, na mensagem de ponte e no cartão do Arquivo Boreal. Assim nenhuma prova, fala ou áudio dos casos precisou mudar, e nenhuma pista aparece antes da hora.
-- **Quem fala da Boreal é só o Dr. José (perícia).** A Regina nunca menciona a Boreal: ela só fecha o caso, apresenta o próximo e pede "o relatório antes de agir". Quando a mensagem do caso é da Regina e há cartão, o cartão chega logo depois, numa segunda mensagem, do Dr. José.
-- A mensagem chega ao voltar de um caso concluído para a trilha. No último caso de cada cidade, a ligação da Regina espera a mensagem ser fechada.
-- Mensagens e cartões podem ser relidos pelo botão de mensagens na tela inicial (abas "Mensagens" e "Arquivo Boreal").
-- Quem já tinha casos concluídos recebe essas mensagens direto no arquivo, sem aviso.
-- O que mudou em relação à proposta: a pista do celular do Heitor ficou no cartão (perícia completa depois do caso), não dentro do celular durante o caso. A Última Travessia também ganhou um cartão (caixas marcadas com "B" no porão).
-
-## Áudios necessários
-
-- **Nenhum** para as pontes e as pistas, que são só texto.
-- **Na revelação:** a ligação da Corregedoria e a confissão da Regina (versões Delegado e Delegada). Mando um briefing quando chegarmos lá.
+Nada dentro dos casos. Tudo da Boreal chega depois de cada caso, nas mensagens e no Dossiê. Nenhuma prova, fala ou áudio mudou.

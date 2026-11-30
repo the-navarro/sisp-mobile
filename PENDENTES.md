@@ -18,9 +18,9 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - [ ] **Belo Horizonte (+2):** Celular Achado (caso comum, adaptado do "Celular Achado") e 1 caso rápido.
 - [ ] **Santos (+4):** A Noite do Farol Branco (premium, adaptado do artifact), 1 caso comum, 1 caso rápido e 1 linha do tempo.
 - [x] Antes dos casos: a prova "celular apreendido" (js/51-celular.js, casos/celulares.js). Primeiro aparelho: o celular do Heitor em A Falsificação na Galeria.
-- [x] Pontes entre todos os casos e Arquivo Boreal (js/52-pontes.js, casos/pontes.js). História completa em HISTORIA_BOREAL.md.
-- [ ] Cada caso novo ganha a sua ponte em casos/pontes.js (e a ponte do caso anterior passa a apresentar o caso novo).
-- [ ] Revelação da Regina em Santos, depois de A Noite do Farol Branco: ligação da Corregedoria, caderno de pagamentos, pergunta final e ligação da Regina (precisa de áudio novo).
+- [x] Pontes entre os casos (js/52-pontes.js, casos/pontes.js) e Dossiê dos Vazamentos (js/53-dossie.js, casos/dossie.js). História completa em HISTORIA_BOREAL.md.
+- [ ] Cada caso novo ganha a sua ponte em casos/pontes.js (e a ponte do caso anterior passa a apresentar o caso novo). O último caso de cada cidade não tem ponte. Se o caso novo tiver vazamento da Boreal, entra também em casos/dossie.js.
+- [ ] Revelação da Regina em Santos, depois de A Noite do Farol Branco: caderno de pagamentos, ligação da Corregedoria, acusação final no Dossiê (escolher suspeito, anexar 3 provas, mostrar os palpites "Desconfio") e ligação da Regina (precisa de áudio novo).
 - [ ] Dois personagens chamados Cássio em Piracicaba: Cássio Matos (A Mala na Estação) e Cássio Ventura (O Último Número, dupla). Renomear um deles.
 
 ### Revisão de coerência (ver REVISAO.md)
