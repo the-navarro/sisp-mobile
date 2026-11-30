@@ -1,19 +1,19 @@
-# Roteiro: O Acervo da Lia (caso comum, Santos)
+# Roteiro: A Sala Trancada (caso comum, Santos)
 
-Terceiro caso novo de Santos, depois de O Quiosque em Chamas. Não tem morte: é furto de obras raras. **Liga com a Boreal:** as obras iam para um leilão da rede.
+Quarto caso novo de Santos, depois de O Quiosque em Chamas. Não tem morte: é furto de obras raras. **Liga com a Boreal:** as obras iam para um leilão da rede.
 
 ## O caso
 
-**Local:** Acervo Lia Nogueira, uma biblioteca de obras raras sobre o porto e a navegação, num sobrado histórico do Valongo, em Santos (SP). Todo mundo na cidade chama de "o Acervo da Lia".
+**Local:** Casarão do Valongo, uma biblioteca de obras raras sobre o porto e a navegação, num sobrado histórico do Valongo, em Santos (SP). A coleção foi reunida pela Dona Eunice Paiva e doada à cidade.
 
-**A Lia:** Lia Nogueira foi a historiadora que reuniu a coleção em 40 anos e a doou à cidade, antes de morrer. O neto dela, Caetano, é o herdeiro da casa.
+**A Dona Eunice:** Eunice Paiva foi a historiadora que reuniu a coleção em 40 anos e a doou à cidade, antes de morrer. O neto dela, Caetano Paiva, é o herdeiro da casa.
 
 **O que aconteceu:**
 - Na segunda-feira, às 8h10, a bibliotecária-chefe, **Vera Teles**, abre a Sala Rara e encontra a vitrine central vazia.
 - Sumiram **quatro mapas náuticos do século XVIII** e o **Diário de bordo do Capitão Aurélio**, a peça mais valiosa do acervo.
 - Nada foi arrombado: a porta da sala estava trancada, o alarme foi desligado às 1h52 de domingo para segunda, com um código correto, e religado às 2h40.
 
-**Abertura (Regina):** "Roubaram o Acervo da Lia. Cinco peças, uma sala trancada e um alarme desligado com o código certo. Quem entrou conhecia a casa. Ache quem foi, e para onde foram os mapas."
+**Abertura (Regina):** "Roubaram o Casarão do Valongo. Cinco peças, uma sala trancada e um alarme desligado com o código certo. Quem entrou conhecia a casa. Ache quem foi, e para onde foram os mapas."
 
 **As duas perguntas do caso:**
 1. Quem entrou na Sala Rara, e com o código de quem?
@@ -28,7 +28,7 @@ O código usado era o do **Leandro Sabino**, o restaurador, e por isso ele parec
 | Personagem | Idade | Papel | O que esconde |
 |---|---|---|---|
 | **Vera Teles** | 58 | Bibliotecária-chefe | Nada. Sabe o horário de tudo e quem tem chave, o que ajuda a abrir os locais. |
-| **Caetano Nogueira** | 29 | Neto da Lia, herdeiro | Está endividado e quer vender a casa, mas as peças são da cidade. Pista falsa. |
+| **Caetano Paiva** | 29 | Neto da Dona Eunice, herdeiro | Está endividado e quer vender a casa, mas as peças são da cidade. Pista falsa. |
 | **Leandro Sabino** | 41 | Restaurador de papel | O código usado foi o dele. Mentiu que estava em casa: estava no ateliê, trabalhando num mapa, e não quis contar por causa de um trabalho particular proibido. Pista falsa. |
 | **Nilson Peçanha** | 55 | Vigia noturno | Dormiu parte do plantão e não conta. Pista falsa. |
 | **Sabrina Marques** | 21 | Estagiária da biblioteca | Viu o Ernesto com a pasta preta na quinta. Tem medo de falar. |
@@ -37,9 +37,9 @@ O código usado era o do **Leandro Sabino**, o restaurador, e por isso ele parec
 ## Locais
 
 1. **Delegacia, mesa de provas** (onde o caso começa):
-   - **Celular apreendido (do Ernesto):** mensagens com um contato "Salão 7" sobre "as peças da Lia", sem nomes e sem datas.
+   - **Celular apreendido (do Ernesto):** mensagens com um contato "Salão 7" sobre "as peças da Eunice", sem nomes e sem datas.
    - **Livro de registro da Sala Rara** (para folhear): as retiradas e conferências, com a letra de cada pessoa. Uma linha de domingo, "E.V. conferência 19h", está na caligrafia do Ernesto.
-2. **Sala Rara do Acervo** (a cena do crime): vitrine vazia, teclado do alarme, estantes com mapas.
+2. **Sala Rara do Casarão** (a cena do crime): vitrine vazia, teclado do alarme, estantes com mapas.
    - **Vitrine** (digitais): digitais na borda do vidro, comparadas com os suspeitos.
    - **Teclado do alarme:** o registro mostra o código do Leandro às 1h52.
    - **Detalhe escondido:** o forro da pasta de couro preta do Ernesto, esquecida numa estante, tem uma etiqueta de "Lote 31" costurada.
@@ -97,14 +97,14 @@ São 3 ligações, cada uma nas versões Delegado e Delegada: 6 áudios, mais o 
 
 ## Final
 
-- **Prisão:** "Ernesto Valadares foi preso, com os cinco itens numa van alugada, a caminho de um depósito na Rua do Comércio. Os mapas e o diário voltaram ao Acervo da Lia. O Leandro foi advertido pelo trabalho particular, mas não demitido."
+- **Prisão:** "Ernesto Valadares foi preso, com os cinco itens numa van alugada, a caminho de um depósito na Rua do Comércio. Os mapas e o diário voltaram ao A Sala Trancada. O Leandro foi advertido pelo trabalho particular, mas não demitido."
 
 ## Ligações com o resto do jogo
 
 - **Ponte (depois de O Quiosque em Chamas):**
-  - A Regina apresenta O Acervo da Lia. Hoje a ponte diz que os próximos casos de Santos chegam em breve.
+  - A Regina apresenta A Sala Trancada. Hoje a ponte diz que os próximos casos de Santos chegam em breve.
   - Ela só fala do que o jogador vai ver na abertura: a vitrine vazia, o alarme e a sala trancada.
-- **Ponte (depois de O Acervo da Lia):** o Dr. José diz que o último caso de Santos chega em breve, até A Noite do Farol Branco existir.
+- **Ponte (depois de A Sala Trancada):** o Dr. José diz que o último caso de Santos chega em breve, até A Noite do Farol Branco existir.
 - **Mensagem do Dr. José (a Boreal):**
   - "{T}, o catálogo do leilão que achei no forro da pasta é da sessão de inverno da Boreal. Os cinco itens estavam nele, numerados, na semana anterior ao furto."
   - "Pus no relatório que a gente faria a busca no depósito da Rua do Comércio, no dia seguinte. De madrugada, o depósito foi esvaziado."
@@ -113,8 +113,7 @@ São 3 ligações, cada uma nas versões Delegado e Delegada: 6 áudios, mais o 
   - **Horários:** relatório na segunda às 18h30, depósito esvaziado na terça às 1h30, polícia no depósito na terça às 7h.
   - **Quem sabia:** todos os cinco, então ninguém sai da lista. Só restam a Regina e o Dr. José.
 - **A rede:** em Santos, entra o ponto "Depósito · Rua do Comércio".
-- **Malu:** "{T}, protocolei o caso do Acervo. Passei a tarde olhando mapa antigo no computador. Agora quero uma bússola."
-- **Aviso:** a Lia Menezes, do Arquivo Reservado "A Voz da Madrugada", tem o mesmo primeiro nome que a Lia Nogueira. Como o título "O Acervo da Lia" é seu, mantenho a Lia Nogueira, que só aparece citada. Se preferir, mudo o nome da fundadora.
+- **Malu:** "{T}, protocolei o caso da Sala Trancada. Passei a tarde olhando mapa antigo no computador. Agora quero uma bússola."
 
 ## O que vou precisar de você
 
