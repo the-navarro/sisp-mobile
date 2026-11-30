@@ -53,7 +53,7 @@ function ligacao(id,nome,cargo,txt,prox,rot){
  <div class=ponth>${txt.map((t,i)=>`<div class=ponb id=rvb${i} style="display:${i<=R.show?'block':'none'}${i<=R.show?';animation:none':''}">${fmt(t)}</div>`).join('')}</div>
  <div class=ponbt>${R.done?`<button class=ponbtn onclick="${prox}">${rot}</button>`:`<button class="ponbtn gh" onclick="revPular()">Pular ›</button>`}</div></div>`}
 function caderno(){const C=REV.cad,ids=DOS.vz.map(v=>v.caso);
- return `<div class=dsw><div class=dshd><b>${E(C.tit)}<small>${E(C.sub)}</small></b></div><div class="dsbd rvbd"><div class=rvpap>
+ return `<div class=dsw><div class=dshd><b>${E(C.tit)}<small>${E(C.sub)}</small></b></div><div class="dsbd rvbd"><div class=rvpap><img class=rvlogo src="assets/boreal/boreal_mono.webp" alt="" onerror="this.remove()">
  ${C.linhas.map(l=>{const i=ids.indexOf(l.caso),v=DOS.vz[i];return `<div class=rvln><div class=rvdt>${v?'aviso: '+E(v.tl[1]):''}</div><div class=rvtx>${E(l.txt)}<small>Vazamento ${i+1} · ${E(nomeCaso(l.caso))}</small></div><div class=rvvl>${E(l.val)}<b>${E(l.a)}</b></div></div>`}).join('')}
  <p class=rvnota>${E(C.nota)}</p></div><button class=ponbtn style="width:100%;margin-top:14px" onclick="revIr('acu')">Fazer a acusação</button></div></div>`}
 function acusacao(){const dz=(META.dos&&META.dos.dz)||{},cids=(typeof trCities==='function'?trCities():[]);
@@ -84,7 +84,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rvring{border-radius:50%;overflow:hidden;width:110px;height:110px;margin:14px 0;box-shadow:0 0 0 6px #f0c75e33;animation:rvpul 1.4s ease-in-out infinite}
 @keyframes rvpul{50%{box-shadow:0 0 0 14px #f0c75e11}}
 .rvatn{margin-top:18px;border:0;border-radius:40px;padding:14px 40px;font:700 16px var(--ty,system-ui);background:#3fbf72;color:#06200f;cursor:pointer}
-.rvpap{background:#efe8da;color:#2a241a;border-radius:6px;padding:14px 12px;box-shadow:0 8px 20px #0008;font-family:Georgia,serif;background-image:repeating-linear-gradient(#efe8da 0 27px,#d9cfbd 27px 28px)}
+.rvlogo{display:block;width:110px;margin:-4px auto 6px;opacity:.75}.rvpap{background:#efe8da;color:#2a241a;border-radius:6px;padding:14px 12px;box-shadow:0 8px 20px #0008;font-family:Georgia,serif;background-image:repeating-linear-gradient(#efe8da 0 27px,#d9cfbd 27px 28px)}
 .rvln{display:grid;grid-template-columns:70px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px dashed #b9ab8c;font-size:13px;align-items:start}
 .rvdt{font-size:10.5px;color:#7a6a4a;font-style:italic}.rvtx small{display:block;font:600 10.5px system-ui;color:#8a6a3a;margin-top:2px}
 .rvvl{text-align:right;font-weight:700;white-space:nowrap}.rvvl b{display:block;color:#a0302a;font-size:14px}
