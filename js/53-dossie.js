@@ -44,7 +44,7 @@ window.odAut=()=>{try{if(!C||!nodes().some(n=>n.id===C.id))return '';const f=FER
 let D=null; // {tab, sh:{v,k}} dossiê aberto | {msg:cidade} mensagem da Corregedoria
 window.dosAberto=aberto;
 window.dosAbrir=tab=>{if(!aberto())return;D={tab:tab||'vz'};draw()};
-window.dosTab=t=>{if(!D)return;D.tab=t;D.sh=null;if(t==='ct'){st().ctl=ctLista().length;sv()}draw()};
+window.dosTab=t=>{if(!D)return;D.tab=t;D.sh=null;D.vm=null;if(t==='ct'){st().ctl=ctLista().length;sv()}draw()};
 window.dosFace=(i,k)=>{if(!D)return;D.sh={v:i,k};draw()};
 window.dosSh=()=>{if(D){D.sh=null;draw()}};
 window.dosDz=k=>{const c=cidAtual();if(!c)return;const d=st();if(d.dz[c.id]===k)delete d.dz[c.id];else d.dz[c.id]=k;sv();draw()};
@@ -55,7 +55,11 @@ window.dosRiscar=(k,caso)=>{if(!D)return;const v=DOS.vz.find(x=>x.caso===caso),q
  else{if(D.rk)D.rk.msg=`No vazamento "${v?v.tit:''}", ${susN(k).split(' ')[0]} sabia: ${q?q[1]:''}`;else{D.sh=null}}
  draw()};
 window.dosVolta=k=>{delete st().risc[k];sv();draw()};
-window.dosVerVz=caso=>{if(!D)return;D.tab='vz';D.sh=null;draw();setTimeout(()=>{const el=document.getElementById('dsv_'+caso);if(el){el.scrollIntoView({block:'center'});el.classList.add('dspulse');setTimeout(()=>el.classList.remove('dspulse'),1600)}},60)};
+/* toque num contato da rede: a ficha do vazamento abre numa janela por cima da rede */
+window.dosVerVz=caso=>{if(!D)return;D.vm=caso;D.sh=null;st().vis[caso]=1;sv();draw()};
+window.dosVmX=()=>{if(D){D.vm=null;D.sh=null;draw()}};
+/* Contato: abre e recolhe as mensagens de cada cidade */
+window.dosCtT=c=>{if(!D)return;D.cx=D.cx||{};D.cx[c]=!ctAb(c);draw()};
 window.dosFechar=()=>{if(D&&!D.msg){regs().forEach(v=>st().vis[v.caso]=1);sv()}D=null;draw();try{render()}catch(e){}};
 /* aviso no fim da mensagem do Dr. José: o vazamento do caso entrou no dossiê */
 window.dosChip=id=>{if(!aberto())return '';const i=DOS.vz.findIndex(v=>v.caso===id);if(i<0)return '';
@@ -111,13 +115,17 @@ function abaRede(){const R=aberto()?DOS.rede.filter(r=>feito(r.caso)):[];
  <p class=bfn>Toque num contato para ver o vazamento ligado a ele.</p></div>`}
 function abaCt(){const L=ctLista();if(!L.length)return '<p class=ponvz>Nenhuma mensagem.</p>';
  return `<div class=dsctt><span class=dsini style="width:34px;height:34px;background:#2a2f36;font-size:15px">?</span><div><b>Número desconhecido</b><small>Só escreve depois do fim de cada cidade</small></div></div>`+
-  L.map(c=>`<div class=pondia style="display:table;margin:10px auto 6px">Depois de ${E(cidN(c))}</div>${DOS.contato[c].map(t=>`<div class=ponb style="animation:none;margin-bottom:6px">${fmt(t)}</div>`).join('')}`).join('')}
+  L.map(c=>{const ab=ctAb(c),n=DOS.contato[c].length;return `<button class="dscx${ab?' on':''}" onclick="dosCtT('${c}')" aria-expanded="${ab}"><span>Depois de ${E(cidN(c))}</span><small>${n} ${n>1?'mensagens':'mensagem'}</small><i>${ab?'▾':'▸'}</i></button>${ab?DOS.contato[c].map(t=>`<div class=ponb style="animation:none;margin-bottom:6px">${fmt(t)}</div>`).join(''):''}`}).join('')}
+/* a cidade mais recente começa aberta; as anteriores, recolhidas */
+function ctAb(c){const L=ctLista();if(D&&D.cx&&c in D.cx)return !!D.cx[c];return c===L[L.length-1]}
+function vzModal(){const v=D.vm&&DOS.vz.find(x=>x.caso===D.vm);if(!v)return '';
+ return `<div class=dsvmbg onclick="dosVmX()"></div><div class=dsvm role=dialog aria-label="${E(v.tit)}"><div class=dsvmh><small>VAZAMENTO LIGADO A ESTE CONTATO</small><button class=ponx onclick="dosVmX()">Fechar</button></div>${ficha(v)}<p class=ponint style="margin:2px 0 0">Toque num rosto para ver por que a pessoa sabia, ou não sabia.</p></div>`}
 function telaDos(){const R=regs(),c=cidAtual(),ct=ctNaoLidas(),nv=novos();
  const tabs=[['vz','Vazamentos',nv],['su','Suspeitos',0],['rede','A rede',0],['ct','Contato',ct]];
  const body=D.tab==='su'?abaSu():D.tab==='rede'?abaRede():D.tab==='ct'?abaCt():abaVz();
  return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Dossiê dos Vazamentos<small>${c?E(c.n)+' · ':''}${R.length} ${R.length===1?'vazamento':'vazamentos'}</small></b>${window.revBtn?revBtn():''}<button class=ponx onclick="dosFechar()">Fechar</button></div>
  <div class=dstb>${tabs.map(([k,t,d])=>`<button class="${D.tab===k?'on':''}" onclick="dosTab('${k}')">${t}${d?'<i></i>':''}</button>`).join('')}</div>
- <div class=dsbd>${body}</div>${D.tab==='vz'?sheet():''}</div>`}
+ <div class=dsbd>${body}</div>${D.tab==='rede'?vzModal():''}${D.tab==='vz'||(D.tab==='rede'&&D.vm)?sheet():''}</div>`}
 function draw(){let el=document.getElementById('dosov');
  if(!D||(typeof MENU!=='undefined'&&!MENU)){if(el)el.remove();D=null;return}
  if(!el){el=document.createElement('div');el.id='dosov';el.setAttribute('role','dialog');document.body.appendChild(el)}
@@ -170,6 +178,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dsfc.dim{opacity:.45;filter:grayscale(1)}.dsfc.sel{outline:3px solid #f0c75e;outline-offset:1px;opacity:1}
 .dsini{display:grid;place-items:center;background:#5a6b7a;color:#fff;font-weight:800;border-radius:50%;flex:none}
 .dsshbg{position:absolute;inset:0;background:#0007;z-index:4}
+.dsvmbg{position:absolute;inset:0;background:#000a;z-index:2;animation:ponin .2s ease both}
+.dsvm{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:82%;overflow:auto;z-index:3;background:#141c24;border:1px solid #f0c75e55;border-radius:16px;padding:12px;box-shadow:0 18px 40px #000c}
+.dsvmh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dsvmh small{color:#f0c75e;font-size:10px;letter-spacing:.12em;font-weight:700}
+.dsvm .dslk{margin-bottom:6px}
+.dscx{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 6px;padding:9px 12px;background:#1b232c;border:1px solid #ffffff1a;border-radius:10px;color:#dfe7ee;font:inherit;text-align:left;cursor:pointer}
+.dscx span{flex:1;font-weight:700;font-size:13px}
+.dscx small{color:#9fb3c0;font-size:11px}
+.dscx i{font-style:normal;color:#f0c75e;width:12px;text-align:center}
+.dscx.on{border-color:#f0c75e55}
 .dssh{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#141c24;border-top:1px solid #f0c75e55;border-radius:18px 18px 0 0;padding:14px 16px 16px;box-shadow:0 -14px 30px #000b;animation:ponin .25s ease both}
 .dsg{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:-4px auto 12px}
 .dsshp{display:flex;gap:12px;align-items:center}.dsshp b{display:block;font-size:16px}.dsshp small{color:#9fb3c0;font-size:12px}
