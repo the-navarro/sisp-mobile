@@ -1,10 +1,8 @@
-/* O Celular Encontrado: cenários (desenhados até chegarem as imagens), provas desenhadas e provas interativas.
+/* O Celular Encontrado: cenários ilustrados, provas desenhadas e provas interativas.
    Carrega depois de js/23-minijogos.js e casos/reservado-interativo.js. */
 (function(){
 const T=(x,y,s,t,f,o)=>`<text x=${x} y=${y} font-size=${s} fill="${f||'#2b2b30'}" font-family="Arial,Helvetica,sans-serif" ${o||''}>${t}</text>`;
 const R=(x,y,w,h,f,o)=>`<rect x=${x} y=${y} width=${w} height=${h} fill="${f}" ${o||''} />`;
-/* imagens pintadas, quando chegarem (assets/casos/c8_loc_*.webp); até lá, o desenho */
-const IMG=(f,draw)=>`<image href="assets/casos/${f}" width=360 height=230 preserveAspectRatio="xMidYMid slice" onerror="this.remove()" />`;
 const sedan=(x,y,c,pl)=>`<g transform="translate(${x} ${y})"><path d="M0 34l10-16q8-10 24-12h40q14 2 22 12l18 6q8 2 8 10v8H0z" fill="${c}" /><path d="M20 18l10-10h34l14 10z" fill="#9cc4e0" opacity=.55 /><path d="M47 8v10" stroke="${c}" stroke-width=3 /><circle cx=28 cy=42 r=9 fill="#0b0c0f" /><circle cx=96 cy=42 r=9 fill="#0b0c0f" /><circle cx=28 cy=42 r=4 fill="#5a5e66" /><circle cx=96 cy=42 r=4 fill="#5a5e66" /><circle cx=120 cy=30 r=3 fill="#ffe9a8" />${pl?`<rect x=104 y=36 width=18 height=6 fill="#e8edf5" />${T(105,41,4.4,pl,'#1b1e26','font-weight=700')}`:''}</g>`;
 
 /* ---------- provas ---------- */
@@ -18,7 +16,7 @@ AR.c8cartaz=()=>`${shd(120,166,70,6)}<rect x=56 y=20 width=128 height=140 rx=4 f
 AR.c8cha=()=>`${shd(120,150,46,6)}<ellipse cx=120 cy=130 rx=54 ry=10 fill="#f4efe6" /><path d="M86 84h68l-6 44q-2 8-12 8h-32q-10 0-12-8z" fill="#f4efe6" /><ellipse cx=120 cy=86 rx=34 ry=6 fill="#e2c46a" /><path d="M154 96q16 2 14 14t-16 8" stroke="#f4efe6" stroke-width=6 fill=none /><path d="M108 74q-4-10 4-18M126 74q-4-10 4-18" stroke="#ffffff66" stroke-width=2 fill=none />`;
 AR.c8toalha=()=>`${shd(120,156,70,7)}<path d="M54 80h132l-6 60H60z" fill="#e8782a" /><path d="M54 80h132v14H54z" fill="#c8601a" /><path d="M60 128h120" stroke="#fff" stroke-width=3 />${T(96,118,9,'CORPO EM FORMA','#fff','font-weight=800')}`;
 AR.c8clipe=()=>`${shd(120,140,30,4)}<path d="M100 120V70q0-14 14-14t14 14v56q0 8-8 8t-8-8V78" stroke="#9aa3ad" stroke-width=4 fill=none stroke-linecap=round />`;
-Object.assign(EVA,{celya:['phone',{m:['onde você tá?','você esqueceu','tá com frio?']}],notas:['book',{c:'#2a6bff',t1:'NOTAS',t2:'Yasmin · impressão',band:1}],conta:['c8conta'],clipe:['c8clipe'],camfarm:['cctv'],vape:['c8vape'],cartaz:['c8cartaz'],bolsa:['c8bolsa'],rastreador:['c8tag'],cha:['c8cha'],livro:['book',{c:'#e8782a',t1:'CHAVES',t2:'reserva dos armários',band:1}],ficha:['c8ficha'],camest:['cctv'],carrogu:['c8carro'],toalha:['c8toalha']});
+Object.assign(EVA,{celya:['phone',{m:['onde você tá?','você esqueceu','tá com frio?']}],notas:['book',{c:'#2a6bff',t1:'NOTAS',t2:'Yasmin · impressão',band:1}],conta:['c8conta'],clipe:['c8clipe'],camfarm:['cctv'],vape:['c8vape'],cartaz:['c8cartaz'],bolsa:['c8bolsa'],rastreador:['c8tag'],cha:['c8cha'],livro:['book',{c:'#e8782a',t1:'CHAVES',t2:'reserva dos armários',band:1}],ficha:['c8ficha'],camest:['cctv'],carrogu:['c8carro',{src:'assets/provas/c8_carro.webp'}],toalha:['c8toalha']});
 
 /* ---------- detalhes escondidos ---------- */
 SEC.bolsa={x:162,y:114,t:'No forro, uma costura nova, feita à mão, com linha clara. Tem algo duro do tamanho de uma moeda lá dentro.'};
@@ -38,24 +36,10 @@ IXV.camfarm=t=>{const yx=lp(-20,96,(t-.18)/.12),fone=t>.27,cx=t<.46?-140:t<.56?l
 IXV.camest=t=>{const yx=lp(20,230,t/.9),cx=t<.38?-150:lp(-150,120,(t-.38)/.5);
  return `<rect width=240 height=180 fill="#121820" /><rect y=110 width=240 height=70 fill="#232a32" />${Array.from({length:6},(_,i)=>`<path d="M${i*44+10} 120v40" stroke="#f2c14e" stroke-width=2 />`).join('')}${R(0,40,240,70,'#1a1f26')}${R(20,50,60,40,'#e8782a','opacity=.35')}${T(26,74,8,'CORPO EM FORMA','#e8782a','font-weight=800')}${pessoa(yx,132,'#0a0e12',t*70,.9)}<g transform="translate(${cx} 124) scale(.85)">${sedan(0,0,'#2a2e36','QPF-2B17')}</g>${HUD(t,'CAM ESTACIONAMENTO','20:3'+(t<.4?'0':'1'))}`};
 
-/* ---------- cenários desenhados (até chegarem as imagens) ---------- */
-const piso=(c1,c2)=>R(0,150,360,80,c1)+Array.from({length:9},(_,i)=>`<path d="M${i*45} 150L${i*45-40} 230" stroke="${c2}" />`).join('');
-const luz=(x,y,r,c,o)=>`<circle cx=${x} cy=${y} r=${r} fill="${c||'#ffe9b0'}" opacity=${o||.12} />`;
-SCN['c8:mesa']={b:R(0,0,360,150,'#2a3038')+`<g>${R(18,16,110,80,'#8a6a44')}${R(22,20,102,72,'#a8865a')}${Array.from({length:6},(_,i)=>R(28+(i%3)*32,26+Math.floor(i/3)*32,24,22,['#f4efe6','#e8d9b8','#fff6c8'][i%3],`transform="rotate(${(i%3)-1} ${40+(i%3)*32} 36)"`)).join('')}<path d="M40 38L104 70M72 38L40 70" stroke="#c0283a" stroke-width=1 /></g><g>${R(230,24,110,74,'#0c1426')}${R(230,24,110,74,'none','stroke="#8a8f98" stroke-width=4')}${Array.from({length:14},(_,i)=>R(236+(i*23)%100,60+(i*7)%30,5,14,'#f2c14e','opacity=.6')).join('')}</g><path d="M180 0v40" stroke="#2a2a30" stroke-width=2 /><path d="M160 40h40l-8 14h-24z" fill="#3a4050" />`+piso('#3a3e46','#30343c')+`<g>${R(60,140,240,12,'#8a929c','rx=3')}${R(70,152,6,60,'#5a6068')}${R(284,152,6,60,'#5a6068')}${R(232,126,62,14,'#c8d0d8','rx=2')}${T(238,136,6,'PROVAS · 508','#1b1e26','font-weight=700')}${R(94,124,22,18,'#e8edf5','opacity=.5')}</g>`+luz(180,110,90,'#fff6c8',.14),
-h:{celya:[150,136,.22],notas:[200,132,.2],conta:[104,138,.18],clipe:[276,118,.14]}};
-SCN['c8:ponto']={b:R(0,0,360,150,'#0f1620')+Array.from({length:6},(_,i)=>R(i*62,30+(i%3)*20,50,120-(i%3)*20,'#141c28')).join('')+Array.from({length:30},(_,i)=>R((i*37)%350+4,40+(i*17)%90,3,4,'#f2c14e','opacity=.5')).join('')
-+`<g>${R(230,30,120,120,'#1d2c24')}<path d="M276 50h28M290 36v28" stroke="#4be08a" stroke-width=8 />${R(240,96,100,54,'#9cc4e0','opacity=.25')}${R(232,78,10,8,'#2a2f36')}<circle cx=244 cy=82 r=2 fill="#e84a4a" /></g>`
-+piso('#2a3038','#232830')+`<g>${R(30,70,150,8,'#4a5058')}${R(34,78,6,92,'#4a5058')}${R(172,78,6,92,'#4a5058')}${R(120,82,48,64,'#e8782a','opacity=.85')}${T(126,108,7,'CORPO','#fff','font-weight=800')}${T(126,118,7,'EM FORMA','#fff','font-weight=800')}${R(44,150,110,8,'#8a929c','rx=2')}${R(50,158,4,22,'#5a6068')}${R(146,158,4,22,'#5a6068')}</g><path d="M0 200q90-6 180 0t180 0" stroke="#9cc4e055" stroke-width=2 fill=none />`+luz(290,80,90,'#4be08a',.1),
-h:{camfarm:[238,94,.18],vape:[208,194,.16],cartaz:[144,128,.18]}};
-SCN['c8:avo']={b:R(0,0,360,150,'#5a4a3a')+Array.from({length:12},(_,i)=>`<path d="M${i*30} 0v150" stroke="#6a5846" stroke-width=6 />`).join('')
-+`<g>${R(220,22,120,86,'#0c1426')}<path d="M262 96q18-34 36 0z" fill="#3a6ad8" /><path d="M258 96h44" stroke="#3a6ad8" stroke-width=3 /><path d="M280 62l-24 14h48z" fill="#3a6ad8" />${luz(280,76,30,'#ffe9b0',.25)}${R(220,22,120,86,'none','stroke="#e8e0d4" stroke-width=5')}<path d="M280 22v86" stroke="#e8e0d4" stroke-width=3 /></g>`
-+`<g>${R(24,40,40,60,'#3a2a1c')}<path d="M44 40v60" stroke="#2a1c12" /><circle cx=44 cy=36 r=6 fill="#3a2a1c" /><path d="M34 46q-6 20 4 30M54 46q6 20-4 30" stroke="#7a5a6a" stroke-width=6 fill=none /></g>`
-+piso('#6a4a32','#5a3e2a')+`<g><ellipse cx=150 cy=168 rx=66 ry=12 fill="#7a5a3a" /><path d="M88 168q62 30 124 0v6q-62 30-124 0z" fill="#e8d9b8" />${Array.from({length:9},(_,i)=>`<circle cx=${96+i*14} cy=${180+(i%2)*4} r=4 fill=none stroke="#c9a44a" />`).join('')}<path d="M130 180v40M170 180v40" stroke="#4a3220" stroke-width=5 /></g><g><rect x=258 y=130 width=74 height=56 rx=14 fill="#8a4a5a" /><rect x=262 y=112 width=66 height=30 rx=12 fill="#9a5a6a" /><path d="M266 132q30 12 60 0" stroke="#e8d9b8" stroke-width=6 opacity=.8 fill=none /></g>`+luz(280,70,80,'#ffe9b0',.12),
-h:{bolsa:[134,158,.22],rastreador:[178,160,.16],cha:[214,198,.16]}};
-SCN['c8:academia']={b:R(0,0,360,150,'#f4efe6')+R(0,0,360,24,'#e8782a')+T(18,17,10,'CORPO EM FORMA · RECEPÇÃO','#fff','font-weight=800')
-+`<g>${R(18,34,90,70,'#e2dccd')}${Array.from({length:20},(_,i)=>`<circle cx=${28+(i%5)*17} cy=${46+Math.floor(i/5)*15} r=2.4 fill="#8a8f98" /><rect x=${25+(i%5)*17} y=${48+Math.floor(i/5)*15} width=6 height=8 rx=1 fill="${i===13?'#e8782a':'#c9a44a'}" />`).join('')}</g>`
-+`<g>${Array.from({length:6},(_,i)=>R(126+i*22,32,20,96,'#9aa3ad')+R(130+i*22,40,12,3,'#5a6068')).join('')}${T(201,60,6,'14','#1b1e26','font-weight=800')}</g>`
-+`<g>${R(270,30,76,60,'#121820')}${R(270,30,76,60,'none','stroke="#8a8f98" stroke-width=4')}${R(282,68,50,14,'#2a2e36','rx=4')}<path d="M330 30v-6" stroke="#8a8f98" stroke-width=2 /></g>`
-+piso('#3a3a40','#2e2e34')+`<g>${R(30,134,190,14,'#e8782a','rx=3')}${R(36,148,178,50,'#c8601a')}${T(80,178,9,'CORPO EM FORMA','#fff','font-weight=800')}</g><g><rect x=250 y=170 width=90 height=20 rx=4 fill="#e8782a" opacity=.8 /><path d="M254 190v20M336 190v20" stroke="#5a6068" stroke-width=4 /></g>`+luz(120,60,90,'#fff6c8',.1),
-h:{livro:[66,128,.2],ficha:[156,128,.18],camest:[308,60,.18],carrogu:[322,104,.16],toalha:[294,164,.18]}};
+/* ---------- cenários ilustrados (assets/casos/c8_loc_*.webp, 1440x920) ---------- */
+const LOCI=n=>'<image href="assets/casos/c8_loc_'+n+'.webp?v=1" width=360 height=230 preserveAspectRatio="xMidYMid slice" />';
+SCN['c8:mesa']={b:LOCI('mesa'),h:{celya:[184,176,.2],notas:[236,186,.17],conta:[92,170,.16],clipe:[140,192,.12]}};
+SCN['c8:ponto']={b:LOCI('ponto'),h:{camfarm:[162,74,.13],vape:[205,202,.13],cartaz:[313,102,.17]}};
+SCN['c8:avo']={b:LOCI('avo'),h:{bolsa:[168,160,.19],rastreador:[214,170,.12],cha:[124,170,.12]}};
+SCN['c8:academia']={b:LOCI('academia'),h:{livro:[178,148,.17],ficha:[236,150,.14],camest:[107,40,.12],carrogu:[62,84,.15],toalha:[298,146,.14]}};
 })();
