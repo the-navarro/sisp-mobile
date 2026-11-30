@@ -50,6 +50,13 @@ Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes do
   - coleta de digitais ou DNA, com comparação entre suspeitos;
   - detalhe escondido na ampliação.
 
+## Regra das capas (pedido da Laryssa, 30/11)
+
+- O chat de imagens entrega capa, miniatura e cartão **sem nenhum texto**, em **tom noir**.
+- O texto da capa é escrito por `tools/capa.py`, com a mesma fonte e as mesmas etiquetas das capas antigas ("CASO COMUM", "CASO RÁPIDO").
+- O cartão nunca leva texto.
+- Casos comuns ganham uma **intro**, o vídeo curto da capa, gerada pelo mesmo script (`capa.py intro`).
+
 ## Passo a passo de cada caso
 
 1. **Roteiro para você aprovar:** suspeitos, provas, falas, solução e o que liga com o resto.
