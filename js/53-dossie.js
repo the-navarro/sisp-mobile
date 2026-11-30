@@ -103,7 +103,7 @@ function abaRede(){const R=aberto()?DOS.rede.filter(r=>feito(r.caso)):[];
  const temVz=c=>DOS.vz.some(v=>v.caso===c);
  const rot=[-1.4,1.2,-.6,.9,-1.1,.5,1.3,-.8,.7,-1,1.1,-.4];
  return `<div class=bfx><span class=bfst>EM INVESTIGAÇÃO</span>
- <div class=bfh><span class=bfph>?</span><div><small>FICHA Nº 001</small><b>BOREAL</b><em>Rede de receptação · contato: "Boreal · compras"</em></div></div>
+ <div class=bfh><span class=bfph><img src="assets/boreal/boreal_simbolo.webp" alt="Símbolo da Boreal" onerror="this.replaceWith('?')"></span><div><small>FICHA Nº 001</small><b>BOREAL</b><em>Rede de receptação · contato: "Boreal · compras"</em></div></div>
  <div class=bfi>${ativ.length?`<b>Atividades:</b> ${E(ativ.join(', '))}<br>`:''}<b>Cidades:</b> ${E(cids.join(', '))}<br><b>Peças desviadas:</b> ${R.length}<br><b>Destino suspeito:</b> ${META.rev&&META.rev.fim?'Porto de Santos':'?'}</div>
  <div class=bfl>CONTATOS CONHECIDOS</div>
  <div class=bfg>${R.map((r,i)=>`<button class=bfc style="transform:rotate(${rot[i%rot.length]}deg)" ${temVz(r.caso)?`onclick="dosVerVz('${r.caso}')"`:''}><i>${r.ic||'📍'}</i><b>${E(r.n)}</b><small>${E(r.c)}</small><em>${E(r.o)}</em></button>`).join('')}
@@ -211,7 +211,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dsrno.vz{background:none;border-style:dashed;border-color:#ffffff33;cursor:default}.dsrno.vz i{color:#ffffff55}
 .bfx{position:relative;background:#17191e;color:#f2eee4;border:1px solid #f0c75e44;border-radius:8px;padding:14px;box-shadow:0 10px 24px #000a;margin-bottom:10px}
 .bfst{position:absolute;right:12px;top:12px;transform:rotate(8deg);border:2px solid #e2645f;color:#e2645f;font:900 10.5px system-ui;letter-spacing:.14em;padding:3px 7px}
-.bfh{display:flex;gap:12px;align-items:center}.bfph{width:66px;height:80px;flex:none;background:#0b0c0f;color:#a8a297;display:grid;place-items:center;font:800 32px system-ui;border-radius:3px;border:1px solid #f0c75e33}
+.bfh{display:flex;gap:12px;align-items:center}.bfph{width:66px;height:80px;flex:none;background:#0b0c0f;color:#a8a297;display:grid;place-items:center;font:800 32px system-ui;border-radius:3px;border:1px solid #f0c75e33}.bfph img{width:58px;height:58px;display:block}
 .bfh small{display:block;font:700 10px system-ui;letter-spacing:.14em;color:#f0c75e}.bfh b{display:block;font:700 23px Georgia,serif}.bfh em{display:block;font-style:normal;color:#a8a297;font-size:12px;padding-right:40px}
 .bfi{margin-top:12px;font-size:12.5px;line-height:1.7}.bfi b{color:#f0c75e}
 .bfl{margin-top:10px;font:700 10px system-ui;letter-spacing:.14em;color:#f0c75e}

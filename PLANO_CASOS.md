@@ -40,6 +40,16 @@ Quatro dos sete casos não têm morte: são golpe, bullying, roubo e furto.
 
 Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes dos maiores. Mando os briefings do Farol e do Acervo da Lia cedo, para a produção correr em paralelo.
 
+## Regra de arte e interação (pedido da Laryssa, 30/11)
+
+- **Cenários sempre novos.** Cada local é desenhado do zero para o caso, sem montar com os móveis de outros casos.
+- **Provas:** algumas podem reaproveitar desenhos (recibo, papel), mas a maioria ganha desenho próprio.
+- **Provas interativas além do celular apreendido.** Em todo caso comum, pelo menos três dos tipos abaixo:
+  - vídeo de câmera, com legenda e o momento-chave;
+  - livro ou caderno para folhear;
+  - coleta de digitais ou DNA, com comparação entre suspeitos;
+  - detalhe escondido na ampliação.
+
 ## Passo a passo de cada caso
 
 1. **Roteiro para você aprovar:** suspeitos, provas, falas, solução e o que liga com o resto.
