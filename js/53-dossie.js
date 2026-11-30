@@ -94,14 +94,21 @@ function abaSu(){const R=regs(),c=cidAtual(),dz=c&&st().dz[c.id];
   <div class=dsrl>${R.map(v=>`<button onclick="dosRiscar('${rk.k}','${v.caso}')"><b>${DOS.vz.indexOf(v)+1} · ${E(v.tit)}</b><small>${E(v.tl[0])} · ${E((noCaso(v.caso)||{}).t||'')}</small></button>`).join('')}</div>
   <button class="ponbtn gh" style="width:100%;margin-top:10px" onclick="dosRiscX()">Cancelar</button></div>`:'';
  return `<p class=ponint>Quem lê os relatórios antes de cada operação. Se um vazamento prova que alguém não sabia, risque essa pessoa.${c?` Em "Desconfio", marque quem você acha que é, uma vez por cidade.`:''}</p>${ok?`<div class="dsok no" style="margin:0 0 12px"><em>RISCADO DA LISTA</em>${E(susN(ok))} não sabia de um dos vazamentos.</div>`:''}<div class=dspg>${DOS.sus.map(po).join('')}</div>${pick}`}
+/* A rede: ficha criminal da Boreal (grafite com dourado) com os contatos conhecidos */
 function abaRede(){const R=aberto()?DOS.rede.filter(r=>feito(r.caso)):[];
  if(!R.length)return '<p class=ponvz>Nenhum contato da Boreal ainda.</p>';
- const g=[];R.forEach(r=>{const n=noCaso(r.caso),c=n&&n.city?n.city:{id:'?',n:r.c};let x=g.find(y=>y.id===c.id);if(!x){x={id:c.id,n:c.n,L:[]};g.push(x)}x.L.push(r)});
- const nx=cidAtual(),prox=nx&&!g.some(x=>x.id===nx.id)?nx.n:null;
+ const cids=[];R.forEach(r=>{const n=noCaso(r.caso),c=n&&n.city?n.city.n:r.c;if(!cids.includes(c))cids.push(c)});
+ const ativ=[...new Set(R.map(r=>r.tipo).filter(Boolean))];
+ const nx=cidAtual(),prox=nx&&!cids.includes(nx.n)?nx.n:null;
  const temVz=c=>DOS.vz.some(v=>v.caso===c);
- return `<div class=dsrhub><span class=dsrph>📞</span><div><b>Boreal · compras</b><small>${R.length} contatos em ${g.length} ${g.length>1?'cidades':'cidade'} · o mesmo número em todos</small></div></div>
- <div class=dsrd>${g.map(x=>`<div class=dsrcid><span>${E(x.n)}</span></div>${x.L.map(r=>`<button class=dsrno ${temVz(r.caso)?`onclick="dosVerVz('${r.caso}')"`:''}><i>${r.ic||'📍'}</i><span><b>${E(r.n)}</b><small>${E(r.o)}${r.c!==x.n?' · '+E(r.c):''}</small><em>${E((noCaso(r.caso)||{}).t||'')}</em></span>${temVz(r.caso)?'<u>ver vazamento ›</u>':''}</button>`).join('')}`).join('')}
- ${prox?`<div class="dsrcid prox"><span>${E(prox)}</span></div><div class="dsrno vz"><i>?</i><span><b>Próxima parada</b><small>A Boreal deve aparecer de novo.</small></span></div>`:''}</div>`}
+ const rot=[-1.4,1.2,-.6,.9,-1.1,.5,1.3,-.8,.7,-1,1.1,-.4];
+ return `<div class=bfx><span class=bfst>EM INVESTIGAÇÃO</span>
+ <div class=bfh><span class=bfph>?</span><div><small>FICHA Nº 001</small><b>BOREAL</b><em>Rede de receptação · contato: "Boreal · compras"</em></div></div>
+ <div class=bfi>${ativ.length?`<b>Atividades:</b> ${E(ativ.join(', '))}<br>`:''}<b>Cidades:</b> ${E(cids.join(', '))}<br><b>Peças desviadas:</b> ${R.length}<br><b>Destino suspeito:</b> ${META.rev&&META.rev.fim?'Porto de Santos':'?'}</div>
+ <div class=bfl>CONTATOS CONHECIDOS</div>
+ <div class=bfg>${R.map((r,i)=>`<button class=bfc style="transform:rotate(${rot[i%rot.length]}deg)" ${temVz(r.caso)?`onclick="dosVerVz('${r.caso}')"`:''}><i>${r.ic||'📍'}</i><b>${E(r.n)}</b><small>${E(r.c)}</small><em>${E(r.o)}</em></button>`).join('')}
+ ${prox?`<div class="bfc vz"><i>?</i><b>${E(prox)}</b><small>próxima parada</small></div>`:''}</div>
+ <p class=bfn>Toque num contato para ver o vazamento ligado a ele.</p></div>`}
 function abaCt(){const L=ctLista();if(!L.length)return '<p class=ponvz>Nenhuma mensagem.</p>';
  return `<div class=dsctt><span class=dsini style="width:34px;height:34px;background:#2a2f36;font-size:15px">?</span><div><b>Número desconhecido</b><small>Só escreve depois do fim de cada cidade</small></div></div>`+
   L.map(c=>`<div class=pondia style="display:table;margin:10px auto 6px">Depois de ${E(cidN(c))}</div>${DOS.contato[c].map(t=>`<div class=ponb style="animation:none;margin-bottom:6px">${fmt(t)}</div>`).join('')}`).join('')}
@@ -202,6 +209,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .dsrno small{display:block;color:#b9a77a;font-size:12px}.dsrno em{display:block;font-style:normal;color:#9fb3c0;font-size:11px;margin-top:2px}
 .dsrno u{text-decoration:none;font-size:11px;color:#f0c75e;white-space:nowrap}
 .dsrno.vz{background:none;border-style:dashed;border-color:#ffffff33;cursor:default}.dsrno.vz i{color:#ffffff55}
+.bfx{position:relative;background:#17191e;color:#f2eee4;border:1px solid #f0c75e44;border-radius:8px;padding:14px;box-shadow:0 10px 24px #000a;margin-bottom:10px}
+.bfst{position:absolute;right:12px;top:12px;transform:rotate(8deg);border:2px solid #e2645f;color:#e2645f;font:900 10.5px system-ui;letter-spacing:.14em;padding:3px 7px}
+.bfh{display:flex;gap:12px;align-items:center}.bfph{width:66px;height:80px;flex:none;background:#0b0c0f;color:#a8a297;display:grid;place-items:center;font:800 32px system-ui;border-radius:3px;border:1px solid #f0c75e33}
+.bfh small{display:block;font:700 10px system-ui;letter-spacing:.14em;color:#f0c75e}.bfh b{display:block;font:700 23px Georgia,serif}.bfh em{display:block;font-style:normal;color:#a8a297;font-size:12px;padding-right:40px}
+.bfi{margin-top:12px;font-size:12.5px;line-height:1.7}.bfi b{color:#f0c75e}
+.bfl{margin-top:10px;font:700 10px system-ui;letter-spacing:.14em;color:#f0c75e}
+.bfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.bfc{background:#22252c;color:#f2eee4;border:1px solid #f0c75e22;padding:7px 4px;text-align:center;box-shadow:0 2px 6px #0006;border-radius:4px;font:inherit;cursor:pointer;min-width:0}
+.bfc i{display:block;font-style:normal;font-size:20px}.bfc b{display:block;font:700 11px Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bfc small{display:block;font-size:9px;color:#a8a297}.bfc em{display:block;font-style:normal;font-size:9px;color:#f0c75e;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bfc.vz{background:none;border:1px dashed #ffffff33;cursor:default}.bfc.vz i{color:#ffffff55}
+.bfn{margin:10px 0 0;font-size:11.5px;color:#a8a297;text-align:center}
 .dsctt{display:flex;gap:10px;align-items:center;padding:4px 2px 6px}.dsctt b{display:block;font-size:15px}.dsctt small{color:#9fb3c0;font-size:12px}
 </style>`);
 })();
