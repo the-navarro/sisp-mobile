@@ -25,6 +25,18 @@ Os códigos dos casos são `c7` (O Número Novo), `c8` (O Celular Encontrado) e 
 - 24 fps, H.264, `yuv420p`, `faststart`, **sem áudio**.
 - Fade a partir do preto no começo e para o preto nos últimos 0,6 s.
 
+## O que vem neste pacote
+
+Uma pasta por caso (`c7`, `c8`, `c9`), com tudo o que aparece nos vídeos:
+- `retratos/`: os retratos dos suspeitos, em PNG, **na ordem da fila** (o número no nome do arquivo é a posição). O culpado está marcado no mapa de cada caso.
+- `cenarios/`: os cenários das reconstruções, em 1440 × 920.
+- `provas/`: as provas que ganham o círculo laranja, em PNG com fundo transparente.
+- `fila_<caso>.png`: um painel com todos os suspeitos lado a lado, como referência para a fila.
+
+Use esses arquivos como a **aparência oficial** dos personagens, dos lugares e dos objetos. Se algo precisar mudar para animar, mantenha o cabelo, a roupa e as cores.
+
+Os vídeos antigos dos outros casos (`c5_b0` a `c6_b5`) ficam como referência de estilo e não vêm neste pacote.
+
 ## Referência
 
 Os vídeos de A Falsificação na Galeria (`c6_b0` a `c6_b5`), de A Última Vitrine (`c5_b0` a `c5_b5`) e dos outros casos comuns, que estão no projeto em `assets/v/`.
@@ -65,11 +77,23 @@ Os vídeos de A Falsificação na Galeria (`c6_b0` a `c6_b5`), de A Última Vitr
 
 **Culpado:** Danilo Assis, dono da assistência Cell Fix.
 
-**Cor de destaque:** azul-petróleo (a cor do assistência técnica do Danilo).
+**Cor de destaque:** azul-petróleo (a cor da assistência técnica do Danilo).
+
+**Mapa dos arquivos deste caso:**
+
+| Vídeo | Cena | Arquivos do pacote |
+|---|---|---|
+| `c7_b0` | Fila de reconhecimento | `retratos/` (todos), `fila_c7.png` |
+| `c7_b1` | A prisão | `retratos/04_danilo.png` |
+| `c7_b2` | Sábado, 22h10 | `cenarios/c7_loc_cellfix.jpg`; `provas/notebook.png` |
+| `c7_b3` | Sábado à noite | `cenarios/c7_loc_cellfix.jpg`; `provas/chips.png` |
+| `c7_b4` | Domingo, 9h12 | `cenarios/c7_loc_casa.jpg`; `provas/celvo.png`, `provas/ligacao.png` |
+| `c7_b5` | Domingo, 10h50 | `cenarios/c7_loc_marcio.jpg`; `provas/pix.png` |
+
 
 ### `c7_b0` · fila de reconhecimento
 
-Os **8 suspeitos**, nesta ordem, com o culpado em destaque. A imagem de referência dos retratos vai junto com este briefing (arquivo `c7_retratos.png`).
+Os **8 suspeitos**, nesta ordem, com o culpado em destaque. Os retratos estão na pasta `c7/retratos/`, e o painel de referência da fila é o arquivo `fila_c7.png`.
 
 1. **Kaique Souza**, neto da vítima, 20 anos. Cabelo castanho cacheado, faixa branca na testa, camisa verde.
 2. **Rosângela Souza**, a Tia Rô, filha da vítima, 52 anos. Cabelo ruivo curto, óculos redondos, suéter azul.
@@ -131,6 +155,18 @@ A ficha branca da polaroide diz:
 
 **Cor de destaque:** laranja (a cor da academia).
 
+**Mapa dos arquivos deste caso:**
+
+| Vídeo | Cena | Arquivos do pacote |
+|---|---|---|
+| `c8_b0` | Fila de reconhecimento | `retratos/` (todos), `fila_c8.png` |
+| `c8_b1` | A prisão | `retratos/05_gustavo.png` |
+| `c8_b2` | Duas semanas antes, 19h10 | `cenarios/c8_loc_academia.jpg`; `provas/livro.png` |
+| `c8_b3` | Quinta, 22h41 | `cenarios/c8_loc_ponto.jpg`; `provas/camfarm.png` |
+| `c8_b4` | Quinta, 23h | `cenarios/c8_loc_avo.jpg`; `provas/bolsa.png`, `provas/rastreador.png` |
+| `c8_b5` | Sexta | `cenarios/c8_loc_academia.jpg`; `provas/carrogu.png` |
+
+
 ### `c8_b0` · fila de reconhecimento
 
 Os 5 suspeitos, na ordem, e o culpado em destaque:
@@ -189,6 +225,18 @@ A ficha branca da polaroide diz:
 **Culpado:** Ernesto Valadares, avaliador de livros raros.
 
 **Cor de destaque:** dourado (a cor do papel antigo e do lampião).
+
+**Mapa dos arquivos deste caso:**
+
+| Vídeo | Cena | Arquivos do pacote |
+|---|---|---|
+| `c9_b0` | Fila de reconhecimento | `retratos/` (todos), `fila_c9.png` |
+| `c9_b1` | A prisão | `retratos/05_ernesto.png` |
+| `c9_b2` | Quinta | `cenarios/c9_loc_sala.jpg`; `provas/pasta.png` |
+| `c9_b3` | Domingo, 19h10 | `cenarios/c9_loc_portaria.jpg`; `provas/livrog.png` |
+| `c9_b4` | Segunda, 1h52 | `cenarios/c9_loc_sala.jpg`; `provas/vitrine.png`, `provas/regalarme.png` |
+| `c9_b5` | Segunda, 2h45 | `cenarios/c9_loc_portaria.jpg`; `provas/caixaarq.png`, `provas/celer.png` |
+
 
 ### `c9_b0` · fila de reconhecimento
 
