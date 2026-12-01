@@ -18,6 +18,8 @@ Se for muita coisa de uma vez, envie primeiro a Parte 1, depois a Parte 2.
 
 # Parte 1: capas noir (sem texto)
 
+> **Substituída pelo `BRIEFING_CAPAS_V2.md`.** As capas desta versão ficaram todas iguais e não foram aplicadas. Ignore esta parte.
+
 ## A receita noir (vale para todas as capas)
 
 - **Um único objeto central,** com silhueta clara.
