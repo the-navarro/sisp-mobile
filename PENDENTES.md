@@ -63,3 +63,6 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 
 - Papel de parede do celular: o desenho fica abaixo dos ícones (a partir de y = 340 em 780). Conferido em 1/12 nos 14 casos; corrigidos os de A Última Vitrine, O Número Novo, O Celular Encontrado, A Sala Trancada e do Arquivo Reservado 4.
 - Capas e cenários: briefing `BRIEFING_CAPAS_NOIR_E_CENARIOS.md` enviado em 1/12 (9 capas noir e 13 cenários). Ao receber, escrever as capas com `tools/capa.py` e reposicionar as provas nos cenários.
+
+- **Antes de entregar qualquer caso:** seguir `CHECKLIST_CASO.md` (teste dos casos, `tools/checar-caso.js` e olhar as imagens que ele salva).
+- Vídeos de reconstrução (b2 a b5) de O Número Novo, O Celular Encontrado e A Sala Trancada: pedido de refazer enviado em 1/12 (`BRIEFING_VIDEOS_AJUSTES.md`). Os atuais ficam até chegarem os novos.
