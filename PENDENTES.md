@@ -60,3 +60,6 @@ Regra: cada cidade tem 5 casos, menos Tiradentes, que tem 6. Hoje: Tiradentes 6,
 - **Álibi:** só muda de status depois do interrogatório e com prova de horário ou de local. Fora isso, fica pendente.
 - **Perguntas novas aos suspeitos:** só aparecem depois de o jogador ler o laudo que as libera.
 - **Parceiro:** achados baseados no que o jogador já tem, nunca palpites sobre o culpado.
+
+- Papel de parede do celular: o desenho fica abaixo dos ícones (a partir de y = 340 em 780). Conferido em 1/12 nos 14 casos; corrigidos os de A Última Vitrine, O Número Novo, O Celular Encontrado, A Sala Trancada e do Arquivo Reservado 4.
+- Capas e cenários: briefing `BRIEFING_CAPAS_NOIR_E_CENARIOS.md` enviado em 1/12 (9 capas noir e 13 cenários). Ao receber, escrever as capas com `tools/capa.py` e reposicionar as provas nos cenários.
