@@ -115,6 +115,13 @@ r6:{de:'chefe',msgs:[
   'Pus no relatório que a gente abriria o contêiner às 6h, no cais. Às 2h, ele foi tirado da lista.']},
 t5:{de:'chefe',msgs:[
  'O Quiosque Maré Mansa vai reabrir. Bom trabalho.',
- 'Os próximos casos de Santos chegam em breve.'],
- om:['{T}, protocolei o caso do quiosque. Minha tia tinha um quiosque em Ubatuba. Pedi pra ela conferir a apólice.']}
+ 'Agora a Biblioteca Náutica Eunice Paiva, no Valongo: na segunda de manhã, a vitrine da Sala Rara estava vazia, com a porta trancada e o alarme desligado com um código pessoal.',
+ 'Me mande o relatório antes de agir.'],
+ om:['{T}, protocolei o caso do quiosque. Minha tia tinha um quiosque em Ubatuba. Pedi pra ela conferir a apólice.']},
+c9:{de:'jose',msgs:[
+ '{T}, os mapas e o Diário de bordo voltaram à vitrine da Dona Eunice.',
+ 'O último caso de Santos chega em breve.'],
+ om:['{T}, protocolei o caso da Sala Trancada. Passei a tarde olhando mapa antigo no computador. Agora quero uma bússola.'],
+ jm:['{T}, o catálogo que achei no forro da pasta do Ernesto é da sessão de inverno do Leilão Boreal. Os cinco itens estavam nele, numerados, na semana anterior ao furto.',
+  'Pus no relatório que a gente faria a busca no depósito da Rua do Comércio, no dia seguinte. De madrugada, o depósito foi esvaziado.']}
 };

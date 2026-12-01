@@ -302,3 +302,11 @@ Foram regravadas a gravação `e4_xarope` (em `assets/audio`) (sem o nome "Lia" 
 - Pós-processamento: ffmpeg. MP3 mono, 44,1 kHz, 128 kbps, cerca de -16 LUFS, sem efeito de telefone.
 - Vozes: Fátima = Despina; Yasmin = Leda.
 - Durações: Fátima 9,0 s e 9,2 s; Yasmin 10,3 s e 9,9 s.
+
+## A Sala Trancada (1/12/2026)
+`c9_r_vera`, `c9_r_vera_a`, `c9_r_sabrina`, `c9_r_sabrina_a`, `c9_r_leandro`, `c9_r_leandro_a` e `c9_recado` (em `assets/voz`).
+- Ferramenta: Google Gemini API, modelo `gemini-2.5-flash-preview-tts` (voz por IA). Uso comercial com anúncios: a confirmar nos termos atuais antes de publicar.
+- Pós-processamento: ffmpeg. MP3 mono, 44,1 kHz, 128 kbps, cerca de -16 LUFS. Ligações sem efeito de telefone.
+- Vozes: Vera = Callirrhoe; Sabrina = Zephyr; Leandro = Charon; Ernesto = Rasalgethi.
+- `c9_recado`: bipe curto de 1 kHz no começo e eco leve de caixa postal, feitos por código.
+- Não verificado (ninguém ouviu): o sotaque da Baixada Santista e as emoções. A Vera diz "pra aprender" no Delegado e "para aprender" no Delegada.
