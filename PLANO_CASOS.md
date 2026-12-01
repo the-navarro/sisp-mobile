@@ -57,6 +57,11 @@ Enquanto eu monto os primeiros, você já pode produzir as imagens e as vozes do
 - O cartão nunca leva texto.
 - Casos comuns ganham uma **intro**, o vídeo curto da capa, gerada pelo mesmo script (`capa.py intro`).
 
+## Regra do papel de parede (pedido da Laryssa, 1/12)
+
+- O desenho do papel de parede do celular (`WP.<caso>`) fica **abaixo dos ícones dos apps**, a partir de y = 340 em 780. Nada de objeto grande ou brilho forte atrás dos ícones.
+- Ao criar um caso, abrir a tela do celular no navegador e conferir.
+
 ## Passo a passo de cada caso
 
 1. **Roteiro para você aprovar:** suspeitos, provas, falas, solução e o que liga com o resto.
