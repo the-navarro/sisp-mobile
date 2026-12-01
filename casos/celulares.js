@@ -115,3 +115,31 @@ cela('c8','celya',{dono:'Yasmin Rezende',tela:'Celular encontrado no ponto',fund
    {src:'assets/provas/c8_galeria_praia.webp?v=2',leg:'Eu e o Igor na praia, em março. Fundo de tela.',h:'Março'},
    {src:'assets/provas/c8_galeria_coreto.webp?v=2',leg:'"Domingo na vó 💙" · uma praça com um coreto azul.',h:'Domingo, 19h12',nota:'Última foto da galeria da Yasmin, domingo: "Domingo na vó", numa praça com um coreto azul.'}]}
  }});
+
+/* A Sala Trancada: o celular do Ernesto, esquecido sobre o balcão da guarita */
+cela('c9','celer',{dono:'Ernesto Valadares',tela:'Celular esquecido na guarita',
+ aviso:'Esquecido sobre o balcão da guarita dos fundos. Sem senha.',
+ apps:{
+  conversas:{lista:[
+   {n:'Salão 7',av:'7',cor:'#3a3446',msgs:[
+    {dia:'Quinta'},
+    {t:'a sessão de inverno fecha o catálogo na sexta',h:'15:02'},
+    {t:'as quatro e o diário já estão no lote 31',h:'15:10',nota:'Ernesto, quinta, 15h10: "as quatro e o diário já estão no lote 31". Cinco itens, como a vitrine.'},
+    {t:'e a entrada?',h:'15:12'},
+    {t:'resolvo no fim de semana. o alarme eu aprendo com quem usa',h:'15:14',nota:'Ernesto: "o alarme eu aprendo com quem usa". Ele sabia que o alarme tinha código pessoal.'},
+    {dia:'Sexta'},
+    {t:'a van precisa de motorista de confiança',h:'11:40'},
+    {t:'fica por nossa conta. só diz o horário',h:'11:44'},
+    {dia:'Domingo'},
+    {t:'dentro',h:'19:38',nota:'Ernesto, domingo, 19h38: "dentro". Ele estava na casa.'},
+    {t:'uma e meia, rua dos fundos',h:'19:41'}]},
+   {n:'Marta (esposa)',av:'M',cor:'#9a6ad0',msgs:[
+    {dia:'Domingo'},
+    {t:'vem jantar?',h:'19:15'},
+    {t:'tenho conferência de última hora. não me espera',h:'19:20',nota:'Ernesto, domingo, 19h20, para a esposa: "tenho conferência de última hora. não me espera".'}]}]},
+  notas:{lista:[
+   {tit:'Catálogo',h:'Quarta',txt:'Lotes 27 a 31.\nMapas e diário: lote 31.',nota:'Nota do Ernesto, quarta: "lotes 27 a 31. mapas e diário: lote 31".'}]},
+  contatos:{lista:[
+   {n:'Salão 7',num:'(13) 99144-0731',obs:'chip pré-pago',cor:'#3a3446',nota:'O contato "Salão 7" é um chip pré-pago.'},
+   {n:'Marta',num:'(13) 3291-5520',cor:'#9a6ad0'}]}
+ }});
