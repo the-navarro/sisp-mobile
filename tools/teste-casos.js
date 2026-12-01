@@ -24,6 +24,7 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
       if (id[0] === 'e') espGo(id, 1); else startCase(id, 1);
       S.seen = 4; S.cd1 = 1; CUT = null; S.lv = 2;
       const nome = C.n, F = [], A = [];
+      const toca = () => { Object.keys(C.WV || {}).forEach(k => { try { if (/^[cq]:/.test(k) && cnd(k) && wvPend(k).length) wvAdd(k); } catch (e) { F.push('erro ao adicionar contato: ' + e.message); } }); };
       const desenha = rod => {
         for (const tab of ['phone', 'locations', 'interrogate', 'caderno', 'mindmap', 'lab']) {
           try { S.tab = tab; render(); } catch (e) { F.push(`erro ao desenhar ${tab} (rodada ${rod}): ${e.message}`); }
@@ -34,13 +35,13 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
           S.lo = S.lo || []; if (!S.lo.includes(l.id)) S.lo.push(l.id);
           for (const c of l.c) if (!S.inv.includes(c[0])) { try { S.loc = l.id; grab(c[0]); } catch (e) { F.push(`erro ao coletar ${c[0]}: ${e.message}`); } }
         }
-        try { syncWaves(); } catch (e) { F.push('erro nas ondas de suspeitos: ' + e.message); }
+        try { syncWaves(); toca(); } catch (e) { F.push('erro nas ondas de suspeitos: ' + e.message); }
         if (C.lock && S.inv.includes(C.lock.id)) S.dec = 1;
         (typeof toAn === 'function' ? toAn() : []).slice().forEach(i => { if (!S.an.includes(i)) S.an.push(i); });
         S.inv.forEach(i => { if (CL[i] && !S.an.includes(i)) S.an.push(i); });
         for (let k = 0; k < 6; k++) {
           SU.forEach(s => s.q.forEach(q => { if (!S.asked.includes(q[0]) && qOk(q)) { S.asked.push(q[0]); S.tick += 2; } }));
-          try { syncWaves(); } catch (e) {}
+          try { syncWaves(); toca(); } catch (e) {}
         }
         Object.keys(EV).forEach(k => {
           let ok = false; try { ok = C.EVW && C.EVW[k] && C.EVW[k](); } catch (e) {}
