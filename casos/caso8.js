@@ -23,7 +23,7 @@ const SUALL=[
 ['q_g1','O senhor mexe nas coisas das alunas?',null,'[firme] Nunca. Armário de aluno é sagrado. Nem a chave reserva eu pego, isso é coisa da recepção.','Diz que nunca pega a chave reserva dos armários'],
 ['q_g2','Onde o senhor estava na quinta, por volta das 22h40?',null,'Em casa, vendo série. Saí da academia às nove e fui direto.','Diz que estava em casa na quinta à noite'],
 ['q_g3','O livro da recepção registra "G. Arantes" pegando a chave reserva do armário 14, há quinze dias.','livro','[pausa] Fui buscar uma toalha que tinha esquecido lá dentro. Coisa de minuto.','Diz que pegou a chave para buscar uma toalha'],
-['q_g4','A placa do seu carro, QPF-2B17, aparece na câmera da farmácia às 22h43.','ficha','[descruza os braços] Muita gente passa na Av. Brasil, delegado. É caminho.','Diz que a Av. Brasil é caminho']]}];
+['q_g4','A ficha mostra que o seu carro é um sedã escuro, de placa QPF-2B17.','ficha','[descruza os braços] É o meu carro, e daí? Tem sedã escuro em toda esquina, delegado.','Diz que há sedãs escuros em toda esquina']]}];
 const WV={'c:notas':['breno'],avo:['yasmin'],academia:['gustavo']};
 const SU=SUALL.filter(z=>!Object.values(WV).some(a=>a.includes(z.id)));
 const LO=[
