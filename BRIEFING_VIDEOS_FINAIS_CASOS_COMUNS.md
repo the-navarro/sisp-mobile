@@ -69,13 +69,18 @@ Os vídeos de A Falsificação na Galeria (`c6_b0` a `c6_b5`), de A Última Vitr
 
 ### `c7_b0` · fila de reconhecimento
 
-Os 5 suspeitos, na ordem, e o culpado em destaque:
+Os **8 suspeitos**, nesta ordem, com o culpado em destaque. A imagem de referência dos retratos vai junto com este briefing (arquivo `c7_retratos.png`).
 
-1. **Kaique Souza**, neto da vítima, 20 anos.
-2. **Rosângela Souza**, Tia Rô, filha da vítima, 52 anos.
-3. **Cristiane Belém**, manicure, dona do salão, 31 anos.
-4. **Danilo Assis**, dono da assistência Cell Fix, 34 anos. **É o culpado.**
-5. **Márcio Vieira Lima**, dono da conta que recebeu os Pix, 19 anos.
+1. **Kaique Souza**, neto da vítima, 20 anos. Cabelo castanho cacheado, faixa branca na testa, camisa verde.
+2. **Rosângela Souza**, a Tia Rô, filha da vítima, 52 anos. Cabelo ruivo curto, óculos redondos, suéter azul.
+3. **Cristiane Belém**, manicure, dona do salão, 31 anos. Cabelo preto com franja longa, brincos grandes, avental rosa.
+4. **Danilo Assis**, dono da assistência Cell Fix, 34 anos. Cabelo curto e escuro, barba por fazer, camiseta preta e crachá vermelho no pescoço. **É o culpado.**
+5. **Márcio Vieira Lima**, dono da conta que recebeu os Pix, 19 anos. Boné azul, colete laranja de entregador.
+6. **Euclides Mota**, o Tio Clides, marido da Rô, 55 anos. Boné de pesca dourado, barba grisalha por fazer, colete verde-oliva de pescador.
+7. **Larissa Mota**, filha da Rô e prima do Kaique, 24 anos. Rabo de cavalo castanho, cílios marcados, batom rosa, vestido azul-petróleo e colar.
+8. **Anderson Sodré**, atendente da Cell Fix, 22 anos. Cabelo curto e escuro, sardas, colete azul de loja.
+
+Com 8 pessoas, o tamanho de cada uma na fila precisa ser menor do que nos casos de 5 e 6 suspeitos. Mantenha todas legíveis, com o número embaixo.
 
 ### `c7_b1` · a prisão
 
