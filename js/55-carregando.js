@@ -32,10 +32,11 @@ const fechar=()=>{if(fechou)return;fechou=1;
   // e os títulos escorregam até a posição dos títulos da tela de toque, sem pulo
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
     try{
-      const bt=boot.querySelector('.bt'),bs=boot.querySelector('.bs'),ht=document.querySelector('.hts'),hs=document.querySelector('.htl .nsub');
-      const mover=(de,para)=>{const a=de.getBoundingClientRect(),z=para.getBoundingClientRect();
-        de.style.transform=`translateY(${z.top-a.top}px) scale(${z.height/a.height})`};
-      if(bt&&ht&&hs&&bs){mover(bt,ht);mover(bs,hs)}
+      const bt=boot.querySelector('.bt'),bs=boot.querySelector('.bs'),bh=boot.querySelector('.bh'),
+        ht=document.querySelector('.hts'),hs=document.querySelector('.htl .nsub'),hr=document.querySelector('.htl .hrl');
+      const mover=(de,para,k)=>{const a=de.getBoundingClientRect(),z=para.getBoundingClientRect();
+        de.style.transform=`translateY(${z.top-a.top}px) scale(${k||z.height/a.height})`};
+      if(bt&&ht&&hs&&bs){const k=ht.getBoundingClientRect().height/bt.getBoundingClientRect().height;mover(bt,ht);mover(bs,hs);if(bh&&hr)mover(bh,hr,k)}
     }catch(e){}
     boot.classList.add('sai');
     setTimeout(fim,1250)},250)))};

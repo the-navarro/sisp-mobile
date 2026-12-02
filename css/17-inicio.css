@@ -16,3 +16,5 @@
 .hgo{width:100%;padding:11px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0b84c,#d9902a);color:#1a1200;font:800 13px Arial,Helvetica,sans-serif;letter-spacing:.06em;cursor:pointer}.hgo:active{filter:brightness(.92)}
 body.onsp .htop,body.onsp .hcard{visibility:hidden}body.onrv .hcard{animation:onrs .7s cubic-bezier(.2,.9,.3,1) both}
 .plne{margin:8px 0 10px;padding:9px 12px;border-radius:10px;background:#d04a3522;border:1px solid #d04a3588;color:#ffcfc6;font:600 12.5px/1.4 Arial,Helvetica,sans-serif}
+/* ao entrar na tela inicial os cartões sobem de baixo; sem isso a lista ganha uma barra de rolagem que some depois */
+body.onrv .hm2{overflow:hidden}

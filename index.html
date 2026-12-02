@@ -22,20 +22,22 @@ html,body{background:#05080c;margin:0}
 #boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;color:#f3e8d2}
 #boot::before{content:"";position:absolute;inset:0;background:#05080c;opacity:var(--bo,1);transition:opacity .3s linear}
 #boot>*{position:relative}
-#boot .bt,#boot .bs{transition:transform 1.1s cubic-bezier(.45,0,.2,1);transform-origin:50% 0}
+#boot .bt,#boot .bs,#boot .bh{transition:transform 1.1s cubic-bezier(.45,0,.2,1);transform-origin:50% 0}
+#boot .bh{display:block;width:92px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#d9b06a,transparent)}
+#boot .bh::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;background:#d9b06a;transform:rotate(45deg)}
 #boot .bl{transition:opacity .45s ease}
 #boot.sai{pointer-events:none}
 #boot.sai .bl{opacity:0}
 body.bootw .hts,body.bootw .htl .nsub,body.bootw .hrl{visibility:hidden}
 #boot .bt{margin-top:calc(8% + 70px);font:600 min(72px,17.5vw)/1 'SISP Serif',Georgia,serif;letter-spacing:.3em;padding-left:.3em;text-shadow:0 0 26px rgba(234,167,60,.35),0 3px 10px #000a}
-#boot .bs{margin-top:14px;font:300 clamp(8.5px,2.4vw,10.5px)/1.4 'SISP Thin',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9c6d1}
+#boot .bs{margin-top:0;font:300 clamp(8.5px,2.4vw,10.5px)/1.4 'SISP Thin',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9c6d1}
 #boot .bl{margin-top:auto;margin-bottom:17%;width:min(220px,56vw);text-align:center;font:600 10.5px/1 system-ui,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8b99a5}
 #boot .bb{height:3px;margin-bottom:12px;border-radius:2px;background:#ffffff18;overflow:hidden}
 #boot .bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9801f,#eaa73c,#f6cf7a);box-shadow:0 0 10px #eaa73c88;transition:width .25s linear}
 </style>
 </head>
 <body class="bootw"><!-- v10 -->
-<div id="boot" aria-live="polite" role="status"><div class="bt">SISP</div><div class="bs">Sistema de Investigação Policial</div><div class="bl"><div class="bb"><i id="bbar"></i></div><span id="btxt">Carregando</span></div></div>
+<div id="boot" aria-live="polite" role="status"><div class="bt">SISP</div><i class="bh"></i><div class="bs">Sistema de Investigação Policial</div><div class="bl"><div class="bb"><i id="bbar"></i></div><span id="btxt">Carregando</span></div></div>
 <script>(function(){var p=0,b=document.getElementById('bbar'),t=setInterval(function(){if(window.BOOTP)return;p+=(38-p)*.06;if(b)b.style.width=p+'%'},120);window.BOOT={set:function(v){p=Math.max(p,v);if(b)b.style.width=p+'%'},stop:function(){window.BOOTP=1;clearInterval(t)}}})()</script>
 <link rel="stylesheet" href="css/00-base-artifact.css">
 <link rel="stylesheet" href="css/01-base.css">
