@@ -18,6 +18,8 @@ const existe = f => fs.existsSync(path.join(RAIZ, f.split('?')[0]));
   await p.goto(URL);
   await p.waitForFunction(() => typeof CASES !== 'undefined' && typeof av === 'function');
   await p.waitForTimeout(1500);
+  // a tela de carregamento (#boot) e o desfoque do #app não podem entrar nas capturas
+  await p.evaluate(() => { const b = document.getElementById('boot'); if (b) b.remove(); const a = document.getElementById('app'); if (a) { a.style.filter = ''; a.style.transition = ''; } document.body.classList.remove('bootw'); });
   let totalErros = 0;
   for (const id of IDS) {
     const E = [], A = [];
