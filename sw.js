@@ -1,6 +1,8 @@
 /* Service worker: deixa o Chrome instalar o jogo como aplicativo e permite jogar sem internet.
-   - Página, scripts e estilos: busca sempre a versão nova na internet; sem internet, usa a última guardada.
-     Assim cada atualização do site continua aparecendo na hora.
+   - Página (publicada): abre na hora a última versão guardada e baixa a nova em segundo plano, junto
+     com os pacotes novos de script e estilo. A atualização aparece na abertura seguinte. Isso evita
+     esperar a internet antes de mostrar a primeira tela (o ícone do sistema fica menos tempo).
+   - Scripts e estilos soltos (desenvolvimento): busca sempre a versão nova na internet; sem internet, usa a última guardada.
    - Imagens, áudios, vídeos e fontes: depois de usados uma vez, ficam guardados no aparelho
      (os arquivos trocados ganham ?v=N no endereço, então a versão nova é baixada de novo).
    - Vídeos pedidos em pedaços (Range) são servidos do arquivo guardado, quando houver. */
@@ -58,10 +60,48 @@ async function midia(req) {
   return r;
 }
 
+// ---- página aberta na hora (só no site publicado, onde index.html aponta para pacotes js/app.<hash>.js) ----
+const PACOTE = /(?:js|css)\/app\.[0-9a-f]+\.(?:js|css)/g;
+const ehPagina = req => req.mode === 'navigate';
+const nomes = t => new Set(t.match(PACOTE) || []);
+
+async function revalidar(req) {
+  try {
+    const c = await caches.open(APP);
+    const r = await fetch(req, {cache: 'no-cache'});
+    if (!r.ok || r.type !== 'basic') return;
+    const usados = nomes(await r.clone().text());
+    const base = new URL('./', location.href);
+    // guarda os pacotes novos antes da página, para a página guardada nunca apontar para arquivo ausente
+    for (const n of usados) {
+      const u = new URL(n, base).href;
+      if (!(await c.match(u))) { const p = await fetch(u); if (!p.ok) return; await c.put(u, p); }
+    }
+    // outras páginas guardadas (outros endereços) saem, para não apontarem para pacotes que vão sumir
+    for (const k of await c.keys()) {
+      const f = new URL(k.url).pathname.split('/').pop();
+      if (k.url !== req.url && !/\.[a-z0-9]+$/i.test(f)) await c.delete(k);
+    }
+    await c.put(req, r);
+    // apaga pacotes antigos que a página nova não usa
+    for (const k of await c.keys()) {
+      const m = new URL(k.url).pathname.match(/(?:js|css)\/app\.[0-9a-f]+\.(?:js|css)$/);
+      if (m && !usados.has(m[0])) await c.delete(k);
+    }
+  } catch (e) {}
+}
+
+async function pagina(e) {
+  const req = e.request, c = await caches.open(APP);
+  const g = await c.match(req, {ignoreSearch: true});
+  if (g && nomes(await g.clone().text()).size) { e.waitUntil(revalidar(req)); return g; }
+  return daRede(req);
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin !== location.origin) return;
-  e.respondWith(ehMidia(u) ? midia(req) : daRede(req));
+  e.respondWith(ehMidia(u) ? midia(req) : ehPagina(req) ? pagina(e) : daRede(req));
 });

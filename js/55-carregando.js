@@ -22,8 +22,18 @@ const tick=()=>{if(fechou)return;
 const passo=()=>{feito++};
 const fechar=()=>{if(fechou)return;fechou=1;
   if(barra)barra.style.width='100%';if(txt)txt.textContent='Pronto';
-  // dois quadros para a tela de baixo terminar de se desenhar antes de abrir
-  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{boot.classList.add('fim');setTimeout(()=>boot.remove(),600)},350)))};
+  const fim=()=>{document.body.classList.remove('bootw');boot.remove()};
+  // espera a tela de baixo terminar de se desenhar; depois o fundo some devagar (a arte aparece por baixo)
+  // e os títulos escorregam até a posição dos títulos da tela de toque, sem pulo
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+    try{
+      const bt=boot.querySelector('.bt'),bs=boot.querySelector('.bs'),ht=document.querySelector('.hts'),hs=document.querySelector('.htl .nsub');
+      const mover=(de,para)=>{const a=de.getBoundingClientRect(),z=para.getBoundingClientRect();
+        de.style.transform=`translateY(${z.top-a.top}px) scale(${z.height/a.height})`};
+      if(bt&&ht&&hs&&bs){mover(bt,ht);mover(bs,hs)}
+    }catch(e){}
+    boot.classList.add('sai');
+    setTimeout(fim,1250)},350)))};
 BOOT.stop();
 urls.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(passo)};im.src=u});
 fontes.forEach(f=>{try{document.fonts.load(f).then(passo,passo)}catch(e){passo()}});
