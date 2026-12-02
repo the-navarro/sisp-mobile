@@ -54,6 +54,14 @@ O briefing anterior (`BRIEFING_VIDEOS_AJUSTES.md`) já pediu a mudança. O que v
 
 **Refazer:** o culpado em cores e reconhecível pelo retrato (cabelo, roupa e traço marcante), ao lado da prova, e o plano final dele preso.
 
+## Atenção especial: os dois personagens de O Celular Encontrado
+
+Nos vídeos desse caso, os **dois personagens** estão com a anatomia estranha:
+- **Gustavo** (`c8_b2`, `c8_b5`): torso retangular e grosso como um bloco laranja, cabeça redonda sem pescoço, braços como canos pretos de espessura igual, e a mão que não segura nada. Sentado no carro (`b5`), as pernas viram duas barras.
+- **Yasmin** (`c8_b3`, `c8_b4`): na corrida, as pernas estão esticadas em um tamanho que não é humano e os braços são tiras finas; sentada na poltrona (`b4`), o corpo não tem volume e as mãos somem.
+
+**Refazer os dois** com o cuidado dos antigos: cabeça, pescoço, ombros, tronco que afunila na cintura, quadril, braços com cotovelo e mão, pernas com joelho e pé, tudo em **proporção de adulto**. O Gustavo é **forte e careca, de barba**, camiseta laranja; a Yasmin tem **cabelo cacheado** e roupa em tons de vinho. Os dois precisam ser reconhecíveis pelo retrato. Use o `c6_b5` (o restaurador em cores) como modelo de corpo.
+
 ## Quem é quem
 - **O Número Novo:** culpado **Danilo Assis**, dono da assistência Cell Fix (cabelo curto escuro, crachá vermelho).
 - **O Celular Encontrado:** culpado **Gustavo Arantes**, personal trainer (careca de barba, camiseta laranja).
