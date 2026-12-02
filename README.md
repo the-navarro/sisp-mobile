@@ -1,4 +1,4 @@
-# SISP Mobile
+# Vestígio
 
 Jogo de investigação policial em HTML, CSS e JavaScript puros (sem frameworks e
 sem etapa de build). Cada caso é um inquérito: coletar provas, analisar na
