@@ -55,7 +55,7 @@ const FIG=(hd,cc)=>`<g class=fg><g class=lg1><rect x=-6 y=-20 width=6 height=20 
 const CCs=['#9a7d4d','#6e7681','#34495e','#7a2a35','#3f5a3a'];
 /* versões dos vídeos corrigidos (evita o cache de 7 dias do navegador) */
 const VV={c7_intro:2,c8_intro:2,c9_intro:2,c0_intro:2,c6_intro:2,c6_b1:2,e1_intro:2,e2_intro:2};
-const vq=n=>VV[n]?'?v='+VV[n]:/^c[789]_b\d$/.test(n)?'?v=2':'';
+const vq=n=>VV[n]?'?v='+VV[n]:/^c[789]_b\d$/.test(n)?'?v=3':'';
 const vurl=(tag,ext)=>`assets/v/${C.id}_${tag}.${ext||'mp4'}${vq(C.id+'_'+tag)}`;
 // Trilha sonora da abertura (assets/v/cN_intro.m4a): começa junto com o vídeo, respeita o botão de
 // efeitos sonoros e silencia a música de fundo enquanto toca; para ao pular ou sair.
