@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b151c">
+<meta name="theme-color" content="#05080c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Vestígio">
+<meta name="apple-mobile-web-app-title" content="SISP">
 <link rel="apple-touch-icon" href="assets/logo/apple_touch_180.png?v=2">
-<title>Vestígio · Jogo de detetive</title>
+<title>SISP Mobile · Jogo de detetive</title>
 <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/favicon_s_16.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon_s_32.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon_s_48.png?v=2">
@@ -18,14 +18,19 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+html,body{background:#05080c;margin:0}
 #boot{position:fixed;inset:0;z-index:9999;background:#05080c;display:flex;flex-direction:column;align-items:center;color:#f3e8d2;transition:opacity .5s ease}
 #boot.fim{opacity:0;pointer-events:none}
-#boot .bt{margin-top:calc(8% + 70px);font:600 min(56px,12.4vw)/1 'SISP Serif',Georgia,serif;letter-spacing:.2em;padding-left:.2em;text-shadow:0 0 26px rgba(234,167,60,.35),0 3px 10px #000a}
+#boot .bt{margin-top:calc(8% + 70px);font:600 min(72px,17.5vw)/1 'SISP Serif',Georgia,serif;letter-spacing:.3em;padding-left:.3em;text-shadow:0 0 26px rgba(234,167,60,.35),0 3px 10px #000a}
 #boot .bs{margin-top:14px;font:300 clamp(8.5px,2.4vw,10.5px)/1.4 'SISP Thin',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9c6d1}
 #boot .bl{margin-top:auto;margin-bottom:17%;width:min(220px,56vw);text-align:center;font:600 10.5px/1 system-ui,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8b99a5}
 #boot .bb{height:3px;margin-bottom:12px;border-radius:2px;background:#ffffff18;overflow:hidden}
-#boot .bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9801f,#eaa73c,#f6cf7a);box-shadow:0 0 10px #eaa73c88;transition:width .35s ease-out}
+#boot .bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9801f,#eaa73c,#f6cf7a);box-shadow:0 0 10px #eaa73c88;transition:width .25s linear}
 </style>
+</head>
+<body><!-- v10 -->
+<div id="boot" aria-live="polite" role="status"><div class="bt">SISP</div><div class="bs">Sistema de Investigação Policial</div><div class="bl"><div class="bb"><i id="bbar"></i></div><span id="btxt">Carregando</span></div></div>
+<script>(function(){var p=0,b=document.getElementById('bbar'),t=setInterval(function(){if(window.BOOTP)return;p+=(38-p)*.06;if(b)b.style.width=p+'%'},120);window.BOOT={set:function(v){p=Math.max(p,v);if(b)b.style.width=p+'%'},stop:function(){window.BOOTP=1;clearInterval(t)}}})()</script>
 <link rel="stylesheet" href="css/00-base-artifact.css">
 <link rel="stylesheet" href="css/01-base.css">
 <link rel="stylesheet" href="css/02-guia-dock.css">
@@ -44,10 +49,6 @@
 <link rel="stylesheet" href="css/15-reservado.css">
 <link rel="stylesheet" href="css/16-trilha.css">
 <link rel="stylesheet" href="css/17-inicio.css">
-</head>
-<body><!-- v10 -->
-<div id="boot" aria-live="polite" role="status"><div class="bt">VESTÍGIO</div><div class="bs">Jogo de investigação noir</div><div class="bl"><div class="bb"><i id="bbar"></i></div><span id="btxt">Carregando</span></div></div>
-<script>(function(){var p=0,b=document.getElementById('bbar'),t=setInterval(function(){if(window.BOOTP)return;p+=(38-p)*.06;if(b)b.style.width=p+'%'},120);window.BOOT={set:function(v){p=Math.max(p,v);if(b)b.style.width=p+'%'},stop:function(){window.BOOTP=1;clearInterval(t)}}})()</script>
 <div class="app" id="app"><div id="ui"></div><div id="ntw"><div id="nc"></div><div id="tc"></div></div></div>
 <script src="js/01-avatares.js"></script>
 <script src="casos/caso1.js"></script>

@@ -26,7 +26,7 @@ background:radial-gradient(ellipse 28% 50% at 20% 50%,rgba(150,185,200,.22),tran
 body.rm .hfog,body.rm .hflash{animation:none}
 /* título: serifado, em estilo de cinema noir */
 .htl{position:absolute;left:0;right:0;top:calc(8% + 6px);text-align:center;z-index:3;pointer-events:none}
-.hts{display:block;font:600 calc(min(56px,12.4vw)*var(--hs,1))/1 'SISP Serif',Georgia,serif;letter-spacing:.2em;padding-left:.2em;color:#f3e8d2;text-shadow:0 0 26px rgba(234,167,60,.35),0 3px 10px #000a}
+.hts{display:block;font:600 calc(min(72px,17.5vw)*var(--hs,1))/1 'SISP Serif',Georgia,serif;letter-spacing:.3em;padding-left:.3em;color:#f3e8d2;text-shadow:0 0 26px rgba(234,167,60,.35),0 3px 10px #000a}
 .hrl{display:block;width:92px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#d9b06a,transparent);position:relative}
 .hrl::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;background:#d9b06a;transform:rotate(45deg)}
 .htl .nsub{position:static;margin:0;padding:0 8px;white-space:nowrap;font:300 clamp(8.5px,2.4vw,10.5px)/1.4 'SISP Thin',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9c6d1;text-shadow:0 1px 8px #000}
