@@ -16,6 +16,6 @@ VOZ.e3_r_z='assets/voz/e3_r_z.mp3';VOZ.e3_r_z_a='assets/voz/e3_r_z_a.mp3';VOZ.e3
 
 /* Arquivo Reservado 04 */
 VOZ.e4_r_b='assets/voz/e4_r_b.mp3?v=2';VOZ.e4_r_b_a='assets/voz/e4_r_b_a.mp3?v=2';VOZ.e4_r_c='assets/voz/e4_r_c.mp3';VOZ.e4_r_c_a='assets/voz/e4_r_c_a.mp3';VOZ.e4_r_t='assets/voz/e4_r_t.mp3?v=2';VOZ.e4_r_t_a='assets/voz/e4_r_t_a.mp3?v=2';
-VOZ.c7_r_ro='assets/voz/c7_r_ro.mp3';VOZ.c7_r_ro_a='assets/voz/c7_r_ro_a.mp3';VOZ.c7_r_lurdes='assets/voz/c7_r_lurdes.mp3';VOZ.c7_r_lurdes_a='assets/voz/c7_r_lurdes_a.mp3';
+VOZ.c7_r_ro='assets/voz/c7_r_ro.mp3';VOZ.c7_r_ro_a='assets/voz/c7_r_ro_a.mp3';VOZ.c7_r_lurdes='assets/voz/c7_r_lurdes.mp3?v=2';VOZ.c7_r_lurdes_a='assets/voz/c7_r_lurdes_a.mp3?v=2';
 VOZ.c8_r_fatima='assets/voz/c8_r_fatima.mp3';VOZ.c8_r_fatima_a='assets/voz/c8_r_fatima_a.mp3';VOZ.c8_r_yasmin='assets/voz/c8_r_yasmin.mp3';VOZ.c8_r_yasmin_a='assets/voz/c8_r_yasmin_a.mp3';
 VOZ.c9_r_vera='assets/voz/c9_r_vera.mp3';VOZ.c9_r_vera_a='assets/voz/c9_r_vera_a.mp3';VOZ.c9_r_sabrina='assets/voz/c9_r_sabrina.mp3';VOZ.c9_r_sabrina_a='assets/voz/c9_r_sabrina_a.mp3';VOZ.c9_r_leandro='assets/voz/c9_r_leandro.mp3';VOZ.c9_r_leandro_a='assets/voz/c9_r_leandro_a.mp3';
