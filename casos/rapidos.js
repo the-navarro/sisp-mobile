@@ -738,8 +738,8 @@ const RQC=[
     "aponta_para": "lara",
     "correto": true,
     "texto": {
-     "marcos": "Espera aí. A foto foi tirada do fundão, e quem senta lá é a Lara. E ela jurou que nem tava no cursinho? Meu faro diz que essa conta não fecha.",
-     "beatriz": "A foto saiu da última fileira, e a Lara senta lá. Junta isso com o Wi-Fi e a história dela desmancha."
+     "marcos": "Espera aí. A foto foi tirada do fundão, e quem senta lá é a Lara. E o Wi-Fi da sala 3 tem um celular com as iniciais dela na hora em que o perfil nasceu. Meu faro diz que essa conta não fecha.",
+     "beatriz": "A foto saiu da última fileira, e a Lara senta lá. Junta isso com o Wi-Fi e a Lara tem muito o que explicar."
     }
    }
   ],
@@ -898,8 +898,8 @@ const RQC=[
     "aponta_para": "adalberto",
     "correto": true,
     "texto": {
-     "marcos": "Espera aí. O PIN só foi para o Adalberto, e o carro dele estava dentro do terminal na hora? E ele jurou que estava em São Paulo? Meu faro diz que essa conta não fecha.",
-     "beatriz": "O PIN foi só para ele, e a tag do carro dele estava no estacionamento às 22h17. O jantar em São Paulo desmancha."
+     "marcos": "Espera aí. O carro do Adalberto estava dentro do terminal na hora da retirada? Isso é coincidência demais. Meu faro diz que essa conta não fecha.",
+     "beatriz": "A tag do carro do Adalberto estava no estacionamento às 22h17. Ele tem muito o que explicar."
     }
    }
   ],
