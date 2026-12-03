@@ -1,5 +1,7 @@
 # Briefing: deixar os vídeos de final de c7, c8 e c9 iguais aos dos casos antigos
 
+> **Versão atualizada. Este briefing substitui o anterior, com o mesmo nome.** O que mudou: (1) nova seção sobre o Gustavo e a Yasmin de O Celular Encontrado; (2) **retratos novos do Igor e do Gustavo**. Neste pacote vão só os arquivos que mudaram. As pastas `referencia/` e `novos/` e o `comparativo_antigo_x_novo.png` **continuam os do pacote anterior**.
+
 Os 36 vídeos de O Número Novo, O Celular Encontrado e A Sala Trancada (`c7_b0` a `c9_b5`) estão **muito diferentes** dos dos casos antigos quando se joga o final inteiro, um depois do outro. O que o jogador vê nos casos antigos é um padrão: o mesmo "olhar de câmera", o mesmo estilo de pessoa e a mesma ordem de cena. Os novos quebram esse padrão.
 
 Este pacote traz:
@@ -7,7 +9,7 @@ Este pacote traz:
 - `referencia/`: **dois vídeos do caso antigo A Falsificação na Galeria** (`c6_b0` fila e `c6_b1` prisão) para copiar **ao pé da letra**;
 - `comparativo_antigo_x_novo.png`: um quadro de cada vídeo, antigo em cima e novo embaixo;
 - `quadros_c8_personagens.png`: os quadros de O Celular Encontrado em que Gustavo e Yasmin estão estranhos;
-- `retratos_atualizados_c8/`: **os retratos novos de O Celular Encontrado**. O Igor e o Gustavo foram redesenhados (ver abaixo); use estes PNG, não os do pacote anterior.
+- `retratos_atualizados_c8/`: **os retratos novos do Igor e do Gustavo** (O Celular Encontrado). Foram redesenhados (ver abaixo); use estes PNG, não os do pacote anterior.
 
 Para os vídeos de reconstrução (`b2` a `b5`), use também os de referência que já foram enviados no pacote anterior (`c5_b2` a `c5_b5` e `c6_b2` a `c6_b5`).
 
@@ -68,7 +70,7 @@ Nos vídeos desse caso, os **dois personagens** estão com a anatomia estranha:
 
 - **Igor Viana** (namorado da Yasmin, 27 anos, arquiteto): agora com **cabelo curto penteado para o lado e barba rala**, blazer azul-marinho, camisa creme. Aparece na fila (`b0`). Antes o cabelo comprido e a barba cheia cobriam a boca.
 - **Gustavo Arantes**: **careca, barba curta e bigode limpo**, boca visível. Aparece na fila (`b0`), na prisão (`b1`) e nas reconstruções.
-- Os outros (Yasmin, Fátima, Jordana, Breno) não mudaram; os PNG vêm no mesmo pacote para facilitar.
+- Os outros (Yasmin, Fátima, Jordana, Breno) não mudaram; use os PNG do pacote anterior.
 - **Refaça a fila e a prisão com estes retratos**, para a pessoa do vídeo ser a mesma do jogo.
 
 ## Quem é quem
