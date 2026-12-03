@@ -652,7 +652,8 @@ const RQC=[
     {
      "pergunta": "Você conhece bem a Duda?",
      "resposta": "Mal, a gente nem conversa. E terça à tarde eu nem tava no cursinho, fiquei estudando em casa.",
-     "registra_afirmacao": "A1"
+     "registra_afirmacao": "A1",
+     "libera_prova": "p2"
     },
     {
      "pergunta": "Como foi o simulado?",
@@ -674,7 +675,7 @@ const RQC=[
     "nome": "Registro do Wi-Fi",
     "descricao": "Terça, das 13h48 às 14h20: o celular cadastrado como \"LA-cel\" usou a rede Alunos_Savassi, no roteador da sala 3.",
     "ilustracao_nova": "Lista do roteador com a linha do LA-cel destacada",
-    "disponivel": "inicio"
+    "disponivel": "apos_lara_q1"
    },
    {
     "id": "p3",
@@ -738,8 +739,8 @@ const RQC=[
     "aponta_para": "lara",
     "correto": true,
     "texto": {
-     "marcos": "Espera aí. A foto foi tirada do fundão, e quem senta lá é a Lara. E o Wi-Fi da sala 3 tem um celular com as iniciais dela na hora em que o perfil nasceu. Meu faro diz que essa conta não fecha.",
-     "beatriz": "A foto saiu da última fileira, e a Lara senta lá. Junta isso com o Wi-Fi e a Lara tem muito o que explicar."
+     "marcos": "Espera aí. A foto foi tirada do fundão, e quem senta lá é a Lara. Quem senta no fundão tirou aquela foto, então o culpado está entre três pessoas. Meu faro diz que vale conferir quem estava mesmo no cursinho.",
+     "beatriz": "A foto saiu da última fileira, e a Lara senta lá. Só três alunos sentaram ali, e a Lara é uma delas. Vale ouvir o que ela tem a dizer."
     }
    }
   ],
