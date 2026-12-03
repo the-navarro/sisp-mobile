@@ -32,9 +32,9 @@ São 5 áudios: 2 ligações espontâneas, cada uma nas versões Delegado e Dele
 
 - **Personagem:** Dona Lurdes Souza, 78 anos, avó. Doce, um pouco trêmula, ainda abalada com o golpe.
 - **Tom:** lembrando de repente, com esperança de ajudar.
-- **Duração:** cerca de 10 segundos.
+- **Duração:** cerca de 12 segundos. **Texto novo: regravar as duas versões.**
 
-> [voz de idosa, ao telefone] Delegado, lembrei de uma coisa: quando ele ligou, tinha um barulhinho de sino atrás. Igual porta de loja.
+> [voz de idosa, ao telefone] Delegado, lembrei de uma coisa: ele ligou uma vez só, e eu estranhei a voz. Disse que tava gripado. Gripado e jogando bola? Meu Deus, como eu fui boba.
 
 ---
 
