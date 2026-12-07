@@ -30,7 +30,7 @@ Cada personagem tem idade, cabelo, roupa, acessório, altura, fundo e a sugestã
 
 Nenhum deles repete idade, cabelo, roupa e fundo de um caso já feito (conferido contra `15_catalogo_casos.md` e contra todos os `PDX` de `casos/*-extras.js`, `dupla-arte.js`, `corrida.js`, `reservado-*-arte.js` e `js/14-retratos.js`).
 
-### 3.1 Dora Falcão (culpada), 44
+### 3.1 Dora Falcão (culpada), 46
 - **Cabelo:** castanho-escuro `#3a2414`, preso para trás em trança curta (token `rabo`, lê como trança presa).
 - **Pele:** morena queimada de sol (`sk #b9825c`, `sh #94643f`).
 - **Roupa:** camisa de linho azul-clara `#8fb9cf` (token `tee`; não usar `uniform`, que cairia no mesmo visual da Denise Cardoso, c d1, 44).
@@ -104,7 +104,7 @@ Nenhum deles repete idade, cabelo, roupa e fundo de um caso já feito (conferido
 
 | Personagem | Idade | Cabelo | Roupa (cor) | Barba/bigode | Fundo |
 |---|---|---|---|---|---|
-| Dora Falcão | 44 | castanho, trança | camisa azul-clara | nenhum | azul-petróleo |
+| Dora Falcão | 46 | castanho, trança | camisa azul-clara | nenhum | azul-petróleo |
 | Graça Meireles | 53 | platinado, chanel | blazer verde-musgo | nenhum | vinho escuro |
 | Nelson Cardim | 43 | raspado | jaqueta amarela | barba rala | mostarda |
 | Dr. Gastão Amaral | 59 | branco, penteado | terno cinza | bigode fino | cinza-chumbo |
@@ -184,7 +184,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 - **P2 (código): relógio de pulso e bengala.** Não há token para o relógio de Nelson, nem para a bengala de Irene. Sem token, saem. A descrição fica só no vídeo.
 - **P3 (risco de semelhança):** Irene (67, coque, xale) × Célia Prado (c2, 71, coque, xale). Ver 3.6.
 - **P4 (risco de semelhança):** Gastão (59, penteado, bigode, anel, terno) × Sérgio Quintela (c5). Já mitigado com `comb` e fundo cinza-chumbo.
-- **P5 (risco de semelhança):** Dora (44, camisa azul) × Denise Cardoso (d1, 44, uniforme azul). Já mitigado com `tee` e `rabo`.
+- **P5 (risco de semelhança):** Dora (46, camisa azul) × Denise Cardoso (d1, 44, uniforme azul). Já mitigado com `tee` e `rabo`.
 
 DÚVIDA: as duas primeiras pendências (óculos de Graça e Irene) são de código, fora do que eu edito. Pergunto à Lary: (a) acrescentar um token `glasses` (aro) ao `js/14-retratos.js`, ou (b) aceitar Graça e Irene sem óculos no retrato e deixar os óculos só no vídeo?
 

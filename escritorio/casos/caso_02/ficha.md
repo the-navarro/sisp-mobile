@@ -3,7 +3,7 @@
 Modo: **premium** (Arquivo Reservado), o último caso novo e o último de Santos. Fecha a história da Rede Boreal: ao terminar, o delegado desce ao túnel, acha o caderno de pagamentos e a revelação da Regina começa (`revAbrir()`).
 
 ## Briefing da CEO (Lary)
-A proposta está **aprovada** em `ROTEIRO_NOITE_DO_FAROL_BRANCO.md`: culpada **Dora Falcão** (técnica em sinalização náutica, 44), vítima **Capitão Otacílio Vasques** (72, último faroleiro), mecânica **"a maré manda"** (o túnel só dá passagem na baixa-mar; a tábua de marés decide os álibis), virada: a lanterna foi parada à mão às 00h00 e religada às 00h25 para fixar uma hora falsa. Seis locais, seis vídeos finais (b0 a b5). Regras do `CHECKLIST_CASO.md` valem integralmente. Dúvidas de enredo vão à CEO no chat (`DÚVIDA:`).
+A proposta está **aprovada** em `ROTEIRO_NOITE_DO_FAROL_BRANCO.md`: culpada **Dora Falcão** (técnica em sinalização náutica, 46), vítima **Capitão Otacílio Vasques** (72, último faroleiro), mecânica **"a maré manda"** (o túnel só dá passagem na baixa-mar; a tábua de marés decide os álibis), virada: a lanterna foi parada à mão às 00h00 e religada às 00h25 para fixar uma hora falsa. Seis locais, seis vídeos finais (b0 a b5). Regras do `CHECKLIST_CASO.md` valem integralmente. Dúvidas de enredo vão à CEO no chat (`DÚVIDA:`).
 
 ---
 
@@ -13,7 +13,7 @@ Santos, sábado à noite. O Farol Branco (inventado), farol histórico da ponta 
 As duas perguntas do caso: (1) quem matou o Capitão, e a que horas de verdade? (2) o que ele tinha achado embaixo do farol? A segunda só se responde no túnel, no fim.
 
 ## Culpado e motivo
-**Dora Falcão** (44, técnica em sinalização náutica; cuida da lanterna e do gerador).
+**Dora Falcão** (46, técnica em sinalização náutica; cuida da lanterna e do gerador).
 - **Motivo:** ela é a ponta local da Boreal. O túnel do contrabando (adega do farol até a boca no cais) é a rota de saída das peças. O Capitão achou a porta aberta na quarta e, no fim do túnel, o **caderno de pagamentos** da Boreal. Ele não mexeu ("prova fica onde está"), avisou a Superintendência na sexta e ia lacrar a porta e entregar tudo no domingo.
 - **Como:** no sábado ele desceu na baixa-mar para fotografar e lacrar a porta. Dora, avisada, o seguiu e o matou no túnel às 22h30 com a chave inglesa grande do gerador. Trouxe o corpo pela adega, pelo **guincho de serviço** e pela escada de serviço (só ela e o Capitão têm chave) até a sala da lanterna, de luvas laranja. Às 00h00, pela caixa de comando da casa de máquinas, **desligou o feixe à mão** (para o mundo achar que ele morreu naquele instante, quando todos estavam no brinde) e às 00h25 o **religou** à mão, dizendo que o gerador "rearmou sozinho". Não conseguiu pegar o caderno: o túnel alagou às 23h45 e só reabre domingo.
 - **Por que não é a mais óbvia:** é a técnica, está sempre no gerador, e a luz "parou e voltou sozinha". As pistas falsas (Graça, Nelson, Gastão) têm muito mais cheiro de crime.
@@ -67,12 +67,12 @@ Conferência contra `15_catalogo_casos.md`. **Nomes:** nenhum repete. Aviso: o p
 - Graça 52 para **53** (Noêmia, Rosângela e Helga Brandt têm 52).
 - Nelson 41 para **43** (Leandro Sabino, homem, 41).
 - Gastão 58 para **59** (Wagner Lacerda e Seu Duarte, homens, 58).
-- Dora 44: **mantida** (a outra 44 culpada é Victor Vance, homem, de outra cidade e profissão).
+- Dora 46: idade trocada de 44 para 46 por decisão da CEO (evita igualar Denise Cardoso e outros 44).
 **Profissão:** Dora (técnica em sinalização náutica) não repete nenhum culpado. **Troca proposta:** Gastão deixa de ser "Despachante aduaneiro" (é a profissão do culpado Adalberto Freire, Carga Desviada, também em Santos) e vira **"Agente marítimo"**.
 
 | id | Nome | Idade | Profissão / papel | Aparência (retrato) | Álibi |
 |---|---|---|---|---|---|
-| `dora` | Dora Falcão | 44 | Técnica em sinalização náutica (culpada) | Pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá "Sinalização Náutica", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo. | Diz: na casa de máquinas das 22h às 23h30 (livro de revisão assinado de hora em hora), no brinde às 00h00. **Quebra:** `videobrinde` (ausente até 00h02), `gerador`, `luvas`, tábua. |
+| `dora` | Dora Falcão | 46 | Técnica em sinalização náutica (culpada) | Pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá "Sinalização Náutica", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo. | Diz: na casa de máquinas das 22h às 23h30 (livro de revisão assinado de hora em hora), no brinde às 00h00. **Quebra:** `videobrinde` (ausente até 00h02), `gerador`, `luvas`, tábua. |
 | `graca` | Graça Meireles | 53 | Diretora do Centro Cultural (pista falsa) | Cabelo grisalho platinado em chanel, óculos de aro vermelho, blazer verde-musgo, colar de pérolas, batom vinho, sorriso de anfitriã, crachá "Diretora". Fundo vinho. | Mente que ficou no palco a noite toda. `cofre`: administração, 22h12 a 22h58 (conta e desvia a bilheteria). Cobre o tiro, não o resto, mas fica livre pelas outras provas. |
 | `nelson` | Nelson Cardim | 43 | Prático do porto e dono de lancha (pista falsa) | Bronzeado, barba rala com fios brancos, cabeça raspada, jaqueta náutica amarela sobre polo azul-marinho, relógio grande, cicatriz na mão. Fundo amarelo-mostarda. | `camera` da marina: lancha sai 22h04 e volta 23h12. |
 | `gastao` | Dr. Gastão Amaral | 59 | Agente marítimo (pista falsa; cliente da Boreal) | Alto, cabelo branco penteado para trás, bigode fino, terno cinza risca de giz, gravata vinho, pasta de couro, anel de sinete. Fundo cinza-chumbo. | `portao`: portão do porto às 22h12 e assinaturas a bordo do navio às 22h25, 22h45 e 23h20. |
