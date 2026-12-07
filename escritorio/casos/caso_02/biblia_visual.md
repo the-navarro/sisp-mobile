@@ -50,7 +50,7 @@ Nenhum deles repete idade, cabelo, roupa e fundo de um caso já feito (conferido
 - **Óculos:** a ficha pede óculos de aro vermelho. **Não existe token de óculos no renderer** (`shades` é óculos escuro e não serve). Ver pendência P1.
 - **Tokens sugeridos:** `e:'round', n:'button', b:'arch', hs:'bob', ex:['pearl','lipstick:#7a1f3a','smile','lanyard']`, sem barba, sem bigode.
 
-### 3.3 Nelson Cardim (pista falsa), 43
+### 3.3 Lauro Cardim (pista falsa), 43
 - **Cabelo:** cabeça raspada (`bald`).
 - **Barba:** rala, com fios brancos, cor `#a8a4a0` (`stubble`). Não usar `beard` nem `longbeard`.
 - **Roupa:** jaqueta náutica amarela `#f2c94c` (`vest`) sobre polo azul-marinho `#1b3566` (em `oc2`).
@@ -106,7 +106,7 @@ Nenhum deles repete idade, cabelo, roupa e fundo de um caso já feito (conferido
 |---|---|---|---|---|---|
 | Dora Falcão | 46 | castanho, trança | camisa azul-clara | nenhum | azul-petróleo |
 | Graça Meireles | 53 | platinado, chanel | blazer verde-musgo | nenhum | vinho escuro |
-| Nelson Cardim | 43 | raspado | jaqueta amarela | barba rala | mostarda |
+| Lauro Cardim | 43 | raspado | jaqueta amarela | barba rala | mostarda |
 | Dr. Gastão Amaral | 59 | branco, penteado | terno cinza | bigode fino | cinza-chumbo |
 | Bernardo Lessa | 21 | cacheado (sob boné) | camiseta âmbar | nenhum | verde-limão |
 | Irene Maciel | 67 | branco, coque | xale lilás | nenhum | lilás-acinzentado |
@@ -181,7 +181,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 ## 10. Pendências para o time (P) e dúvidas (DÚVIDA)
 
 - **P1 (código, `js/14-retratos.js`): óculos.** Graça (aro vermelho) e Irene (corrente) pedem óculos. O renderer não tem token de óculos de grau. Sem token, sai sem óculos. Se a Lary quiser óculos, o avatares precisa de um token novo; não usar `shades`.
-- **P2 (código): relógio de pulso e bengala.** Não há token para o relógio de Nelson, nem para a bengala de Irene. Sem token, saem. A descrição fica só no vídeo.
+- **P2 (código): relógio de pulso e bengala.** Não há token para o relógio de Lauro, nem para a bengala de Irene. Sem token, saem. A descrição fica só no vídeo.
 - **P3 (risco de semelhança):** Irene (67, coque, xale) × Célia Prado (c2, 71, coque, xale). Ver 3.6.
 - **P4 (risco de semelhança):** Gastão (59, penteado, bigode, anel, terno) × Sérgio Quintela (c5). Já mitigado com `comb` e fundo cinza-chumbo.
 - **P5 (risco de semelhança):** Dora (46, camisa azul) × Denise Cardoso (d1, 44, uniforme azul). Já mitigado com `tee` e `rabo`.
@@ -189,7 +189,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 DÚVIDA: as duas primeiras pendências (óculos de Graça e Irene) são de código, fora do que eu edito. Pergunto à Lary: (a) acrescentar um token `glasses` (aro) ao `js/14-retratos.js`, ou (b) aceitar Graça e Irene sem óculos no retrato e deixar os óculos só no vídeo?
 
 ## 11. Quem segue o quê
-- **`avatares`:** seção 3 (tokens e cores), seção 3.8 (resumo). Barba e bigode: só os tokens listados em cada personagem. **Nunca** `stache` em Gastão, nem `beard` em Nelson. Conferir boca em Capitão (`longbeard`).
+- **`avatares`:** seção 3 (tokens e cores), seção 3.8 (resumo). Barba e bigode: só os tokens listados em cada personagem. **Nunca** `stache` em Gastão, nem `beard` em Lauro. Conferir boca em Capitão (`longbeard`).
 - **`provas`:** seções 4 (cenários e luz), 5 (signaturas), 6 (aparência das provas). Superfícies livres, sem sobrepor objetos. Cenário 4.3: feixe parado.
 - **`capa`:** seção 7 e seção 2 (paleta). Sem texto na imagem.
 - **`videos`:** seções 3 (roupa e cabelo), 5 (luvas e feixe congelado) e 9. Os vídeos de referência dos casos antigos vão anexados no briefing.

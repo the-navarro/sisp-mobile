@@ -45,7 +45,7 @@
      "q_g2",
      "O quadro de chaves mostra a chave da adega retirada às 21h20, com a sua rubrica.",
      "chaveiro",
-     "[tira os óculos] Está bem, emprestei ao pessoal do Nelson para guardar umas caixas de bebida. Eu cobro um aluguel, delegado, é só isso. Quer conferir a administração? O registro do cofre está ali, pode levar. Não tenho nada a esconder.",
+     "[tira os óculos] Está bem, emprestei ao pessoal do Lauro para guardar umas caixas de bebida. Eu cobro um aluguel, delegado, é só isso. Quer conferir a administração? O registro do cofre está ali, pode levar. Não tenho nada a esconder.",
      "Admite emprestar a chave por dinheiro; entrega o registro do cofre",
      "q_g1"
     ],
@@ -53,7 +53,7 @@
      "q_g3",
      "As caixas da adega têm a sua rubrica na guia. A senhora sabia o que havia nelas?",
      "caixas",
-     "[ajeita o colar] A guia é minha, sim, é só a assinatura de aluguel. O que há nas caixas é problema do Nelson. E eu estava no palco, já disse, a noite inteira.",
+     "[ajeita o colar] A guia é minha, sim, é só a assinatura de aluguel. O que há nas caixas é problema do Lauro. E eu estava no palco, já disse, a noite inteira.",
      "Admite a guia; mantém que estava no palco",
      "q_g2"
     ],
@@ -68,12 +68,12 @@
    ]
   },
   {
-   "id": "nelson",
-   "n": "Nelson Cardim",
+   "id": "lauro",
+   "n": "Lauro Cardim",
    "r": "Prático do porto e dono de lancha",
    "b": 84,
    "selo": "⚓ Conhece cada maré",
-   "hi": "[sacode a poeira da jaqueta amarela] Nelson Cardim, prático do porto. Conheço cada maré dessa baía, delegado. Se é sobre o Capitão, eu gostava do velho.",
+   "hi": "[sacode a poeira da jaqueta amarela] Lauro Cardim, prático do porto. Conheço cada maré dessa baía, delegado. Se é sobre o Capitão, eu gostava do velho.",
    "al": "Na lancha, fora da marina, das 22h04 às 23h12.",
    "bio": "Pilota navios para dentro do porto e tem uma lancha própria. Fala pouco e olha muito para a água.",
    "ap": "Homem de 43 anos, bronzeado, barba rala com fios brancos, cabeça raspada, jaqueta náutica amarela sobre polo azul-marinho, relógio grande, cicatriz na mão. Fundo amarelo-mostarda.",
@@ -227,7 +227,7 @@
    "selo": "😨 Tem medo de abrir a boca",
    "hi": "[mexe no boné, sem olhar nos olhos] Bernardo, guia aqui do Centro Cultural. Eu... eu só mostro o farol para as pessoas, delegado.",
    "al": "No fim do píer da marina, das 22h06 às 23h01.",
-   "bio": "Guia do Centro Cultural e aprendiz de marinheiro. Trabalha para o Nelson nas horas vagas.",
+   "bio": "Guia do Centro Cultural e aprendiz de marinheiro. Trabalha para o Lauro nas horas vagas.",
    "ap": "Rapaz de 21 anos, magro, cabelo cacheado castanho-claro, sardas, camiseta \"GUIA\" do Centro Cultural, boné de lã tijolo, tênis encharcados, olhar esquivo. Fundo verde-limão.",
    "q": [
     [
@@ -412,7 +412,7 @@
  ],
  "RES": {
   "tabua": "Conferida na Capitania: tábua oficial. Sábado, preamar 16h15 (1,30 m), baixa-mar 22h30 (0,20 m), preamar de domingo 04h40 (1,40 m) e baixa-mar de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?",
-  "chapelaria": "Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Nelson retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?",
+  "chapelaria": "Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Lauro retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?",
   "lama": "Perícia: lama de areia clara com cristais de sal e um fio de alga, igual à da baixa-mar. Só nos degraus da escada de serviço, subindo. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com a lama do mar?",
   "chaveiro": "Perícia: a chave da escada de serviço tem três cópias: a do faroleiro (Capitão Otacílio), a da manutenção de sinalização e a da administração, esta guardada no cofre, com lacre. A chave da adega ficou fora do quadro das 21h20 às 22h07, com a rubrica G.M. Quem, das três, tinha a chave na mão?",
   "guincho": "Laudo: sangue diluído no fundo do cesto, graxa fresca e fibra de lona azul. O sangue é do Capitão. A carga máxima é de 120 kg: o corpo cabe. Quem puxa o cesto, e de onde?",
@@ -425,9 +425,9 @@
   "gerador": "Perícia: as revisões das 22h, 22h30, 23h e 23h30, com \"D.F.\", estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00?",
   "chave": "Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão e o formato é compatível com o golpe na nuca. No painel, a silhueta pintada no lugar dela estava vazia até alguém a recolocar. Quem lavou isto?",
   "luvas": "Perícia: luvas de borracha laranja de uso náutico, modelo vendido a técnicos e a tripulações, com graxa de guincho, lama de areia com sal e uma fibra de lona azul. Estão de molho, limpas por fora. Quem as calçou, e onde mais há graxa de guincho e lona azul?",
-  "caixas": "Perícia: dez caixas de uísque, guia de \"bebida para a festa\" falsificada, rubrica de Graça na guia e o código da lancha de Nelson na etiqueta. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
+  "caixas": "Perícia: dez caixas de uísque, guia de \"bebida para a festa\" falsificada, rubrica de Graça na guia e o código da lancha de Lauro na etiqueta. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
   "porta": "Perícia: marca d'água a 0,90 m na parede, de maré alta; cadeado novo, aberto; e no chão de pedra, dois sulcos paralelos de calcanhares arrastados, da porta ao pé do poço do guincho. Alguém foi arrastado até ali. Quem arrasta um corpo até um guincho? Do outro lado da porta fica o túnel, que só dá passagem na maré baixa; a próxima janela livre é a de domingo.",
-  "camera": "Perícia: a câmera do píer está com a hora certa. A lancha de Nelson sai às 22h04 e volta às 23h12. Um rapaz de camiseta de guia senta no fim do píer às 22h06, sai do quadro às 23h01 em direção ao farol e reaparece às 23h27. Onde ele esteve nesses 26 minutos?",
+  "camera": "Perícia: a câmera do píer está com a hora certa. A lancha de Lauro sai às 22h04 e volta às 23h12. Um rapaz de camiseta de guia senta no fim do píer às 22h06, sai do quadro às 23h01 em direção ao farol e reaparece às 23h27. Onde ele esteve nesses 26 minutos?",
   "portao": "Perícia: o Dr. Gastão passou no portão do porto às 22h12 e assinou a conferência a bordo do Cabo Frio às 22h25, 22h45 e 23h20. O navio fica a 1,2 km do farol, a 15 minutos a pé de cada lado. Dá tempo de ir e voltar entre as assinaturas?",
   "cofre": "Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, pela senha da diretora. Saíram oito mil reais da bilheteria. Quem esteve ali durante esses 46 minutos?",
   "diarioi": "Perícia: caderno de capa dura, letra do faroleiro Juvenal Maciel. Fala da lanterna, do freio, da chave geral e de um túnel que só se atravessa \"com a maré baixa de lua\", e da escada de serviço, só do faroleiro e do técnico. Quem mais sabia disso?",
@@ -491,7 +491,7 @@
   ],
   [
    "22:04",
-   "A lancha de Nelson sai",
+   "A lancha de Lauro sai",
    "A lancha deixa a marina com uma pessoa a bordo.",
    "c:camera"
   ],
@@ -594,11 +594,11 @@
   "tabua|q_d3": "Dora disse que o túnel só passava depois da meia-noite. A tábua mostra o contrário: a janela vai das 21h15 às 23h45 e depois da meia-noite alaga.",
   "videobrinde|q_d4": "Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou às 00h02.",
   "camera|q_b1": "Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27.",
-  "camera|q_n1": "A câmera confirma a lancha de Nelson no mar das 22h04 às 23h12: ele não estava no farol às 22h30.",
+  "camera|q_n1": "A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12: ele não estava no farol às 22h30.",
   "portao|q_w1": "O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20: 20 minutos não bastam para ir ao farol e voltar.",
   "caixas|q_g3": "As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30.",
   "celular|q_w2": "Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30.",
-  "tabua|q_n3": "Nelson conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30.",
+  "tabua|q_n3": "Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30.",
   "cofre|q_g4": "O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30."
  },
  "DH": {
@@ -615,11 +615,11 @@
   "tabua|q_d3": "A tábua e o que Dora disse do túnel. Ela falou a verdade sobre a maré?",
   "videobrinde|q_d4": "O vídeo do brinde e o que Dora disse do brinde. Onde ela estava às 00h00?",
   "camera|q_b1": "A câmera da marina e o que Bernardo contou. Onde ele esteve entre 23h01 e 23h27?",
-  "camera|q_n1": "A câmera da marina e o que Nelson contou. Ele estava no farol às 22h30?",
+  "camera|q_n1": "A câmera da marina e o que Lauro contou. Ele estava no farol às 22h30?",
   "portao|q_w1": "O portão do porto e o que o Dr. Gastão contou. Ele podia estar no farol às 22h30?",
   "caixas|q_g3": "As caixas da adega e o que Graça respondeu. Ela sabia o que havia nelas, e podia estar no túnel?",
   "celular|q_w2": "O celular do Capitão e o que o Dr. Gastão admitiu. Que motivo ele tinha?",
-  "tabua|q_n3": "A tábua de marés e o que Nelson contou do túnel. Ele podia passar por ali?",
+  "tabua|q_n3": "A tábua de marés e o que Lauro contou do túnel. Ele podia passar por ali?",
   "cofre|q_g4": "O registro do cofre e o que Graça admitiu. Onde ela estava às 22h30?"
  },
  "DDPESO": {
@@ -691,13 +691,13 @@
    "s": "Graça"
   },
   "q_n1": {
-   "s": "Nelson"
+   "s": "Lauro"
   },
   "q_n2": {
-   "s": "Nelson"
+   "s": "Lauro"
   },
   "q_n3": {
-   "s": "Nelson"
+   "s": "Lauro"
   },
   "q_d1": {
    "s": "Dora"
@@ -993,7 +993,7 @@
     "c:chaveiro"
    ]
   ],
-  "nelson": [
+  "lauro": [
    [
     "22:04",
     "Sai de lancha da marina",
@@ -1092,7 +1092,7 @@
    "c:cofre",
    ""
   ],
-  "nelson": [
+  "lauro": [
    "c:camera",
    ""
   ],
@@ -1202,7 +1202,7 @@
  "fail": "O juiz não aceitou a sua teoria: ela não explica a hora verdadeira da morte nem como a luz parou. Releia o que cada um disse e confira com a tábua de marés.",
  "fail_por": {
   "graca": "Regina: \"Você sabe que não é essa pessoa.\" Graça mentiu e desviou a bilheteria, mas o cofre a põe na administração das 22h12 às 22h58.",
-  "nelson": "Regina: \"Você sabe que não é essa pessoa.\" Nelson contrabandeia uísque, mas a lancha dele está na câmera da marina no mar das 22h04 às 23h12.",
+  "lauro": "Regina: \"Você sabe que não é essa pessoa.\" Lauro contrabandeia uísque, mas a lancha dele está na câmera da marina no mar das 22h04 às 23h12.",
   "gastao": "Regina: \"Você sabe que não é essa pessoa.\" O Dr. Gastão tem clientes perigosos, mas o portão e as assinaturas o põem a bordo do navio.",
   "bernardo": "Regina: \"Você sabe que não é essa pessoa.\" Bernardo mentiu por medo, mas ele viu o que aconteceu, não fez. A câmera o cobre às 22h30.",
   "irene": "Regina: \"Você sabe que não é essa pessoa.\" Irene conhece a história do farol, mas a videochamada a põe em casa das 22h14 às 22h55."
@@ -1338,7 +1338,7 @@
    ],
    [
     "Salão concluído, ninguém interrogado",
-    "Fale com Graça, Dora, Nelson e Irene. A pergunta de cada um abre o próximo passo."
+    "Fale com Graça, Dora, Lauro e Irene. A pergunta de cada um abre o próximo passo."
    ],
    [
     "Escada aberta",
@@ -1362,7 +1362,7 @@
    ],
    [
     "Adega aberta",
-    "As caixas e a porta fecham as pistas falsas. Mostre as caixas a Graça e a Nelson."
+    "As caixas e a porta fecham as pistas falsas. Mostre as caixas a Graça e a Lauro."
    ],
    [
     "Câmera analisada",
@@ -1387,7 +1387,7 @@
    "salao": [
     "A tábua de marés decide quem podia estar onde. Leia a regra do túnel.",
     "O livro da chapelaria guarda as horas de saída. Quem saiu, e quem só mudou de roupa?",
-    "Fale com Graça, Dora, Nelson e Irene."
+    "Fale com Graça, Dora, Lauro e Irene."
    ],
    "escada": [
     "A lama da escada de serviço tem sal. De onde ela veio?",
@@ -1453,7 +1453,7 @@
    "id": "camera",
    "nome": "Câmera da marina",
    "emoji": "📹",
-   "descricao": "Gravação da câmera do píer da marina na noite do crime: a lancha de Nelson sai e volta, e um rapaz de camiseta de guia senta no fim do píer.",
+   "descricao": "Gravação da câmera do píer da marina na noite do crime: a lancha de Lauro sai e volta, e um rapaz de camiseta de guia senta no fim do píer.",
    "opcional": false,
    "na_pergunta": "q_n1"
   },
@@ -1536,7 +1536,7 @@
     "cand": [
      "Dora",
      "Graça",
-     "Nelson",
+     "Lauro",
      "Gastão"
     ],
     "ttl": "Levantar digitais da caixa de comando"
@@ -1606,7 +1606,7 @@
       "Irene Maciel · casaco · 21h47 / 23h35",
       "Gastão Amaral · casaco · 21h52 / não devolveu",
       "Dora Falcão · 1 trouxa · 22h02 / 23h31",
-      "Nelson Cardim · jaqueta · 22h03 / 23h27",
+      "Lauro Cardim · jaqueta · 22h03 / 23h27",
       "Graça Meireles · pasta · 22h08 / 23h00"
      ]
     }

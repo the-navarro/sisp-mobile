@@ -19,7 +19,7 @@ Agente: sotaque. Destino: agente `audios` (a sessão principal repassa).
 | Dr. Gastão Amaral | **Sim** | Lembrança por telefone (`r_w`), Delegado/Delegada. |
 | Dora Falcão | **Sim** | Epílogo gravado (confissão). Uma versão ou duas, conforme o roteiro. |
 | Capitão Otacílio Vasques | **Sim** | Prova `radio` (gravação do rádio do farol, 22h14). Não é ligação: é prova de áudio com efeitos. |
-| Nelson Cardim | Não | Só texto de interrogatório e prova de câmera. |
+| Lauro Cardim | Não | Só texto de interrogatório e prova de câmera. |
 | Bernardo Lessa | Não | Só texto de interrogatório e prova de câmera. |
 | Malu Rangel, Dr. José, Marcos, Beatriz | Não | Mensagens de ponte e Dossiê são texto (`casos/pontes.js`, `casos/dossie.js`). Confirmar com a sessão que não há áudio para elas. |
 

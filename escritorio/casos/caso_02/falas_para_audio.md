@@ -51,4 +51,4 @@ Arquivos em `assets/voz/`, registrados em `casos/voz.js` pelo integrador (`VOZ.e
 ## 5. O que NÃO é áudio novo
 - `desfecho` da Regina (depois da vitória) é **texto**, como em e1 a e4: "Hoje você provou o como e a hora: o Capitão morreu às dez e meia, não à meia-noite. Amanhã a maré abre às nove e quarenta. Desça, mas me mande o relatório antes de agir."
 - A ligação de fim de Santos é a fala `fim` de `casos/revelacao.js` (Corregedora Leonor Bittencourt, `rev_leonor_*`, já existentes). Não há ligação nova da Regina.
-- Nelson, Bernardo, Malu, Dr. José, Marcos e Beatriz não têm áudio neste caso.
+- Lauro, Bernardo, Malu, Dr. José, Marcos e Beatriz não têm áudio neste caso.

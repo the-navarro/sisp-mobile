@@ -31,7 +31,7 @@ from tela import (H, S, W, Lienzo, cor, ease, escala_alfa, feixe, flash, fundo_v
 
 CULPADA = 'dora'
 # ordem da fila: a culpada fica por último, para a câmera chegar a ela andando pela fila
-FILA = ['graca', 'nelson', 'gastao', 'bernardo', 'irene', 'dora']
+FILA = ['graca', 'lauro', 'gastao', 'bernardo', 'irene', 'dora']
 LARANJA_PROVA = '#ff7a1a'
 AMBAR = '#f2b24a'
 Y_BASE = 440        # linha do chão da fila (y dos bustos, em tela)

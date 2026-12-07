@@ -96,7 +96,7 @@ const SE5={
 const IXM5={};
 
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
-IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:0,cand:['Dora','Graça','Nelson','Gastão'],ttl:'Levantar digitais da caixa de comando'};
+IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:0,cand:['Dora','Graça','Lauro','Gastão'],ttl:'Levantar digitais da caixa de comando'};
 IXM5.radio={aud:1,dur:14,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · uma pancada surda)'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */

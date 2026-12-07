@@ -40,7 +40,7 @@ Com o caso fora do jogo, o que não dá para confirmar é o fim jogado de ponta 
 
 | Momento | O que abre |
 |---|---|
-| Início | Salão: `tabua`, `chapelaria`. Perguntas `q_g1`, `q_d1`, `q_n1`, `q_i1`, `q_w1`. Suspeitos: Dora, Graça, Nelson, Irene. |
+| Início | Salão: `tabua`, `chapelaria`. Perguntas `q_g1`, `q_d1`, `q_n1`, `q_i1`, `q_w1`. Suspeitos: Dora, Graça, Lauro, Irene. |
 | Analisar `chapelaria` (`c:chapelaria`) | Gastão entra (Adicionar aos contatos). |
 | `q_n1` (entrega `camera`) | `q_b1` (requer `camera`). Bernardo entra por `c:camera`. |
 | `q_g1` + provas do salão | Escada: `lama`, `chaveiro`, `guincho`. `q_g2` (requer `chaveiro`). |
@@ -58,14 +58,14 @@ Nenhuma pergunta requer prova que chegue depois dela. A ordem de `LOCT` é coere
 
 ## 2. Provas: o que libera e o que revela
 
-Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Nelson, **Ga** Gastão, **B** Bernardo, **I** Irene. "Neutra" = não nomeia ninguém.
+Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Lauro, **Ga** Gastão, **B** Bernardo, **I** Irene. "Neutra" = não nomeia ninguém.
 
 ### 2.1 Salão (início)
 
 | Prova | Libera | Revela | Aponta |
 |---|---|---|---|
 | `tabua` (livro, tábua de marés) | `q_d3`, `q_n3`, `q_b2` (exigem). Pares `corpo|tabua` (alto), `tabua|q_d3` (alto), `tabua|q_n3` (médio). CT A. | Janela do túnel 21h15 a 23h45 (0,30 m). Baixa-mar 22h30 (0,20 m). Fechado à meia-noite e depois. | Neutra. Restringe quem podia passar: pega D (CT A), N (`q_n3`) e B (`q_b2`). **Fair-play: OK.** |
-| `chapelaria` (livro de retiradas) | Entrada de Gastão (`c:chapelaria`). `q_i3` (exige). | Irene 21h47 e 23h35. Gastão 21h52, sem devolver. Nelson 22h03 e 23h27. Dora "1 trouxa" 22h02 e 23h31. Graça 22h08 e 23h00 (**só nos dados**). | D (a trouxa, no 1º local). Ga e N (saem cedo). Ver problemas 2 e 6. |
+| `chapelaria` (livro de retiradas) | Entrada de Gastão (`c:chapelaria`). `q_i3` (exige). | Irene 21h47 e 23h35. Gastão 21h52, sem devolver. Lauro 22h03 e 23h27. Dora "1 trouxa" 22h02 e 23h31. Graça 22h08 e 23h00 (**só nos dados**). | D (a trouxa, no 1º local). Ga e N (saem cedo). Ver problemas 2 e 6. |
 | Senha do celular | — | "Farol Branco, 14/09" (**só nos dados**). | Ver problema 4 (PIN). |
 
 ### 2.2 Escada (abre com `q_g1`)
@@ -90,7 +90,7 @@ Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Nelson, **Ga** Gast�
 
 | Prova | Libera | Revela | Aponta |
 |---|---|---|---|
-| `caixa` (digitais, LIGA/DESLIGA) | Par `caixa|luvas` (alto). | LIGA: digitais de uma pessoa, ainda sem comparação. DESLIGA: sem digital, só borracha laranja com graxa de guincho. | D, se a comparação der o candidato 0. **Arte: `cand` com nomes ('Dora', 'Graça', 'Nelson', 'Gastão') e `ok:0`.** Ver problema 8. |
+| `caixa` (digitais, LIGA/DESLIGA) | Par `caixa|luvas` (alto). | LIGA: digitais de uma pessoa, ainda sem comparação. DESLIGA: sem digital, só borracha laranja com graxa de guincho. | D, se a comparação der o candidato 0. **Arte: `cand` com nomes ('Dora', 'Graça', 'Lauro', 'Gastão') e `ok:0`.** Ver problema 8. |
 | `gerador` (livro de revisão e contator) | `q_d4` (exige). CT B. Par `diario|gerador` (alto). | Revisões 22h, 22h30, 23h, 23h30 com "D.F.", mesma caneta, em fila. Contator aberto à mão 00h00:03, fechado 00h25:10, sem falha. | **D** (iniciais D.F. em quatro linhas). Ver problema 1 e problema 9. |
 | `chave` (detalhe) | Par `chave|corpo` (alto). | Sangue na rosca da chave inglesa. Silhueta vazia no painel. | Neutra (arma). |
 | `luvas` (detalhe) | `q_b3` (exige). Pares `caixa|luvas` e `luvas|q_b2` (alto). | Graxa de guincho, lama com sal, lona azul. Modelo de uso náutico. | Neutra por si. Com `q_b2`, aponta D. |
@@ -99,14 +99,14 @@ Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Nelson, **Ga** Gast�
 
 | Prova | Libera | Revela | Aponta |
 |---|---|---|---|
-| `caixas` (detalhe) | `q_g3`, `q_n2` (exigem). Par `caixas|q_g3` (médio, falsa). | Dez caixas de uísque, rubrica de Graça na guia, código da lancha de Nelson. | G e N (pistas falsas). |
+| `caixas` (detalhe) | `q_g3`, `q_n2` (exigem). Par `caixas|q_g3` (médio, falsa). | Dez caixas de uísque, rubrica de Graça na guia, código da lancha de Lauro. | G e N (pistas falsas). |
 | `porta` (detalhe) | Par `porta|guincho` (médio). | Marca de água a 0,90 m. Cadeado novo aberto. Sulcos de calcanhares até o poço do guincho. | Neutra (arrasto). |
 
 ### 2.6 Entregues em conversa
 
 | Prova | Entregue em | Libera | Revela | Aponta |
 |---|---|---|---|---|
-| `camera` (vídeo da marina) | `q_n1` | `q_b1` (exige). Pares `camera|q_b1` (médio, CT F) e `camera|q_n1` (baixo, falsa). | Lancha de Nelson sai 22h04, volta 23h12. Bernardo no píer 22h06, sai do quadro 23h01, volta 23h27. | N (falsa). B (CT F). |
+| `camera` (vídeo da marina) | `q_n1` | `q_b1` (exige). Pares `camera|q_b1` (médio, CT F) e `camera|q_n1` (baixo, falsa). | Lancha de Lauro sai 22h04, volta 23h12. Bernardo no píer 22h06, sai do quadro 23h01, volta 23h27. | N (falsa). B (CT F). |
 | `portao` (registro) | `q_w1` | Par `portao|q_w1` (baixo, falsa). | Gastão no portão 22h12. Assinaturas a bordo do Cabo Frio: 22h25, 22h45, 23h20. | Ga (falsa, álibi forte). |
 | `cofre` (registro) | `q_g2` | `q_g4` (exige). Par `cofre|q_g4` (baixo, falsa). | Administração aberta 22h12 e fechada 22h58, código G.M. Desvio de bilheteria. | G (falsa). Inocenta Graça entre 22h12 e 22h58. |
 | `diarioi` (livro do Juvenal) | `q_i1` | `q_i2` (exige). | Lanterna só para por mão de gente. Túnel só com maré baixa. Escada só do faroleiro e "do técnico". | D, indireto ("o técnico"). |
@@ -131,7 +131,7 @@ Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Nelson, **Ga** Gast�
 | `q_d4` | O contator foi desligado às 00h00:03. | `gerador` | `q_d2` | CT B, CT C | "Alguém desligou... eu estava no brinde até a luz apagar." | D. |
 | `q_d5` | O vídeo mostra a senhora fora do salão às 23h58 e de volta às 00h02. | `videobrinde` | `q_d4` | Confissão | Confissão: ponta da Boreal, o caderno "paga a minha casa". | D (confessa). |
 | `q_g1` | Onde estava às 22h30? | nenhuma | início | `q_g2` | "No palco... A chave da adega? Fica no chaveiro da administração." | G. **Cita o chaveiro antes de ter a prova** (problema 5). |
-| `q_g2` | A chave saiu às 21h20 com a sua rubrica. | `chaveiro` | `q_g1` | `q_g3` | "Emprestei ao pessoal do Nelson... aluguel." Entrega `cofre` ("pode levar"). | G (admite o empréstimo). |
+| `q_g2` | A chave saiu às 21h20 com a sua rubrica. | `chaveiro` | `q_g1` | `q_g3` | "Emprestei ao pessoal do Lauro... aluguel." Entrega `cofre` ("pode levar"). | G (admite o empréstimo). |
 | `q_g3` | As caixas têm a sua rubrica. Sabia o que havia nelas? | `caixas` | `q_g2` | `q_g4` | "A guia é minha... E eu estava no palco, já disse." | G. **Mantém o palco: OK.** |
 | `q_g4` | O cofre mostra a administração das 22h12 às 22h58. | `cofre` | `q_g3` | `r_g` (10 ações) | "Estava no escritório, contando a bilheteria... tirando oito mil." | G (confessa o desvio). **Muda o álibi com prova de lugar e hora: OK.** |
 | `q_n1` | Onde estava às 22h30? | nenhuma | início | `q_b1` (entrega `camera`) | "Na lancha... A câmera da marina mostra." | N. Ver problema 7. |
@@ -173,16 +173,16 @@ Peso de cada par conforme `DDPESO` (19 pares). Os pares neutros (`corpo|tabua`, 
 |---|---|---|---|---|
 | **Dora** | **alto 6** (`diario|gerador`, `lama|guincho`, `caixa|luvas`, `luvas|q_b2`, `tabua|q_d3`, `videobrinde|q_d4`), **médio 2** (`lama|chaveiro`, `porta|guincho`) | 3 (A, B, C) | `chapelaria` (trouxa), `chaveiro` (D. Falcão na arte), `diarioi` ("o técnico"), `diario` (D.F. na arte), `celular` (ramal do gerador), `gerador` (D.F.), `caixa` (LIGA), `luvas`, `q_b2`/`q_b3` (luvas e trança), `videobrinde`, `r_g`, e as próprias mentiras em `q_d2`, `q_d3`, `q_d4` | **cerca de 14** |
 | Graça | médio 1 (`caixas|q_g3`), baixo 1 (`cofre|q_g4`) | 2 (D, E) | `chaveiro` (rubrica G.M.), `caixas` (rubrica), `cofre` (senha da diretora), `celular` (chat "a chave fica comigo"), `chapelaria` (22h08, só nos dados), `q_g1`, `r_regina` | cerca de 7 |
-| Nelson | médio 1 (`tabua|q_n3`), baixo 1 (`camera|q_n1`) | 0 | `caixas` (código da lancha), `camera` (lancha), `chapelaria` (jaqueta), `q_n1`, `q_n3` (hábito de Bernardo) | cerca de 5 |
+| Lauro | médio 1 (`tabua|q_n3`), baixo 1 (`camera|q_n1`) | 0 | `caixas` (código da lancha), `camera` (lancha), `chapelaria` (jaqueta), `q_n1`, `q_n3` (hábito de Bernardo) | cerca de 5 |
 | Gastão | médio 1 (`celular|q_w2`), baixo 1 (`portao|q_w1`) | 0 | `chapelaria` (saiu 21h52), `celular` (chat "Sozinhos"), `q_w2`, `r_w`, `r_regina` | cerca de 5 |
 | Bernardo | médio 1 (`camera|q_b1`) | 1 (F) | `camera` (sai do quadro 23h01), `q_n3` (hábito), `q_b1` (mentira), `q_b2` (testemunha) | cerca de 4 |
 | Irene | 0 | 0 | `chapelaria` (sai 21h47), `r_i`, `diarioi` (sabe do túnel) | cerca de 2 (sem par) |
 
 **Leitura.**
 - Há **10 pares de peso alto**. Quatro são neutros (`corpo|tabua`, `corpo|radio`, `base|celular`, `chave|corpo`: morte, arma e motivo, sem nomear ninguém). Os outros **6 são de Dora**. As falsas têm **zero alto**.
-- As falsas somam 4 pares médios e 3 baixos. Só Graça e Bernardo têm contradição; Nelson e Gastão não têm nenhuma.
+- As falsas somam 4 pares médios e 3 baixos. Só Graça e Bernardo têm contradição; Lauro e Gastão não têm nenhuma.
 - **Por local:** ao fim do salão, Dora tem 1 pista, as falsas têm 3. Ao fim da escada: Dora 2 (com a arte), falsas 4. Ao fim da lanterna: Dora 4, falsas 4. Ao fim da casa de máquinas: **Dora 7, falsas 4**. Ao fim da adega: Dora 7, falsas 6. A diferença cresce no 3º e 4º locais, onde estão as provas que citam "D.F." e a luva.
-- **Pista falsa com álibi forte:** sim, para Graça (cofre), Nelson (câmera) e Gastão (portão). Mas nenhuma delas tem **peso alto**, e o jogador não precisa refutá-las para ver Dora.
+- **Pista falsa com álibi forte:** sim, para Graça (cofre), Lauro (câmera) e Gastão (portão). Mas nenhuma delas tem **peso alto**, e o jogador não precisa refutá-las para ver Dora.
 
 **Diagnóstico:** o caso tem uma culpada óbvia. O cartão da Dora (`selo` "Calada e precisa", `ap` "trança", `bio` "cuida da lanterna e do gerador") e a profissão "técnica em sinalização náutica" apontam para o gerador já na primeira tela. A luz que para é a luz do gerador. As falsas não têm par alto que as sustente.
 
@@ -194,7 +194,7 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 
 ### 1. Culpada óbvia (crítico)
 - **Onde:** `DDPESO` (6 altos só de Dora, 0 nas falsas); `SU[dora]` (`ap`: "trança"; `bio`: "cuida da lanterna e do gerador"; `selo`); `gerador` (D.F. em 4 linhas).
-- **O que fazer (proposta para a Lary, não decisão minha):** (a) dar peso alto a pelo menos um par de cada falsa, com CT: por exemplo `caixas|q_g3` para alto (Graça tem cópia da escada e rubrica), `tabua|q_n3` para alto (Nelson conhece a janela e a boca fica na marina), `celular|q_w2` para alto (motivo da Boreal). (b) Tirar "D.F." de `gerador` ou dar as iniciais a outro autor. (c) Tirar "gerador" e "trança" da bio e do `ap`, porque o jogador os lê antes de qualquer prova. (d) Subir os pares de Dora `lama|chaveiro` e `porta|guincho` para "baixo" ou "neutro" se a culpa cair nos altos de forma excessiva.
+- **O que fazer (proposta para a Lary, não decisão minha):** (a) dar peso alto a pelo menos um par de cada falsa, com CT: por exemplo `caixas|q_g3` para alto (Graça tem cópia da escada e rubrica), `tabua|q_n3` para alto (Lauro conhece a janela e a boca fica na marina), `celular|q_w2` para alto (motivo da Boreal). (b) Tirar "D.F." de `gerador` ou dar as iniciais a outro autor. (c) Tirar "gerador" e "trança" da bio e do `ap`, porque o jogador os lê antes de qualquer prova. (d) Subir os pares de Dora `lama|chaveiro` e `porta|guincho` para "baixo" ou "neutro" se a culpa cair nos altos de forma excessiva.
 - **Agente:** **roteirista** (pesos, `ap`, `bio`, pares). Decisão de enredo com a Lary.
 
 ### 2. Spoiler de nome da culpada em prova (crítico)
@@ -238,7 +238,7 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 - **Agente:** **provas** e **integrador** (ordem de carga).
 
 ### 8. Digitais com nomes na lista de candidatos (baixo)
-- **Onde:** `arte` `IXM5.caixa.cand: ['Dora','Graça','Nelson','Gastão']`, `ok:0`. O minijogo de digitais (`js/23-minijogos.js`) usa `cand` só pelo índice, então os nomes não aparecem na tela. Ainda assim, deixam o match "Dora" escrito no dado.
+- **Onde:** `arte` `IXM5.caixa.cand: ['Dora','Graça','Lauro','Gastão']`, `ok:0`. O minijogo de digitais (`js/23-minijogos.js`) usa `cand` só pelo índice, então os nomes não aparecem na tela. Ainda assim, deixam o match "Dora" escrito no dado.
 - **O que fazer:** trocar por ids neutros (`c1`, `c2`, `c3`, `c4`) e pôr o match em outro índice, para o dado não dizer o nome.
 - **Agente:** **provas**.
 
@@ -253,7 +253,7 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 - **Agente:** **videos** (quadro) e **provas** (legenda).
 
 ### 11. Duas respostas citam prova na mesma fala que a entrega (baixo)
-- `q_w1` (Gastão): "Estão todos os registros." `q_n1` (Nelson): "A câmera da marina mostra." São as provas que a própria resposta entrega. Passa, mas fica no limite da regra.
+- `q_w1` (Gastão): "Estão todos os registros." `q_n1` (Lauro): "A câmera da marina mostra." São as provas que a própria resposta entrega. Passa, mas fica no limite da regra.
 - **Sugestão:** "Estão no porto" e "A marina tem câmera" (sem citar a prova até que ela chegue).
 - **Agente:** **roteirista**.
 
@@ -276,8 +276,8 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 - **Agente:** **roteirista** (e2 a e4 no mesmo pacote, decisão da Lary).
 
 ### 15. Nomes parecidos em Santos (baixo)
-- "Nelson Cardim" (e5) e "Nilson Peçanha" (vigia, 55, *A Sala Trancada*, Santos). São quase iguais e no mesmo porto.
-- **Agente:** **roteirista** (sugestão: trocar o primeiro nome do Nelson).
+- "Lauro Cardim" (e5) e "Nilson Peçanha" (vigia, 55, *A Sala Trancada*, Santos). São quase iguais e no mesmo porto.
+- **Agente:** **roteirista** (sugestão: trocar o primeiro nome do Lauro).
 
 ---
 
@@ -285,14 +285,14 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 
 - A tábua é prova do início, e a regra do túnel (0,30 m) está escrita nela.
 - A mentira de Dora sobre a janela (`q_d3`, CT A) é refutável só com `tabua`. A tábua não aponta ninguém sozinha.
-- O Nelson (`q_n3`) e o Bernardo (`q_b2`) também dependem da tábua. Um jogador atento pode concluir a janela pela tábua e pela câmera, sem depender de nenhum palpite.
+- O Lauro (`q_n3`) e o Bernardo (`q_b2`) também dependem da tábua. Um jogador atento pode concluir a janela pela tábua e pela câmera, sem depender de nenhum palpite.
 - Ressalva: a tábua não diz quem podia estar no túnel, só quando. Quem podia já sai do cartão e da escada (chaveiro, lama). Com o problema 1 corrigido, a maré continua sendo a prova que decide.
 
 ## 8. Becos sem saída (intencionais ou a corrigir)
 
 - **Irene:** sem par de dedução, sem CT. Sai do caso só com o álibi `extrato`. Intencional, mas o jogador precisa saber que ela é testemunha.
 - **Gastão, depois de `q_w2`:** sem pergunta nova. Só `r_w` e `r_regina`.
-- **Nelson, depois de `q_n3`:** sem pergunta nova.
+- **Lauro, depois de `q_n3`:** sem pergunta nova.
 - **Graça, depois de `q_g4`:** sem pergunta nova.
 - **Caixas (uísque):** só contrabando de bebida. Pista falsa, esperado.
 - **Túnel:** fechado até a acusação certa e o epílogo. As provas `porta` e `base` e a `tunel.trancado` avisam "alagado até domingo, 09h40". Intencional, com texto claro.
