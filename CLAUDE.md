@@ -6,3 +6,5 @@
 - Antes e depois de cada etapa, atualize `escritorio/casos/caso_XX/andamento.json` (formato em `escritorio/INSTRUCOES_CODE.md`).
 - Nunca escreva chave de API (por exemplo `GEMINI_API_KEY`) em arquivo, chat, commit ou log. Chaves entram só por variável de ambiente, cadastradas pelo formulário seguro do ambiente.
 - Git: desenvolva na branch de trabalho, mostre à Lary e só aplique na main com a aprovação dela. Nunca crie PR sem pedido.
+- Painel ao vivo (Artifact): https://claude.ai/artifact/K1bBjo9Fb8o66MFe2XG35n. O andamento é gravado também em `andamento/atual` no banco do painel (ArtifactData). O arquivo do painel está em `escritorio/painel/index.html`; a versão publicada lê do banco em vez de `andamento.json`.
+- Chaves do Google (áudio): ficam fora do repositório, em `/root/.sisp/chaves.txt` (uma por linha), e são passadas ao `gerar_audio.py` pela variável `GEMINI_API_KEYS`. Se o arquivo sumir (ambiente novo), peça de novo à Lary. Nunca imprima nem comite as chaves.

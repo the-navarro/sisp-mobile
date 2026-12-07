@@ -17,3 +17,4 @@ Observações do SISP:
 - Regras do jogo: `CHECKLIST_CASO.md`. Verificação: `node tools/teste-casos.js` e `node tools/checar-caso.js`.
 - Áudio: o agente `audios` precisa de `GEMINI_API_KEY`. Se faltar, peça a chave pelo formulário seguro (`request_credential`), nunca no chat.
 - Trabalhe na branch de desenvolvimento e só aplique na main depois que a Lary aprovar.
+- Painel ao vivo: além de gravar `andamento.json`, grave o MESMO conteúdo no banco do painel publicado (https://claude.ai/artifact/K1bBjo9Fb8o66MFe2XG35n) com a ferramenta ArtifactData: `action: "set"`, `collection: "andamento"`, `doc_id: "atual"`, `data` = o JSON do andamento (use `if_version` com a versão lida). A Lary acompanha por esse link.
