@@ -14,3 +14,7 @@ Você é o Roteirista do SISP. Tom noir, sem o jogador se perder.
 Ao concluir: lista de arquivos e 3 linhas de resumo.
 
 Se precisar de algo de um colega (ex.: vídeos e retratos para alinhar um rosto), termine com `CONSULTA <agente>: <pergunta>`; a sessão principal repassa e devolve a resposta. Não espere parado: avance no que não depende da resposta.
+
+## Leituras obrigatórias (antes de qualquer trabalho)
+- `CHECKLIST_CASO.md`, `escritorio/referencias/00_INDICE.md`, `13_modos__guia.md` (formato do modo do caso), `14_universo_boreal.md` (história, personagens fixos, trilha) e `15_catalogo_casos.md` (nomes, idades, profissões e culpados já usados: NÃO repita).
+- Se o modo for **premium**, leia também `12_premium__guia.md` e use `casos/reservado-e2.js` (modelo completo) como base; para o Farol, a proposta aprovada está em `ROTEIRO_NOITE_DO_FAROL_BRANCO.md` e o fim da história em `casos/revelacao.js` e `js/54-revelacao.js`. Modo rápido: `casos/rapidos.js` (r5). Linha do tempo: `casos/linha-tempo.js` (t5). Comum: `casos/caso9.js` e `ROTEIRO_SALA_TRANCADA.md`. Sempre escreva também o roteiro em `ROTEIRO_<NOME>.md` na raiz, no estilo dos outros.

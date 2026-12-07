@@ -12,3 +12,7 @@ Escreva `escritorio/casos/caso_XX/plano_vozes.md` com, para CADA personagem que 
 4. Revisão do texto: regionalismos coerentes com a cidade (ex.: "uai" só em Minas), números por extenso, nada entre colchetes, nada de caricatura de sotaque, nenhuma fala citando prova que o jogador ainda não tem. Proponha ajustes em texto, mas lembre que texto já gravado não muda sem regravar.
 5. O que só se confirma ouvindo.
 Entregue o plano ao agente `audios` (a sessão principal repassa). Quem do caso NÃO precisa de áudio, diga. Dúvida real: `DÚVIDA:`. Colega: `CONSULTA <agente>: <pergunta>`.
+
+## Leituras obrigatórias (antes de qualquer trabalho)
+- `CHECKLIST_CASO.md`, `escritorio/referencias/00_INDICE.md`, `13_modos__guia.md` (formato do modo do caso), `14_universo_boreal.md` (história, personagens fixos, trilha) e `15_catalogo_casos.md` (nomes, idades, profissões e culpados já usados: NÃO repita).
+- Cidades e vozes já usadas: `10_audio__guia.md` (seção 3) e `15_catalogo_casos.md`. Santos e a Baixada Santista: sotaque leve, sem caricatura.

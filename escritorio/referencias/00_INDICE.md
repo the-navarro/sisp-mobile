@@ -30,6 +30,13 @@ Todos os caminhos são a partir da raiz do repositório (`/home/user/sisp-mobile
 - `tools/capa.py`: escreve o texto da capa (a imagem vem sem texto).
 - `tools/build.mjs`: pacote de produção.
 
+## Guias de formato e de universo (leia antes de criar qualquer caso)
+- `escritorio/referencias/12_premium__guia.md`: como é um Arquivo Reservado (campos de `J`, arquivos, regras, fim de Santos).
+- `escritorio/referencias/13_modos__guia.md`: formatos do caso comum, rápido, linha do tempo, dupla e corrida.
+- `escritorio/referencias/14_universo_boreal.md`: história da Rede Boreal, personagens fixos, cidades e trilha.
+- `escritorio/referencias/15_catalogo_casos.md`: todos os casos, nomes, idades, profissões e culpados (gerado por `escritorio/scripts/catalogo.js`; atualize depois de cada caso novo).
+- Na raiz: `HISTORIA_BOREAL.md`, `PLANO_CASOS.md`, `PENDENTES.md`, `ROTEIRO_*.md` (um por caso novo), `BRIEFING_*.md`.
+
 ## Guias de produção de mídia
 - `escritorio/referencias/10_audio__guia.md`: como os áudios são feitos (Gemini TTS). Script: `escritorio/scripts/gerar_audio.py`.
 - `escritorio/referencias/11_imagens_videos__guia.md`: como imagens e vídeos são feitos (**tudo desenhado por código, nenhum gerador de imagem**). Scripts: `escritorio/scripts/render_svg.py`, `escritorio/scripts/frames_para_mp4.py`.
