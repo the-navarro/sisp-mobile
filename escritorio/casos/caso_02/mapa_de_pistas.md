@@ -1,3 +1,5 @@
+> **Nota (limpeza final):** este mapa é uma revisão histórica. Nomes e horários foram atualizados (Lauro, Neide; descida do Capitão às 22h14/22h20; vídeo do brinde de 23h58 a 00h04), mas os valores finais estão em `dados.json`.
+
 # Mapa de pistas: A Noite do Farol Branco (caso_02, premium e5, Santos)
 
 Revisão do revisor de Falhas, **rodada 2**, sobre o estado atual de `dados.json`, `reservado-e5.js` (idênticos: comparação campo a campo, sem diferença), `falas_para_audio.md`, `arte/reservado-e5-arte.js` e a seção "Versão escrita dos dados" da ficha. Regras: `CHECKLIST_CASO.md` e `escritorio/referencias/12_premium__guia.md`. Nada foi editado no jogo nem nos arquivos do caso.
@@ -110,7 +112,7 @@ Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Lauro, **Ga** Gastã
 | `portao` (registro) | `q_w1` | Par `portao|q_w1` (baixo, falsa). | Gastão no portão 22h12. Assinaturas a bordo do Cabo Frio: 22h25, 22h45, 23h20. | Ga (falsa, álibi forte). |
 | `cofre` (registro) | `q_g2` | `q_g4` (exige). Par `cofre|q_g4` (baixo, falsa). | Administração aberta 22h12 e fechada 22h58, código G.M. Desvio de bilheteria. | G (falsa). Inocenta Graça entre 22h12 e 22h58. |
 | `diarioi` (livro do Juvenal) | `q_i1` | `q_i2` (exige). | Lanterna só para por mão de gente. Túnel só com maré baixa. Escada só do faroleiro e "do técnico". | D, indireto ("o técnico"). |
-| `extrato` (registro de chamada) | `q_i3` | Álibi de I (`AL`). | Videochamada 22h14 a 22h55 com a filha. Dados: Neide. **Arte: "Lúcia (filha)".** | I (álibi). Ver problema 6. |
+| `extrato` (registro de chamada) | `q_i3` | Álibi de I (`AL`). | Videochamada 22h14 a 22h55 com a filha. Dados: Neide. **Arte: "Neide (filha)".** | I (álibi). Ver problema 6. |
 | `videobrinde` (vídeo do brinde) | `q_b2` | `q_d5` (exige). Par `videobrinde|q_d4` (alto, CT C). | 23h58 brinde. 00h00 a luz da janela apaga. 00h02 "uma mulher entra ofegante pela porta da casa de máquinas". | **D** (alto). Ver problema 10. |
 
 ### 2.7 Só depois do epílogo
@@ -226,7 +228,7 @@ Ordem de prioridade. "Agente" segue `.claude/agents/`.
 | `chaveiro` | Três cópias; uma é de "manutenção de sinalização"; "nenhum nome da técnica aparece". | Duas cópias; "D. Falcão (técnica)". | provas |
 | `diario` | 22h e 23h "em outra letra, sem assinatura". | "D.F." em 22h, 23h e 01h. | provas |
 | `chapelaria` | Inclui Graça 22h08 / 23h00. | Não inclui Graça. Cabeçalho "SEXTA · 21h A 22h" (a festa foi sábado). | provas |
-| `extrato` | "Neide" (`q_i3`). | "Lúcia (filha)". | provas (e roteirista confirma o nome) |
+| `extrato` | "Neide" (`q_i3`). | "Neide (filha)". | provas (e roteirista confirma o nome) |
 | `radio` | "uma porta pesada se fecha", sem pancada ("não é o crime"). | Transcrição com "uma pancada surda". | provas e **audios** (se o mp3 tiver som de pancada, regravar) |
 | `chapelaria` (PIN) | "Farol Branco, 14/09" (PIN 1409). | Sem data. Ver problema 7. | provas |
 - **Agente:** **provas** (arte), **roteirista** (dados, se a arte estiver certa), **audios** (rádio), **coerencia** (fechar as duas versões antes de gravar).

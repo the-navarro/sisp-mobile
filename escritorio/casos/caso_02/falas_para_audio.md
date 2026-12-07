@@ -44,7 +44,7 @@ Arquivos em `assets/voz/`, registrados em `casos/voz.js` pelo integrador (`VOZ.e
 
 ### e5_radio: Capitão Otacílio Vasques (voz sugerida Algenib)
 - **Quando toca:** o jogador toca em "ouvir" na prova `radio` (sala da lanterna). Não é ligação: é prova de áudio.
-- **Direção:** 72 anos, voz rouca de faroleiro, sem pressa, tom de rotina. Rádio VHF com chiado leve. Fim da fala: o botão do microfone fica preso por 9 segundos, ainda com chiado: passos de bota que se afastam, o estalo seco de uma trava de ferro e uma porta pesada que se fecha. Sem outra voz. Duração total cerca de 16 s.
+- **Direção:** 72 anos, voz rouca de faroleiro, sem pressa, tom de rotina. Rádio VHF com chiado leve. Fim da fala: o botão do microfone fica preso por 9 segundos, ainda com chiado: passos de bota que se afastam, o estalo seco de uma trava de ferro e uma porta pesada que se fecha. Sem outra voz. Duração total cerca de 16,5 s.
 - **Texto exato lido pelo Capitão:** Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.
 - **Observação:** não há versão Delegado/Delegada. Os efeitos (passos, trava, porta) são sons, não palavras.
 
