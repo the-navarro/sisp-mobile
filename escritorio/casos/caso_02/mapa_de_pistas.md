@@ -1,228 +1,326 @@
 # Mapa de pistas: A Noite do Farol Branco (caso_02, premium e5, Santos)
 
-Revisão do revisor de Falhas sobre `ficha.md` (inclusive "Decisões da CEO"). Fonte: a ficha, `ROTEIRO_NOITE_DO_FAROL_BRANCO.md`, `CHECKLIST_CASO.md`, `12_premium__guia.md`, `14_universo_boreal.md`, `15_catalogo_casos.md`, `js/47-trilha.js` e `casos/pontes.js`.
-
-Estado do código verificado: `casos/reservado-e5.js` ainda não existe. `node tools/checar-caso.js http://localhost:8765 e5` responde "e5: não encontrado". `tools/teste-casos.js` cobre c0 a c9 e e1 a e4 (resultado: 0 falhas, 12 avisos, nenhum sobre e5). Por isso esta revisão é sobre os dados da ficha, não sobre o jogo rodando. Nada foi editado no jogo nem na ficha.
+Revisão do revisor de Falhas, **rodada 2**, sobre o estado atual de `dados.json`, `reservado-e5.js` (idênticos: comparação campo a campo, sem diferença), `falas_para_audio.md`, `arte/reservado-e5-arte.js` e a seção "Versão escrita dos dados" da ficha. Regras: `CHECKLIST_CASO.md` e `escritorio/referencias/12_premium__guia.md`. Nada foi editado no jogo nem nos arquivos do caso.
 
 ## Veredito: REPROVADO
 
-Motivos principais: culpada óbvia (Dora aparece em cerca de 14 pistas, as falsas em cerca de 10, e nenhuma falsa tem peso alto), dois álibis que mudam sem prova de hora ou lugar, e textos de prova que nomeiam a culpada logo no início.
+Motivos principais:
+1. **Culpada óbvia.** Dora tem 6 pares de peso alto e as falsas nenhum. Ela é a única com "alto" e aparece como "D. Falcão" em duas provas (chaveiro, chapelaria) e com "D.F." em duas (diário, gerador).
+2. **Spoiler de nome** na arte (chaveiro no 2º local, diário no 3º), em conflito com os dados.
+3. **Regina** aparece em ligação, falas, abertura e texto de derrota (a regra é só como nome no caderno e na Leonor).
+4. **Texto cita prova ainda não recebida** (`q_g1`, `q_d1` e o cartão da Dora).
+5. **Álibi da Dora muda em `q_d2` sem prova.**
+6. **Dados e arte divergem** em seis provas (chaveiro, diário, chapelaria, extrato, rádio, caixa).
+7. **Risco de trava:** o PIN do celular (1409) só tem fonte no texto de dados, que a arte não traz. Sem o PIN, a lanterna não fecha e o caso inteiro para.
+
+O caso tem solução, o caminho de acusação certa até o caderno está desenhado e a acusação errada permite tentar de novo (até 3 erros, pelo motor).
 
 ---
 
-## 1. Ordem de liberação (como o jogador recebe as pistas)
+## 0. Estado verificado
 
-| Momento | O que abre | Quem entra |
-|---|---|---|
-| Início | Salão: `tabua`, `chapelaria`. Perguntas `q_g1`, `q_d1`, `q_n1`, `q_i1`, `q_w1` | Dora, Graça, Nelson, Irene (no salão) |
-| Analisar `chapelaria` | `q_w1` (já aberta) | Gastão (Adicionar aos contatos) |
-| `q_g1` feita + provas do salão | Escada: `lama`, `chaveiro`, `guincho`. Abre `q_g2` com `chaveiro` | |
-| `q_n1` (entrega `camera`) | `q_b1` | Bernardo (Adicionar aos contatos) |
-| `q_d1` + provas da escada | Lanterna: `corpo`, `diario`, `base`, `radio`, `celular` | |
-| `q_d2` + provas da lanterna | Casa de máquinas: `caixa`, `gerador`, `chave`, `luvas` | |
-| `q_g2` + provas da casa | Adega: `caixas`, `porta` | |
-| Perguntas | `q_i1` entrega `diarioi`, `q_b2` entrega `videobrinde` (exige `tabua`, `q_b1`, `q_n3`), `q_g3` entrega `cofre`, `q_w1` entrega `portao`, `q_i3` entrega `extrato` | |
-| Deduções (8) | Ligação da Regina (`r_regina`) | |
-| Acusação, prisão, reconstrução, epílogo | Botão "Descer ao túnel" | |
-| Túnel | `nicho` (caderno) e `revAbrir()` | |
-
-Verificação: nenhuma pergunta cita prova que chegue depois dela (ver seção 3), exceto o caso `q_d2` (ver problema 6).
-
----
-
-## 2. Pistas: o que libera e o que revela
-
-Legenda: **libera** = o que a pista destrava (pergunta, local, par de dedução, contradição). **revela** = o que o jogador fica sabendo. Em "aponta" marco as pistas que empurram para Dora (D), Graça (G), Nelson (N), Gastão (Ga), Bernardo (B) ou Irene (I).
-
-### 2.1 Provas
-
-| Prova | Como entra | Libera | Revela | Aponta |
-|---|---|---|---|---|
-| `tabua` (livro) | Início, salão | `q_d3`, `q_n3`, `q_b2` (exigem); pares `corpo|tabua`, `tabua|q_d3`; CT A | Janela do túnel no sábado (21h15 a 23h45), baixa-mar 22h30 (0,20 m), regra de 0,30 m. Já mostra que a morte cabe na janela | Nenhum diretamente. Restringe quem "podia" passar |
-| `chapelaria` (livro) | Início, salão | Entrada de Gastão (`c:chapelaria`); `q_i3` (exige); pares não | Gastão saiu 21h52 sem devolver. Irene 21h47 a 23h35. Nelson 22h03 a 23h27 (jaqueta). **Dora retirou "1 trouxa" às 22h02 e devolveu às 23h31, depois de sumir do salão** | **D** (primeiro local). Ga |
-| `lama` (detalhe) | Escada | Pares `lama|guincho`, `lama|chaveiro` | Lama de baixa-mar com sal e alga só na escada de serviço, subindo. Graxa preta e fio de lona azul | D (indireto, via chaveiro) |
-| `chaveiro` (livro) | Escada | `q_g2` (exige); par `lama|chaveiro`; CT D | Escada de serviço só tem duas chaves: **Capitão e D. Falcão**. Chave da adega retirada 21h20 com rubrica G.M., devolvida 22h07 | **D, por eliminação** (o Capitão é a vítima). G (CT D) |
-| `guincho` (cesto) | Escada | Pares `lama|guincho`, `porta|guincho` | Sangue do Capitão no cesto, graxa fresca, lona azul. Corpo subiu por ali | D (indireto) |
-| `corpo` (perícia) | Lanterna | Pares `corpo|tabua`, `corpo|radio`, `chave|corpo` | Golpe cilíndrico na nuca. Morte entre 22h00 e 23h30, não à meia-noite. Lama de baixa-mar seca nas botas | Derruba a meia-noite (primeira virada) |
-| `diario` (livro) | Lanterna | Par `diario|gerador` (precisa de `gerador`) | Letra do Capitão até 21h00. **Linhas 22h e 23h assinadas "D.F."; 01h00 "D.F." com 75 voltas a menos (25 min parados)**. Margem: "porta cedeu 7h30, voltar sábado na baixa-mar" | **D** (as iniciais D.F. são as dela, e já existe "D. Falcão" no chaveiro) |
-| `base` (detalhe) | Lanterna | Par `base|celular` (motivo) | Bilhete: porta do túnel aberta, caderno de contas "de gente grande", "sexta falei com a Superintendência", "se eu não voltar, procurem o caderno" | Motivo. Ver problema 5 (Superintendência) |
-| `radio` (áudio) | Lanterna | Par `corpo|radio` | Capitão vivo às 22h14. Passos, trava de guincho, pancada surda | Ambíguo. Ver problema 7 (horário de descida) |
-| `celular` (celular apreendido) | Lanterna | `q_w2` (exige); par `base|celular`; mensagens | Sex 17h42 "Superintendente Regina Vaz" (6 min). Sáb 21h12 "Dora Falcão" (52 s). Notas: "baixa-mar 21h15 a 23h45: descer, fotografar, trancar". Gastão 20h40 "Preciso falar com o senhor... Sozinhos". Graça "devolva a chave da adega" | D (ligação da noite). Ga (mensagem). G. Ver problema 5 (Regina) |
-| `caixa` (digitais) | Casa de máquinas | Par `caixa|luvas` | LIGA com digital de Dora (ela admite que religou). DESLIGA sem digital, só borracha laranja com graxa de guincho | **D** (LIGA) e o perfil de quem usava luvas |
-| `gerador` (livro) | Casa de máquinas | `q_d4` (exige); CT B; par `diario|gerador` | Revisões "D.F." 22h, 22h30, 23h, 23h30 em fila (mesma caneta). Contator aberto à mão 00h00:03, fechado à mão 00h25:10. Sem falha | **D** (a "proteção térmica" cai aqui) |
-| `chave` (detalhe) | Casa de máquinas | Par `chave|corpo` | Silhueta vazia no painel. Sangue na rosca da chave inglesa | Arma (sem nome) |
-| `luvas` (detalhe) | Casa de máquinas | `q_b3` (exige); pares `caixa|luvas`, `luvas|q_b2` | Graxa de guincho, lama com sal, fibra de lona azul. **"Do armário da técnica"** | **D** (o texto da prova diz quem é) |
-| `caixas` (detalhe) | Adega | `q_g3`, `q_n2` (exigem) | Dez caixas de uísque sem nota, rubrica de Graça, código da lancha de Nelson | G e N (pistas falsas) |
-| `porta` (detalhe) | Adega | Par `porta|guincho` | Marca d'água a 0,90 m, cadeado novo aberto, sulcos de calcanhares da porta até o poço do guincho | Corpo arrastado. Sem nome |
-| `camera` (vídeo) | Entregue em `q_n1` | `q_b1` (exige); pares `camera|q_n1`, `camera|q_b1`; AL de N e B | Nelson na lancha de 22h04 a 23h12. Bernardo no píer de 22h06 a 23h01, sai do quadro 23h01 e volta 23h27 | N (falsa). B (CT F) |
-| `portao` (livro/registro) | Entregue em `q_w1` | Par `portao|q_w1`; AL de Ga | Gastão no portão 22h12 e a bordo às 22h25, 22h45, 23h20 | Ga (falsa, álibi forte) |
-| `cofre` (registro) | Entregue em `q_g3` | Par `cofre|q_g3`; CT E | Administração aberta 22h12 a 22h58 (Graça desviando a bilheteria). Cobre o horário da morte | G (falsa). Inocenta Graça às 22h30 |
-| `diarioi` (livro) | Entregue em `q_i1` | `q_i2` (exige) | Diário do Juvenal: a lanterna só para por mão de gente; túnel só com maré baixa; escada só ele e o técnico | D (o técnico) |
-| `extrato` (registro) | Entregue em `q_i3` | AL de Irene | Chamada de vídeo com a filha, 22h14 a 22h55 | I (cobre o álibi) |
-| `videobrinde` (vídeo) | Entregue em `q_b2` | `q_d5` (exige); CT C; par `videobrinde|q_d4` | Salão sem Dora até 00h02; ela entra ofegante. (Ver problema 9: a ficha diz que ela voltou ao salão às 23h31) | **D** |
-| `nicho` (caderno) | Só depois do epílogo, no túnel | `revAbrir()` | Caderno da Boreal, pagamentos a "R.V." | Fim do caso |
-
-### 2.2 Perguntas
-
-| Id | Pergunta | Prova exigida | Liberada por | Libera | Revela | Aponta |
-|---|---|---|---|---|---|---|
-| `q_d1` | Onde estava às 22h30? | nenhuma | início | Casa de máquinas (lição) | Dora diz "casa das 22h às 23h30", depois "fiquei no brinde" | D (mentira, sem CT) |
-| `q_d2` | A luz parou à meia-noite e voltou às 00h25. Normal? | nenhuma | `q_d1` | `q_d3`, `q_d4` | "Proteção térmica", "cheguei às 00h06", "rearmei às 00h25". **Nova versão de álibi** (ver problema 2) | D |
-| `q_d3` | Alguém podia usar o túnel antes da meia-noite? | `tabua` | `q_d1` | Ponte para o CT A | "Impossível, maré alta até depois da meia-noite" (mentira) | D (CT A) |
-| `q_d4` | O contator foi desligado às 00h00:03; chegou às 00h06? | `gerador` | `q_d2` | CT B, CT C | "Alguém desligou... eu estava no brinde" | D |
-| `q_d5` | O vídeo mostra o salão sem você até 00h02; o DESLIGA tem graxa de guincho | `videobrinde` | `q_d4` | Confissão (epílogo) | Confissão: ponta da Boreal, o caderno que paga a casa e o tratamento da mãe | D (confissão) |
-| `q_g1` | Onde estava às 22h30? | nenhuma | início | `q_g2` | "No palco, a noite inteira. A chave? No cofre" | G (duas mentiras) |
-| `q_g2` | A chave da adega saiu às 21h20 com a sua rubrica | `chaveiro` | `q_g1` | `q_g3` | Admite que emprestou a chave por aluguel | G |
-| `q_g3` | As caixas têm a sua rubrica; não estava no palco | `caixas` | `q_g2` | Entrega `cofre` | "Estava no escritório, tirando oito mil." **Muda o álibi antes de o jogador ter o `cofre`** (ver problema 3) | G (confessa desvio) |
-| `q_n1` | Onde estava às 22h30? | nenhuma | início | Entrega `camera`, abre `q_b1` (via `camera`) | Lancha, saiu 22h "e pouco", voltou 23h12 | N |
-| `q_n2` | As caixas têm o código da sua lancha | `caixas` | `q_n1` | `q_n3` | Uísque, paga a Graça pela adega | N (confessa contrabando) |
-| `q_n3` | O túnel dá no cais; você usa a boca? | `tabua` | `q_n2` | Pista para `q_b2` | Só na baixa-mar, até 23h45. Bernardo costuma descer para pegar garrafa | B (hábito) |
-| `q_w1` | Onde estava às 22h30? | nenhuma | início | Entrega `portao`, `q_w2` | Saiu 21h50; portão 22h12; assinou a bordo do Cabo Frio | Ga (álibi) |
-| `q_w2` | O senhor escreveu ao Capitão pedindo para falar a sós | `celular` | `q_w1` | Ligação `r_w` (depois de `q_w1`) | Cliente da Boreal (sem nomear). Discussão às 21h20 | Ga (confessa a discussão) |
-| `q_i1` | A senhora conheceu bem este farol? | nenhuma | início | Entrega `diarioi`, `q_i2` | Entrega o diário do marido | I (nenhuma) |
-| `q_i2` | O diário diz que a lanterna só para por mão de gente | `diarioi` | `q_i1` | Explica a escada | Chave geral, freio, escada só do técnico | I (nenhuma), D (indireto) |
-| `q_i3` | Retirou o casaco 21h47, voltou 23h35. Onde estava? | `chapelaria` | `q_i2` | Entrega `extrato` | Em casa, em chamada com a filha, 41 min | I (álibi) |
-| `q_b1` | Ficou no píer até 23h01 e saiu do quadro até 23h27. Onde? | `camera` | `q_n1` | `q_b2`, `q_b3` (indiretas) | "No banheiro da marina" (mentira) | B (CT F) |
-| `q_b2` | O túnel estava aberto às 23h03; o senhor desceu? | `tabua` (+ `q_b1`, `q_n3`) | `q_b1` e `q_n3` | Entrega `videobrinde`, libera `q_b3` | "Eu fui... vi uma pessoa de luvas laranja e lanterna de cabeça puxando o guincho às 23h12" | D (testemunha) |
-| `q_b3` | O que a pessoa de luva tinha de diferente? | `luvas` | `q_b2` | Liga luvas a quem as usa | "Essas aí... e o cabelo preso em trança" | D (trança e luvas) |
-
-### 2.3 Ligações (depois de ação do jogador)
-
-| Id | De quem | Quando | Libera | Revela | Aponta |
-|---|---|---|---|---|---|
-| `r_i` | Irene | depois de `q_i1` (8 ações) | Nada | O Capitão saiu do salão pela escada de serviço às 21h45 | Nenhum |
-| `r_g` | Graça | depois de `q_g3` (10 ações) | Nada | Dora disse ao perguntarem pelo Capitão: "ele já subiu para a lanterna, ele desce" | D (sabia dos passos dele) |
-| `r_w` | Gastão | depois de `q_w1` (8 ações) | Nada | O Capitão disse às 21h20 que o que estava embaixo "era do Estado" | Motivo, sem nome |
-| `r_regina` | Regina | 8 deduções | Nada | "Não mexa em nada, me ligue antes." Sabe da "coisa embaixo da casa" | Ver problema 5 (chefe) |
-
-### 2.4 Entrada de suspeitos tardios
-
-- **Gastão** entra com `c:chapelaria`. Tem que aparecer depois de "Adicionar aos contatos", como manda a regra. OK.
-- **Bernardo** entra com `c:camera`. Mesma regra. OK.
-- Nenhum suspeito de local entra sem chegar ao local. OK.
-
----
-
-## 3. Verificação das regras
-
-| Regra | Resultado |
+| Verificação | Resultado |
 |---|---|
-| Nenhuma pergunta cita prova que o jogador não tem | Quase tudo OK. Ver problemas 6 e 8 |
-| Pergunta nova só depois do laudo que a libera | OK. Todas as exigências (`tabua`, `chaveiro`, `caixas`, `celular`, `gerador`, `camera`, `videobrinde`, `luvas`, `diarioi`, `chapelaria`) vêm antes |
-| Álibi só muda depois do interrogatório e com prova de hora ou lugar | **Falha** em Dora (`q_d2`) e em Graça (`q_g3`). Ver problemas 2 e 3 |
-| Texto de áudio gravado não muda | Não se aplica (não há áudio gravado ainda) |
-| Suspeito tardio com "Adicionar aos contatos" | OK (Gastão e Bernardo) |
-| Culpado não repete profissão de outro caso | OK ("técnica em sinalização náutica" é única) |
-| Pelo menos 3 tipos de prova interativa | OK (vídeo, livro, digitais, detalhe escondido, áudio) |
-| Cada suspeito tem álibi com prova ou contradição com prova | OK |
-| Caso não tem culpado óbvio, com pistas falsas de álibi forte | **Falha** (problema 1) |
-| Guia: duas pistas abertas e no máximo ~6 min sem descoberta | Não verificável sem o código. Ver problema 12 |
+| `node tools/teste-casos.js http://localhost:8765` | 0 falhas, 12 avisos (todos de c0 a e4). e5 não está na suíte. |
+| `node tools/checar-caso.js http://localhost:8765 e5` | "e5: não encontrado". Os arquivos ainda estão em `escritorio/casos/caso_02/`, não em `casos/`. |
+| `index.html` | Sem tags para `reservado-e5.js` nem `reservado-e5-arte.js`. |
+| `casos/revelacao.js` | Caderno com 9 linhas. Falta a linha do Farol (prevista na ficha). |
+| `js/47-trilha.js` | Santos com `soon:1` e sem `['e','e5']` em `cs`. |
+| Assets `e5_*` (cenários, provas, vídeos, voz) | Nenhum existe ainda. |
+| Teste de carga (página do jogo + arte + `reservado-e5.js` injetados) | Carrega sem erro. `ESP` ganha `e5`. O guia e o `espEpilogo` são sobrescritos sem erro. |
+| Dados × JS | Idênticos (65 chaves). A divergência está na arte. |
+| Contagens | `TOTAL_Q` 20 (confere: 20 perguntas). `NT` 19 (confere: 19 pares em `DD`, `DH` e `DDPESO`). `TOTAL_C` 6 (confere: 6 em `CT`). `thr` 8, `solveAt` 13, `top` 16. |
+| Referências | Toda prova exigida por pergunta existe em alguma prova. Todo par de `DD` aponta para prova ou pergunta existente. |
+
+Com o caso fora do jogo, o que não dá para confirmar é o fim jogado de ponta a ponta. Os itens de fim estão na seção 10.
 
 ---
 
-## 4. Contagem: quem as pistas apontam
+## 1. Ordem de liberação (quem abre o quê)
 
-Contei provas, perguntas, ligações e pares de dedução (DD) que apontam para cada suspeito. Peso dos pares conforme `DDPESO`.
+| Momento | O que abre |
+|---|---|
+| Início | Salão: `tabua`, `chapelaria`. Perguntas `q_g1`, `q_d1`, `q_n1`, `q_i1`, `q_w1`. Suspeitos: Dora, Graça, Nelson, Irene. |
+| Analisar `chapelaria` (`c:chapelaria`) | Gastão entra (Adicionar aos contatos). |
+| `q_n1` (entrega `camera`) | `q_b1` (requer `camera`). Bernardo entra por `c:camera`. |
+| `q_g1` + provas do salão | Escada: `lama`, `chaveiro`, `guincho`. `q_g2` (requer `chaveiro`). |
+| `q_d1` + provas da escada | Lanterna: `corpo`, `diario`, `base`, `radio`, `celular` (PIN, ver problema 4). |
+| `q_d2` + provas da lanterna | Casa de máquinas: `caixa`, `gerador`, `chave`, `luvas`. |
+| `q_g2` + provas da casa | Adega: `caixas`, `porta`. |
+| Perguntas | `q_i1` entrega `diarioi`. `q_i3` entrega `extrato` (requer `chapelaria`). `q_g2` entrega `cofre`. `q_n1` entrega `camera`. `q_w1` entrega `portao`. `q_b2` entrega `videobrinde` (requer `tabua` e `q_b1`). |
+| Deduções | Regina (`r_regina`) com 8 deduções. Mandado com 13. |
+| Acusação certa | Prisão, reconstrução (b2 a b5), epílogo. Botão "Descer ao túnel". |
+| Túnel | `nicho` (caderno) e `revAbrir()`. |
 
-| Suspeito | Pares DD (peso) | Contradições (CT) | Pistas de texto e ligações | Total aproximado |
+Nenhuma pergunta requer prova que chegue depois dela. A ordem de `LOCT` é coerente com a de `ENT`.
+
+---
+
+## 2. Provas: o que libera e o que revela
+
+Legenda da coluna "aponta": **D** Dora, **G** Graça, **N** Nelson, **Ga** Gastão, **B** Bernardo, **I** Irene. "Neutra" = não nomeia ninguém.
+
+### 2.1 Salão (início)
+
+| Prova | Libera | Revela | Aponta |
+|---|---|---|---|
+| `tabua` (livro, tábua de marés) | `q_d3`, `q_n3`, `q_b2` (exigem). Pares `corpo|tabua` (alto), `tabua|q_d3` (alto), `tabua|q_n3` (médio). CT A. | Janela do túnel 21h15 a 23h45 (0,30 m). Baixa-mar 22h30 (0,20 m). Fechado à meia-noite e depois. | Neutra. Restringe quem podia passar: pega D (CT A), N (`q_n3`) e B (`q_b2`). **Fair-play: OK.** |
+| `chapelaria` (livro de retiradas) | Entrada de Gastão (`c:chapelaria`). `q_i3` (exige). | Irene 21h47 e 23h35. Gastão 21h52, sem devolver. Nelson 22h03 e 23h27. Dora "1 trouxa" 22h02 e 23h31. Graça 22h08 e 23h00 (**só nos dados**). | D (a trouxa, no 1º local). Ga e N (saem cedo). Ver problemas 2 e 6. |
+| Senha do celular | — | "Farol Branco, 14/09" (**só nos dados**). | Ver problema 4 (PIN). |
+
+### 2.2 Escada (abre com `q_g1`)
+
+| Prova | Libera | Revela | Aponta |
+|---|---|---|---|
+| `lama` (detalhe) | Pares `lama|guincho` (alto), `lama|chaveiro` (médio). | Lama de baixa-mar com sal e alga, só na escada de serviço, subindo. Graxa preta e fio de lona azul. | Neutra. Quem sobe pela escada. |
+| `chaveiro` (livro) | `q_g2` (exige). Par `lama|chaveiro`. CT D. | Dados: três cópias (Capitão, **manutenção de sinalização**, administração no cofre). Adega: retirada 21h20 com rubrica G.M., devolvida 22h07. **Arte: duas cópias, "Cópia 2: D. Falcão (técnica)".** | **D** (texto da arte: nomeia). G (rubrica G.M.). Ver problema 2. |
+| `guincho` (cesto) | Pares `lama|guincho` (alto), `porta|guincho` (médio). | Sangue do Capitão, graxa fresca, lona azul. O corpo cabe (120 kg). | Neutra; quem puxa o cesto. |
+
+### 2.3 Sala da lanterna (abre com `q_d1`, depois das provas da escada)
+
+| Prova | Libera | Revela | Aponta |
+|---|---|---|---|
+| `corpo` (laudo) | Pares `corpo|tabua`, `corpo|radio` (alto), `chave|corpo` (alto). | Golpe na nuca, cilíndrico. Morte entre 22h00 e 23h30. Lama de baixa-mar seca nas botas. | Neutra. Derruba a meia-noite (1ª virada). |
+| `diario` (livro) | Par `diario|gerador` (alto, CT B). | 20h e 21h na letra do Capitão. 22h e 23h "giro ok" em outra letra. 00h "luz parou". 01h: 42 525 voltas (faltam 75 = 25 min). Margem: "Porta da adega cedeu 7h30... Voltar sábado na baixa-mar." | **Dados: sem assinatura, neutro.** **Arte: "22h00 · giro ok, D.F.", "23h00 · giro ok, D.F.", "01h00 · D.F."**, o que aponta D no 3º local. Ver problema 2. |
+| `base` (detalhe) | Par `base|celular` (alto, motivo). | Bilhete: porta do túnel aberta, "caderno de contas de gente grande", "falei com a Superintendência", "procurem o caderno". Chave de ferro. | Motivo. Não nomeia ninguém. Ver problema 3 (Superintendência). |
+| `radio` (áudio) | Par `corpo|radio` (alto). | 22h14: "desço à adega na baixa-mar, volto em meia hora". Microfone preso 9 s com passos, trava, porta pesada (**dados**). **Arte: "uma pancada surda".** | Neutra. Ver problema 6. |
+| `celular` (apreendido, PIN 1409) | `q_w2` (exige). `base|celular`. | Sex 17h42 "Superintendência (ramal)", 6 min. Sáb 21h12 "Gerador (ramal)", 52 s. Sáb 20h40 Gastão "Sozinhos". Sáb 20h05 Graça "a chave da adega fica comigo". Sex 18h10 Irene "o diário do Juvenal fala desse túnel". Nota: "baixa-mar 21h15 a 23h45: descer, fotografar, trancar. Domingo: entregar." | D (ramal do gerador). Ga (Sozinhos). G (chave). I (diário). |
+
+### 2.4 Casa de máquinas (abre com `q_d2`, depois da lanterna)
+
+| Prova | Libera | Revela | Aponta |
+|---|---|---|---|
+| `caixa` (digitais, LIGA/DESLIGA) | Par `caixa|luvas` (alto). | LIGA: digitais de uma pessoa, ainda sem comparação. DESLIGA: sem digital, só borracha laranja com graxa de guincho. | D, se a comparação der o candidato 0. **Arte: `cand` com nomes ('Dora', 'Graça', 'Nelson', 'Gastão') e `ok:0`.** Ver problema 8. |
+| `gerador` (livro de revisão e contator) | `q_d4` (exige). CT B. Par `diario|gerador` (alto). | Revisões 22h, 22h30, 23h, 23h30 com "D.F.", mesma caneta, em fila. Contator aberto à mão 00h00:03, fechado 00h25:10, sem falha. | **D** (iniciais D.F. em quatro linhas). Ver problema 1 e problema 9. |
+| `chave` (detalhe) | Par `chave|corpo` (alto). | Sangue na rosca da chave inglesa. Silhueta vazia no painel. | Neutra (arma). |
+| `luvas` (detalhe) | `q_b3` (exige). Pares `caixa|luvas` e `luvas|q_b2` (alto). | Graxa de guincho, lama com sal, lona azul. Modelo de uso náutico. | Neutra por si. Com `q_b2`, aponta D. |
+
+### 2.5 Adega (abre com `q_g2`, depois da casa de máquinas)
+
+| Prova | Libera | Revela | Aponta |
+|---|---|---|---|
+| `caixas` (detalhe) | `q_g3`, `q_n2` (exigem). Par `caixas|q_g3` (médio, falsa). | Dez caixas de uísque, rubrica de Graça na guia, código da lancha de Nelson. | G e N (pistas falsas). |
+| `porta` (detalhe) | Par `porta|guincho` (médio). | Marca de água a 0,90 m. Cadeado novo aberto. Sulcos de calcanhares até o poço do guincho. | Neutra (arrasto). |
+
+### 2.6 Entregues em conversa
+
+| Prova | Entregue em | Libera | Revela | Aponta |
 |---|---|---|---|---|
-| **Dora** | 9 pares: #2 alto, #5 alto, #6 alto, #7 médio, #8 alto, #9 alto, #10 alto, #11 alto, #12 alto | 3 (A, B, C) | `chapelaria` (trouxa), `chaveiro` (D. Falcão), `diario` (D.F.), `celular` (ligação 21h12), `caixa` (digital LIGA), `gerador` (revisões D.F.), `luvas` ("armário da técnica"), `q_b2`/`q_b3` (luvas e trança), `r_g` | **cerca de 14** |
-| Graça | 1 (#16, baixo, falsa) | 2 (D, E) | `chaveiro` (rubrica G.M.), `caixas` (rubrica), `celular` (devolva a chave) | cerca de 4 |
-| Nelson | 1 (#14, baixo, falsa) | 0 | `caixas` (código da lancha) | cerca de 2 |
-| Gastão | 1 (#15, baixo, falsa) | 0 | `chapelaria` (saiu 21h52 sem devolver), `celular` (mensagem 20h40), `r_w` | cerca de 3 |
-| Bernardo | 1 (#13, médio) | 1 (F) | `camera` (sumiu 23h01 a 23h27), `q_n3` (hábito de descer à adega) | cerca de 3 |
-| Irene | 0 | 0 | nenhuma (só o álibi `extrato`) | 0 |
+| `camera` (vídeo da marina) | `q_n1` | `q_b1` (exige). Pares `camera|q_b1` (médio, CT F) e `camera|q_n1` (baixo, falsa). | Lancha de Nelson sai 22h04, volta 23h12. Bernardo no píer 22h06, sai do quadro 23h01, volta 23h27. | N (falsa). B (CT F). |
+| `portao` (registro) | `q_w1` | Par `portao|q_w1` (baixo, falsa). | Gastão no portão 22h12. Assinaturas a bordo do Cabo Frio: 22h25, 22h45, 23h20. | Ga (falsa, álibi forte). |
+| `cofre` (registro) | `q_g2` | `q_g4` (exige). Par `cofre|q_g4` (baixo, falsa). | Administração aberta 22h12 e fechada 22h58, código G.M. Desvio de bilheteria. | G (falsa). Inocenta Graça entre 22h12 e 22h58. |
+| `diarioi` (livro do Juvenal) | `q_i1` | `q_i2` (exige). | Lanterna só para por mão de gente. Túnel só com maré baixa. Escada só do faroleiro e "do técnico". | D, indireto ("o técnico"). |
+| `extrato` (registro de chamada) | `q_i3` | Álibi de I (`AL`). | Videochamada 22h14 a 22h55 com a filha. Dados: Neide. **Arte: "Lúcia (filha)".** | I (álibi). Ver problema 6. |
+| `videobrinde` (vídeo do brinde) | `q_b2` | `q_d5` (exige). Par `videobrinde|q_d4` (alto, CT C). | 23h58 brinde. 00h00 a luz da janela apaga. 00h02 "uma mulher entra ofegante pela porta da casa de máquinas". | **D** (alto). Ver problema 10. |
 
-Leitura: Dora tem 8 dos 11 pares de peso alto (os outros 3 são neutros: morte, arma e motivo), todas as 3 contradições do início e a maior parte das pistas que aparecem antes do local 3. As falsas somam cerca de 10 pistas e nenhum par de peso alto. Antes de abrir a sala da lanterna, o jogador já tem pelo menos 4 razões para Dora.
+### 2.7 Só depois do epílogo
 
----
-
-## 5. Problemas
-
-Os números se referem à ordem de prioridade. "Agente responsável" segue `.claude/agents/`.
-
-1. **Culpada óbvia.** Dora tem 9 pares de dedução (8 de peso alto), 3 contradições e cerca de 14 pistas. As falsas têm 0 alto, 3 baixo e 1 médio (Bernardo). O jogador pode fechar o caso sem as pistas finais.
-   - Onde: ficha, "Culpado e motivo" (diz "não é a mais óbvia", o que os dados não confirmam); DD 1 a 16; chapelaria; chaveiro; diario; celular; caixa; luvas.
-   - Agente: **roteirista** (pesos e pares). Sugestão a levar à Lary: dar peso alto a pelo menos um par de cada falsa (ex.: `cofre|q_g3` ou `camera|q_b1`) e tirar a assinatura "D.F." das linhas 22h e 23h, ou dar a elas outro autor.
-
-2. **Álibi da Dora muda sem prova.** Em `q_d2`, ela diz "quando cheguei lá embaixo, às 00h06", o que contradiz `q_d1` ("casa de máquinas das 22h às 23h30"). A prova da casa (`gerador`) só chega depois de `q_d2`.
-   - Onde: `q_d2` (resposta) e `q_d4` (texto que cita "00h06").
-   - Agente: **roteirista**. Sugestão: tirar o horário de chegada de `q_d2` e colocá-lo em `q_d4`, que exige `gerador`.
-
-3. **Álibi da Graça muda antes da prova.** Em `q_g3`, ela sai do "palco" para o "escritório" e só depois oferece o `cofre` ("Quer ver?"). A mudança de lugar acontece na mesma resposta que entrega a prova.
-   - Onde: `q_g3` (resposta) e a entrega de `cofre`.
-   - Agente: **roteirista**. Sugestão: separar em `q_g3` (mantém o palco, entrega `caixas`) e `q_g4` (exige `cofre`, admite o escritório).
-
-4. **Spoilers em texto de prova.** Nomeiam a culpada antes da hora:
-   - `luvas`: "Do armário da técnica".
-   - `chaveiro`: "D. Falcão" na lista de duas chaves.
-   - `diario`: "D.F." em 22h, 23h e 01h00.
-   - `celular`: "Dora Falcão (52 s)" na chamada de 21h12.
-   - `caixa`: "LIGA tem digital de Dora".
-   - Onde: textos das provas (`ficha.md`, seção "Locais e provas").
-   - Agente: **provas** (texto da prova) e **roteirista** (decidir o que cada prova revela).
-
-5. **Superintendência e Regina aparecem na lanterna (local 3).** O bilhete em `base` diz "sexta falei com a Superintendência", e o `celular` tem "Superintendente Regina Vaz" às 17h42. A chefe fica ligada ao Capitão já no terceiro local, antes da revelação. Isso ameaça o segredo do fim de Santos.
-   - Onde: `base`, `celular`, `r_regina` ("não mexa em nada, me ligue antes").
-   - Agente: **roteirista**. Levar à Lary como ponto de enredo: se for mantido, a Regina precisa ser justificada como chefe que recebeu o aviso legitimamente.
-
-6. **Pergunta cita hora que o jogador ainda não tem.** `q_d2` fala de "voltou às 00h25", mas o horário do religamento só aparece em `gerador`, que chega depois de `q_d2`. Pela regra, precisa estar em prova já recebida ou no salão.
-   - Onde: `q_d2`.
-   - Agente: **roteirista** (ou marcar o religamento como fato público do salão, o que a ficha sugere mas não prova).
-
-7. **Horário de descida do Capitão inconsistente.** A ficha diz que ele desce às 21h58 (linha do tempo e reconstrução, passo 2), mas o rádio às 22h14 diz "desço à adega na baixa-mar". O áudio ainda não foi gravado, então dá para mudar sem regravar.
-   - Onde: `ficha.md`, linha do tempo (21h58), reconstrução passo 2 e `radio`.
-   - Agente: **roteirista**. Decisão de enredo: levar à Lary (`DÚVIDA`).
-
-8. **Dora e a lista de 44 anos.** A ficha diz que a única outra 44 culpada é Victor Vance, mas a `15_catalogo_casos.md` também tem Denise Cardoso (44, Camareira-chefe, O Colar do Hotel Mirante) e Íris Moura (44, cantora). Não é quebra de regra (a regra é nome, cabelo, roupa e fundo), mas a conferência da ficha está incompleta.
-   - Agente: **roteirista** (conferir, não necessariamente trocar).
-
-9. **Vídeo do brinde e a volta de Dora.** A ficha diz que ela voltou ao salão às 23h31 com cabelo molhado (chapelaria), mas o `videobrinde` mostra o salão "sem ela até 00h02". Isso só fecha se o vídeo começar às 23h58.
-   - Onde: `videobrinde`, linha 23h31 e 23h58 da linha do tempo.
-   - Agente: **videos** (corte do vídeo) e **roteirista** (texto da CT C).
-
-10. **Contagem de provas errada.** A ficha diz "22 provas (17 de local e 6 entregues, mais o caderno final)". Pela lista: 16 de local, mais o caderno, mais 6 entregues, são 23 no total.
-    - Onde: "Dúvidas técnicas", item 4.
-    - Agente: **roteirista**.
-
-11. **Mandado e limite de deduções desencontrados.** A ficha diz "mandado (11 de 16)", "solveAt = 12", "thr = 8" e "NT = 16". Os números precisam bater.
-    - Onde: "Ordem de revelação", passo 9; "Deduções"; `DD`.
-    - Agente: **roteirista** e **integrador** (valores finais).
-
-12. **Caminho de derrota não está definido.** Faltam `win`, `vicTxt`, `fail`, `fail_por` (marcados como "a escrever"). Não se sabe se uma acusação errada permite repetir. Como o túnel, o caderno e `revAbrir()` só existem depois do epílogo do acerto, uma derrota sem retorno deixa o fim inalcançável.
-    - Onde: "Solução" e "O que o caderno... e como o jogo chega ao `revAbrir()`".
-    - Agente: **roteirista** (texto de derrota) e **integrador** (regra de tentativa).
-
-13. **Túnel só no fim.** A porta e a base mandam o jogador ao túnel, mas o túnel só abre depois do epílogo. Se o jogador quiser descer antes, nada acontece. É um beco declarado, mas precisa de mensagem clara.
-    - Onde: "DÚVIDA técnica 1".
-    - Agente: **integrador** (tela de túnel trancada) e **provas** (texto de "alagado até domingo").
-
-14. **Guia de 6 minutos não verificável.** Sem o código, não dá para medir o tempo entre descobertas. O trecho mais suspeito é o período entre a casa de máquinas e a adega, depois das deduções, quando as perguntas que restam dependem de `tabua`, `videobrinde` e `luvas`.
-    - Agente: **integrador** (medir com o jogo rodando).
-
-15. **Código de e5 ainda não existe.** `casos/reservado-e5.js` não foi criado, `checar-caso.js` diz "e5: não encontrado", e `teste-casos.js` não inclui e5 na lista. Nada disso pode ser testado agora.
-    - Agente: **integrador**, depois que a ficha estiver aprovada.
-
-16. **Roteiro antigo.** `ROTEIRO_NOITE_DO_FAROL_BRANCO.md` ainda tem Graça 52, Nelson 41, "Dr. Wilson Amaral" 58 e a testemunha vendo a luz acesa às 23h55. As "Decisões da CEO" já mudaram isso.
-    - Agente: **roteirista** (atualizar o roteiro ou marcar como superado).
+| Prova | Revela | Aponta |
+|---|---|---|
+| `nicho` (caderno no túnel) | Caderno de contas. Pelo código, o caderno (o `cad` de `revelacao.js`) é de pagamentos a "R.V.". | Fim do caso (`revAbrir()`). |
 
 ---
 
-## 6. Becos sem saída (para o jogador, sem bug)
+## 3. Perguntas: o que libera e o que revela
 
-- **Caixas de uísque** (`caixas`): só leva a contrabando de bebida. Esperado, é pista falsa, mas nada mais sai dali.
-- **Gastão**: depois de `q_w1`, `q_w2` e `r_w`, não há mais pergunta. É um suspeito com pouco a fazer.
-- **Irene**: não tem par de dedução nem contradição. Só o álibi com `extrato`. Ela sai do caso sem nenhuma pista, o que é válido, mas deve ser intencional.
-- **Porta e base**: apontam para o túnel, que só abre depois do epílogo (problema 13).
+| Id | Pergunta | Exige | Depois de | Libera | Revela | Aponta |
+|---|---|---|---|---|---|---|
+| `q_d1` | Onde estava às 22h30? | nenhuma | início | `q_d2` | "Casa de máquinas das 22h às 23h30... está tudo no livro... depois salão e brinde". | D (álibi). **Cita "o livro" antes de ter `gerador`** (problema 5). |
+| `q_d2` | A luz parou e voltou. É normal? | nenhuma | `q_d1` | `q_d3` | "Proteção térmica... quando me mandaram ver... eu mesma o rearmei." | D. **Muda o álibi sem prova** (problema 4B). |
+| `q_d3` | Alguém podia usar o túnel antes da meia-noite? | `tabua` | `q_d2` | CT A | "Impossível. A maré só vai embora depois da meia-noite." | D (mentira, CT A). |
+| `q_d4` | O contator foi desligado às 00h00:03. | `gerador` | `q_d2` | CT B, CT C | "Alguém desligou... eu estava no brinde até a luz apagar." | D. |
+| `q_d5` | O vídeo mostra a senhora fora do salão às 23h58 e de volta às 00h02. | `videobrinde` | `q_d4` | Confissão | Confissão: ponta da Boreal, o caderno "paga a minha casa". | D (confessa). |
+| `q_g1` | Onde estava às 22h30? | nenhuma | início | `q_g2` | "No palco... A chave da adega? Fica no chaveiro da administração." | G. **Cita o chaveiro antes de ter a prova** (problema 5). |
+| `q_g2` | A chave saiu às 21h20 com a sua rubrica. | `chaveiro` | `q_g1` | `q_g3` | "Emprestei ao pessoal do Nelson... aluguel." Entrega `cofre` ("pode levar"). | G (admite o empréstimo). |
+| `q_g3` | As caixas têm a sua rubrica. Sabia o que havia nelas? | `caixas` | `q_g2` | `q_g4` | "A guia é minha... E eu estava no palco, já disse." | G. **Mantém o palco: OK.** |
+| `q_g4` | O cofre mostra a administração das 22h12 às 22h58. | `cofre` | `q_g3` | `r_g` (10 ações) | "Estava no escritório, contando a bilheteria... tirando oito mil." | G (confessa o desvio). **Muda o álibi com prova de lugar e hora: OK.** |
+| `q_n1` | Onde estava às 22h30? | nenhuma | início | `q_b1` (entrega `camera`) | "Na lancha... A câmera da marina mostra." | N. Ver problema 7. |
+| `q_n2` | As caixas têm o código da sua lancha. | `caixas` | `q_n1` | `q_n3` | "Uísque, delegado... Pago a Graça pela adega." | N (confessa). |
+| `q_n3` | O túnel dá no cais. Usa a boca? | `tabua` | `q_n2` | — | "Só na baixa-mar... Mas o Bernardo costuma descer." | N, B (hábito). |
+| `q_w1` | Onde estava às 22h30? | nenhuma | início | `q_w2`, `r_w` | "Saí às nove e cinquenta... portão às dez e doze... a bordo do Cabo Frio. Estão todos os registros." | Ga (álibi). Ver problema 7. |
+| `q_w2` | O senhor escreveu ao Capitão pedindo para falar a sós. | `celular` | `q_w1` | — | "Cliente de uma rota que prefere o silêncio... não o matei." | Ga (confessa a discussão). |
+| `q_i1` | A senhora conheceu bem este farol? | nenhuma | início | `q_i2` (entrega `diarioi`) | "Escreveu tudo no diário dele. Leve." | I (nenhuma). |
+| `q_i2` | O diário diz que a lanterna só para por mão de gente. | `diarioi` | `q_i1` | — | "Pelo freio ou pela chave geral... a escada, só ele e o técnico." | D, indireto ("técnico"). |
+| `q_i3` | Retirou o casaco 21h47, voltou 23h35. Onde? | `chapelaria` | `q_i2` | entrega `extrato` | "Em casa, falando com a minha Neide... quarenta e um minutos." | I (álibi com prova). |
+| `q_b1` | Ficou no píer até 23h01 e saiu do quadro até 23h27. Onde? | `camera` | nenhuma | `q_b2` | "No banheiro da marina. Só isso." | B (mentira, CT F). |
+| `q_b2` | A câmera o perdeu às 23h01. O senhor desceu à adega? | `tabua` | `q_b1` | `q_b3`, entrega `videobrinde` | "Eu fui... uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto, às 23h12." | D (testemunha). **Muda o álibi com prova de hora e lugar: OK.** |
+| `q_b3` | O que a pessoa de luva tinha de diferente? | `luvas` | `q_b2` | — | "Essas aí... E o cabelo preso em trança." | D (liga as luvas e a trança). |
 
-## 7. Solução e fim
-
-- **Solução alcançável?** Sim, sobre os dados: 12 de 16 deduções com o motivo (`base|celular`), o como (`corpo|tabua`, `chave|corpo`, `lama|guincho`) e o quem (`caixa|luvas`, `luvas|q_b2`, `videobrinde|q_d4`). Mas as pistas falsas são fracas demais para o jogador precisar pensar.
-- **Caso sem solução?** Não.
-- **Fim alcançável?** Depende de três coisas ainda não prontas: o caminho de derrota (problema 12), o botão de túnel (problema 13) e o gancho `espEpiGo` em `js/41-reservado.js`, que já existe. `revAbrir()` existe em `js/54-revelacao.js` e aceita chamada sem argumento. Não há como confirmar sem o código.
+Fora da lista: `q_n3` e `q_b2` citam a tábua, e `q_d5` cita o vídeo, mas todas as três provas chegam antes da pergunta.
 
 ---
 
-## 8. Consultas
+## 4. Ligações e falas
 
-CONSULTA roteirista: qual é a hora de descida do Capitão, 21h58 (linha do tempo e reconstrução) ou 22h14 (rádio "desço")? A decisão de enredo é da Lary; o roteirista precisa levá-la no chat antes de qualquer texto mudar.
+| Id | De quem | Quando | Fala | Revela | Aponta |
+|---|---|---|---|---|---|
+| `r_i` | Irene | `q_i1` + 8 ações | "Eram quinze para as dez, o Capitão passou pela portinha da escada de serviço." | Rota do Capitão, 21h45. | Neutra. |
+| `r_g` | Graça | `q_g4` + 10 ações | "Quando perguntei pelo Capitão, a Dora respondeu: ele já subiu para a lanterna, ele desce." | Dora sabia que ele estava na lanterna. | **D** (direto, tarde). |
+| `r_w` | Gastão | `q_w1` + 8 ações | "Às nove e vinte, o Capitão disse que o que estava embaixo era do Estado." | Motivo. | Ga. |
+| `r_regina` | Regina | 8 deduções | "O Capitão me falou de uma coisa embaixo da casa... A Graça e o Gastão têm segredos, mas segredo não é crime." | Chefe sabe da "coisa embaixo da casa". | **G e Ga (desvia para as falsas).** Ver problema 3. |
+| `desfecho` | Regina | Depois da vitória (texto) | "Hoje você provou o como e a hora... Desça, mas me mande o relatório antes de agir." | Fim. | Regina fala de novo (problema 3). |
+| Chat e contatos | — | `celular` (lanterna) | Gastão, Graça, Irene (acima). | Ver 2.3. | Ga, G, I. |
+
+**Suspeitos tardios:** Gastão (`c:chapelaria`) e Bernardo (`c:camera`) entram pelo mecanismo `WV`. Com "Adicionar aos contatos". OK.
+
+---
+
+## 5. Contagem: quem as pistas apontam
+
+Peso de cada par conforme `DDPESO` (19 pares). Os pares neutros (`corpo|tabua`, `corpo|radio`, `base|celular`, `chave|corpo`) não nomeiam ninguém e não entram na conta por suspeito.
+
+| Suspeito | Pares de dedução (DDPESO) | CT | Pistas (provas, perguntas, falas, ligações) | Total aprox. |
+|---|---|---|---|---|
+| **Dora** | **alto 6** (`diario|gerador`, `lama|guincho`, `caixa|luvas`, `luvas|q_b2`, `tabua|q_d3`, `videobrinde|q_d4`), **médio 2** (`lama|chaveiro`, `porta|guincho`) | 3 (A, B, C) | `chapelaria` (trouxa), `chaveiro` (D. Falcão na arte), `diarioi` ("o técnico"), `diario` (D.F. na arte), `celular` (ramal do gerador), `gerador` (D.F.), `caixa` (LIGA), `luvas`, `q_b2`/`q_b3` (luvas e trança), `videobrinde`, `r_g`, e as próprias mentiras em `q_d2`, `q_d3`, `q_d4` | **cerca de 14** |
+| Graça | médio 1 (`caixas|q_g3`), baixo 1 (`cofre|q_g4`) | 2 (D, E) | `chaveiro` (rubrica G.M.), `caixas` (rubrica), `cofre` (senha da diretora), `celular` (chat "a chave fica comigo"), `chapelaria` (22h08, só nos dados), `q_g1`, `r_regina` | cerca de 7 |
+| Nelson | médio 1 (`tabua|q_n3`), baixo 1 (`camera|q_n1`) | 0 | `caixas` (código da lancha), `camera` (lancha), `chapelaria` (jaqueta), `q_n1`, `q_n3` (hábito de Bernardo) | cerca de 5 |
+| Gastão | médio 1 (`celular|q_w2`), baixo 1 (`portao|q_w1`) | 0 | `chapelaria` (saiu 21h52), `celular` (chat "Sozinhos"), `q_w2`, `r_w`, `r_regina` | cerca de 5 |
+| Bernardo | médio 1 (`camera|q_b1`) | 1 (F) | `camera` (sai do quadro 23h01), `q_n3` (hábito), `q_b1` (mentira), `q_b2` (testemunha) | cerca de 4 |
+| Irene | 0 | 0 | `chapelaria` (sai 21h47), `r_i`, `diarioi` (sabe do túnel) | cerca de 2 (sem par) |
+
+**Leitura.**
+- Há **10 pares de peso alto**. Quatro são neutros (`corpo|tabua`, `corpo|radio`, `base|celular`, `chave|corpo`: morte, arma e motivo, sem nomear ninguém). Os outros **6 são de Dora**. As falsas têm **zero alto**.
+- As falsas somam 4 pares médios e 3 baixos. Só Graça e Bernardo têm contradição; Nelson e Gastão não têm nenhuma.
+- **Por local:** ao fim do salão, Dora tem 1 pista, as falsas têm 3. Ao fim da escada: Dora 2 (com a arte), falsas 4. Ao fim da lanterna: Dora 4, falsas 4. Ao fim da casa de máquinas: **Dora 7, falsas 4**. Ao fim da adega: Dora 7, falsas 6. A diferença cresce no 3º e 4º locais, onde estão as provas que citam "D.F." e a luva.
+- **Pista falsa com álibi forte:** sim, para Graça (cofre), Nelson (câmera) e Gastão (portão). Mas nenhuma delas tem **peso alto**, e o jogador não precisa refutá-las para ver Dora.
+
+**Diagnóstico:** o caso tem uma culpada óbvia. O cartão da Dora (`selo` "Calada e precisa", `ap` "trança", `bio` "cuida da lanterna e do gerador") e a profissão "técnica em sinalização náutica" apontam para o gerador já na primeira tela. A luz que para é a luz do gerador. As falsas não têm par alto que as sustente.
+
+---
+
+## 6. Problemas
+
+Ordem de prioridade. "Agente" segue `.claude/agents/`.
+
+### 1. Culpada óbvia (crítico)
+- **Onde:** `DDPESO` (6 altos só de Dora, 0 nas falsas); `SU[dora]` (`ap`: "trança"; `bio`: "cuida da lanterna e do gerador"; `selo`); `gerador` (D.F. em 4 linhas).
+- **O que fazer (proposta para a Lary, não decisão minha):** (a) dar peso alto a pelo menos um par de cada falsa, com CT: por exemplo `caixas|q_g3` para alto (Graça tem cópia da escada e rubrica), `tabua|q_n3` para alto (Nelson conhece a janela e a boca fica na marina), `celular|q_w2` para alto (motivo da Boreal). (b) Tirar "D.F." de `gerador` ou dar as iniciais a outro autor. (c) Tirar "gerador" e "trança" da bio e do `ap`, porque o jogador os lê antes de qualquer prova. (d) Subir os pares de Dora `lama|chaveiro` e `porta|guincho` para "baixo" ou "neutro" se a culpa cair nos altos de forma excessiva.
+- **Agente:** **roteirista** (pesos, `ap`, `bio`, pares). Decisão de enredo com a Lary.
+
+### 2. Spoiler de nome da culpada em prova (crítico)
+- **Onde, na arte** (`arte/reservado-e5-arte.js`):
+  - `IXM5.chaveiro.pg[1]`: "Cópia 2: D. Falcão (técnica)" (2º local). Em conflito com os dados ("manutenção de sinalização", sem nome) e com a ficha ("nenhum nome da técnica aparece").
+  - `IXM5.diario.pg[1..2]`: "22h00 · giro ok, D.F." e "23h00 · giro ok, D.F." e "01h00 · D.F." (3º local). Em conflito com os dados ("sem assinatura").
+  - `IXM5.chapelaria.pg[1..2]`: "22h02 · D. Falcão · 1 trouxa" (1º local). Os dados dizem o mesmo, com o nome, em `RES.chapelaria`.
+- **Agente:** **provas** (textos da arte) e **roteirista** (decidir se a trouxa no 1º local é cedo demais; ver problema 1).
+
+### 3. Regina aparece além do caderno e da Leonor (crítico)
+- **Regra (pedido da revisão):** a Regina só aparece como nome no caderno e na Leonor.
+- **Onde:** `EVCHEFE.r_regina` e `guia.chefe` (ligação de 8 deduções, com "Graça e Gastão têm segredos"); `falas_para_audio.md` §2 (áudio "Delegado, é a Regina"); `slides[1]` ("Regina: 'Ele me ligou na sexta...'"); `fail_por` (cinco vezes "Regina: 'Você sabe que não é essa pessoa.'"); `desfecho` (a assinatura "(Regina)" é tirada no código, mas a fala continua da Regina). Também: `base` e `celular` falam em "Superintendência", o que não nomeia, mas aponta para a mesma pessoa.
+- **O que fazer:** a ligação e as falas dela estavam aprovadas na rodada 1 (`Decisões da CEO`). A regra desta revisão pede outra coisa. **Isso precisa de decisão da Lary (DÚVIDA):** manter a ligação com a Regina falando (e ajustar a regra), ou tirar a Regina do meio do caso e deixar o nome só no caderno e na Leonor. Os `fail_por` podem trocar a Regina por outro texto sem decisão extra.
+- **Agente:** **roteirista** (texto) e **audios** (regravação de `e5_r_regina` se a fala mudar). Decisão: Lary.
+
+### 4. Álibi da Dora muda sem prova em `q_d2` (alto)
+- **Onde:** `SU[dora].q` `q_d2`: "Quando me mandaram ver, ele estava desarmado, e eu mesma o rearmei." Contradiz `q_d1` ("depois voltei ao salão e fiquei no brinde"). A mudança de lugar (gerador, depois do brinde) acontece sem prova de lugar ou hora, em uma pergunta que não exige nada.
+- **Correção sugerida:** manter em `q_d2` só "O gerador tem proteção térmica; a luz desarmou sozinha". Mover "mandaram ver" e "eu mesma o rearmei" para `q_d4`, que exige `gerador`. `q_d4` é onde o registro do contator prova o desligamento à mão.
+- **Agente:** **roteirista**.
+
+### 5. Texto cita prova que o jogador ainda não tem (alto)
+- **`q_g1`** (Graça): "A chave da adega? Fica no chaveiro da administração." O jogador só tem `chaveiro` depois da escada (2º local), e `q_g1` é a pergunta que abre a escada. **Correção:** "A chave da adega? Nunca saiu da administração."
+- **`q_d1`** (Dora) e o cartão `al` ("revisando o gerador... está no livro" / "(está no livro)"): o livro é `gerador`, do 4º local. **Correção:** "revisando o gerador das dez às onze e meia" e tirar "está no livro" de `q_d1` e de `al`.
+- **Agente:** **roteirista** (dados) e, se a arte também citar, **provas**.
+
+### 6. Dados e arte divergem (alto, bloqueia áudio e vídeo)
+| Prova | Dados (`dados.json` e `reservado-e5.js`) | Arte (`reservado-e5-arte.js`) | Agente |
+|---|---|---|---|
+| `chaveiro` | Três cópias; uma é de "manutenção de sinalização"; "nenhum nome da técnica aparece". | Duas cópias; "D. Falcão (técnica)". | provas |
+| `diario` | 22h e 23h "em outra letra, sem assinatura". | "D.F." em 22h, 23h e 01h. | provas |
+| `chapelaria` | Inclui Graça 22h08 / 23h00. | Não inclui Graça. Cabeçalho "SEXTA · 21h A 22h" (a festa foi sábado). | provas |
+| `extrato` | "Neide" (`q_i3`). | "Lúcia (filha)". | provas (e roteirista confirma o nome) |
+| `radio` | "uma porta pesada se fecha", sem pancada ("não é o crime"). | Transcrição com "uma pancada surda". | provas e **audios** (se o mp3 tiver som de pancada, regravar) |
+| `chapelaria` (PIN) | "Farol Branco, 14/09" (PIN 1409). | Sem data. Ver problema 7. | provas |
+- **Agente:** **provas** (arte), **roteirista** (dados, se a arte estiver certa), **audios** (rádio), **coerencia** (fechar as duas versões antes de gravar).
+
+### 7. PIN do celular sem fonte garantida (alto, trava o caso)
+- **Onde:** `celular.apps.conversas.pin` = 1409, com dica "o dia e o mês da festa... estão no livro da chapelaria". A data só está em `dados.json`, no pg da chapelaria. A arte não tem a data. A ordem de carga dos scripts decide qual versão vale (as duas redefinem `IXM.chapelaria`).
+- **Por que trava:** sem o PIN, `celular` fica fechada, `lanterna` não se completa, `maquinas` não abre (LOCT exige as provas da lanterna), `adega` não abre e o túnel nunca chega.
+- **O que fazer:** pôr "Farol Branco, 14/09" também no pg da arte, ou mudar o PIN para algo que já esteja numa prova do salão (a tábua tem a data de sábado).
+- **Agente:** **provas** e **integrador** (ordem de carga).
+
+### 8. Digitais com nomes na lista de candidatos (baixo)
+- **Onde:** `arte` `IXM5.caixa.cand: ['Dora','Graça','Nelson','Gastão']`, `ok:0`. O minijogo de digitais (`js/23-minijogos.js`) usa `cand` só pelo índice, então os nomes não aparecem na tela. Ainda assim, deixam o match "Dora" escrito no dado.
+- **O que fazer:** trocar por ids neutros (`c1`, `c2`, `c3`, `c4`) e pôr o match em outro índice, para o dado não dizer o nome.
+- **Agente:** **provas**.
+
+### 9. Pista de gerador ambígua (médio)
+- **Onde:** `gerador` (dados): "as revisões das 22h, 22h30, 23h e 23h30, com D.F., estão na mesma caneta e na mesma pressão, em fila". O livro com D.F. de 22h às 23h30 corrobora o álibi de Dora ("casa de máquinas das 22h às 23h30"). `AL.dora` está vazio, então o livro fica sem par e sem CT. A linha das **22h30** (D.F., "tudo ok") é a contradição mais forte do caso, porque a morte está na mesma hora. Ela não é usada.
+- **O que fazer:** dar um par ou CT para a linha das 22h30 (`gerador|corpo`, ou CT de `q_d1`), com "a revisão das 22h30 foi escrita de uma vez, no mesmo minuto em que o Capitão morreu no túnel".
+- **Agente:** **roteirista**.
+
+### 10. Legenda do vídeo não mostra a saída que a pergunta cita (baixo)
+- **Onde:** `q_d5` diz "o vídeo mostra a senhora saindo do salão às 23h58". A legenda 23h58 (`IXM5.videobrinde.cap`) diz só "salão de frente para o palco". A saída não aparece na imagem (`IXV5.videobrinde` mantém os oito rostos fixos até 00h02).
+- **O que fazer:** pôr a saída no quadro de 23h58 (um rosto deixa o salão) ou trocar a fala por "o vídeo mostra a senhora fora do salão de 23h58 a 00h02".
+- **Agente:** **videos** (quadro) e **provas** (legenda).
+
+### 11. Duas respostas citam prova na mesma fala que a entrega (baixo)
+- `q_w1` (Gastão): "Estão todos os registros." `q_n1` (Nelson): "A câmera da marina mostra." São as provas que a própria resposta entrega. Passa, mas fica no limite da regra.
+- **Sugestão:** "Estão no porto" e "A marina tem câmera" (sem citar a prova até que ela chegue).
+- **Agente:** **roteirista**.
+
+### 12. Guia: 240 s no motor, 130 s no guia (aviso, geral para e1 a e5)
+- **Onde:** `E.guia.parado = 240000` em `reservado-e5.js` (e em e1 a e4). `12_premium__guia.md` diz "130 s". `js/41-reservado.js` usa `C.guia.parado || 240000`.
+- **Por que importa:** o guia só aparece depois de 4 minutos parado. A regra de "no máximo ~6 min sem descoberta" só se cumpre se o jogador achar pistas nesse intervalo. Não dá para medir sem jogar.
+- **Agente:** **integrador** (decidir o valor e medir com o jogo rodando) e **roteirista** (corrigir o doc se o valor de 240 s for o certo).
+
+### 13. Fim não está ligado no jogo (pendência de integração)
+- `casos/reservado-e5.js` não existe (há só a cópia em `escritorio/casos/caso_02/`).
+- `index.html` sem tags de `reservado-e5.js` e `reservado-e5-arte.js`.
+- `casos/revelacao.js`: caderno com 9 linhas. Falta `{caso:'e5', txt:'Aviso: o Capitão achou a porta do túnel', val:'R$ 30.000', a:'R.V.'}`.
+- `js/47-trilha.js`: Santos continua com `soon:1`, e `cs` de Santos sem `['e','e5']`.
+- `casos/dossie.js`: sem fichas do Farol. `revBtn` ("▶ Teste") ainda ativo.
+- Assets `e5_*` (cenários, provas, vídeos b0 a b5, voz, capa, mini): nenhum existe.
+- **Agente:** **integrador** (ligar), **videos**, **audios**, **provas**, **capa** (assets).
+
+### 14. Ano real no número do arquivo (baixo, padrão de e1 a e4)
+- `"num": "Arquivo Reservado nº 05/2026"` (dados e `reservado-e5.js`). O `CHECKLIST_CASO.md` proíbe 2026 nas datas da história. O padrão de e1 a e4 já tem o mesmo problema.
+- **Agente:** **roteirista** (e2 a e4 no mesmo pacote, decisão da Lary).
+
+### 15. Nomes parecidos em Santos (baixo)
+- "Nelson Cardim" (e5) e "Nilson Peçanha" (vigia, 55, *A Sala Trancada*, Santos). São quase iguais e no mesmo porto.
+- **Agente:** **roteirista** (sugestão: trocar o primeiro nome do Nelson).
+
+---
+
+## 7. Fair-play da maré (aprovado com ressalvas)
+
+- A tábua é prova do início, e a regra do túnel (0,30 m) está escrita nela.
+- A mentira de Dora sobre a janela (`q_d3`, CT A) é refutável só com `tabua`. A tábua não aponta ninguém sozinha.
+- O Nelson (`q_n3`) e o Bernardo (`q_b2`) também dependem da tábua. Um jogador atento pode concluir a janela pela tábua e pela câmera, sem depender de nenhum palpite.
+- Ressalva: a tábua não diz quem podia estar no túnel, só quando. Quem podia já sai do cartão e da escada (chaveiro, lama). Com o problema 1 corrigido, a maré continua sendo a prova que decide.
+
+## 8. Becos sem saída (intencionais ou a corrigir)
+
+- **Irene:** sem par de dedução, sem CT. Sai do caso só com o álibi `extrato`. Intencional, mas o jogador precisa saber que ela é testemunha.
+- **Gastão, depois de `q_w2`:** sem pergunta nova. Só `r_w` e `r_regina`.
+- **Nelson, depois de `q_n3`:** sem pergunta nova.
+- **Graça, depois de `q_g4`:** sem pergunta nova.
+- **Caixas (uísque):** só contrabando de bebida. Pista falsa, esperado.
+- **Túnel:** fechado até a acusação certa e o epílogo. As provas `porta` e `base` e a `tunel.trancado` avisam "alagado até domingo, 09h40". Intencional, com texto claro.
+
+## 9. Caso sem solução? Não.
+
+Caminho de solução (com os dados atuais): `corpo|tabua` + `corpo|radio` (hora: 22h30, na baixa-mar), `chave|corpo` (arma), `base|celular` (motivo), `caixa|luvas` + `luvas|q_b2` + `videobrinde|q_d4` + `tabua|q_d3` + `diario|gerador` (quem). `solveAt` = 13 de 19 deduções. As perguntas finais (`xq`) são "hora" (baixa) e "luz" (mao), ambas respondíveis com as provas.
+
+## 10. Fim (acusação certa, epílogo, túnel, caderno, `revAbrir`)
+
+| Passo | Estado |
+|---|---|
+| Acusação certa (`sol[0]` = `dora`) | `win` e `wp`/`mo` com prefixo `e5_`. Bate com `E.sol`. **OK no dado.** |
+| Acusação errada | Motor: 3 tentativas (`strikes`). 1 e 2 erros permitem tentar de novo, com o texto do `fail_por` por suspeito. No 3º erro: "CASO ARQUIVADO" (sem fim). **Permite tentar de novo: sim (2 vezes).** Avisar a Lary: no 3º erro o caso fecha sem o caderno. |
+| Epílogo | `espEpilogo` sobreposto para e5: depois do epílogo, o botão `#espepc .dbtn` vira "Descer ao túnel". **OK no código** (não jogado). |
+| Túnel | `e5Tunel` (4 telas: entrar, seguir, pegar o caderno, continuar). A última chama `revAbrir()` sem argumento, o que dispara o fluxo real (`teste` é `undefined`). **OK no código.** |
+| Caderno | `nicho` aparece no túnel. A linha do Farol falta em `revelacao.js` (problema 13). |
+| `revAbrir()` | Existe em `js/54-revelacao.js` e aceita chamada sem argumento. Depende de `revelacao.js` ter a 10ª linha. |
+| Regina no fim | `desfecho` com a Regina falando (problema 3). |
+
+Sem jogar de ponta a ponta, não dá para confirmar a sequência de telas. O que foi conferido é o código e o carregamento.
+
+---
+
+## 11. Consultas
+
+Pendências que precisam de outro agente (a sessão principal repassa):
+
+- `CONSULTA roteirista: Lary decide o problema 3 (Regina) antes de qualquer texto mudar: manter a ligação ou tirar a Regina do meio do caso? A regra pedida é "só como nome no caderno e na Leonor".`
+- `CONSULTA provas: a data 14/09 do pg da chapelaria existe na arte? Sem ela, o PIN 1409 do celular não tem fonte. E a chapelaria da arte diz "SEXTA" quando a festa foi sábado: qual versão vale?`
+- `CONSULTA integrador: qual é o valor certo de guia.parado para premium (240 s no motor, 130 s no 12_premium__guia.md)? E a ordem de carga entre reservado-e5-arte.js e reservado-e5.js (quem define IXM.chapelaria)?`
