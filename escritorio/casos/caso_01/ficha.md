@@ -32,3 +32,5 @@ Sem campo `exige_prova` (o motor não trava perguntas); nenhuma pergunta cita pr
 4. Fábio q2 (pergunta motivada pela fala de Neide; A4) libera p5 (motivo).
 
 Observação: a ordem das perguntas é livre, mas p2 e o palpite pb só aparecem depois de Neide q2. Gilson (p7, p3) não é exigido pelo motor para chegar a p2; ele é guiado pela dica e pelo palpite pa. DÚVIDA: como Fábio saiu do prédio com a bike (escondida na casa de máquinas e retirada no fim do expediente) é uma explicação nova em `solucao.como`; a Lary confirma?
+
+DÚVIDA RESOLVIDA (Lary): Fábio escondeu a bike na casa de máquinas e a levou no fim do expediente.

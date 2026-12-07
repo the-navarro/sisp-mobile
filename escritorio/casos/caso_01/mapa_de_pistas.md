@@ -1,39 +1,42 @@
-# Mapa de pistas: caso_01 "A Bike da Garagem" (revisão da rodada 2)
+# Mapa de pistas: caso_01 "A Bike da Garagem" (revisão final, rodada 3)
 
-Scripts: `teste-casos.js` rodou (0 falhas, 12 avisos), mas só joga os casos registrados em `casos/`; o caso t1 não está lá. `checar-caso.js ... t1` responde "não encontrado". Logo, nenhum dos dois cobre este caso. Análise estática do JSON e leitura do motor rápido (`js/26-rapidos.js`).
+Scripts: `teste-casos.js` rodou (0 falhas, 12 avisos, todos de outros casos). `checar-caso.js ... t1` responde "não encontrado": t1 não está registrado em `casos/` (de propósito, o caso de teste não mexe no jogo). Os dois scripts não cobrem este caso, então a verificação foi estática (JSON + `js/26-rapidos.js` + `js/29-parceiro.js`).
+
+Motor: todas as perguntas aparecem desde o início, em qualquer ordem. `libera_prova` põe a prova no caderno; `disponivel` só é lido para provas sem `libera_prova` (p2 = `apos_p4`, resolvido por `rqOn`).
 
 ## Pistas: o que libera e o que revela
 | Pista | O que a libera | O que revela |
 |---|---|---|
-| p1 Cadeado cortado | início | Alicate de corte comum; fiapo azul (avental de Neide); porta de serviço sem arrombamento e chaves com a zeladora. Aponta Neide e Wesley, não Fábio. |
-| p7 Registro da portaria | Wesley q1 | Wesley na garagem 14h08-14h15 com alicate. Pista falsa forte. |
-| p3 Histórico do app | Wesley q2 (cita p7) | Álibi: 3 entregas no Água Verde, 14h30-16h, cobre 15h12. |
-| p4 Comprovante da consulta | Neide q2 (cita p1) | Álibi: clínica 14h20-17h40. |
-| p2 Registro do elevador | Fábio q1 | Subsolo aberto às 15h12 com o cartão de Fábio, volta ao 7º às 15h24. Contradiz A2. |
-| p6 Ordem de serviço | Fábio q2 (cita p2) | Serviço só no 7º andar; derruba a desculpa A3. |
-| p5 Anúncio da bike | Fábio q3 | Bike identificada por adesivo, arranhão e série; vendedor com o número de Fábio; dívida (motivo). |
-| Palpite pa (abrir o caderno) | caderno | Aponta Wesley (errado). |
-| Palpite pb (ter p2) | p2 | Aponta Fábio (correto); texto cita só o registro. |
+| p1 Cadeado cortado | início | Alicate comum, fiapo azul, chaves da zeladora, janela 14h40-15h30. Aponta Gilson (alicate) e Neide (fiapo/chaves). |
+| p7 Registro da portaria | Gilson q1 | Gilson na garagem 14h08-14h15 com alicate. Pista falsa. |
+| p3 Histórico do app | Gilson q2 | Álibi: 3 entregas no Água Verde, 14h30-16h, cobre 15h12. |
+| p4 Comprovante da consulta | Neide q2 | Álibi: clínica 14h20-17h40. |
+| p2 Registro do elevador | aparece sozinho ao ter p4 (`apos_p4`) | Subsolo às 15h12 com o cartão de Fábio, volta ao 7º às 15h24. Contradiz A2. |
+| p6 Ordem de serviço | Fábio q1 | Serviço só no 7º andar (reforça A2). |
+| p5 Anúncio da bike | Fábio q2 | Bike identificada, número de Fábio, dívida (motivo). Contradiz A4. |
+| Palpite pa | abrir o caderno | Aponta Gilson (errado). |
+| Palpite pb | ter p2 | Aponta Fábio (correto); cita só o registro e o cartão. |
+
+## Cadeia até a solução
+Neide q2 -> p4 -> p2 (+pb) ; Fábio q1 (A2) ; Confirmar contradição Fábio + A2 + p2 ; acusar Fábio. Tudo alcançável, sem ciclo. Perguntas que citam algo: Neide q2 cita o fiapo (p1, que é de início). Nenhuma cita p2, p3, p4, p5, p6 ou p7 nem horário que o jogador ainda não tenha.
 
 ## Contagem de pistas
-- Contra Fábio: perfil ("conhece cada canto"), p2, p6, p5, A2/A3/A4 desmentidas, pb = 6 a 7, todas depois de interrogá-lo.
-- Contra Wesley: perfil (briga), pa, p7 (garagem com alicate), A0 "rodando na rua" desmentida = 4. Desmontada por p3.
-- Contra Neide: perfil (chaves, reclamações), fiapo e chaves em p1 = 3. Desmontada por p4.
-- Equilíbrio aceitável. Os problemas abaixo vêm do motor, não do roteiro.
+- Contra Fábio: perfil, A1 (fala de Neide), p2, p6, p5, pb, A4 desmentida = 6 a 7. As decisivas (p2, p5) só vêm depois de passos próprios.
+- Contra Gilson: perfil, pa, p7, alicate em p1 = 4. Desmontada por p3 (álibi).
+- Contra Neide: perfil, fiapo e chaves em p1 = 3. Desmontada por p4.
+- Fábio tem mais pistas, mas a maioria só aparece depois de interrogá-lo, e há três falsas com álibi. Aceitável.
 
-## Resultado: REPROVADO
+## Resultado: APROVADO
 
-## Problemas
-1. **`exige_prova` não existe no motor.** `js/26-rapidos.js` (`rqAsk`, `rqOn`) nunca lê o campo: todas as perguntas aparecem desde o início, em qualquer ordem. Assim o jogador vê "A portaria mostra o senhor na garagem às 14h08" (Wesley q2) e "O registro mostra o elevador abrindo no subsolo às 15h12 com o seu cartão" (Fábio q2) sem ter p7 nem p2. Quebra a regra "pergunta que cita prova exige essa prova" e entrega a resposta (spoiler). Onde: `interrogatorio.wesley[1]`, `interrogatorio.fabio[1]`, motor. Responsável: agente de motor/código (implementar a trava) ou, se o motor não mudar, agente de roteiro (reescrever as perguntas sem citar provas).
-2. **Fábio q3 sem motivação e pulável.** "O senhor vende coisas pela internet?" não decorre de nada que o jogador tenha (p6 não fala de venda ou dívida). Com o item 1, p5 sai na primeira rodada e apresenta o motivo antes da contradição. Se `exige_prova` passar a valer, ainda falta uma pista prévia de dívida ou venda. Onde: `interrogatorio.fabio[2]`, `provas[p5]`. Responsável: agente de roteiro.
-3. **Culpado em uma pergunta.** Fábio q1 é livre e libera p2 de imediato, e pb dispara. O jogador fecha o caso sem ver p7, p3 e p4, e a pista falsa de Wesley (p7) só pesa se ele interrogar Wesley primeiro. Opção: pb só depois de os outros dois terem sido interrogados, ou p2 vir de Fábio q2. Onde: `interrogatorio.fabio[0]`, `palpites_parceiro[pb]`. Responsável: agente de roteiro.
-4. **Menor:** p5 cita "o boletim" de Davi, que não é prova do caderno. A1 e A0 são registradas e nunca usadas. Responsável: agente de roteiro.
-5. **Lacuna de verificação.** Profissão do culpado (técnico de elevadores) não aparece como culpado em outros casos (busca em `casos/*.js`, só "elevador" em citações de cartão). O nome Wesley existe em outro caso como "Wesley Prates"; sobrenome diferente, mas conferir a regra de personagens distintos. Responsável: revisor de conteúdo.
+## Avisos (não reprovam)
+1. Caminho único ao culpado: p2 só chega por Neide q2 (-> p4 -> p2). Gilson só leva a becos de álibi (p7, p3), úteis como contraste, mas sem rota alternativa. Responsável: roteirista, se quiser uma segunda rota.
+2. Fábio q2 ("Comentaram que o dinheiro anda curto...") não é travada: pode ser feita antes de Neide q1, e "comentaram" fica sem origem. Também entrega p5 (o número de Fábio) sem passar por Neide. Não quebra a regra de provas (A1 é fala, não prova) nem a solução, porque a contradição exige p2. Opção: trocar por pergunta neutra ("O senhor faz algum trabalho extra?"). Responsável: roteirista.
+3. p2 entra no caderno sem toast "Nova prova" (vem de `apos_p4`). Só visual, limitação do motor.
+4. Dúvida em aberto à Lary (já em `andamento.json`): Fábio guardou a bike na casa de máquinas e a levou no fim do expediente.
+5. Nomes e profissão do culpado não aparecem em outros casos (busca em `casos/` e `js/`).
 
 ## Sem problema
 - Sem ano real; adultos (29, 58, 34, 27).
 - Sem suspeito tardio nem ligação.
-- Álibis só mudam com prova: Wesley (p7), Fábio (p2, p6).
-- p2 agora nomeia Fábio; p6 está ligada a Fábio q2 (corrigido).
-- Sem dependência circular: p1(início) -> Neide q2/p4; Wesley q1 -> p7 -> q2 -> p3; Fábio q1 -> p2 -> q2 -> p6 -> q3 -> p5. Toda prova é alcançável.
-- Caso tem solução: A2 contra p2.
+- Álibis só mudam com prova (Gilson com p7 e p3; Neide com p4; Fábio com p2).
+- Janela do crime coerente: foto 14h40, Gilson sai 14h15, Neide na clínica de 14h20, Fábio sobe 15h24.
