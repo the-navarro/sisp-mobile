@@ -96,12 +96,12 @@ const SE5={
 const IXM5={};
 
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
-IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:0,cand:['Dora','Graça','Lauro','Gastão'],ttl:'Levantar digitais da caixa de comando'};
+IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:1,cand:['Gastão','Dora','Graça','Lauro'],ttl:'Levantar digitais da caixa de comando'};
 IXM5.radio={aud:1,dur:14,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · uma pancada surda)'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};
-IXM5.videobrinde={v:1,dur:10,t:'CÂMERA DO BRINDE · SALÃO',cap:[[0,'Sábado, 23h58. Brinde, salão de frente para o palco.'],[.286,'00h00. A luz da janela do farol se apaga.'],[.571,'00h02. Uma mulher entra ofegante pela porta da casa de máquinas.'],[.9,'00h04. O salão segue no brinde.']],key:.286};
+IXM5.videobrinde={v:1,dur:10,t:'CÂMERA DO BRINDE · SALÃO',cap:[[0,'Sábado, 23h58. Brinde, salão de frente para o palco.'],[.03,'23h58. Uma silhueta sai do salão pela porta da casa de máquinas.'],[.286,'00h00. A luz da janela do farol se apaga.'],[.571,'00h02. Uma silhueta volta ao salão pela mesma porta, ofegante.'],[.9,'00h04. O salão segue no brinde.']],key:.286};
 
 const IXV5={};
 IXV5.camera=t=>{const m=Math.round(t*90),hh=p2((22+Math.floor(m/60))%24),mm=p2(m%60),ss=p2(Math.floor(t*600)%60);
@@ -110,8 +110,8 @@ IXV5.camera=t=>{const m=Math.round(t*90),hh=p2((22+Math.floor(m/60))%24),mm=p2(m
  const rp=t>=.067&&t<.683?PE(205,96,2.2,'#06080a',true):(t>=.683&&t<.75?PE(lp(205,250,sg(t,.683,.75)),86,2.2,'#06080a',false):(t>=.967?PE(200,86,2.2,'#06080a',false):''));
  return `<rect width="240" height="180" fill="#0b110e" /><rect y="112" width="240" height="68" fill="#132a3a" />${Array.from({length:6},(_,i)=>PA(`M0 ${124+i*9} q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0`,'none',`stroke="#2c4e62" stroke-width="1" transform="translate(${Math.round(Math.sin(t*6.28+i)*4)} 0)"`)).join('')}<rect x="130" y="96" width="110" height="10" fill="#3a2e22" />${Array.from({length:5},(_,i)=>`<rect x="${136+i*22}" y="106" width="3" height="18" fill="#2a2016" />`).join('')}<rect x="176" y="40" width="4" height="60" fill="#2a323a" /><circle cx="178" cy="38" r="8" fill="#ffe0a0" opacity=".6" />${bo}${rp}${HUD('CÂMERA DA MARINA · PÍER',hh+':'+mm+':'+ss,t)}`;};
 IXV5.videobrinde=t=>{const tot=23*60+58+t*7,hh=p2(Math.floor(tot/60)%24),mm=p2(Math.floor(tot)%60),ss=p2(Math.floor(t*420)%60);
- const luz=t<.286?.55:.05,dx=t<.571?null:lp(250,150,sg(t,.571,.66));
- return `<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity="${luz}" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" /><rect y="102" width="240" height="78" fill="#1c1610" /><rect x="112" y="108" width="72" height="8" fill="#4a3a22" />${Array.from({length:8},(_,i)=>PE(18+i*28,150,1.1,'#06060a',false)).join('')}${dx===null?'':PE(dx,150,1.1,'#06060a',false)}${HUD('CÂMERA DO BRINDE · SALÃO',hh+':'+mm+':'+ss,t)}`;};
+ const luz=t<.286?.55:.05,sx=t<.04?lp(160,250,t/.04):null,dx=t<.571?null:lp(250,150,sg(t,.571,.66));
+ return `<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity="${luz}" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" /><rect y="102" width="240" height="78" fill="#1c1610" /><rect x="112" y="108" width="72" height="8" fill="#4a3a22" />${Array.from({length:8},(_,i)=>PE(18+i*28,150,1.1,'#06060a',false)).join('')}${sx===null?'':PE(sx,150,1.1,'#06060a',false)}${dx===null?'':PE(dx,150,1.1,'#06060a',false)}${HUD('CÂMERA DO BRINDE · SALÃO',hh+':'+mm+':'+ss,t)}`;};
 
 /* ---------- cenários (360 x 230; h = [x, y, escala] de cada prova) ---------- */
 SCN['e5:salao']={b:RC(0,0,360,150,'#1d2636')+LZ(180,20,130,'#ffe0a0',.07)+RC(16,20,128,96,'#3a2c1c','stroke="#5a4026" stroke-width="4"')+RC(22,26,116,84,'#8a6a40')+RC(28,34,34,26,'#efe6c8','transform="rotate(-4 45 47)"')+RC(96,36,34,24,'#e8dcb4')+RC(28,72,30,30,'#d8c9a0')+RC(180,0,8,150,'#2a2f3a')+RC(214,28,132,3,'#8a8f98')+RC(232,30,22,30,'#2a2430')+RC(290,30,22,30,'#2c3a46')+RC(214,116,132,6,'#6a4a2a')+RC(214,122,132,30,'#3a2a1c')+PISO('#3a3328','#2f2a20',150),h:{tabua:[84,94,.26],chapelaria:[282,104,.24]}};
