@@ -65,10 +65,10 @@ Object.assign(EVA,{
  nicho:['e5nicho'],
  camera:['e5cam'],
  videobrinde:['e5brinde'],
- portao:['paper',{h:'PORTÃO DO PORTO',t:['Navio: Cabo Frio','Conferência a bordo'],tbl:[['HORA','EVENTO','VISTO'],['22h12','saída pelo portão','vigia 2'],['22h25','a bordo do navio','assinou'],['22h45','a bordo do navio','assinou'],['23h20','a bordo do navio','assinou']]}],
- cofre:['paper',{h:'COFRE · ADMINISTRAÇÃO',t:['Registro de abertura e fechamento','Código: G.M.'],tbl:[['HORA','AÇÃO','CÓDIGO'],['22h12','abertura','G.M.'],['22h58','fechamento','G.M.']]}],
+ portao:['paper',{h:'PORTÃO DO PORTO',tbl:[['HORA','EVENTO','VISTO'],['22h12','saída','vigia 2'],['22h25','a bordo','assinou'],['22h45','a bordo','assinou'],['23h20','a bordo','assinou']]}],
+ cofre:['paper',{h:'COFRE · ADMINISTRAÇÃO',tbl:[['HORA','AÇÃO','CÓDIGO'],['22h12','abertura','G.M.'],['22h58','fechamento','G.M.']]}],
  diarioi:['book',{c:'#4a3a2a',t1:'DIÁRIO',t2:'J. Maciel',band:1,lb:'#efe3c4'}],
- extrato:['paper',{h:'EXTRATO DE CHAMADAS',t:['Aparelho pessoal · sábado'],tbl:[['HORA','CONTATO','DURAÇÃO'],['22h14','Lúcia (filha)','41 min'],['','videochamada','']]}]
+ extrato:['paper',{h:'EXTRATO DE CHAMADAS',tbl:[['HORA','CONTATO','DURAÇÃO'],['22h14','Lúcia (filha)','41 min']]}]
 });
 
 /* ---------- detalhes escondidos (ampliação; coordenadas no quadro 240 x 180) ---------- */
@@ -133,10 +133,8 @@ IXV5.camera=t=>{const m=Math.round(t*90),hh=p2((22+Math.floor(m/60))%24),mm=p2(m
 IXV5.videobrinde=t=>{const tot=23*60+58+t*7,hh=p2(Math.floor(tot/60)%24),mm=p2(Math.floor(tot)%60),ss=p2(Math.floor(t*420)%60);
  const luz=t<.286?.55:.05,dx=t<.571?null:lp(250,150,sg(t,.571,.66));
  return `<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity="${luz}" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" /><rect y="102" width="240" height="78" fill="#1c1610" /><rect x="112" y="108" width="72" height="8" fill="#4a3a22" />${Array.from({length:8},(_,i)=>PE(18+i*28,150,1.1,'#06060a',false)).join('')}${dx===null?'':PE(dx,150,1.1,'#06060a',false)}${HUD('CÂMERA DO BRINDE · SALÃO',hh+':'+mm+':'+ss,t)}`;};
-Object.assign(IXM5.camera,{});
 
 /* ---------- cenários (360 x 230; h = [x, y, escala] de cada prova) ---------- */
-const SCN=window.SCN;
 SCN['e5:salao']={b:RC(0,0,360,150,'#1d2636')+LZ(180,20,130,'#ffe0a0',.07)+RC(16,20,128,96,'#3a2c1c','stroke="#5a4026" stroke-width="4"')+RC(22,26,116,84,'#8a6a40')+RC(28,34,34,26,'#efe6c8','transform="rotate(-4 45 47)"')+RC(96,36,34,24,'#e8dcb4')+RC(28,72,30,30,'#d8c9a0')+RC(180,0,8,150,'#2a2f3a')+RC(214,28,132,3,'#8a8f98')+RC(232,30,22,30,'#2a2430')+RC(290,30,22,30,'#2c3a46')+RC(214,116,132,6,'#6a4a2a')+RC(214,122,132,30,'#3a2a1c')+PISO('#3a3328','#2f2a20',150),h:{tabua:[84,94,.26],chapelaria:[282,104,.24]}};
 SCN['e5:escada']={b:RC(0,0,360,150,'#1a1f2a')+RC(150,30,36,120,'#2a2e36')+Array.from({length:6},(_,i)=>`<ellipse cx="168" cy="${40+i*20}" rx="58" ry="7" fill="#4a505a" stroke="#2a2e36" />`).join('')+LZ(168,50,80,'#ffe0a0',.08)+RC(268,22,80,40,'#3a2a1c','stroke="#5a4026" stroke-width="3"')+Array.from({length:3},(_,i)=>`<circle cx="${282+i*18}" cy="34" r="2.6" fill="#8a929c" /><rect x="${281+i*18}" y="40" width="2" height="14" fill="#c9a44a" />`).join('')+RC(246,128,100,14,'#5a4026')+RC(252,142,5,30,'#3a2818')+RC(336,142,5,30,'#3a2818')+RC(16,130,70,20,'#2a2e36')+`<circle cx="40" cy="162" r="16" fill="#2a2e36" stroke="#59616e" stroke-width="2" />`+PISO('#2b2a28','#1e1d1b',150),h:{lama:[120,186,.2],chaveiro:[296,114,.22],guincho:[226,192,.22]}};
 SCN['e5:lanterna']={b:RC(0,0,360,150,'#0e1622')+LZ(180,70,56,'#9cc4e0',.16)+`<circle cx="180" cy="70" r="46" fill="none" stroke="#5a6a80" stroke-width="3" />`+RC(150,118,60,30,'#3a3f47')+RC(140,110,80,10,'#59616e')+RC(246,112,100,12,'#5a4026')+RC(252,124,5,26,'#3a2818')+RC(336,124,5,26,'#3a2818')+RC(16,118,116,12,'#5a4026')+RC(22,130,5,26,'#3a2818')+RC(128,130,5,26,'#3a2818')+RC(70,150,44,8,'#59616e')+RC(58,164,72,12,'#c8c2b4','rx="6" opacity=".55"')+PISO('#1c2430','#161d28',150),h:{corpo:[290,100,.22],diario:[70,102,.24],base:[180,194,.2],radio:[324,100,.18]}};
