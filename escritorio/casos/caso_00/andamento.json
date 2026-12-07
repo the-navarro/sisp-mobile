@@ -1,0 +1,9 @@
+{"caso":"caso_00","fase":"producao","atualizado":"exemplo","etapas":[
+{"id":"roteirista","status":"concluido","nota":"dados.js pronto","arquivos":[],"rodada":1},
+{"id":"companheiros","status":"trabalhando","nota":"escrevendo palpites","arquivos":[],"rodada":1},
+{"id":"avatares","status":"duvida","nota":"","pergunta":"O suspeito 3 usa óculos?","arquivos":[],"rodada":1},
+{"id":"provas","status":"trabalhando","nota":"","arquivos":[],"rodada":1},
+{"id":"capa","status":"pendente","arquivos":[]},{"id":"videos","status":"pendente","arquivos":[]},
+{"id":"audios","status":"dispensado","arquivos":[]},{"id":"texto","status":"pendente","arquivos":[]},
+{"id":"coerencia","status":"concluido","nota":"checagem cedo ok","arquivos":[],"rodada":1},
+{"id":"falhas","status":"concluido","nota":"ordem ok","arquivos":[],"rodada":1}]}
