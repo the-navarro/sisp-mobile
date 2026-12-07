@@ -81,7 +81,7 @@ Object.assign(EVA,{
  portao:['paper',{h:'PORTÃO DO PORTO',tbl:[['HORA','EVENTO','VISTO'],['22h12','saída','vigia 2'],['22h25','a bordo','assinou'],['22h45','a bordo','assinou'],['23h20','a bordo','assinou']]}],
  cofre:['paper',{h:'COFRE · ADMINISTRAÇÃO',tbl:[['HORA','AÇÃO','CÓDIGO'],['22h12','abertura','G.M.'],['22h58','fechamento','G.M.']]}],
  diarioi:['e5diarioi'],
- extrato:['paper',{h:'EXTRATO DE CHAMADAS',tbl:[['HORA','CONTATO','DURAÇÃO'],['22h14','Lúcia (filha)','41 min']]}]
+ extrato:['paper',{h:'EXTRATO DE CHAMADAS',tbl:[['HORA','CONTATO','DURAÇÃO'],['22h14','Neide (filha)','41 min']]}]
 });
 
 /* ---------- detalhes escondidos (ampliação; coordenadas no quadro 240 x 180) ---------- */
@@ -92,46 +92,12 @@ const SE5={
  chave:{x:182,y:90,t:'A chave foi lavada com solvente, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
  nicho:{x:120,y:118,t:'Um caderno de capa preta, embrulhado em plástico. Dentro, contas de gente grande: em todas as linhas, o mesmo nome de pagamento: R.V.'}
 };
-
-/* ---------- livros para folhear (IXM pg) ---------- */
-const IXM5={
- tabua:{pg:[
-  {h:'TÁBUA DE MARÉS · PORTO DE SANTOS',t:['Sábado','Preamar 16h15 · 1,30 m','Baixa-mar 22h30 · 0,20 m','Preamar dom. 04h40 · 1,40 m','Baixa-mar dom. 10h55 · 0,25 m']},
-  {h:'ALTURA HORA A HORA · SÁBADO',t:['18h00 · 1,10','19h00 · 0,85','20h00 · 0,58','21h00 · 0,35','21h15 · 0,30 · passa','21h30 · 0,27 · passa','22h00 · 0,22 · passa','22h30 · 0,20 · passa','23h00 · 0,22 · passa','23h30 · 0,27 · passa','23h45 · 0,30 · passa','00h00 · 0,35','00h30 · 0,46','01h00 · 0,58','02h00 · 0,85'],hl:1},
-  {h:'REGRA DO TÚNEL',t:['(anotação a lápis do faroleiro anterior)','O piso fica a 0,30 m.','Acima disso a água cobre e sobe até o joelho.','Só se passa abaixo de 0,30.']},
-  {h:'A SEMANA',t:['Baixas-mares desta semana:','Qua 07h35 · Qui 08h25','Sex 09h15 · Sáb 10h05 e 22h30','Dom 10h55','Janela de domingo: 09h40 às 12h10']}
- ]},
- chapelaria:{pg:[
-  {h:'CHAPELARIA · LIVRO DE RETIRADAS',t:['Anote nome, hora e o que foi entregue.','Na devolução, anote a hora.']},
-  {h:'SEXTA · 21h A 22h',t:['21h47 · Irene M. · casaco · retirou','21h52 · Dr. Gastão A. · casaco · retirou','22h02 · D. Falcão · 1 trouxa · retirou','22h03 · Nelson C. · jaqueta · retirou']},
-  {h:'SEXTA · 23h',t:['23h27 · Nelson C. · jaqueta · devolveu','23h31 · D. Falcão · 1 trouxa · devolveu','23h35 · Irene M. · casaco · devolveu','(Dr. Gastão A.: sem devolução)'],hl:1}
- ]},
- chaveiro:{pg:[
-  {h:'QUADRO DE CHAVES · ADMINISTRAÇÃO',t:['Cada chave tem número e cópias.','Retirada e devolução anotadas.']},
-  {h:'ESCADA DE SERVIÇO',t:['Chave da escada de serviço.','Só duas cópias:','Cópia 1: Capitão Otacílio','Cópia 2: D. Falcão (técnica)'],hl:1},
-  {h:'ADEGA (CHAVE NO COFRE)',t:['Retirada: 21h20 · rubrica G.M.','Devolvida: 22h07']}
- ]},
- diario:{pg:[
-  {h:'DIÁRIO DE BORDO · LANTERNA',t:['Uma linha por hora.','Coluna VOLTAS: 180 por hora.']},
-  {h:'SÁBADO · NOITE',t:['20h00 · lanterna acesa · voltas 41 700','21h00 · giro ok, gerador ok · voltas 41 880','(letra do Capitão, até aqui)','22h00 · giro ok, D.F. · voltas 42 060','23h00 · giro ok, D.F. · voltas 42 240','(outra letra, caneta azul)']},
-  {h:'00h00 A 01h00',t:['00h00 · luz parou · voltas 42 420','01h00 · D.F. · voltas 42 525','faltam 75 voltas = 25 minutos parado'],hl:1},
-  {h:'MARGEM · QUARTA',t:['(letra do Capitão)','Porta da adega cedeu 7h30.','Maré 7h35.','Voltar sábado na baixa-mar.']}
- ]},
- gerador:{pg:[
-  {h:'REVISÃO DO GERADOR · DE HORA EM HORA',t:['22h00 · D.F. · ok','22h30 · D.F. · ok','23h00 · D.F. · ok','23h30 · D.F. · ok','(mesma caneta, mesma pressão)']},
-  {h:'REGISTRO DO CONTATOR',t:['Contator aberto: 00h00:03 (manual)','Contator fechado: 00h25:10 (manual)','Falhas: nenhuma','Tensão: estável'],hl:1}
- ]},
- diarioi:{pg:[
-  {h:'DIÁRIO · JUVENAL MACIEL',t:['Faroleiro. Anoto o que o farol pede.']},
-  {h:'A LANTERNA',t:['A lanterna só para por mãos de gente.','Pelo freio na sala, ou pela chave geral na casa de máquinas.','Nunca sozinha.'],hl:1},
-  {h:'O TÚNEL',t:['A porta da adega dá no túnel até o cais.','Só passa com a maré baixa.']},
-  {h:'ESCADA DE SERVIÇO',t:['Só eu e o técnico temos chave.','Ninguém sobe por ela sem avisar.']}
- ]}
-};
+/* ---------- livros (só visual aqui: as páginas vêm do dados.json, via reservado-e5.js) ---------- */
+const IXM5={};
 
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
 IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:0,cand:['Dora','Graça','Nelson','Gastão'],ttl:'Levantar digitais da caixa de comando'};
-IXM5.radio={aud:1,dur:14,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n[som: microfone preso por 9 segundos · passos de bota · estalo seco de trava · uma pancada surda]'};
+IXM5.radio={aud:1,dur:14,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · uma pancada surda)'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};

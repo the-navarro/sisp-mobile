@@ -9,8 +9,8 @@ Arquivos em `assets/voz/`, registrados em `casos/voz.js` pelo integrador (`VOZ.e
 ### e5_r_i e e5_r_i_a: Irene Maciel
 - **Quando toca:** Depois de q_i1 (Irene entregou o diário) e 8 ações do jogador (EVW r_i).
 - **Direção:** Irene, 67 anos, voz doce e firme, lembrando de repente, um pouco mais lenta no meio. Ao telefone.
-- **Texto (Delegado, `e5_r_i.mp3`):** Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão passou pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez.
-- **Texto (Delegada, `e5_r_i_a.mp3`):** Delegada, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão passou pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez.
+- **Texto (Delegado, `e5_r_i.mp3`):** Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão subiu pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez.
+- **Texto (Delegada, `e5_r_i_a.mp3`):** Delegada, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão subiu pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez.
 
 ### e5_r_g e e5_r_g_a: Graça Meireles
 - **Quando toca:** Depois de q_g4 (Graça admitiu o escritório e o desvio) e 10 ações (EVW r_g).

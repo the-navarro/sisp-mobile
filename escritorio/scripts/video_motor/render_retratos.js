@@ -5,12 +5,16 @@
 // Uso: node render_retratos.js <repo> <extras.js> <saida_dir> <tamanho> id1 id2 ...
 // Chromium do Playwright local (sem chave, sem rede externa). O rosto é o do renderer do jogo, nunca redesenhado.
 const path = require('path'), fs = require('fs'), url = require('url');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+// Playwright: usa o do ambiente (require) ou o caminho/Chromium informados por variável de ambiente.
+let chromium;
+try { ({ chromium } = require('playwright')); }
+catch (e) { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/node22/lib/node_modules/playwright')); }
+const CHROME = process.env.CHROME_EXEC || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 (async () => {
   const [repo, extras, outDir, sizeS, ...ids] = process.argv.slice(2);
   const size = parseInt(sizeS || '900', 10);
   fs.mkdirSync(outDir, { recursive: true });
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
+  const b = await chromium.launch({ executablePath: CHROME });
   const pg = await b.newPage({ viewport: { width: 1200, height: 1200 }, deviceScaleFactor: 1 });
   const errs = [];
   pg.on('pageerror', e => { if (!/tainted/.test(String(e))) errs.push(String(e)); });

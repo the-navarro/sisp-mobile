@@ -22,9 +22,6 @@
  "modos_dupla": false,
  "start": "salao",
  "solveAt": 13,
- "idades": {
-  "dora": 46
- },
  "SU": [
   {
    "id": "graca",
@@ -115,7 +112,7 @@
    "hi": "[roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado: está tudo anotado.",
    "al": "Na casa de máquinas das 22h às 23h30, revisando o gerador (está no livro), e no brinde à meia-noite.",
    "bio": "Cuida da lanterna e do gerador do farol. Calada, metódica, cuida do que ninguém vê.",
-   "ap": "Mulher de {idade} anos, pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
+   "ap": "Mulher de 46 anos, pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
    "q": [
     [
      "q_d1",
@@ -244,7 +241,7 @@
      "q_b2",
      "A câmera o perdeu às 23h01 e a tábua mostra o túnel aberto até as 23h45. A boca fica ao lado da marina. O senhor desceu à adega?",
      "tabua",
-     "[as mãos tremem] Eu fui. Da adega ouvi a corrente e olhei pela grade do poço. Uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto com uma lona por cima. Eu achei que era o seu Otacílio, mas a pessoa era menor que ele. Foi às 23h12, olhei o relógio. Tive medo. Eu filmei o brinde, olha.",
+     "[as mãos tremem] Eu fui. Da adega ouvi a corrente e olhei pela grade do poço. Uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto com uma lona por cima. Eu achei que era o seu Otacílio, mas a pessoa era menor que ele. Foi às vinte e três e doze, olhei o relógio. Tive medo. Eu filmei o brinde, olha.",
      "Testemunha; não viu o rosto; entrega o vídeo do brinde",
      "q_b1"
     ],
@@ -321,7 +318,7 @@
      "corpo",
      "Corpo do Capitão Otacílio",
      "🕯️",
-     "O Capitão Otacílio Vasques, caído junto à base da lanterna. O Dr. José examina o corpo.",
+     "O Capitão Otacílio Vasques, caído junto ao freio da lanterna. O Dr. José examina o corpo.",
      0
     ],
     [
@@ -422,7 +419,7 @@
   "corpo": "Dr. José: golpe na nuca com objeto metálico pesado e cilíndrico. Rigidez e temperatura indicam morte entre 22h00 e 23h30, não à meia-noite. A barra da calça e as botas têm lama de baixa-mar com sal, já seca. Se ele morreu antes da meia-noite, o que a luz parada à meia-noite quis dizer?",
   "diario": "Perícia: a letra do Capitão vai até as 21h00 (\"giro ok, gerador ok\", 41 880 voltas). As linhas das 22h e das 23h, \"giro ok\", estão em outra letra, sem assinatura. À 00h00 consta \"luz parou\" e à 01h00 o contador marca 42 525: a lanterna dá 180 voltas por hora, e o esperado seria 42 600. Faltam 75 voltas, ou 25 minutos. Na margem, na letra do Capitão, de quarta: \"Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na baixa-mar.\" Quem fez esses 25 minutos?",
   "base": "Perícia: papel e lápis do próprio Capitão, escritos esta semana. O bilhete diz: \"Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na baixa-mar, desço para lacrar a porta. Se eu não voltar, procurem o caderno.\" Junto, uma chave de ferro. Onde fica esse caderno? O túnel só dá passagem na maré baixa, e a próxima janela livre é a de domingo.",
-  "radio": "Perícia: gravação da Capitania, 22h14, voz do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\" O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em 0,20 m. Quem sabia que ele ia descer?",
+  "radio": "Perícia: gravação da Capitania, 22h14, voz do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\" O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?",
   "celular": "Perícia: o aparelho é do Capitão, senha de quatro dígitos. A galeria, as notas e as conversas ajudam a refazer a semana dele. Que quarta, que sexta e que sábado foram esses?",
   "caixa": "Perícia (pó): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital nenhuma, só um borrão de borracha laranja com graxa de guincho: foi apertado por quem usava luvas. Quem usa luvas de borracha laranja neste porto?",
   "gerador": "Perícia: as revisões das 22h, 22h30, 23h e 23h30, com \"D.F.\", estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00?",
@@ -643,7 +640,7 @@
  "EV": {
   "r_i": [
    "irene",
-   "Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão passou pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez."
+   "Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão subiu pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez."
   ],
   "r_g": [
    "graca",
@@ -739,7 +736,7 @@
  "TSX": {
   "r_i": {
    "s": "Irene",
-   "t": "O Capitão passou pela portinha da escada de serviço às 21h45, com a lanterna de mão"
+   "t": "O Capitão subiu pela portinha da escada de serviço às 21h45, com a lanterna de mão"
   },
   "r_g": {
    "s": "Graça",
@@ -1228,7 +1225,7 @@
   ],
   [
    "Seis nomes",
-   "A diretora de sorriso largo. O prático dono de lancha. A técnica da lanterna. A viúva do faroleiro anterior. Dois outros nomes vão surgir conforme a investigação avançar. Todos escondem algo, e só um escondia a hora."
+   "A diretora de sorriso largo. O prático dono de lancha. A técnica da lanterna. A viúva do faroleiro anterior. Dois outros nomes vão surgir conforme a investigação avançar. Todos escondem algo, mas só uma escondia a hora da morte."
   ]
  ],
  "reconstrucao": [
@@ -1242,7 +1239,7 @@
     "tabua",
     "radio"
    ],
-   "texto": "Na quarta, às 07h35, na baixa-mar, o Capitão acha a porta do túnel cedida e vê, no fim, um caderno de contas. Não mexe. Na sexta liga à Superintendência. No sábado, deixa o bilhete e a chave sob a base da lanterna e, às 22h14, com a maré em 0,20 m, avisa a Capitania pelo rádio: desce à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20."
+   "texto": "Na quarta, às 07h35, na baixa-mar, o Capitão acha a porta do túnel cedida e vê, no fim, um caderno de contas. Não mexe. Na sexta liga à Superintendência. No sábado, deixa o bilhete e a chave sob a base da lanterna e, às 22h14, com a maré em cerca de 0,21 m, avisa a Capitania pelo rádio: desce à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20."
   },
   {
    "n": 2,
@@ -1264,7 +1261,7 @@
     "guincho",
     "luvas"
    ],
-   "texto": "Ainda dentro da janela da maré, Dora arrasta o corpo da porta do túnel ao pé do poço, embrulha-o numa lona e puxa o cesto do guincho com luvas laranja. Bernardo vê a cena da adega às 23h12. Ela sobe pela escada de serviço, só ela e o Capitão têm a chave, e deixa o corpo junto à base da lanterna. Às 23h31, de cabelo molhado, devolve a trouxa e volta à festa."
+   "texto": "Ainda dentro da janela da maré, Dora arrasta o corpo da porta do túnel ao pé do poço, embrulha-o numa lona e puxa o cesto do guincho com luvas laranja. Bernardo vê a cena da adega às 23h12. Ela sobe pela escada de serviço, só ela, o Capitão e a administração (lacrada) têm chave, e deixa o corpo junto ao freio da lanterna. Às 23h31, de cabelo molhado, devolve a trouxa e volta à festa."
   },
   {
    "n": 4,
@@ -1593,7 +1590,7 @@
     {
      "h": "Retiradas e devoluções",
      "t": [
-      "Irene Maciel · xale · 21h47 / 23h35",
+      "Irene Maciel · casaco · 21h47 / 23h35",
       "Gastão Amaral · casaco · 21h52 / não devolveu",
       "Dora Falcão · 1 trouxa · 22h02 / 23h31",
       "Nelson Cardim · jaqueta · 22h03 / 23h27",
@@ -1795,14 +1792,14 @@
         "dia": "Sábado"
        },
        {
-        "t": "Otacílio, a chave da adega fica comigo hoje. Devolvo no domingo.",
-        "h": "20:05",
-        "nota": "Sábado, 20h05: Graça avisa que a chave da adega fica com ela."
+        "t": "Otacílio, a chave da adega fica comigo esta noite. Devolvo antes de amanhecer.",
+        "h": "21:25",
+        "nota": "Sábado, 21h25: Graça avisa que a chave da adega fica com ela esta noite."
        },
        {
         "eu": 1,
         "t": "Está bem. Preciso descer na baixa-mar.",
-        "h": "20:10"
+        "h": "21:30"
        }
       ]
      }
