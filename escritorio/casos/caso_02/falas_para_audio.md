@@ -1,6 +1,6 @@
 # Falas para áudio: A Noite do Farol Branco (e5)
 
-Fonte única dos textos gravados. O texto abaixo é **exatamente o que será lido** (sem colchetes e sem indicação de tom); o tom fica na coluna "Direção". Vozes sugeridas em `plano_vozes.md`. Cada fala tem versão Delegado (`_a` não) e Delegada (`_a`), como nos outros casos. **Texto gravado não muda sem regravar.**
+Fonte única dos textos gravados. O texto abaixo é **exatamente o que será lido** (sem colchetes e sem indicação de tom); o tom fica na coluna "Direção". Vozes sugeridas em `plano_vozes.md`. Cada fala tem versão Delegado (arquivo sem sufixo) e Delegada (arquivo com sufixo _a), como nos outros casos. **Texto gravado não muda sem regravar.**
 
 Arquivos em `assets/voz/`, registrados em `casos/voz.js` pelo integrador (`VOZ.e5_r_i`, `VOZ.e5_r_i_a`, etc.).
 

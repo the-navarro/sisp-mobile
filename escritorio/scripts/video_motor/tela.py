@@ -83,9 +83,11 @@ class D:
 class Lienzo:
     """Quadro opaco (ou transparente, para sprites) com camadas e composição."""
 
-    def __init__(self, fundo=(0, 0, 0), transparente=False):
+    def __init__(self, fundo=(0, 0, 0), transparente=False, w=W, h=H):
+        """w, h: tamanho lógico (quadro inteiro por padrão; sprites pedem o seu)."""
         base = (0, 0, 0, 0) if transparente else cor(fundo)
-        self.img = Image.new('RGBA', (W * S, H * S), base)
+        self.w, self.h = w, h
+        self.img = Image.new('RGBA', (w * S, h * S), base)
 
     def camada(self, fn, desfoque=0):
         """Desenha numa camada nova com fn(D) e compõe por cima. desfoque em unidades lógicas."""
