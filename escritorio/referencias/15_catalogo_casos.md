@@ -76,6 +76,11 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Culpado: Lia Menezes, Produtora executiva, 36 anos
 - Suspeitos: Lia Menezes (Produtora executiva, 36); Tadeu Brandão (Técnico de som, 50); Íris Moura (Ex-esposa e cantora, 44); Wagner Lacerda (Diretor da rádio, 58); Cléo Duarte (Cantora convidada, 27); Dona Elizabeth "Beth" Siqueira (Ouvinte fiel, 71)
 
+### A Noite do Farol Branco (e5)
+- Local: Farol Branco, Centro Cultural do Porto, Santos (SP)
+- Culpado: Dora Falcão, Técnica em sinalização náutica, 46 anos
+- Suspeitos: Graça Meireles (Diretora do Centro Cultural, 53); Lauro Cardim (Prático do porto e dono de lancha, 43); Dora Falcão (Técnica em sinalização náutica, 46); Irene Maciel (Viúva do faroleiro anterior e vizinha, 67); Dr. Gastão Amaral (Agente marítimo, 59); Bernardo Lessa (Guia e aprendiz de marinheiro, 21)
+
 ## Casos rápidos
 
 ### O Bolo Desaparecido (r1)
@@ -174,6 +179,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Armando Teixeira · 61 · Vítima · Dono da joalheria · A Última Vitrine
 - Augusto Lemos · 51 · Irmão e sócio · A Última Safra
 - Beatriz Valadão · 36 · Filha e produtora · O Último Ato
+- Bernardo Lessa · 21 · Guia e aprendiz de marinheiro · A Noite do Farol Branco
 - Bianca Rocha · 29 · Afilhada · Influenciadora · A Última Travessia
 - Breno Saulo · 29 · Ex-colega de faculdade · O Celular Encontrado
 - Bruna Coelho · 23 · Monitora de redação · O Perfil Falso
@@ -202,6 +208,8 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Dona Elizabeth "Beth" Siqueira · 71 · Ouvinte fiel · A Voz da Madrugada
 - Dona Gertrudes Tavares · 61 · Bilheteira e esposa de Hermínio · O Último Número
 - Dona Ilda Mirante · 78 · Fundadora e dona do hotel · O Colar do Hotel Mirante
+- Dora Falcão · 46 · Técnica em sinalização náutica · A Noite do Farol Branco
+- Dr. Gastão Amaral · 59 · Agente marítimo · A Noite do Farol Branco
 - Dr. Leopoldo Ramos · 63 · Diretor do observatório · A Lente do Refrator
 - Dra. Eleanor Sterling · 54 · Viúva · Diretora de Pesquisa · A Última Xícara
 - Dra. Ísis Montenegro · 31 · Astrônoma · A Lente do Refrator
@@ -215,6 +223,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Frei Anselmo Cordeiro · 52 · Capelão e historiador · Consultor da investigação · O Silêncio de Santa Clara
 - Gil Antunes · 22 · Assistente do ateliê · O Vaso Sumido do Ateliê
 - Gilda Prado · ? · Presidente do clube · A Orquídea Cortada
+- Graça Meireles · 53 · Diretora do Centro Cultural · A Noite do Farol Branco
 - Gustavo Arantes · 33 · Personal trainer da academia · O Celular Encontrado
 - Heitor Brandão · 61 · Restaurador de arte · A Falsificação na Galeria
 - Helena Lemos · 35 · Filha · Especialista em vinhos · A Última Safra
@@ -223,6 +232,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Henrique Brandão · 38 · Filho · Diretor financeiro · A Última Travessia
 - Igor Viana · 27 · Namorado da Yasmin · O Celular Encontrado
 - Iracema Pontes · 74 · Dona do quadro (vítima) · A Falsificação na Galeria
+- Irene Maciel · 67 · Viúva do faroleiro anterior e vizinha · A Noite do Farol Branco
 - Irene Tavares · 49 · Bibliotecária-chefe · O Diário Fora da Vitrine
 - Íris Moura · 44 · Ex-esposa e cantora · A Voz da Madrugada
 - Irmã Benedita Ramos · 64 · Sacristã e cozinheira · O Silêncio de Santa Clara
@@ -233,6 +243,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Kauê Seixas · 19 · Ex-namorado da Duda, mesma turma · O Perfil Falso
 - Lara Fontana · 18 · Colega de turma, segunda colocada no simulado · O Perfil Falso
 - Larissa Mota · 24 · Prima do Kaique · filha da Rô · O Número Novo
+- Lauro Cardim · 43 · Prático do porto e dono de lancha · A Noite do Farol Branco
 - Leandro Sabino · 41 · Restaurador de papel · A Sala Trancada
 - Lia Menezes · 36 · Produtora executiva · A Voz da Madrugada
 - Lívia Prado · 19 · Ajudante da Dona Cecília · O Bolo Desaparecido
