@@ -14,14 +14,14 @@
  "t0": 1470,
  "dead": 3720,
  "thr": 8,
- "top": 16,
- "NT": 19,
+ "top": 17,
+ "NT": 20,
  "TOTAL_Q": 20,
  "TOTAL_C": 6,
  "parceiro": false,
  "modos_dupla": false,
  "start": "salao",
- "solveAt": 13,
+ "solveAt": 14,
  "SU": [
   {
    "id": "graca",
@@ -38,7 +38,7 @@
      "q_g1",
      "Onde a senhora estava às 22h30?",
      null,
-     "No palco, recebendo os convidados, a noite inteira. Pergunte a quem quiser. A chave da adega? Fica no chaveiro da administração, nunca saiu de lá.",
+     "No palco, recebendo os convidados, a noite inteira. Pergunte a quem quiser. A adega? Está trancada, ninguém desce lá. A chave fica guardada na administração e nunca saiu de lá.",
      "No palco a noite toda; a chave da adega nunca saiu"
     ],
     [
@@ -109,8 +109,8 @@
    "r": "Técnica em sinalização náutica",
    "b": 70,
    "selo": "🔧 Calada e precisa",
-   "hi": "[roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado: está tudo anotado.",
-   "al": "Na casa de máquinas das 22h às 23h30, revisando o gerador (está no livro), e no brinde à meia-noite.",
+   "hi": "[roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado.",
+   "al": "Na casa de máquinas das 22h às 23h30, revisando o gerador, e no brinde à meia-noite.",
    "bio": "Cuida da lanterna e do gerador do farol. Calada, metódica, cuida do que ninguém vê.",
    "ap": "Mulher de 46 anos, pele morena queimada de sol, cabelo castanho preso em rabo, olhos pretos atentos, pequena cicatriz na sobrancelha. Camiseta azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
    "q": [
@@ -118,15 +118,15 @@
      "q_d1",
      "Onde a senhora estava às 22h30?",
      null,
-     "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.",
+     "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia, na rotina de revisão. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.",
      "Casa de máquinas das 22h às 23h30; depois o salão e o brinde"
     ],
     [
      "q_d2",
      "A luz parou à meia-noite e depois voltou. Isso é normal?",
      null,
-     "O gerador tem proteção térmica: desarma e rearma sozinho, já vi acontecer. Quando me mandaram ver, ele estava desarmado, e eu mesma o rearmei.",
-     "Diz que a luz parou sozinha e que ela só rearmou",
+     "O gerador tem proteção térmica: desarma e rearma sozinho, já vi acontecer. Foi isso que aconteceu hoje.",
+     "Diz que a luz parou e voltou sozinha",
      "q_d1"
     ],
     [
@@ -141,8 +141,8 @@
      "q_d4",
      "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03.",
      "gerador",
-     "[mexe no rabo de cabelo] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
-     "Insiste que estava no brinde até a luz apagar",
+     "[mexe no rabo de cabelo] Então alguém desligou. Quando a Graça me mandou ver, às 00h20, ele estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
+     "Passa a ter rearmado o gerador às 00h20; insiste que estava no brinde até a luz apagar",
      "q_d2"
     ],
     [
@@ -422,7 +422,7 @@
   "radio": "Perícia: gravação da Capitania, 22h14, voz do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\" O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?",
   "celular": "Perícia: o aparelho é do Capitão, senha de quatro dígitos. A galeria, as notas e as conversas ajudam a refazer a semana dele. Que quarta, que sexta e que sábado foram esses?",
   "caixa": "Perícia (pó): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital nenhuma, só um borrão de borracha laranja com graxa de guincho: foi apertado por quem usava luvas. Quem usa luvas de borracha laranja neste porto?",
-  "gerador": "Perícia: as revisões das 22h, 22h30, 23h e 23h30, com \"D.F.\", estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00?",
+  "gerador": "Perícia: o livro de revisão lista as rondas do gerador a cada meia hora. As linhas das 22h, 23h e 23h30 (\"tudo ok\") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A linha das 22h30, a hora da baixa-mar, está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?",
   "chave": "Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão e o formato é compatível com o golpe na nuca. No painel, a silhueta pintada no lugar dela estava vazia até alguém a recolocar. Quem lavou isto?",
   "luvas": "Perícia: luvas de borracha laranja de uso náutico, modelo vendido a técnicos e a tripulações, com graxa de guincho, lama de areia com sal e uma fibra de lona azul. Estão de molho, limpas por fora. Quem as calçou, e onde mais há graxa de guincho e lona azul?",
   "caixas": "Perícia: dez caixas de uísque, guia de \"bebida para a festa\" falsificada, rubrica de Graça na guia e o código da lancha de Lauro na etiqueta. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
@@ -599,6 +599,7 @@
   "caixas|q_g3": "As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30.",
   "celular|q_w2": "Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30.",
   "tabua|q_n3": "Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30.",
+  "gerador|q_d1": "Dora disse que revisou o gerador das 22h às 23h30, mas a linha das 22h30, a hora da baixa-mar, está em branco no livro, e as outras foram escritas de uma vez.",
   "cofre|q_g4": "O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30."
  },
  "DH": {
@@ -620,6 +621,7 @@
   "caixas|q_g3": "As caixas da adega e o que Graça respondeu. Ela sabia o que havia nelas, e podia estar no túnel?",
   "celular|q_w2": "O celular do Capitão e o que o Dr. Gastão admitiu. Que motivo ele tinha?",
   "tabua|q_n3": "A tábua de marés e o que Lauro contou do túnel. Ele podia passar por ali?",
+  "gerador|q_d1": "O livro de revisão e o que Dora disse do gerador. A ronda das 22h30 foi feita?",
   "cofre|q_g4": "O registro do cofre e o que Graça admitiu. Onde ela estava às 22h30?"
  },
  "DDPESO": {
@@ -627,21 +629,22 @@
   "diario|gerador": "alto (CT B)",
   "corpo|radio": "alto",
   "base|celular": "alto (motivo)",
-  "lama|guincho": "alto",
+  "lama|guincho": "médio",
   "lama|chaveiro": "médio",
   "porta|guincho": "médio",
   "chave|corpo": "alto",
-  "caixa|luvas": "alto",
+  "caixa|luvas": "médio",
   "luvas|q_b2": "alto",
   "tabua|q_d3": "alto (CT A)",
   "videobrinde|q_d4": "alto (CT C)",
-  "camera|q_b1": "médio (CT F)",
-  "camera|q_n1": "baixo (álibi de pista falsa)",
-  "portao|q_w1": "baixo (álibi de pista falsa)",
-  "cofre|q_g4": "baixo (álibi de pista falsa)",
-  "caixas|q_g3": "médio (pista falsa)",
-  "celular|q_w2": "médio (pista falsa)",
-  "tabua|q_n3": "médio (pista falsa)"
+  "camera|q_b1": "alto (pista falsa parcial; CT F)",
+  "camera|q_n1": "alto (pista falsa: álibi da lancha)",
+  "portao|q_w1": "alto (pista falsa: álibi do navio)",
+  "cofre|q_g4": "alto (pista falsa: álibi do cofre)",
+  "caixas|q_g3": "alto (pista falsa)",
+  "celular|q_w2": "alto (pista falsa)",
+  "tabua|q_n3": "alto (pista falsa)",
+  "gerador|q_d1": "médio"
  },
  "EV": {
   "r_i": [
@@ -1678,14 +1681,14 @@
    ],
    "gerador": [
     {
-     "h": "REVISÃO DO GERADOR · SÁBADO",
+     "h": "REVISÃO DO GERADOR · SÁBADO (a cada meia hora)",
      "t": [
-      "22h00  tudo ok  D.F.",
-      "22h30  tudo ok  D.F.",
-      "23h00  tudo ok  D.F.",
-      "23h30  tudo ok  D.F."
+      "22h00  tudo ok",
+      "22h30  ",
+      "23h00  tudo ok",
+      "23h30  tudo ok"
      ],
-     "hl": 0
+     "hl": 1
     },
     {
      "h": "REGISTRO DO CONTATOR",
