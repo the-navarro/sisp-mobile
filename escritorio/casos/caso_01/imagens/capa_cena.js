@@ -28,16 +28,16 @@ function layoutFor(W, H) {
   const k = W / H;
   if (k < 0.8) {
     // capa vertical 600x900
-    return { x0: 0.2 * W, x1: 0.8 * W, y0: 0.2 * H, y1: 0.52 * H, sc: 1.0,
+    return { x0: 0.2 * W, x1: 0.8 * W, y0: 0.2 * H, y1: 0.52 * H, sc: 1.0, det: 1.6,
              lockY: 0.6 * H, rackY: 0.56 * H, exitU: 0.9, tipo: 'capa' };
   }
   if (k < 2.2) {
     // miniatura 960x540: objeto principal mais à direita
-    return { x0: 0.46 * W, x1: 0.9 * W, y0: 0.12 * H, y1: 0.5 * H, sc: 0.9,
+    return { x0: 0.46 * W, x1: 0.9 * W, y0: 0.12 * H, y1: 0.5 * H, sc: 0.9, det: 1.5,
              lockY: 0.64 * H, rackY: 0.6 * H, exitU: 0.9, tipo: 'mini' };
   }
   // cartão 1152x375: cena à direita, 40% da esquerda ficam escuros
-  return { x0: 0.58 * W, x1: 0.95 * W, y0: 0.14 * H, y1: 0.62 * H, sc: 1.2,
+  return { x0: 0.58 * W, x1: 0.95 * W, y0: 0.14 * H, y1: 0.62 * H, sc: 1.2, det: 2.0,
            lockY: 0.7 * H, rackY: 0.67 * H, exitU: 0.9, tipo: 'cartao' };
 }
 
@@ -116,8 +116,8 @@ function cena(W, H) {
   let g = '<g filter="url(#fBrilho)" opacity="0.8">';
   for (const u of tubos) {
     for (let i = 0; i < 6; i++) {
-      const t1 = 0.04 + i * 0.15, t2 = t1 + 0.12;
-      g += `<line x1="${f(Xat(u, t1))}" y1="${f(Yc(t1))}" x2="${f(Xat(u, t2))}" y2="${f(Yc(t2))}" stroke="${C.tubo}" stroke-width="${f((9 * (1 - t1) + 2) * sc)}" stroke-linecap="round"/>`;
+      const t1 = 0.04 + i * 0.15, t2 = t1 + 0.15;
+      g +=`<line x1="${f(Xat(u, t1))}" y1="${f(Yc(t1))}" x2="${f(Xat(u, t2))}" y2="${f(Yc(t2))}" stroke="${C.tubo}" stroke-width="${f((9 * (1 - t1) + 2) * sc)}" stroke-linecap="round"/>`;
     }
   }
   g += '</g>';
@@ -125,8 +125,8 @@ function cena(W, H) {
   let nucleo = '';
   for (const u of tubos) {
     for (let i = 0; i < 6; i++) {
-      const t1 = 0.04 + i * 0.15, t2 = t1 + 0.12;
-      nucleo += `<line x1="${f(Xat(u, t1))}" y1="${f(Yc(t1))}" x2="${f(Xat(u, t2))}" y2="${f(Yc(t2))}" stroke="#ffffff" stroke-width="${f((3 * (1 - t1) + 0.8) * sc)}" stroke-linecap="round"/>`;
+      const t1 = 0.04 + i * 0.15, t2 = t1 + 0.15;
+      nucleo +=`<line x1="${f(Xat(u, t1))}" y1="${f(Yc(t1))}" x2="${f(Xat(u, t2))}" y2="${f(Yc(t2))}" stroke="#ffffff" stroke-width="${f((3 * (1 - t1) + 0.8) * sc)}" stroke-linecap="round"/>`;
     }
   }
   out.push(nucleo);
@@ -168,12 +168,12 @@ function cena(W, H) {
   // ---------- bicicletário: fileira de bikes, com uma vaga vazia ----------
   const tR = depthAt(L.rackY);
   const hWR = hW(tR);
-  const r = 0.105 * hWR;                  // raio da roda (escala de profundidade)
+  const r = 0.085 * hWR;                  // raio da roda (escala de profundidade)
   const base = Yf(tR);                    // linha do chão do bicicletário
   const yTrilho = base - 0.36 * hWR;      // barra do bicicletário
   const uA = 0.5, uB = 0.99;
   const xA = Xat(uA, tR), xB = Xat(uB, tR);
-  const vaga = [0.6, 0.77, 0.92];         // centros (u) das vagas: 0.77 é a vazia
+  const vaga = [0.6, 0.77, 0.94];         // centros (u) das vagas: 0.77 é a vazia
   const vazia = 0.77;
   const xVaga = (u) => Xat(u, tR);
 
@@ -206,6 +206,9 @@ function cena(W, H) {
   for (const u of [vaga[0], vaga[2]]) out.push(bike(xVaga(u)));
 
   // ---------- a vaga vazia: corrente cortada e cadeado no chão ----------
+  // (detalhe da história: escala própria, maior que o resto da cena, para ler no tamanho da capa)
+  {
+  const sc = L.sc * L.det;
   const cs = xVaga(vazia);
   const lx = cs + 0.6 * r, ly = L.lockY;
   // poça de luz do tubo sobre a vaga
@@ -222,6 +225,7 @@ function cena(W, H) {
   // fio de fibra azul preso na marca do corte (a pista do tecido)
   out.push(`<path d="M${f(lx + 8 * sc)} ${f(ly + 2 * sc)} q ${f(7 * sc)} ${f(6 * sc)} ${f(14 * sc)} ${f(-1 * sc)} t ${f(12 * sc)} ${f(4 * sc)}" fill="none" stroke="${C.fibra}" stroke-width="${f(1.3 * sc)}" stroke-linecap="round" opacity="0.95"/>`);
   out.push(`<circle cx="${f(lx + 8 * sc)}" cy="${f(ly + 2 * sc)}" r="${f(6 * sc)}" fill="${C.fibra}" opacity="0.15" filter="url(#fSuave)"/>`);
+  }
 
   // ---------- poeira no ar, na luz ----------
   let seed = 7;
