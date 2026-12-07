@@ -1,6 +1,6 @@
 /* Revelação da informante (ver js/54-revelacao.js e HISTORIA_BOREAL.md).
    Acontece em Santos, depois de A Noite do Farol Branco, quando o delegado acha o caderno de pagamentos da Boreal
-   no túnel do contrabando. Enquanto o Farol não existe, abre pelo botão provisório "▶ Teste" no Dossiê.
+   no túnel do contrabando (casos/reservado-e5.js chama revAbrir()).
    As ligações têm voz (assets/voz/rev_leonor_* e rev_regina_*); se o áudio falhar, o texto aparece sozinho.
    {T} = Delegado/Delegada/Delegade. */
 const REV={
@@ -21,7 +21,8 @@ cad:{tit:'Caderno de pagamentos da Boreal',sub:'Achado no túnel do contrabando,
   {caso:'e2',txt:'Aviso: busca no penhor de Nova Friburgo. Extra: detalhe da alavanca, para a curadora',val:'R$ 9.000',a:'R.V.'},
   {caso:'c5',txt:'Aviso: campana na entrega de segunda',val:'R$ 15.000',a:'R.V.'},
   {caso:'c6',txt:'Aviso: resultado da perita, para o restaurador',val:'R$ 20.000',a:'R.V.'},
-  {caso:'c4',txt:'Aviso: vistoria do porão do Aurora do Sul',val:'R$ 25.000',a:'R.V.'}],
+  {caso:'c4',txt:'Aviso: vistoria do porão do Aurora do Sul',val:'R$ 25.000',a:'R.V.'},
+  {caso:'e5',txt:'Aviso: o Capitão achou a porta do túnel',val:'R$ 30.000',a:'R.V.'}],
  nota:'Cada pagamento cai no dia seguinte ao aviso. Nenhuma linha traz outro nome: todos vão para "R.V.".'},
 /* 3. Acusação: suspeito certo + o caderno entre as 3 provas */
 acu:{certo:'chefe',

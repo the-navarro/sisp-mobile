@@ -35,7 +35,9 @@ vz:[
  {caso:'r6',tit:'O contêiner de café',o:'A abertura do contêiner no cais',tl:['Qui 19h00','Sex 2h00','Sex 6h00'],r:'O contêiner foi tirado da lista do navio quatro horas antes de a polícia chegar ao cais.',quem:{
   chefe:[1,'Recebeu o seu relatório às 19h00.'],jose:[1,'Rastreou o contêiner e assinou o pedido de abertura.'],marcos:[1,'Leu o relatório no sistema às 19h20.'],beatriz:[1,'Leu o relatório no sistema às 19h30.'],malu:[1,'Protocolou o relatório às 19h10.']}},
  {caso:'c9',tit:'O depósito da Rua do Comércio',o:'A busca no depósito da Rua do Comércio',tl:['Seg 18h30','Ter 1h30','Ter 7h00'],r:'O depósito foi esvaziado seis horas antes de a polícia chegar.',quem:{
-  chefe:[1,'Recebeu o seu relatório às 18h30.'],jose:[1,'Periciou a pasta e o catálogo do leilão.'],marcos:[1,'Leu o relatório no sistema às 18h50.'],beatriz:[1,'Leu o relatório no sistema às 19h00.'],malu:[1,'Protocolou o relatório às 18h40.']}}],
+  chefe:[1,'Recebeu o seu relatório às 18h30.'],jose:[1,'Periciou a pasta e o catálogo do leilão.'],marcos:[1,'Leu o relatório no sistema às 18h50.'],beatriz:[1,'Leu o relatório no sistema às 19h00.'],malu:[1,'Protocolou o relatório às 18h40.']}},
+ {caso:'e5',tit:'A porta do túnel',o:'O telefonema do Capitão à Superintendência',tl:['Sex 17h42','Sex 18h30','Sáb 22h30'],r:'A Boreal soube que o Capitão achara a porta antes de ele chegar à polícia.',quem:{
+  chefe:[1,'Recebeu a ligação do Capitão às 17h42.'],jose:[1,'A Superintendente o avisou às 17h55 para preparar a perícia de domingo.'],marcos:[0,'Estava de folga e não sabia da ligação.','de folga'],beatriz:[0,'Não tinha acesso ao rádio nem à linha da Superintendência.','sem acesso à linha'],malu:[0,'A ligação foi direta à Superintendente e não passou pelo protocolo.','ligação direta à chefe']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
  {caso:'c0',n:'Penhores',tipo:'penhores',ic:'🏪',c:'Tiradentes',o:'troféu'},
@@ -50,7 +52,8 @@ rede:[
  {caso:'c6',n:'Heitor',ic:'🖼️',c:'Belo Horizonte',o:'Dama do Lago'},
  {caso:'c4',n:'Porão',tipo:'contrabando no porto',ic:'🚢',c:'Santos',o:'caixas "B"'},
  {caso:'r6',n:'Terminal',tipo:'terminal portuário',ic:'📦',c:'Santos',o:'contêiner de café'},
- {caso:'c9',n:'Depósito',tipo:'depósito',ic:'🏚️',c:'Santos',o:'mapas e diário'}],
+ {caso:'c9',n:'Depósito',tipo:'depósito',ic:'🏚️',c:'Santos',o:'mapas e diário'},
+ {caso:'e5',n:'Túnel do Farol',tipo:'túnel do contrabando',ic:'🔦',c:'Santos',o:'rota das peças'}],
 /* Mensagens da Corregedoria (número desconhecido), depois da ligação de fim de cada cidade */
 contato:{
  tir:['{T}, não responda pelo rádio nem comente com a equipe.',

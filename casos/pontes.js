@@ -120,7 +120,8 @@ t5:{de:'chefe',msgs:[
  om:['{T}, protocolei o caso do quiosque. Minha tia tinha um quiosque em Ubatuba. Pedi pra ela conferir a apólice.']},
 c9:{de:'jose',msgs:[
  '{T}, os mapas e o Diário de bordo voltaram à vitrine da Dona Eunice.',
- 'O último caso de Santos chega em breve.'],
+ 'O último caso de Santos fica no cais velho: na noite dos 120 anos do Farol Branco, a luz parou no brinde e o último faroleiro foi achado morto na sala da lanterna.',
+ 'Na sexta, ele ligou para a Superintendência dizendo ter achado uma coisa embaixo da casa. Leve a tábua de marés.'],
  om:['{T}, protocolei o caso da Sala Trancada. Passei a tarde olhando mapa antigo no computador. Agora quero uma bússola.'],
  jm:['{T}, o catálogo que achei no forro da pasta do Ernesto é da sessão de inverno do Leilão Boreal. Os cinco itens estavam nele, numerados, na semana anterior ao furto.',
   'Pus no relatório que a gente faria a busca no depósito da Rua do Comércio, no dia seguinte. De madrugada, o depósito foi esvaziado.']}

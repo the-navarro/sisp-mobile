@@ -7,7 +7,7 @@
 // Uso: node tools/teste-casos.js [endereço]   (padrão: http://localhost:8123)
 const {chromium} = require('playwright');
 const URL = (process.argv[2] || 'http://localhost:8123') + '/index.html';
-const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1', 'e2', 'e3', 'e4'];
+const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1', 'e2', 'e3', 'e4', 'e5'];
 
 (async () => {
   const b = await chromium.launch();
