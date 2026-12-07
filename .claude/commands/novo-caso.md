@@ -6,7 +6,7 @@ Você é a sessão principal e orquestra. Subagentes não chamam subagentes: que
 
 ## Regras fixas
 - **Tempo real (autorizado pela Lary, sem pedir aprovação):** a cada evento (agente iniciado, terminou, dúvida, consulta a colega, revisão aprovada ou reprovada) grave `escritorio/casos/caso_XX/andamento.json` E o mesmo conteúdo no painel publicado (https://claude.ai/artifact/K1bBjo9Fb8o66MFe2XG35n) com ArtifactData (`action: "set"`, `collection: "andamento"`, `doc_id: "atual"`, `if_version` da última leitura). Faça isso ao chamar cada agente e a cada notificação de término, antes de qualquer outra coisa. Nunca espere o fim de uma fase para atualizar.
-- **Modelos:** o roteirista usa Sonnet. Todos os outros agentes usam Haiku (passe `model: "haiku"` ao chamá-los).
+- **Modelos:** o roteirista e o integrador usam Sonnet (`model: "sonnet"`). Todos os outros agentes usam Haiku (passe `model: "haiku"` ao chamá-los).
 - **Trabalho simultâneo:** chame em paralelo tudo o que não depende de outra coisa. Ninguém espera o roteirista terminar: assim que a ficha trouxer suspeitos, provas e ordem de revelação, os agentes de produção começam, e o roteirista segue com o resto e atende dúvidas.
 - **Colegas se ajudam:** quando um agente devolver `CONSULTA <agente>: <pergunta>` (por exemplo, vídeos precisa do avatares para alinhar um rosto), marque a etapa dele como `consultando` com `com: "<agente>"` e `nota`, repasse a pergunta ao colega (SendMessage se ele já terminou; novo pedido se não), devolva a resposta ao primeiro e volte para `trabalhando`. Dúvida que só a Lary resolve é `DÚVIDA:` (status `duvida`, pergunta no chat).
 - Agentes que terminam ficam `concluido` em suas mesas e podem ser chamados de novo para dúvidas ou correções.
