@@ -5,29 +5,30 @@ Briefing da Lary: teste do escritório de agentes com um caso simples. Tema: sum
 IMPORTANTE (teste): NÃO mexer nos arquivos do jogo (`casos/`, `js/`, `assets/`). Escreva tudo em `escritorio/casos/caso_01/` (dados no formato rápido, em `dados_rapido.json`). Este caso não vai para a main.
 
 ## Resumo
-"A Bike da Garagem": na terça à tarde, a bicicleta elétrica do entregador Davi Nunes (27) sumiu do bicicletário do subsolo do Edifício Araucária, no Batel, em Curitiba. O cadeado foi cortado com alicate profissional.
+"A Bike da Garagem": na terça à tarde, a bicicleta elétrica do entregador Ítalo Gouveia (27) sumiu do bicicletário do subsolo do Edifício Araucária, no Batel, em Curitiba. A bike é reconhecível (adesivo de estrela, arranhão no guidão, número de série do boletim). O cadeado estava inteiro às 14h40 (foto de Ítalo no grupo do prédio, citada em p1 e no resumo) e cortado às 15h30: essa é a janela do crime. Foi cortado com alicate de corte comum.
 
 ## Culpado e motivo
-Fábio Lemos, técnico de elevadores. Endividado, desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado e vendeu a bike na quarta; o anúncio (p5) traz a dívida ("preciso quitar uma dívida até sexta") e identifica a bike pelo adesivo, arranhão e série de Davi. Contradiz "nem desci até a garagem" (A2) com o registro do elevador (p2), que nomeia o cartão dele.
+Fábio Lemos, técnico de elevadores. Endividado, desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado, subiu com a bike no elevador social (voltou ao 7º andar às 15h24) e a escondeu na casa de máquinas; anunciou-a na quarta. O anúncio (p5) traz a dívida e identifica a bike. Contradiz "nem desci até a garagem" (A2) com o registro do elevador (p2), que nomeia o cartão dele. Indício prévio de dinheiro apertado: fala de Neide (q1).
 
 ## Suspeitos
-- wesley: Wesley Prado, 29, entregador rival, 4º andar. Pista falsa: portaria o mostra na garagem às 14h08 com alicate (p7); álibi forte pelo aplicativo (p3).
-- neide: Neide Kowalski, 58, zeladora. Pista falsa: fiapo azul e chaves da porta de serviço (p1); álibi forte pela clínica (p4).
+- gilson: Gilson Arruda, 29, entregador rival, 4º andar. Pista falsa: portaria o mostra na garagem às 14h08 com alicate (p7); álibi forte pelo aplicativo (p3, das 14h30 às 16h).
+- neide: Neide Kowalski, 58, zeladora. Pista falsa: fiapo azul e chaves da porta de serviço (p1); álibi forte pela clínica (p4, 14h20 às 17h40).
 - fabio: Fábio Lemos, 34, técnico de elevadores. Culpado.
 
 ## Provas
-- p1 Cadeado cortado (início; alicate comum, fiapo azul, chaves da zeladora)
-- p2 Registro do elevador (Fábio q1): prova da contradição, nomeia Fábio
-- p3 Histórico do aplicativo (Wesley q2, exige p7): álibi
-- p4 Comprovante da consulta (Neide q2, exige p1): álibi
-- p5 Anúncio da bike (Fábio q3, exige p6): venda, dívida e identificação da bike
-- p6 Ordem de serviço (Fábio q2, exige p2): só 7º andar
-- p7 Registro da portaria (Wesley q1): pista falsa
+- p1 Cadeado cortado (início; alicate comum, fiapo azul, chaves da zeladora, janela 14h40 a 15h30)
+- p2 Registro do elevador (disponível após p4; Neide q2 aponta o painel): prova da contradição, nomeia Fábio
+- p3 Histórico do aplicativo (Gilson q2): álibi
+- p4 Comprovante da consulta (Neide q2): álibi
+- p5 Anúncio da bike (Fábio q2): venda, dívida e identificação da bike
+- p6 Ordem de serviço (Fábio q1): só 7º andar
+- p7 Registro da portaria (Gilson q1): pista falsa
 
 ## Ordem de revelação
-1. p1 no início. Palpite errado do parceiro aponta Wesley.
-2. Wesley q1 libera p7; q2 (exige p7) libera p3. Neide q1 sem prova; q2 (exige p1) libera p4.
-3. Fábio q1: A2, libera p2 (contradição fecha). Palpite pb (só cita o registro).
-4. Fábio q2 (exige p2): A3, libera p6. Fábio q3 (exige p6): A4, libera p5 (motivo).
+Sem campo `exige_prova` (o motor não trava perguntas); nenhuma pergunta cita prova que o jogador ainda não tem.
+1. p1 no início. Palpite errado do parceiro (pa) aponta Gilson.
+2. Gilson q1 (A0) libera p7; q2 (pergunta neutra) libera p3. Neide q1 (A1, comenta que o técnico do elevador está sem dinheiro); q2 libera p4 e, em cadeia, p2.
+3. p2 faz o palpite pb aparecer (só cita o registro e o cartão). Fábio q1 (A2, libera p6) fecha a contradição A2 x p2.
+4. Fábio q2 (pergunta motivada pela fala de Neide; A4) libera p5 (motivo).
 
-Observação: o campo `exige_prova` nas perguntas é convenção deste caso de teste (o formato rápido de `casos/rapidos.js` não o usa). Profissão do culpado conferida só por busca de palavras.
+Observação: a ordem das perguntas é livre, mas p2 e o palpite pb só aparecem depois de Neide q2. Gilson (p7, p3) não é exigido pelo motor para chegar a p2; ele é guiado pela dica e pelo palpite pa. DÚVIDA: como Fábio saiu do prédio com a bike (escondida na casa de máquinas e retirada no fim do expediente) é uma explicação nova em `solucao.como`; a Lary confirma?

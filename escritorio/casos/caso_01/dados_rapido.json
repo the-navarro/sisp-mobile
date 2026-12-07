@@ -5,17 +5,17 @@
  "cenario": {
   "local": "Edifício Araucária, garagem do subsolo, bairro Batel, Curitiba (PR)",
   "horario_do_crime": "terça-feira, entre 14h40 e 15h30",
-  "resumo": "A bicicleta elétrica do entregador Davi Nunes, de 27 anos, estava presa por um cadeado no bicicletário da garagem. Na terça à tarde o cadeado apareceu cortado e a bicicleta sumiu. Sem ela, Davi perdeu o ganha-pão da semana."
+  "resumo": "A bicicleta elétrica do entregador Ítalo Gouveia, de 27 anos, estava presa por um cadeado no bicicletário da garagem. Era fácil de reconhecer: adesivo de estrela no quadro, arranhão no guidão e número de série registrado no boletim de ocorrência. Ítalo fotografou o cadeado inteiro às 14h40 de terça e o achou cortado às 15h30, com a bike sumida. Sem ela, perdeu o ganha-pão da semana."
  },
- "abertura_chefe": "Uma bicicleta elétrica some de uma garagem trancada. Não tem arrombamento de portão, então foi alguém que entra ali com naturalidade. Três pessoas circulavam pelo prédio. Descubra quem levou a bike.",
+ "abertura_chefe": "Chove fino sobre o Batel e a garagem cheira a óleo e a segredo. Uma bicicleta elétrica sumiu entre 14h40 e 15h30, sem portão arrombado, então foi alguém que circula ali com naturalidade. Três pessoas passavam pelo prédio. Descubra quem levou a bike.",
  "suspeitos": [
   {
-   "id": "wesley",
-   "nome": "Wesley Prado",
+   "id": "gilson",
+   "nome": "Gilson Arruda",
    "idade": 29,
-   "papel": "Entregador, morador do 4º andar e rival de Davi",
+   "papel": "Entregador, morador do 4º andar e rival de Ítalo",
    "aparencia": "Jaqueta térmica, capacete pendurado no braço",
-   "perfil": "Já brigou com Davi por pontos de entrega. Fala alto e não esconde a birra."
+   "perfil": "Já brigou com Ítalo por pontos de entrega. Fala alto e não esconde a birra."
   },
   {
    "id": "neide",
@@ -35,50 +35,40 @@
   }
  ],
  "interrogatorio": {
-  "wesley": [
+  "gilson": [
    {
-    "pergunta": "Você brigou com o Davi, não foi?",
-    "resposta": "Foi, por causa de ponto de entrega, e daí? Eu não ia roubar a bike dele. Terça à tarde eu estava rodando na rua.",
+    "pergunta": "Você brigou com o Ítalo, não foi?",
+    "resposta": "Foi, por causa de ponto de entrega, e daí? Eu não ia roubar a bike dele. Terça à tarde eu trabalhei entregando pela cidade.",
     "registra_afirmacao": "A0",
     "libera_prova": "p7"
    },
    {
-    "pergunta": "A portaria mostra o senhor na garagem na terça, às 14h08. O que fazia lá?",
-    "exige_prova": "p7",
-    "resposta": "Fui buscar a bolsa térmica que esqueci no bicicletário e saí às 14h15. Depois fui para o Água Verde. Olhe o aplicativo, está tudo lá.",
+    "pergunta": "O que você foi fazer no prédio na terça?",
+    "resposta": "Passei na garagem para buscar a bolsa térmica que esqueci no bicicletário. O alicate é meu, uso para apertar o suporte da bolsa. Saí às 14h15 e fui para o Água Verde. Olhe o aplicativo, está tudo lá.",
     "libera_prova": "p3"
    }
   ],
   "neide": [
    {
     "pergunta": "A senhora reclamava da bike no bicicletário?",
-    "resposta": "Reclamava, ocupava vaga. Mas eu nunca mexeria no que é dos outros. Na terça eu saí às 14h para uma consulta e só voltei de noite.",
+    "resposta": "Reclamava, ocupava vaga. Mas eu nunca mexeria no que é dos outros. Na terça eu saí para uma consulta e só voltei à noite. Aliás, anda todo mundo apertado: até o moço da manutenção do elevador vive dizendo que o dinheiro não fecha.",
     "registra_afirmacao": "A1"
    },
    {
-    "pergunta": "Foi achado um fiapo de tecido azul no cadeado. A senhora mexeu nele?",
-    "exige_prova": "p1",
-    "resposta": "Limpo o bicicletário toda segunda e o avental roça em tudo. Na terça eu estava na clínica, peça o comprovante.",
+    "pergunta": "Acharam um fiapo azul no cadeado, e a senhora usa avental azul. Mexeu nele?",
+    "resposta": "Limpo o bicicletário toda segunda e o avental roça em tudo. Na terça eu estava na clínica, peça o comprovante. E se quer saber quem passou pelo subsolo, o painel do elevador guarda cada parada: na quarta eu puxei o registro por causa do cadeado.",
     "libera_prova": "p4"
    }
   ],
   "fabio": [
    {
     "pergunta": "O que o senhor fez no prédio na terça?",
-    "resposta": "Revisão do elevador social, o dia inteiro. Fiquei no 7º andar, na casa de máquinas. Nem desci até a garagem, não tenho motivo.",
+    "resposta": "Revisão do elevador social, o dia inteiro. Fiquei no 7º andar, na casa de máquinas. Nem desci até a garagem, não tenho motivo. Está tudo na ordem de serviço.",
     "registra_afirmacao": "A2",
-    "libera_prova": "p2"
-   },
-   {
-    "pergunta": "O registro mostra o elevador abrindo no subsolo às 15h12 com o seu cartão. Como explica?",
-    "exige_prova": "p2",
-    "resposta": "Foi um teste de freio que a empresa pediu, desci e subi sem sair do elevador. Está na ordem de serviço.",
-    "registra_afirmacao": "A3",
     "libera_prova": "p6"
    },
    {
-    "pergunta": "O senhor vende coisas pela internet?",
-    "exige_prova": "p6",
+    "pergunta": "Comentaram que o dinheiro anda curto. O senhor vende coisas pela internet?",
     "resposta": "Eu? Nunca anunciei nada na vida.",
     "registra_afirmacao": "A4",
     "libera_prova": "p5"
@@ -89,23 +79,23 @@
   {
    "id": "p1",
    "nome": "Cadeado cortado",
-   "descricao": "O cadeado foi cortado com um alicate de corte comum, de lâmina fina, sem marca de força bruta. Preso no cortador, um fiapo de tecido azul. A porta de serviço da garagem não foi forçada, e o molho de chaves dela fica com a zeladora.",
+   "descricao": "O cadeado foi cortado com um alicate de corte comum, de lâmina fina, sem marca de força bruta. Preso na marca do corte, um fiapo de tecido azul. A porta de serviço da garagem não foi forçada, e o molho de chaves dela fica com a zeladora. O cadeado aparece inteiro na foto que Ítalo mandou ao grupo do prédio às 14h40 e foi achado cortado às 15h30.",
    "ilustracao_nova": "Cadeado partido no chão do bicicletário",
    "disponivel": "inicio"
   },
   {
    "id": "p2",
    "nome": "Registro do elevador",
-   "descricao": "O elevador social parou no subsolo na terça às 15h12, aberto com o cartão de Fábio Lemos, técnico de manutenção, e voltou ao 7º andar às 15h24.",
+   "descricao": "O registro que a zeladora puxou na quarta mostra: o elevador social parou no subsolo na terça às 15h12, aberto com o cartão de Fábio Lemos, técnico de manutenção, e voltou ao 7º andar às 15h24.",
    "ilustracao_nova": "Tela do painel do elevador com o horário 15h12 destacado",
-   "disponivel": "apos_fabio_q1"
+   "disponivel": "apos_p4"
   },
   {
    "id": "p3",
    "nome": "Histórico do aplicativo de entregas",
-   "descricao": "Na terça, das 14h30 às 16h, Wesley fez três entregas na região do Água Verde, com a localização ativa no aplicativo.",
+   "descricao": "Na terça, das 14h30 às 16h, Gilson Arruda fez três entregas na região do Água Verde, com a localização ativa no aplicativo.",
    "ilustracao_nova": "Celular com o mapa de três entregas e a localização",
-   "disponivel": "apos_wesley_q2"
+   "disponivel": "apos_gilson_q2"
   },
   {
    "id": "p4",
@@ -117,23 +107,23 @@
   {
    "id": "p5",
    "nome": "Anúncio da bike",
-   "descricao": "Na quarta, um anúncio vendeu uma bicicleta elétrica com o adesivo de estrela no quadro, o arranhão no guidão e o número de série que Davi registrou no boletim: é a bike dele. A mensagem do vendedor, pelo número de Fábio Lemos, diz: \"Preciso quitar uma dívida até sexta, por isso o preço baixo.\"",
+   "descricao": "Na quarta, um colega de Ítalo achou um anúncio que oferecia à venda uma bicicleta elétrica com o adesivo de estrela no quadro, o arranhão no guidão e o número de série que Ítalo registrou no boletim: é a bike dele. A mensagem do vendedor, pelo número de Fábio Lemos, diz: \"Preciso quitar uma dívida até sexta, por isso o preço baixo.\"",
    "ilustracao_nova": "Anúncio de venda com a bike e o número do vendedor",
-   "disponivel": "apos_fabio_q3"
+   "disponivel": "apos_fabio_q2"
   },
   {
    "id": "p6",
    "nome": "Ordem de serviço",
    "descricao": "A ordem de serviço do elevador social foi aberta para a casa de máquinas, no 7º andar. Nada previsto para o subsolo.",
    "ilustracao_nova": "Folha de ordem de serviço com o 7º andar circulado",
-   "disponivel": "apos_fabio_q2"
+   "disponivel": "apos_fabio_q1"
   },
   {
    "id": "p7",
    "nome": "Registro da portaria",
-   "descricao": "Na terça, a câmera da portaria mostra Wesley Prado entrando na garagem às 14h08, com um alicate no bolso do casaco, e saindo às 14h15.",
-   "ilustracao_nova": "Quadro da câmera da portaria com Wesley na porta da garagem",
-   "disponivel": "apos_wesley_q1"
+   "descricao": "Na terça, a câmera da portaria mostra Gilson Arruda entrando na garagem às 14h08, com um alicate no bolso da jaqueta, e saindo às 14h15.",
+   "ilustracao_nova": "Quadro da câmera da portaria com Gilson na porta da garagem",
+   "disponivel": "apos_gilson_q1"
   }
  ],
  "contradicao": {
@@ -144,8 +134,8 @@
  },
  "solucao": {
   "culpado": "fabio",
-  "motivo": "Estava endividado, viu a bike sem vigilância e a vendeu no dia seguinte para quitar a dívida (anúncio p5).",
-  "como": "Desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado com um alicate de corte e subiu de novo com a bike."
+  "motivo": "Estava endividado, viu a bike sem vigilância e a anunciou no dia seguinte para quitar a dívida (anúncio p5).",
+  "como": "Desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado com um alicate de corte, subiu com a bike no próprio elevador social, que voltou ao 7º andar às 15h24, e a escondeu na casa de máquinas, onde trabalhava. Levou-a embora depois, no fim do expediente, junto com as ferramentas."
  },
  "dicas": [
   "Compare onde cada um diz que estava com o que os registros mostram.",
@@ -156,11 +146,11 @@
   {
    "id": "pa",
    "quando": "apos_abrir_caderno",
-   "aponta_para": "wesley",
+   "aponta_para": "gilson",
    "correto": false,
    "texto": {
-    "marcos": "Rival que briga por ponto de entrega e mora no prédio. Eu apostaria no Wesley, é o jeito mais fácil de acertar.",
-    "beatriz": "Birra antiga e acesso à garagem? Parece o Wesley. Mas vale conferir antes de acusar."
+    "marcos": "Rival que briga por ponto de entrega e mora no prédio. O Gilson é a aposta óbvia, e a óbvia costuma cobrar caro.",
+    "beatriz": "Birra antiga e acesso à garagem? Parece o Gilson. Mas vale conferir antes de acusar."
    }
   },
   {
@@ -169,13 +159,13 @@
    "aponta_para": "fabio",
    "correto": true,
    "texto": {
-    "marcos": "Espera. O elevador abriu no subsolo às 15h12 com o cartão do Fábio, e ele jurou que nem desceu lá. Isso merece uma conversa de novo.",
-    "beatriz": "O cartão do Fábio abriu o subsolo às 15h12 e ele disse que ficou no 7º andar. Ele precisa explicar."
+    "marcos": "Espera. O registro do elevador põe o cartão do Fábio no subsolo às 15h12. Vale uma conversa com ele sobre a terça.",
+    "beatriz": "O cartão do Fábio abriu o subsolo às 15h12. Ele precisa explicar o que foi fazer lá."
    }
   }
  ],
  "final": {
-  "acerto": "Fábio confessou e a bicicleta foi recuperada com o comprador. Davi voltou ao trabalho na semana seguinte e a empresa afastou o técnico.",
+  "acerto": "Fábio confessou e a bicicleta foi recuperada com o comprador. Ítalo voltou ao trabalho na semana seguinte e a empresa afastou o técnico.",
   "erro": "A pessoa que você acusou tem comprovante de onde estava. A bike continua sumida. Releia o que cada um disse e compare com os registros de hora e lugar."
  }
 }
