@@ -112,13 +112,13 @@
    "hi": "[roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado: está tudo anotado.",
    "al": "Na casa de máquinas das 22h às 23h30, revisando o gerador (está no livro), e no brinde à meia-noite.",
    "bio": "Cuida da lanterna e do gerador do farol. Calada, metódica, cuida do que ninguém vê.",
-   "ap": "Mulher de 46 anos, pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
+   "ap": "Mulher de 46 anos, pele morena queimada de sol, cabelo castanho preso em rabo, olhos pretos atentos, pequena cicatriz na sobrancelha. Camiseta azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
    "q": [
     [
      "q_d1",
      "Onde a senhora estava às 22h30?",
      null,
-     "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois voltei ao salão e fiquei no brinde.",
+     "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.",
      "Casa de máquinas das 22h às 23h30; depois o salão e o brinde"
     ],
     [
@@ -141,13 +141,13 @@
      "q_d4",
      "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03.",
      "gerador",
-     "[mexe na trança] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
+     "[mexe no rabo de cabelo] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
      "Insiste que estava no brinde até a luz apagar",
      "q_d2"
     ],
     [
      "q_d5",
-     "O vídeo do brinde mostra a senhora saindo do salão às 23h58 e voltando ofegante às 00h02, o minuto em que o feixe apagou.",
+     "O vídeo do brinde a mostra no salão até as 23h58, depois fora dele, e voltando ofegante às 00h02, o minuto em que o feixe apagou.",
      "videobrinde",
      "[silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno e ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.",
      "Confessa; epílogo gravado",
@@ -228,7 +228,7 @@
    "hi": "[mexe no boné, sem olhar nos olhos] Bernardo, guia aqui do Centro Cultural. Eu... eu só mostro o farol para as pessoas, delegado.",
    "al": "No fim do píer da marina, das 22h06 às 23h01.",
    "bio": "Guia do Centro Cultural e aprendiz de marinheiro. Trabalha para o Nelson nas horas vagas.",
-   "ap": "Rapaz de 21 anos, magro, cabelo cacheado castanho-claro, sardas, camiseta \"GUIA\" do Centro Cultural, boné ao contrário, tênis encharcados, olhar esquivo. Fundo verde-limão.",
+   "ap": "Rapaz de 21 anos, magro, cabelo cacheado castanho-claro, sardas, camiseta \"GUIA\" do Centro Cultural, boné de lã tijolo, tênis encharcados, olhar esquivo. Fundo verde-limão.",
    "q": [
     [
      "q_b1",
@@ -249,7 +249,7 @@
      "q_b3",
      "O que a pessoa de luva tinha de diferente?",
      "luvas",
-     "Essas aí. Eram essas. E o cabelo preso em trança, saindo do capacete.",
+     "Essas aí. Eram essas. E o cabelo castanho preso em rabo, saindo da lanterna de cabeça.",
      "Liga as luvas à pessoa",
      "q_b2"
     ]
@@ -412,7 +412,7 @@
  ],
  "RES": {
   "tabua": "Conferida na Capitania: tábua oficial. Sábado, preamar 16h15 (1,30 m), baixa-mar 22h30 (0,20 m), preamar de domingo 04h40 (1,40 m) e baixa-mar de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?",
-  "chapelaria": "Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Nelson retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02 e devolveu às 23h31. Quem saiu, e quem só mudou de roupa?",
+  "chapelaria": "Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Nelson retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?",
   "lama": "Perícia: lama de areia clara com cristais de sal e um fio de alga, igual à da baixa-mar. Só nos degraus da escada de serviço, subindo. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com a lama do mar?",
   "chaveiro": "Perícia: a chave da escada de serviço tem três cópias: a do faroleiro (Capitão Otacílio), a da manutenção de sinalização e a da administração, esta guardada no cofre, com lacre. A chave da adega ficou fora do quadro das 21h20 às 22h07, com a rubrica G.M. Quem, das três, tinha a chave na mão?",
   "guincho": "Laudo: sangue diluído no fundo do cesto, graxa fresca e fibra de lona azul. O sangue é do Capitão. A carga máxima é de 120 kg: o corpo cabe. Quem puxa o cesto, e de onde?",
@@ -486,7 +486,7 @@
   [
    "22:02",
    "Dora retira uma trouxa",
-   "Uma trouxa guardada na chapelaria; ela some do salão.",
+   "Uma trouxa guardada na chapelaria; ela some do salão, rumo à casa de máquinas.",
    "c:chapelaria"
   ],
   [
@@ -540,8 +540,14 @@
   [
    "23:31",
    "Dora devolve a trouxa",
-   "Ela volta ao salão de cabelo molhado.",
+   "Ela volta ao salão, de cabelo molhado, e fica entre os convidados: o álibi do brinde começa aqui.",
    "c:chapelaria"
+  ],
+  [
+   "23:58",
+   "Dora sai de novo do salão",
+   "No vídeo do brinde, ela deixa o salão pela porta da casa de máquinas e só volta às 00h02.",
+   "c:videobrinde"
   ],
   [
    "23:45",
@@ -863,7 +869,7 @@
   ],
   [
    "q:q_b2",
-   "Uma pessoa de luva laranja, trança e lanterna de cabeça. Onde estão essas luvas?"
+   "Uma pessoa de luva laranja, rabo de cabelo e lanterna de cabeça. Onde estão essas luvas?"
   ]
  ],
  "CT": [
@@ -902,7 +908,7 @@
   "dora": [
    [
     "22:02",
-    "Retira uma trouxa da chapelaria",
+    "Retira uma trouxa e some do salão",
     "c:chapelaria",
     "f"
    ],
@@ -919,7 +925,7 @@
     "f"
    ],
    [
-    "24:00",
+    "00:00",
     "Desliga o feixe à mão",
     "c:gerador",
     "f"
@@ -1217,7 +1223,7 @@
   ],
   [
    "A meia-noite de todos",
-   "Todos assumem que ele morreu à meia-noite, quando a luz parou. E à meia-noite todos têm álibi: estavam no brinde ou longe. Regina: \"Ele me ligou na sexta e disse que tinha achado uma coisa embaixo da casa.\""
+   "Todos assumem que ele morreu à meia-noite, quando a luz parou. E à meia-noite todos têm álibi: estavam no brinde ou longe. Regina: \"A Superintendência recebeu uma ligação dele na sexta: ele dizia ter achado uma coisa embaixo da casa.\""
   ],
   [
    "A maré manda",
@@ -1523,9 +1529,16 @@
   "ix": {
    "caixa": {
     "col": "dust",
-    "lab": "Levantar digitais",
-    "seed": 5,
-    "ok": 1,
+    "lab": "Levantar digitais do botão LIGA",
+    "pz": "dust",
+    "seed": 11,
+    "ok": 0,
+    "cand": [
+     "Dora",
+     "Graça",
+     "Nelson",
+     "Gastão"
+    ],
     "ttl": "Levantar digitais da caixa de comando"
    }
   },
@@ -1867,14 +1880,14 @@
    "img": "assets/casos/e5_loc_salao.webp",
    "h": {
     "tabua": [
-     100,
-     150,
-     0.22
+     84,
+     94,
+     0.26
     ],
     "chapelaria": [
-     250,
-     160,
-     0.22
+     282,
+     104,
+     0.24
     ]
    }
   },
@@ -1882,18 +1895,18 @@
    "img": "assets/casos/e5_loc_escada.webp",
    "h": {
     "lama": [
-     70,
-     170,
+     120,
+     186,
      0.2
     ],
     "chaveiro": [
-     180,
-     150,
-     0.2
+     296,
+     114,
+     0.22
     ],
     "guincho": [
-     290,
-     165,
+     226,
+     192,
      0.22
     ]
    }
@@ -1902,28 +1915,28 @@
    "img": "assets/casos/e5_loc_lanterna.webp",
    "h": {
     "corpo": [
-     90,
-     175,
-     0.25
+     290,
+     100,
+     0.22
     ],
     "diario": [
-     220,
-     150,
-     0.2
+     70,
+     102,
+     0.24
     ],
     "base": [
-     160,
-     190,
-     0.18
-    ],
-    "radio": [
-     300,
-     140,
+     180,
+     194,
      0.2
     ],
+    "radio": [
+     324,
+     100,
+     0.18
+    ],
     "celular": [
-     260,
-     180,
+     250,
+     190,
      0.15
     ]
    }
@@ -1932,23 +1945,23 @@
    "img": "assets/casos/e5_loc_maquinas.webp",
    "h": {
     "caixa": [
-     80,
-     150,
-     0.22
-    ],
-    "gerador": [
-     170,
-     170,
-     0.2
+     300,
+     58,
+     0.24
     ],
     "chave": [
-     260,
-     120,
+     176,
+     84,
      0.2
     ],
+    "gerador": [
+     262,
+     116,
+     0.22
+    ],
     "luvas": [
-     300,
-     175,
+     236,
+     200,
      0.2
     ]
    }
@@ -1957,20 +1970,26 @@
    "img": "assets/casos/e5_loc_adega.webp",
    "h": {
     "caixas": [
-     110,
-     160,
-     0.25
+     150,
+     190,
+     0.26
     ],
     "porta": [
-     260,
-     150,
-     0.25
+     284,
+     100,
+     0.3
     ]
    }
   },
   "tunel": {
    "img": "assets/casos/e5_loc_tunel.webp",
-   "h": {}
+   "h": {
+    "nicho": [
+     180,
+     128,
+     0.2
+    ]
+   }
   }
  }
 }

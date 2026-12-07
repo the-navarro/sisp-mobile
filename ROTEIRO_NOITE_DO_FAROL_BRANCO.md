@@ -130,7 +130,7 @@ O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sá
 | 21h20 | Graça retira a chave da adega (rubrica G.M.) e a empresta ao pessoal do Nelson. Gastão e o Capitão discutem no salão. | chaveiro, celular |
 | 21h45 | O Capitão sai do salão pela portinha da escada de serviço, lanterna de mão. Irene vê. | r_i |
 | 21h47 / 21h52 | Irene e depois Gastão retiram os casacos e saem. | chapelaria |
-| 22h02 / 22h03 / 22h08 | Dora retira uma trouxa (macacão e luvas); Nelson, a jaqueta; Graça, a pasta. | chapelaria |
+| 22h02 / 22h03 / 22h08 | Dora retira uma trouxa (macacão e luvas) e **some do salão rumo à casa de máquinas**; Nelson, a jaqueta; Graça, a pasta. | chapelaria |
 | 22h04 | A lancha de Nelson sai da marina, ele sozinho. | camera |
 | 22h06 | Bernardo senta no fim do píer, a mando de Nelson. | camera |
 | 22h07 | A chave da adega volta ao quadro. | chaveiro |
@@ -143,9 +143,9 @@ O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sá
 | 23h01 | Bernardo sai do quadro da câmera, rumo à adega pela boca do túnel (a maré deixa) para pegar uma garrafa. | camera |
 | 23h12 | Da adega, pela grade do poço, Bernardo vê uma pessoa de luvas laranja e lanterna de cabeça puxando a corrente com uma lona. Foge pelo túnel. A lancha de Nelson volta. | q_b2 |
 | 23h27 | Bernardo reaparece no píer, pálido. | camera |
-| 23h31 | Dora devolve a trouxa e volta ao salão, cabelo molhado. | chapelaria |
+| 23h31 | Dora devolve a trouxa e **volta ao salão**, cabelo molhado: o álibi do brinde começa aqui. | chapelaria |
 | 23h45 | A maré fecha o túnel (0,30 m). Ninguém passa até domingo, 09h40. | tabua |
-| 23h58 | Dora sai do salão ("ver o gerador"). Bernardo filma o brinde. | videobrinde |
+| 23h58 | Dora **sai de novo do salão** ("ver o gerador"), só até 00h02. Bernardo filma o brinde. | videobrinde |
 | 00h00 | O brinde. Dora, de luvas, aperta DESLIGA (contator aberto 00h00:03). A luz apaga na janela do salão. | gerador, caixa |
 | 00h02 | Dora reaparece no vídeo, ofegante. | videobrinde |
 | 00h05 a 00h12 | O grupo sobe e acha o corpo. | diario |
@@ -174,7 +174,7 @@ Salão amplo do Centro Cultural, com mesas de brinde, painéis da história do p
 - **`tabua` Tábua de marés do porto**: Tábua oficial da Capitania, afixada no mural do salão: alturas da maré de sábado e de domingo.
   - *Laudo:* Conferida na Capitania: tábua oficial. Sábado, preamar 16h15 (1,30 m), baixa-mar 22h30 (0,20 m), preamar de domingo 04h40 (1,40 m) e baixa-mar de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?
 - **`chapelaria` Livro da chapelaria**: Livro do balcão da chapelaria, com a hora em que cada convidado retirou e devolveu casaco ou bolsa na festa dos 120 anos.
-  - *Laudo:* Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Nelson retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02 e devolveu às 23h31. Quem saiu, e quem só mudou de roupa?
+  - *Laudo:* Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Nelson retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?
 
 ### Escada em caracol e escada de serviço
 Escada em caracol de ferro para o público e, ao lado, a escada de serviço, estreita, atrás de uma portinha. Um monta-cargas antigo, o guincho de serviço, sobe pelo vão. Objetivo: Quem sobe e desce por aqui sem passar pelo salão?
@@ -264,14 +264,14 @@ Formato: id, pergunta, prova exigida, depois de, resposta.
 *Cumprimento:* [roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado: está tudo anotado.  
 *Álibi declarado:* Na casa de máquinas das 22h às 23h30, revisando o gerador (está no livro), e no brinde à meia-noite.
 - `q_d1` · "Onde a senhora estava às 22h30?" · exige: nenhuma · depois de: nenhuma
-  - Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois voltei ao salão e fiquei no brinde.
+  - Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.
 - `q_d2` · "A luz parou à meia-noite e depois voltou. Isso é normal?" · exige: nenhuma · depois de: q_d1
   - O gerador tem proteção térmica: desarma e rearma sozinho, já vi acontecer. Quando me mandaram ver, ele estava desarmado, e eu mesma o rearmei.
 - `q_d3` · "Alguém podia usar o túnel antes da meia-noite?" · exige: tabua · depois de: q_d2
   - Impossível. A maré enche às oito da noite e só vai embora depois da meia-noite. Antes disso o túnel alaga até o joelho. Ninguém passava.
 - `q_d4` · "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03." · exige: gerador · depois de: q_d2
-  - [mexe na trança] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.
-- `q_d5` · "O vídeo do brinde mostra a senhora saindo do salão às 23h58 e voltando ofegante às 00h02, o minuto em que o feixe apagou." · exige: videobrinde · depois de: q_d4
+  - [mexe no rabo de cabelo] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.
+- `q_d5` · "O vídeo do brinde a mostra no salão até as 23h58, depois fora dele, e voltando ofegante às 00h02, o minuto em que o feixe apagou." · exige: videobrinde · depois de: q_d4
   - [silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno e ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.
 
 ### Irene Maciel (Viúva do faroleiro anterior e vizinha)
@@ -300,7 +300,7 @@ Formato: id, pergunta, prova exigida, depois de, resposta.
 - `q_b2` · "A câmera o perdeu às 23h01 e a tábua mostra o túnel aberto até as 23h45. A boca fica ao lado da marina. O senhor desceu à adega?" · exige: tabua · depois de: q_b1
   - [as mãos tremem] Eu fui. Da adega ouvi a corrente e olhei pela grade do poço. Uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto com uma lona por cima. Eu achei que era o seu Otacílio, mas a pessoa era menor que ele. Foi às vinte e três e doze, olhei o relógio. Tive medo. Eu filmei o brinde, olha.
 - `q_b3` · "O que a pessoa de luva tinha de diferente?" · exige: luvas · depois de: q_b2
-  - Essas aí. Eram essas. E o cabelo preso em trança, saindo do capacete.
+  - Essas aí. Eram essas. E o cabelo castanho preso em rabo, saindo da lanterna de cabeça.
 
 ## Ligações
 | id | De | Quando | Texto |
@@ -357,7 +357,7 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 - 21:20 · Graça retira a chave da adega: Rubrica G.M. no quadro de chaves; a chave volta às 22h07. (c:chaveiro)
 - 21:47 · Irene retira o casaco: A vizinha deixa a festa e vai para casa. (c:chapelaria)
 - 21:52 · Gastão retira o casaco: O agente marítimo deixa a festa. (c:chapelaria)
-- 22:02 · Dora retira uma trouxa: Uma trouxa guardada na chapelaria; ela some do salão. (c:chapelaria)
+- 22:02 · Dora retira uma trouxa: Uma trouxa guardada na chapelaria; ela some do salão, rumo à casa de máquinas. (c:chapelaria)
 - 22:04 · A lancha de Nelson sai: A lancha deixa a marina com uma pessoa a bordo. (c:camera)
 - 22:08 · Graça retira a pasta: Graça pega a pasta na chapelaria e vai à administração. (c:chapelaria)
 - 22:12 · Graça abre o cofre: A administração fica aberta até 22h58. (c:cofre)
@@ -366,7 +366,8 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 - 22:30 · Baixa-mar e morte: Maré em 0,20 m. O Capitão morre no túnel, golpeado na nuca. (c:corpo)
 - 23:01 · Bernardo sai do quadro da câmera: Ele segue para o farol e só reaparece às 23h27. (c:camera)
 - 23:12 · Uma pessoa de luvas laranja: Bernardo vê, da adega, alguém puxando o guincho com uma lona. (q:q_b2)
-- 23:31 · Dora devolve a trouxa: Ela volta ao salão de cabelo molhado. (c:chapelaria)
+- 23:31 · Dora devolve a trouxa: Ela volta ao salão, de cabelo molhado, e fica entre os convidados: o álibi do brinde começa aqui. (c:chapelaria)
+- 23:58 · Dora sai de novo do salão: No vídeo do brinde, ela deixa o salão pela porta da casa de máquinas e só volta às 00h02. (c:videobrinde)
 - 23:45 · A maré fecha o túnel: A água sobe a 0,30 m. Ninguém mais passa até domingo, 09h40. (c:tabua)
 - 00:00 · A luz para à mão: O contator é aberto manualmente às 00h00:03. Hora falsa fixada. (c:gerador)
 - 00:02 · Dora reaparece ofegante: Ela volta ao salão pela porta da casa de máquinas. (c:videobrinde)
@@ -397,15 +398,15 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 
 ## Vídeos de prova (roteiro de quadros, para o agente de vídeos)
 **`videobrinde`, vídeo vertical de celular (Bernardo filmando), 23h55 a 00h03, contador de tempo no canto, sem cortes, cerca de 12 s ao vivo (pode ser acelerado):**
-1. 23h55: salão cheio, mesas, taças, painéis do porto. Graça no palco com a taça. Dora (trança presa, camisa de linho azul, brinco de âncora) em pé entre os convidados, taça na mão. Nelson e Irene presentes (Irene já voltou às 23h35).
+1. 23h55: salão cheio, mesas, taças, painéis do porto. Graça no palco com a taça. Dora (cabelo castanho preso em rabo, camiseta azul-clara, brinco de âncora) em pé entre os convidados, taça na mão. Nelson e Irene presentes (Irene já voltou às 23h35).
 2. 23h57: contagem regressiva no telão do palco. Dora olha o relógio de pulso.
 3. 23h58: Dora larga a taça numa mesa e sai do quadro pela porta lateral marcada "Casa de máquinas". Ninguém repara. O contador no canto mostra 23:58.
 4. 23h59: o salão conta junto: "dez, nove...". Sem Dora no quadro.
 5. 00h00: todos erguem as taças. Por uma janela alta do salão, o feixe do farol, que cruzava o céu, **apaga**. Murmúrio de espanto. O contador mostra 00:00.
 6. 00h01: confusão: Graça pergunta pelo Capitão, alguém aponta para a escada. Ainda sem Dora.
-7. 00h02: Dora volta pela mesma porta lateral, **ofegante**, mão na trança, sem taça, e para ao lado de Graça. O contador mostra 00:02. Corte final.
+7. 00h02: Dora volta pela mesma porta lateral, **ofegante**, mão no rabo de cabelo, sem taça, e para ao lado de Graça. O contador mostra 00:02. Corte final.
 
-**`camera` (marina), plano fixo do píer, cerca de 10 s por hora de gravação, hora no canto:** 22h04 a lancha amarela de Nelson sai, ele sozinho; 22h06 Bernardo (camiseta GUIA, boné ao contrário) senta no fim do píer; 23h01 Bernardo se levanta e sai do quadro em direção ao farol; 23h12 a lancha volta; 23h27 Bernardo reaparece, pálido, sem boné na cabeça (na mão).
+**`camera` (marina), plano fixo do píer, cerca de 10 s por hora de gravação, hora no canto:** 22h04 a lancha amarela de Nelson sai, ele sozinho; 22h06 Bernardo (camiseta GUIA, boné de lã tijolo) senta no fim do píer; 23h01 Bernardo se levanta e sai do quadro em direção ao farol; 23h12 a lancha volta; 23h27 Bernardo reaparece, pálido, sem boné na cabeça (na mão).
 
 ## Como o jogo chega ao `revAbrir()`
 1. Acusação certa, perguntas finais, prisão, fila de reconhecimento (b0), reconstrução (b2 a b5), epílogo da Dora.
