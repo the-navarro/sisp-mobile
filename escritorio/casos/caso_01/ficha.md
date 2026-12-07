@@ -8,25 +8,26 @@ IMPORTANTE (teste): NÃO mexer nos arquivos do jogo (`casos/`, `js/`, `assets/`)
 "A Bike da Garagem": na terça à tarde, a bicicleta elétrica do entregador Davi Nunes (27) sumiu do bicicletário do subsolo do Edifício Araucária, no Batel, em Curitiba. O cadeado foi cortado com alicate profissional.
 
 ## Culpado e motivo
-Fábio Lemos, técnico de elevadores. Endividado, desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado com o alicate da maleta e vendeu a bike na quarta. Contradiz a própria fala ("nem desci até a garagem") com o registro do elevador e a ordem de serviço (só 7º andar).
+Fábio Lemos, técnico de elevadores. Endividado, desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado e vendeu a bike na quarta; o anúncio (p5) traz a dívida ("preciso quitar uma dívida até sexta") e identifica a bike pelo adesivo, arranhão e série de Davi. Contradiz "nem desci até a garagem" (A2) com o registro do elevador (p2), que nomeia o cartão dele.
 
 ## Suspeitos
-- wesley: Wesley Prado, 29, entregador rival, 4º andar. Pista falsa; álibi forte pelo histórico do aplicativo (p3).
-- neide: Neide Kowalski, 58, zeladora. Pista falsa; álibi forte pelo comprovante da clínica (p4).
+- wesley: Wesley Prado, 29, entregador rival, 4º andar. Pista falsa: portaria o mostra na garagem às 14h08 com alicate (p7); álibi forte pelo aplicativo (p3).
+- neide: Neide Kowalski, 58, zeladora. Pista falsa: fiapo azul e chaves da porta de serviço (p1); álibi forte pela clínica (p4).
 - fabio: Fábio Lemos, 34, técnico de elevadores. Culpado.
 
 ## Provas
-- p1 Cadeado cortado (início)
-- p2 Registro do elevador (após Fábio, pergunta 1) é a prova da contradição
-- p3 Histórico do aplicativo de entregas (após Wesley)
-- p4 Comprovante da consulta (após Neide)
-- p5 Anúncio da bike (após Fábio, pergunta 2)
-- p6 Ordem de serviço (após Fábio, pergunta 1)
+- p1 Cadeado cortado (início; alicate comum, fiapo azul, chaves da zeladora)
+- p2 Registro do elevador (Fábio q1): prova da contradição, nomeia Fábio
+- p3 Histórico do aplicativo (Wesley q2, exige p7): álibi
+- p4 Comprovante da consulta (Neide q2, exige p1): álibi
+- p5 Anúncio da bike (Fábio q3, exige p6): venda, dívida e identificação da bike
+- p6 Ordem de serviço (Fábio q2, exige p2): só 7º andar
+- p7 Registro da portaria (Wesley q1): pista falsa
 
 ## Ordem de revelação
 1. p1 no início. Palpite errado do parceiro aponta Wesley.
-2. Wesley: p3 (álibi). Neide: p4 (álibi).
-3. Fábio pergunta 1: A2 registrada, libera p2 e p6. Contradição fecha.
-4. Fábio pergunta 2: p5, que mostra o motivo e a venda.
+2. Wesley q1 libera p7; q2 (exige p7) libera p3. Neide q1 sem prova; q2 (exige p1) libera p4.
+3. Fábio q1: A2, libera p2 (contradição fecha). Palpite pb (só cita o registro).
+4. Fábio q2 (exige p2): A3, libera p6. Fábio q3 (exige p6): A4, libera p5 (motivo).
 
-Observação: nenhuma pergunta cita prova que o jogador ainda não tem. A "profissão diferente" do culpado foi checada só por busca de palavras nos casos existentes, não por revisão completa.
+Observação: o campo `exige_prova` nas perguntas é convenção deste caso de teste (o formato rápido de `casos/rapidos.js` não o usa). Profissão do culpado conferida só por busca de palavras.
