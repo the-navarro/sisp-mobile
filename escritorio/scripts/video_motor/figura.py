@@ -39,7 +39,7 @@ def braco_apontando(lz, ombro, cotovelo, pulso, direcao_mao, manga, pele, sombra
     # mão: palma e dedos a partir do pulso
     ux, uy, _ = _unit((0, 0), direcao_mao)
     px, py = pulso[0] + ux * 9, pulso[1] + uy * 9
-    capsula(lz, pulso, 7.5, (px, py), 9.0, pele)
+    capsula(lz, pulso, 7.5, (px, py), 10.0, pele)
     # dedos dobrados (três), em leque sobre a palma
     nx, ny = -uy, ux
     for k, off in enumerate((-6.0, -1.5, 3.0)):

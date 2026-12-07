@@ -15,7 +15,11 @@ def carregar(pasta, pid, busto=True, tam=900):
     caminho = os.path.join(pasta, nome)
     if not os.path.exists(caminho):
         raise FileNotFoundError(f"retrato ausente: {caminho} (rode render_retratos.js)")
-    return Image.open(caminho).convert('RGBA')
+    im = Image.open(caminho).convert('RGBA')
+    arr = np.array(im)
+    # o renderer deixa um véu tênue (alfa 15 e 34) atrás do busto: some com ele; bordas de alfa alto ficam
+    arr[..., 3] = np.where(arr[..., 3] < 40, 0, arr[..., 3])
+    return Image.fromarray(arr, 'RGBA')
 
 
 def escurecer(im, f):

@@ -102,24 +102,25 @@ def prisao_b1(ret):
                      'Técnica em sinalização náutica', 'Arquivo Reservado')
     selo = carimbo('PRESO')
     gota = _gota()
-    # posições das têmporas no busto (unidades do retrato de 100): suor descendo pelas têmporas
-    tempora = [(36.0, 30.0), (64.0, 27.0)]
+    # têmporas no busto (unidades do retrato de 100; olhos ~ 50, topo do cabelo ~ 19): suor descendo
+    tempora = [(34.0, 38.0), (66.0, 36.0)]
     deslocs = [0.0, 0.47]
 
     def quadro(i, t):
         lz = Lienzo()
         lz.img = fundo.copy()
-        # close: a câmera empurra devagar até 2,6 s; depois o close fica ao fundo, escuro
-        k = lerp(1.0, 1.1, ease(min(t, 2.6) / 2.6))
+        # close: a câmera empurra devagar até 2,6 s; depois o close fica ao fundo, escuro.
+        # Topo do cabelo em y~40 e queixo em y~527 (o terço de baixo começa em 533).
+        k = lerp(0.9, 1.0, ease(min(t, 2.6) / 2.6))
         ab = 1 - 0.78 * passo_t(t, 2.9, 3.3)  # o close apaga quando entra a ficha
-        lz.sprite(busto, 225, 285 + 135 * k, w=900 * k, alpha=ab)
+        lz.sprite(busto, 225, 40 + 280 * k, w=900 * k, alpha=ab)
         feixe(lz, 70, -30, 40, 300, 720, '#fff1c8', 0.07 * ab, desfoque=14)
-        persianas(lz, passo=50, altura=22, a=0.42 * ab, deslocamento=t * 12)
+        persianas(lz, passo=50, altura=22, a=0.36 * ab, deslocamento=t * 12)
         # gotas de suor nas têmporas: descem e recomeçam
         for (ux, uy), dsl in zip(tempora, deslocs):
             ph = (t * 0.85 + dsl) % 1.0
             sx = 225 - 450 * k + 9 * k * ux
-            sy = 285 - 315 * k + 9 * k * uy + ph * 26
+            sy = (40 - 170 * k) + 9 * k * uy + ph * 26
             lz.sprite(gota, sx, sy, w=7, alpha=ab * min(1.0, ph * 6))
         # lampejo branco entre 2,6 e 3,0 s
         fl = max(0.0, 1 - abs(t - 2.8) / 0.4)
@@ -134,7 +135,7 @@ def prisao_b1(ret):
             c = passo_t(t, 5.2, 5.5)
             if c > 0:
                 w_selo = lerp(232, 150, c)
-                lz.sprite(selo, 226, 352, w=w_selo, ang=12, alpha=min(1.0, c * 1.4))
+                lz.sprite(selo, 244, 368, w=w_selo, ang=12, alpha=min(1.0, c * 1.4))
         poeira(lz, t, n=30, seed=7, c=(200, 220, 255), vel=3)
         vinheta(lz, 0.72)
         return lz.para_quadro()
@@ -188,9 +189,10 @@ def desfecho_b5(ret):
         a_anel = passo_t(t, 1.6, 2.1) * (1 - passo_t(t, 6.6, 7.0))
         if a_anel > 0:
             lz.camada(lambda d: d.elipse(318, 290, 130, 128, contorno=cor(LARANJA_PROVA, a_anel), largura=3))
-        # transição para a prisão: a culpada anda para o centro e baixa a cabeça (busto descai 18 px)
+        # transição para a prisão: a culpada anda para o centro e baixa um pouco a cabeça (busto desce 10 px;
+        # o ombro fica acima de y 533, o terço de baixo)
         v = passo_t(t, 6.6, 7.6)
-        ox, oy = 129.0 * v, 18.0 * v
+        ox, oy = 129.0 * v, 10.0 * v
         dim = 1 - 0.14 * v
         # braço que aponta: entra em 2,6 a 3,6 s; some com a troca de plano
         u = passo_t(t, 2.6, 3.6)
