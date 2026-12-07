@@ -23,6 +23,8 @@ FONTES = {
     'sans_b': 'DejaVuSans-Bold.ttf',
     'mono': 'DejaVuSansMono.ttf',
     'mono_b': 'DejaVuSansMono-Bold.ttf',
+    'serif': 'DejaVuSerif.ttf',
+    'serif_b': 'DejaVuSerif-Bold.ttf',
 }
 
 
@@ -78,6 +80,15 @@ class D:
 
     def texto(self, x, y, s, nome, px, fill, anc='ls'):
         self.d.text((x * S, y * S), s, font=fonte(nome, px), fill=fill, anchor=anc)
+
+    def texto_esp(self, x, y, s, nome, px, fill, esp=2.0):
+        """Texto centrado em x com espaçamento entre letras esp (lógico); baseline em y."""
+        f = fonte(nome, px)
+        larg = sum(f.getlength(c) for c in s) + esp * S * (len(s) - 1)
+        cx = x * S - larg / 2
+        for c in s:
+            self.d.text((cx, y * S), c, font=f, fill=fill, anchor='ls')
+            cx += f.getlength(c) + esp * S
 
 
 class Lienzo:
