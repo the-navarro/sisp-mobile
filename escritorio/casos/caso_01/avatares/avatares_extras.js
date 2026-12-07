@@ -1,4 +1,4 @@
 /* A Bike da Garagem (caso 01, teste do escritório): retratos dos suspeitos */
-PDX.gilson={e:'almond',n:'pointed',b:'straight',bt:1.2,lp:.9,mw:1,sp:8,sk:'#c99a72',sh:'#a67a58',hc:'#1a1412',hs:'swept',bg:['#4c5a30','#161e0c'],deco:'',out:'flannel',oc:'#d2582a',oc2:'#e8dcc8',ic:'#3a2616',age:29,g:'',ex:['earbuds'],ms:0};
+PDX.gilson={e:'almond',n:'pointed',b:'arch',bt:.9,lp:.9,mw:1,sp:8,sk:'#c99a72',sh:'#a67a58',hc:'#1a1412',hs:'swept',bg:['#4c5a30','#161e0c'],deco:'',out:'flannel',oc:'#d2582a',oc2:'#e8dcc8',ic:'#3a2616',age:29,g:'',ex:['earbuds'],ms:0};
 PDX.neide={e:'round',n:'button',b:'arch',bt:.9,lp:1,mw:1,sp:7.9,sk:'#e2b898',sh:'#bd9274',hc:'#9a5a34',hs:'bob',bg:['#6a5a22','#1c1606'],deco:'keys',out:'apron',oc:'#2f6aa8',oc2:'#e8e4da',ic:'#4a3626',age:58,g:'round',ex:['wr','earrg'],ms:-.1};
-PDX.fabio={e:'almond',n:'bulb',b:'straight',bt:1.1,lp:.9,mw:1,sp:8,sk:'#d4a57f',sh:'#ae8562',hc:'#5a4030',hs:'short',bg:['#4a4e56','#14161a'],deco:'',out:'uniform',oc:'#8e939b',oc2:'#f2efe8',ic:'#2a1c12',age:34,g:'',ex:['lanyard'],ms:.1};
+PDX.fabio={e:'almond',n:'pointed',b:'straight',bt:1.1,lp:.9,mw:1,sp:8,sk:'#d4a57f',sh:'#ae8562',hc:'#5a4030',hs:'short',bg:['#4a4e56','#14161a'],deco:'',out:'uniform',oc:'#8e939b',oc2:'#f2efe8',ic:'#2a1c12',age:34,g:'',ex:['lanyard'],ms:.1};
