@@ -5,7 +5,7 @@
 Objetivo: uma equipe de agentes especializados produz cada caso do SISP sem a Lary ter que chamá-los um a um, e o painel mostra quem está com cada tarefa.
 
 ## 1. Estrutura (já incluída neste zip)
-- `.claude/agents/`: 10 agentes + gerente-code (veja o quadro abaixo)
+- `.claude/agents/`: 13 agentes + gerente-code: os 10 originais mais `sotaque` (Criação), `diretor-arte` (Gerência) e `integrador` (Auditoria)
 - `.claude/commands/novo-caso.md`: o comando `/novo-caso <modo> <briefing>`
 - `CLAUDE.md`: regras gerais
 - `painel/index.html`: escritório animado (SVG puro, sem bibliotecas)
