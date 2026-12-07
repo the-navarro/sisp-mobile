@@ -8,3 +8,5 @@
 - Git: desenvolva na branch de trabalho, mostre à Lary e só aplique na main com a aprovação dela. Nunca crie PR sem pedido.
 - Painel ao vivo (Artifact): https://claude.ai/artifact/K1bBjo9Fb8o66MFe2XG35n. O andamento é gravado também em `andamento/atual` no banco do painel (ArtifactData). O arquivo do painel está em `escritorio/painel/index.html`; a versão publicada lê do banco em vez de `andamento.json`.
 - Chaves do Google (áudio): ficam fora do repositório, em `/root/.sisp/chaves.txt` (uma por linha), e são passadas ao `gerar_audio.py` pela variável `GEMINI_API_KEYS`. Se o arquivo sumir (ambiente novo), peça de novo à Lary. Nunca imprima nem comite as chaves.
+- **Regra de tempo real (autorizada pela Lary):** sempre que algo acontecer em um caso (agente chamado, terminou, dúvida, consulta a colega, reprovação), atualize o painel na hora, sem esperar o fim de uma fase e sem pedir aprovação. Detalhes em `.claude/commands/novo-caso.md`.
+- Modelos dos agentes: roteirista em Sonnet, todos os outros em Haiku.
