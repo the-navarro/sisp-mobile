@@ -8,6 +8,10 @@ E.SU=J.SU.slice();
 E.SUALL=E.SU.slice();E.WV={'c:chapelaria':['gastao'],'c:camera':['bernardo']};
 const WHY={gastao:'O livro da chapelaria mostra que o Dr. Gastão Amaral retirou o casaco às 21h52 e saiu da festa sem devolvê-lo. É agente marítimo e atende clientes de que ninguém fala.',bernardo:'A câmera da marina o mostra no píer e depois fora do quadro. Bernardo Lessa é guia do Centro Cultural e aprendiz de marinheiro, e trabalha para o Lauro nas horas vagas.'};E.SUALL.forEach(z=>{if(WHY[z.id])z.why=WHY[z.id]});
 ['guias','LOCREQ','DDPESO','secao','mecanica','parceiro','modos_dupla','guia','epilogo','reconstrucao','opcional_pericia','EVCHEFE','EVW','desfecho','fios_alibi','tunel','interativos','celular','cenarios','ent','TSX'].forEach(k=>delete E[k]);
+/* o túnel aparece na planta, trancado pela maré até o fim do caso (toque mostra o aviso) */
+E.plan=Object.assign({},J.plan,{R:[['Cais velho|e túnel|🔒 alagado até|domingo, 09h40',250,54,100,166,'O túnel está alagado até domingo, 09h40. Veja a tábua de marés. Prenda a culpada: depois da prisão, o delegado desce na maré baixa.']]});
+/* rádio do farol: tocador de gravação de clipe único (js/49-gravacao-prova.js) */
+E.gravs={radio:(window.E5&&window.E5.radio)||{dur:16.5,src:'assets/voz/e5_radio.mp3?v=1',nome:'Gravação do rádio do farol',rec:'',transc:''}};
 E.esp=true;E.solo=true;E.mec=['🌊 A maré manda'];E.opcional=J.opcional_pericia;E.solveAt=J.solveAt;
 /* o painel de fios do álibi (js/41) é feito para e2 e fixa o nome da culpada: não ligar em e5 (veja DÚVIDA técnica no roteiro) */
 Object.keys(J.TSX).forEach(k=>{E.TS[k]=J.TSX[k]});
@@ -71,7 +75,10 @@ if(typeof cela==='function')cela('e5','celular',J.celular);
 /* ---------- túnel: só abre depois do epílogo (acusação certa); pegar o caderno chama revAbrir() ---------- */
 const T=J.tunel;
 window.e5Tunel=(st)=>{let o=document.getElementById('e5tun');st=st||0;
- if(st>=4){if(o)o.remove();S.tunel=1;try{save()}catch(e){}try{revAbrir()}catch(e){}return}
+ if(!(C&&C.id==='e5'&&S.won)){try{tst('O túnel está alagado até domingo, 09h40.')}catch(e){}return}
+ if(st>=4){if(o)o.remove();S.tunel=1;try{save()}catch(e){}
+  /* a revelação só desenha no menu (MENU): sai do caso para a trilha e abre a ligação da Corregedora */
+  try{toCases()}catch(e){}setTimeout(()=>{try{revAbrir()}catch(e){}},350);return}
  if(!o){o=document.createElement('div');o.id='e5tun';document.body.appendChild(o)}
  const tx=[T.abre,T.porta,T.nicho,T.caderno][st],bt=['Entrar no túnel','Seguir até o fim',T.pegar,'Continuar'][st];
  o.style.cssText='position:fixed;inset:0;z-index:2700;background:#05080c center/cover no-repeat url(assets/casos/e5_loc_tunel.webp);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px;font-family:Georgia,serif;color:#e8edf5';

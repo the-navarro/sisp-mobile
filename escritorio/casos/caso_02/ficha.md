@@ -358,3 +358,5 @@ DÚVIDA técnica 7: posições das provas nos cenários (`cenarios.<local>.h`) e
 
 
 **Vídeo do brinde (janela final):** o vídeo vai de 23h58 a 00h04 (Dora sai às 23h58, a luz apaga às 00h00, ela volta ofegante às 00h02). Interativos: `reservado-e5-arte.js` é a fonte da verdade para detalhes escondidos (`SEC`), digitais, vídeos e áudio; `dados.json` guarda só as páginas dos livros (`interativos.pg`).
+
+**Decisões da CEO (rodada de integração):** sem mensagem de ponte nem da Malu depois do Farol; o epílogo da Dora fica como gravado ("Eu só queria cuidar da luz, delegado. O resto pagava a casa da minha mãe.").

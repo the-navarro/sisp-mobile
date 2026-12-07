@@ -24,15 +24,16 @@ const existe = f => fs.existsSync(path.join(RAIZ, f.split('?')[0]));
   for (const id of IDS) {
     const E = [], A = [];
     const dados = await p.evaluate(id => {
-      const C = CASES.find(c => c.id === id);
+      const ALL = CASES.concat((window.ESP || []).filter(e => !CASES.includes(e)));
+      const C = ALL.find(c => c.id === id);
       if (!C) return null;
-      const outros = CASES.filter(c => c.id !== id && c.SUALL).flatMap(c => c.SUALL.map(z => ({caso: c.id, id: z.id, n: z.n})));
+      const outros = ALL.filter(c => c.id !== id && c.SUALL).flatMap(c => c.SUALL.map(z => ({caso: c.id, id: z.id, n: z.n})));
       const attr = i => { const d = PDX[i] || {}; return {hs: d.hs, out: d.out, oc: d.oc, hc: d.hc, bg: (d.bg || [])[0], sk: d.sk, age: d.age}; };
       const ids = C.SUALL.map(z => z.id);
       const iguais = (a, b) => ['hs', 'out', 'oc', 'hc', 'bg', 'sk'].filter(k => a[k] && a[k] === b[k]).length;
       const dentro = [], fora = [];
       ids.forEach((x, i) => ids.slice(i + 1).forEach(y => { const n = iguais(attr(x), attr(y)); if (n >= 3) dentro.push(`${x} e ${y} (${n} atributos iguais)`); }));
-      ids.forEach(x => CASES.filter(c => c.id !== id && c.SUALL).forEach(c => c.SUALL.forEach(z => { const n = iguais(attr(x), attr(z.id)); if (n >= 4) fora.push(`${x} e ${z.id} de ${c.id} (${n} atributos iguais)`); })));
+      ids.forEach(x => ALL.filter(c => c.id !== id && c.SUALL).forEach(c => c.SUALL.forEach(z => { const n = iguais(attr(x), attr(z.id)); if (n >= 4) fora.push(`${x} e ${z.id} de ${c.id} (${n} atributos iguais)`); })));
       const semRetrato = ids.filter(x => !PDX[x]);
       const idades = ids.filter(x => PDX[x] && PDX[x].age && PDX[x].age < 18);
       const nomesRepetidos = C.SUALL.filter(z => outros.some(o => o.n === z.n)).map(z => z.n);
@@ -81,7 +82,7 @@ const existe = f => fs.existsSync(path.join(RAIZ, f.split('?')[0]));
     if (!dados.WP) E.push('sem papel de parede (WP)');
     // papel de parede: nada de desenho atrás dos ícones
     fs.mkdirSync(path.join(SAIDA, id), {recursive: true});
-    await p.evaluate(id => { META.onb = 1; ONS = null; META.pl = {n: 'T', g: 'f'}; if (window.ARRQ) ARRQ.length = 0; MENU = 0; startCase(id, 1); S.seen = 4; S.cd1 = 1; S.lv = 2; CUT = null; IFX = 0; S.tab = 'phone'; render(); }, id);
+    await p.evaluate(id => { META.onb = 1; ONS = null; META.pl = {n: 'T', g: 'f'}; if (window.ARRQ) ARRQ.length = 0; MENU = 0; if (id[0] === 'e') espGo(id, 1); else startCase(id, 1); S.seen = 4; S.cd1 = 1; S.lv = 2; CUT = null; IFX = 0; S.tab = 'phone'; render(); }, id);
     await p.waitForTimeout(700);
     await p.screenshot({path: path.join(SAIDA, id, 'celular.png')});
     await p.addStyleTag({content: '.ph>*:not(.pwl){visibility:hidden!important}'});
@@ -94,7 +95,8 @@ const existe = f => fs.existsSync(path.join(RAIZ, f.split('?')[0]));
     // imagens para conferir com os olhos
     await p.setViewportSize({width: 1500, height: 900});
     await p.evaluate(({id, ids}) => {
-      const C = CASES.find(c => c.id === id);
+      const ALL = CASES.concat((window.ESP || []).filter(e => !CASES.includes(e)));
+      const C = ALL.find(c => c.id === id);
       document.body.style.cssText = 'margin:0;background:#111;color:#fff;font:12px sans-serif';
       const ret = '<div style="display:flex;gap:6px;padding:6px;flex-wrap:wrap">' + ids.map(i => `<div style="width:120px;text-align:center"><div style="width:120px;height:120px">${av(i, 120)}</div>${C.SUALL.find(z => z.id === i).n.split(' ')[0]}</div>`).join('') + '</div>';
       const cen = '<div style="display:grid;grid-template-columns:repeat(3,480px);gap:6px;padding:6px">' + C.LO.map(l => { const s = SCN[id + ':' + l.id]; if (!s) return ''; return `<div>${l.id}<svg viewBox="0 0 360 230" width=480 height=306 style="display:block">${s.b}${Object.entries(s.h || {}).map(([k, [x, y, z]]) => `<g transform="translate(${x} ${y})"><g transform="scale(${z})"><g transform="translate(-120 -90)">${art(k)}</g></g></g>`).join('')}</svg></div>`; }).join('') + '</div>';

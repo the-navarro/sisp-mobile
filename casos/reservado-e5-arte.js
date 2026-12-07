@@ -58,7 +58,7 @@ AR.e5gerador=()=>`${shd(120,166,64,7)}<g transform="rotate(4 120 90)">${RC(70,12
 
 AR.e5diarioi=()=>`${shd(120,166,42,6)}<g transform="rotate(-6 120 92)">${RC(88,36,66,100,'#6a1e2e','rx="3"')}${PA('M154 136 L154 122 L140 136 Z','#a06a72')}${RC(132,36,6,100,'#2a2a30')}<circle cx="135" cy="80" r="3" fill="#c9ced6" />${RC(96,54,24,28,'#e8e4da','rx="1"')}${RC(99,57,18,18,'#8aa0b0')}${RC(96,98,24,24,'#e8e4da','rx="1"')}${RC(99,101,18,16,'#b0a080')}${RC(92,40,4,90,'#4a1420','opacity=".5"')}</g>`;
 
-AR.e5celular=()=>`${shd(120,166,40,6)}<g transform="rotate(-8 120 96)">${RC(84,50,72,118,'#1b1e26','rx="10" stroke="#07080b" stroke-width="2"')}${RC(92,62,56,96,'#0f1a22','rx="3"')}${RC(106,66,28,3,'#2a3a48')}${RC(114,146,12,3,'#2a3a48','rx="1"')}</g>`;
+AR.e5celular=()=>`${shd(120,166,40,6)}<g transform="rotate(-8 120 96)">${RC(84,50,72,118,'#2c323e','rx="10" stroke="#9aa4b3" stroke-width="3"')}${RC(92,62,56,96,'#2a6a96','rx="3"')}${RC(98,72,44,10,'#7fc4ea','rx="2"')}${RC(98,88,34,8,'#5aa0cc','rx="2"')}${RC(106,66,28,3,'#0b0d10')}${RC(114,146,12,3,'#cfe6f4','rx="1"')}</g>`;
 
 /* ---------- mapa EVA ---------- */
 Object.assign(EVA,{
@@ -100,7 +100,8 @@ const IXM5={};
 
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
 IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:1,cand:['Gastão','Dora','Graça','Lauro'],ttl:'Levantar digitais da caixa de comando'};
-IXM5.radio={aud:1,dur:16.5,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · porta pesada se fechando)'};
+/* o tocador é o das gravações (js/49-gravacao-prova.js, C.gravs): clipe único, ligado em reservado-e5.js */
+const RADIO5={dur:16.5,src:'assets/voz/e5_radio.mp3?v=1',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n[som: microfone preso por 9 segundos: passos de bota, estalo seco de trava, porta pesada se fechando]'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};
@@ -124,7 +125,7 @@ SCN['e5:maquinas']={b:RC(0,0,360,150,'#1a2228')+RC(14,58,116,92,'#2e3a3c','rx="4
 SCN['e5:adega']={b:RC(0,0,360,150,'#1e1a16')+PA('M170 150 V60 Q200 20 230 60 V150','#2a241c','stroke="#3a3026" stroke-width="3"')+RC(14,30,110,4,'#5a4026')+RC(14,60,110,4,'#5a4026')+RC(14,90,110,4,'#5a4026')+Array.from({length:6},(_,i)=>RC(18+i*18,18,10,12,'#3a4a3a','rx="3"')).join('')+RC(14,30,110,2,'#0a0a0a','opacity=".4"')+PISO('#2a241c','#211c16',150),h:{caixas:[150,190,.26],porta:[284,100,.3]}};
 SCN['e5:tunel']={b:RC(0,0,360,230,'#070b10')+PA('M0 0 L130 70 L130 170 L0 230Z','#1a2430')+PA('M360 0 L230 70 L230 170 L360 230Z','#141c26')+PA('M0 0 L360 0 L230 70 L130 70Z','#0c1218')+PA('M0 230 L130 170 L230 170 L360 230Z','#1a2a34')+RC(130,70,100,100,'#101820')+PA('M0 230 L130 170 L230 170 L360 230Z','#1a3a4a','opacity=".5"')+PA('M150 196 h40 M170 206 h60 M120 214 h90','none','stroke="#2c5a6a" stroke-width="1"')+PA('M165 150 V112 Q180 96 195 112 V150Z','#05080c','stroke="#2a3540" stroke-width="2"')+LZ(180,40,60,'#9cc4e0',.06)+`<g transform="rotate(12 290 90)">${RC(262,70,56,34,'#e8dcb4','rx="2"')}${T(266,82,5.4,'TÚNEL · DOMINGO','#1b2a4a','font-weight="700"')}${T(266,92,5,'abre 09h40','#2b2418')}${T(266,100,5,'fecha 12h10','#2b2418')}</g>`,h:{nicho:[180,128,.2]}};
 
-window.E5={locais:['salao','escada','lanterna','maquinas','adega','tunel'],provas:Object.keys(EVA).filter(k=>/^(tabua|chapelaria|lama|chaveiro|guincho|corpo|diario|base|radio|caixa|gerador|chave|luvas|caixas|porta|nicho|camera|videobrinde|portao|cofre|diarioi|extrato)$/.test(k)),planta:AR.e5planta};
+window.E5={radio:RADIO5,locais:['salao','escada','lanterna','maquinas','adega','tunel'],provas:Object.keys(EVA).filter(k=>/^(tabua|chapelaria|lama|chaveiro|guincho|corpo|diario|base|radio|celular|caixa|gerador|chave|luvas|caixas|porta|nicho|camera|videobrinde|portao|cofre|diarioi|extrato)$/.test(k)),planta:AR.e5planta};
 
 /* ---------- ligação dos ids à coleção de cada tipo (mesmo formato de reservado-interativo.js) ---------- */
 const def5=(O,T5)=>Object.keys(T5).forEach(id=>{const old=Object.getOwnPropertyDescriptor(O,id);Object.defineProperty(O,id,{configurable:true,enumerable:true,get(){if(typeof C!=='undefined'&&C&&C.id==='e5')return T5[id];return old&&old.get?old.get.call(O):(old?old.value:undefined)}})});
