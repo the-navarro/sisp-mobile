@@ -1,0 +1,154 @@
+{
+ "id": "t1",
+ "tipo": "rapido",
+ "titulo": "A Bike da Garagem",
+ "cenario": {
+  "local": "Edifício Araucária, garagem do subsolo, bairro Batel, Curitiba (PR)",
+  "horario_do_crime": "terça-feira, entre 14h40 e 15h30",
+  "resumo": "A bicicleta elétrica do entregador Davi Nunes, de 27 anos, estava presa por um cadeado no bicicletário da garagem. Na terça à tarde o cadeado apareceu cortado e a bicicleta sumiu. Sem ela, Davi perdeu o ganha-pão da semana."
+ },
+ "abertura_chefe": "Uma bicicleta elétrica some de uma garagem trancada. Não tem arrombamento de portão, então foi alguém que entra ali com naturalidade. Três pessoas circulavam pelo prédio. Descubra quem levou a bike.",
+ "suspeitos": [
+  {
+   "id": "wesley",
+   "nome": "Wesley Prado",
+   "idade": 29,
+   "papel": "Entregador, morador do 4º andar e rival de Davi",
+   "aparencia": "Jaqueta térmica, capacete pendurado no braço",
+   "perfil": "Já brigou com Davi por pontos de entrega. Fala alto e não esconde a birra."
+  },
+  {
+   "id": "neide",
+   "nome": "Neide Kowalski",
+   "idade": 58,
+   "papel": "Zeladora do prédio",
+   "aparencia": "Avental azul, molho de chaves na cintura",
+   "perfil": "Tem a chave de tudo e reclamou várias vezes da bike no bicicletário."
+  },
+  {
+   "id": "fabio",
+   "nome": "Fábio Lemos",
+   "idade": 34,
+   "papel": "Técnico de elevadores da empresa de manutenção",
+   "aparencia": "Uniforme cinza, maleta de ferramentas, crachá no bolso",
+   "perfil": "Educado e prestativo. Visita o prédio todo mês e conhece cada canto."
+  }
+ ],
+ "interrogatorio": {
+  "wesley": [
+   {
+    "pergunta": "Você brigou com o Davi, não foi?",
+    "resposta": "Foi, por causa de ponto de entrega, e daí? Eu não ia roubar a bike dele. Terça à tarde eu estava rodando na rua, pergunte ao aplicativo.",
+    "libera_prova": "p3",
+    "registra_afirmacao": "A0"
+   }
+  ],
+  "neide": [
+   {
+    "pergunta": "A senhora reclamava da bike no bicicletário?",
+    "resposta": "Reclamava, ocupava vaga. Mas eu nunca mexeria no que é dos outros. Na terça eu saí às 14h para uma consulta e só voltei de noite.",
+    "libera_prova": "p4",
+    "registra_afirmacao": "A1"
+   }
+  ],
+  "fabio": [
+   {
+    "pergunta": "O que o senhor fez no prédio na terça?",
+    "resposta": "Revisão do elevador social, o dia inteiro. Fiquei no 7º andar, na casa de máquinas. Nem desci até a garagem, não tenho motivo.",
+    "registra_afirmacao": "A2",
+    "libera_prova": "p2"
+   },
+   {
+    "pergunta": "O senhor conhece o bicicletário?",
+    "resposta": "Passo por ele quando venho de carro. Não entro na garagem do prédio, o estacionamento é só dos moradores.",
+    "libera_prova": "p5"
+   }
+  ]
+ },
+ "provas": [
+  {
+   "id": "p1",
+   "nome": "Cadeado cortado",
+   "descricao": "O cadeado foi cortado com um alicate de corte, de lâmina fina, por quem tinha ferramenta profissional. Não há marca de serra nem de força bruta.",
+   "ilustracao_nova": "Cadeado partido no chão do bicicletário",
+   "disponivel": "inicio"
+  },
+  {
+   "id": "p2",
+   "nome": "Registro do elevador",
+   "descricao": "O elevador social parou no subsolo na terça às 15h12, aberto com o cartão do técnico de manutenção, e voltou ao 7º andar às 15h24.",
+   "ilustracao_nova": "Tela do painel do elevador com o horário 15h12 destacado",
+   "disponivel": "apos_fabio_q1"
+  },
+  {
+   "id": "p3",
+   "nome": "Histórico do aplicativo de entregas",
+   "descricao": "Na terça, das 14h30 às 16h, Wesley fez três entregas na região do Água Verde, com a localização ativa no aplicativo.",
+   "ilustracao_nova": "Celular com o mapa de três entregas e a localização",
+   "disponivel": "apos_wesley_q1"
+  },
+  {
+   "id": "p4",
+   "nome": "Comprovante da consulta",
+   "descricao": "Neide Kowalski deu entrada na clínica às 14h20 e saiu às 17h40 na terça, segundo a recepção.",
+   "ilustracao_nova": "Ficha de atendimento com horários de entrada e saída",
+   "disponivel": "apos_neide_q1"
+  },
+  {
+   "id": "p5",
+   "nome": "Anúncio da bike",
+   "descricao": "Na quarta, um anúncio vendeu uma bicicleta elétrica igual à de Davi, a preço baixo. O vendedor mandou mensagem pelo número de Fábio Lemos.",
+   "ilustracao_nova": "Anúncio de venda com a bike e o número do vendedor",
+   "disponivel": "apos_fabio_q2"
+  },
+  {
+   "id": "p6",
+   "nome": "Ordem de serviço",
+   "descricao": "A ordem de serviço do elevador social foi aberta para a casa de máquinas, no 7º andar. Nada previsto para o subsolo.",
+   "ilustracao_nova": "Folha de ordem de serviço com o 7º andar circulado",
+   "disponivel": "apos_fabio_q1"
+  }
+ ],
+ "contradicao": {
+  "suspeito": "fabio",
+  "afirmacao": "A2",
+  "prova": "p2",
+  "explicacao": "Fábio disse que não desceu até a garagem, mas o elevador abriu no subsolo às 15h12 com o cartão dele, e a ordem de serviço só previa trabalho no 7º andar."
+ },
+ "solucao": {
+  "culpado": "fabio",
+  "motivo": "Estava endividado e viu a bike barata e sem vigilância. Vendeu-a no dia seguinte.",
+  "como": "Desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado com o alicate da própria maleta e subiu de novo com a bike."
+ },
+ "dicas": [
+  "Compare onde cada um diz que estava com o que os registros mostram.",
+  "Wesley e Neide têm comprovantes de onde estavam no horário.",
+  "Quem tinha ferramenta profissional e acesso ao subsolo?"
+ ],
+ "palpites_parceiro": [
+  {
+   "id": "pa",
+   "quando": "apos_abrir_caderno",
+   "aponta_para": "wesley",
+   "correto": false,
+   "texto": {
+    "marcos": "Rival que briga por ponto de entrega e mora no prédio. Eu apostaria no Wesley, é o jeito mais fácil de acertar.",
+    "beatriz": "Birra antiga e acesso à garagem? Parece o Wesley. Mas vale conferir antes de acusar."
+   }
+  },
+  {
+   "id": "pb",
+   "quando": "apos_p2",
+   "aponta_para": "fabio",
+   "correto": true,
+   "texto": {
+    "marcos": "Espera. O elevador abriu no subsolo com o cartão do técnico, e ele jurou que nem desceu lá. Isso merece uma conversa de novo.",
+    "beatriz": "O cartão do Fábio abriu o subsolo às 15h12, e a ordem de serviço só falava do 7º andar. Ele precisa explicar."
+   }
+  }
+ ],
+ "final": {
+  "acerto": "Fábio confessou e a bicicleta foi recuperada com o comprador. Davi voltou ao trabalho na semana seguinte e a empresa afastou o técnico.",
+  "erro": "A pessoa que você acusou tem comprovante de onde estava. A bike continua sumida. Releia o registro do elevador e a ordem de serviço."
+ }
+}

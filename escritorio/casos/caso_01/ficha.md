@@ -5,12 +5,28 @@ Briefing da Lary: teste do escritório de agentes com um caso simples. Tema: sum
 IMPORTANTE (teste): NÃO mexer nos arquivos do jogo (`casos/`, `js/`, `assets/`). Escreva tudo em `escritorio/casos/caso_01/` (dados no formato rápido, em `dados_rapido.json`). Este caso não vai para a main.
 
 ## Resumo
-(preencher)
+"A Bike da Garagem": na terça à tarde, a bicicleta elétrica do entregador Davi Nunes (27) sumiu do bicicletário do subsolo do Edifício Araucária, no Batel, em Curitiba. O cadeado foi cortado com alicate profissional.
+
 ## Culpado e motivo
-(preencher)
+Fábio Lemos, técnico de elevadores. Endividado, desceu ao subsolo às 15h12 com o cartão do elevador, cortou o cadeado com o alicate da maleta e vendeu a bike na quarta. Contradiz a própria fala ("nem desci até a garagem") com o registro do elevador e a ordem de serviço (só 7º andar).
+
 ## Suspeitos
-(preencher)
+- wesley: Wesley Prado, 29, entregador rival, 4º andar. Pista falsa; álibi forte pelo histórico do aplicativo (p3).
+- neide: Neide Kowalski, 58, zeladora. Pista falsa; álibi forte pelo comprovante da clínica (p4).
+- fabio: Fábio Lemos, 34, técnico de elevadores. Culpado.
+
 ## Provas
-(preencher)
+- p1 Cadeado cortado (início)
+- p2 Registro do elevador (após Fábio, pergunta 1) é a prova da contradição
+- p3 Histórico do aplicativo de entregas (após Wesley)
+- p4 Comprovante da consulta (após Neide)
+- p5 Anúncio da bike (após Fábio, pergunta 2)
+- p6 Ordem de serviço (após Fábio, pergunta 1)
+
 ## Ordem de revelação
-(preencher)
+1. p1 no início. Palpite errado do parceiro aponta Wesley.
+2. Wesley: p3 (álibi). Neide: p4 (álibi).
+3. Fábio pergunta 1: A2 registrada, libera p2 e p6. Contradição fecha.
+4. Fábio pergunta 2: p5, que mostra o motivo e a venda.
+
+Observação: nenhuma pergunta cita prova que o jogador ainda não tem. A "profissão diferente" do culpado foi checada só por busca de palavras nos casos existentes, não por revisão completa.
