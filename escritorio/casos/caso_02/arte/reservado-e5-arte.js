@@ -37,7 +37,7 @@ AR.e5porta=()=>`${shd(120,168,96,7)}${RC(0,156,240,24,'#2a2a2e')}${RC(48,22,144,
 
 AR.e5nicho=()=>`${shd(120,168,60,6)}${PA('M60 160 V76 Q120 14 180 76 V160 Z','#1b1a18','stroke="#3a3530" stroke-width="5"')}${PA('M72 150 V78 Q120 28 168 78 V150 Z','#0c0b0a')}${RC(96,100,48,36,'#2a1f1a','rx="2"')}${RC(96,100,48,6,'#4a2a1a')}${RC(94,98,52,40,'#ffffff','opacity=".08" rx="3"')}${T(104,124,6,'CONTAS','#e8dcb4')}${T(120,150,6,'nicho do túnel','#8a929c','text-anchor="middle"')}`;
 
-AR.e5cam=()=>`<rect width="240" height="180" fill="#0b110e" /><rect y="112" width="240" height="68" fill="#132a3a" />${Array.from({length:6},(_,i)=>PA(`M0 ${124+i*9} q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0`,'none','stroke="#2c4e62" stroke-width="1"')).join('')}<rect x="130" y="96" width="110" height="10" fill="#3a2e22" />${Array.from({length:5},(_,i)=>`<rect x="${136+i*22}" y="106" width="3" height="18" fill="#2a2016" />`).join('')}<rect x="176" y="40" width="4" height="60" fill="#2a323a" /><circle cx="178" cy="38" r="8" fill="#ffe0a0" opacity=".6" /><g transform="translate(88 118)"><path d="M-26 0 L26 0 L20 8 L-20 8Z" fill="#e8e4da" /><rect x="-10" y="-10" width="18" height="10" fill="#d8d4ca" /><circle cx="-2" cy="-14" r="3" fill="#06080a" /></g>${PE(204,94,1,'#06080a',true)}${T(8,14,7,'CÂMERA DA MARINA · PÍER','#7dffb0')}${T(232,172,8,'22:04','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
+AR.e5cam=()=>`<rect width="240" height="180" fill="#0b110e" /><rect y="112" width="240" height="68" fill="#132a3a" />${Array.from({length:6},(_,i)=>PA(`M0 ${124+i*9} q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0`,'none','stroke="#2c4e62" stroke-width="1"')).join('')}<rect x="130" y="96" width="110" height="10" fill="#3a2e22" />${Array.from({length:5},(_,i)=>`<rect x="${136+i*22}" y="106" width="3" height="18" fill="#2a2016" />`).join('')}<rect x="176" y="40" width="4" height="60" fill="#2a323a" /><circle cx="178" cy="38" r="8" fill="#ffe0a0" opacity=".6" /><g transform="translate(88 118)"><path d="M-26 0 L26 0 L20 8 L-20 8Z" fill="#e8e4da" /><rect x="-10" y="-10" width="18" height="10" fill="#d8d4ca" /><circle cx="-2" cy="-14" r="3" fill="#06080a" /></g>${PE(204,94,2.2,'#06080a',true)}${T(8,14,7,'CÂMERA DA MARINA · PÍER','#7dffb0')}${T(232,172,8,'22:04','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
 
 AR.e5brinde=()=>`<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity=".55" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" />${RC(0,102,240,78,'#1c1610')}${Array.from({length:8},(_,i)=>`<g transform="translate(${18+i*28} 150)">${PE(0,0,1.1,'#06060a',false)}<rect x="-14" y="-40" width="2" height="0" fill="none" /></g>`).join('')}${RC(88,108,64,10,'#4a3a22')}${T(8,14,7,'CÂMERA DO BRINDE · SALÃO','#7dffb0')}${T(232,172,8,'23:58','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
 
@@ -45,19 +45,32 @@ AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasque
 
 AR.e5planta=()=>`<rect width="360" height="230" fill="#0c1218" />${T(12,18,9,'FAROL BRANCO · PLANTA SIMPLIFICADA','#e8dcb4')}${RC(20,30,140,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(30,52,9,'SALÃO','#e8dcb4')}${RC(170,30,50,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(176,52,8,'ESCADA','#e8dcb4')}<circle cx="262" cy="66" r="30" fill="#1d2636" stroke="#5a6a80" stroke-width="1.5" />${T(236,70,8,'LANTERNA','#e8dcb4')}${RC(20,120,110,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(28,146,8,'CASA DE MÁQUINAS','#e8dcb4')}${RC(140,120,80,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(152,146,9,'ADEGA','#e8dcb4')}${PA('M220 145 L300 175 L340 190','none','stroke="#eaa73c" stroke-width="2.5" stroke-dasharray="6 4"')}${T(246,198,7,'TÚNEL · boca no cais velho','#eaa73c')}${T(12,214,7,'Túnel passa só com a maré em 0,30 m ou menos.','#8a929c')}`;
 
+/* ---------- livros redesenhados: cada um com silhueta, cor, tamanho e material próprios (o conteúdo é o IXM pg) ---------- */
+AR.e5diario=()=>`${shd(120,166,62,7)}<g transform="rotate(-2 120 90)">${RC(62,10,116,156,'#4a2a18','rx="5"')}${RC(62,10,18,156,'#2a1408','rx="4"')}${RC(70,20,92,3,'#6a4a2a')}${RC(70,146,92,3,'#6a4a2a')}${RC(146,44,9,92,'#b8c0c8','rx="2"')}${RC(142,78,17,20,'#c9ced6','rx="3" stroke="#6a7078" stroke-width="1"')}${RC(144,84,13,3,'#59616e')}<circle cx="110" cy="76" r="6" fill="none" stroke="#c9a44a" stroke-width="2.2" />${PA('M110 82 V132','none','stroke="#c9a44a" stroke-width="3"')}${PA('M96 96 H124','none','stroke="#c9a44a" stroke-width="3"')}${PA('M96 120 Q110 140 124 120','none','stroke="#c9a44a" stroke-width="3"')}${PA('M96 120 V116','none','stroke="#c9a44a" stroke-width="3"')}${PA('M124 120 V116','none','stroke="#c9a44a" stroke-width="3"')}${RC(70,52,70,1.4,'#8a5a30','opacity=".6"')}</g>`;
+
+AR.e5tabua=()=>`${shd(120,166,92,7)}<g transform="rotate(-6 120 90)">${RC(18,40,206,114,'#8a5f3a','rx="4"')}${RC(18,40,206,6,'#6a4a2a')}${RC(106,33,28,11,'#9aa4b3','rx="3"')}${RC(28,52,170,92,'#1f3a5a','rx="2"')}${PA('M28 96 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0','none','stroke="#7fb8e0" stroke-width="3"')}${PA('M28 112 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0','none','stroke="#4f8ab8" stroke-width="2"')}${RC(28,60,170,2,'#e8e4da')}${RC(204,46,13,104,'#e8c22a','rx="1"')}${Array.from({length:12},(_,i)=>RC(204,50+i*8,6,1.2,'#2b2418')).join('')}</g>`;
+
+AR.e5chapelaria=()=>`${shd(120,164,80,6)}<g transform="rotate(-3 120 90)">${[0,1,2,3].map(i=>RC(60+i*2,38+i*3,112,104,'#f2b6c4','rx="1"')).join('')}${RC(60,38,112,104,'#f5c4d0','rx="1"')}${PA('M152 40 V140','none','stroke="#c8788a" stroke-width="1.6" stroke-dasharray="4 3"')}${RC(154,40,18,100,'#e8a2b4','opacity=".7"')}${Array.from({length:10},(_,j)=>`<circle cx="64" cy="${46+j*10}" r="1.6" fill="#ffffff" />`).join('')}${Array.from({length:8},(_,j)=>`<circle cx="170" cy="${48+j*12}" r="1.3" fill="#ffffff" />`).join('')}${Array.from({length:6},(_,j)=>RC(78,60+j*12,58,1.2,'#c8788a','opacity=".7"')).join('')}</g>`;
+
+AR.e5chaveiro=()=>`${shd(120,166,96,7)}${RC(14,20,150,130,'#4a321c','rx="4"')}${RC(20,26,138,118,'#8f6b40','rx="3"')}${Array.from({length:6},(_,i)=>{const x=36+(i%3)*46,y=50+Math.floor(i/3)*58;return `${T(x-3,y-10,8,String(i+1),'#f2e6c8','font-weight="700"')}<circle cx="${x}" cy="${y}" r="3.8" fill="#c9ced6" stroke="#59616e" stroke-width="1" />${RC(x-1,y+4,2,24,'#c9a44a')}<circle cx="${x}" cy="${y+31}" r="5" fill="none" stroke="#c9a44a" stroke-width="2.2" />`;}).join('')}${RC(172,46,58,100,'#f4f1ea','rx="3" stroke="#b6a374"')}${Array.from({length:7},(_,k)=>`<circle cx="174" cy="${52+k*13}" r="3" fill="none" stroke="#59616e" stroke-width="2" />`).join('')}${Array.from({length:6},(_,k)=>RC(182,70+k*12,40,1,'#b6a374')).join('')}</g>`;
+
+AR.e5gerador=()=>`${shd(120,166,64,7)}<g transform="rotate(4 120 90)">${RC(70,12,100,150,'#e8c22a','rx="6" stroke="#b8961a" stroke-width="2"')}${Array.from({length:9},(_,k)=>`<circle cx="72" cy="${24+k*15}" r="2.8" fill="#f4f1ea" stroke="#5a4a1a" stroke-width="1.2" />`).join('')}${RC(96,40,56,24,'#f4f1ea','rx="2"')}${RC(102,48,44,2,'#8a7a4a')}${RC(102,54,30,2,'#8a7a4a')}<ellipse cx="112" cy="104" rx="16" ry="10" fill="#2a2414" opacity=".55" /><ellipse cx="146" cy="128" rx="11" ry="8" fill="#2a2414" opacity=".5" /><ellipse cx="100" cy="134" rx="7" ry="4" fill="#1a1608" opacity=".6" />${PA('M30 24 L80 66','none','stroke="#f0c020" stroke-width="7"')}${PA('M80 66 L90 80 L83 84 L74 70 Z','#e8d6a0')}${RC(28,18,8,10,'#c0392b','rx="2"')}</g>`;
+
+AR.e5diarioi=()=>`${shd(120,166,42,6)}<g transform="rotate(-6 120 92)">${RC(88,36,66,100,'#6a1e2e','rx="3"')}${PA('M154 136 L154 122 L140 136 Z','#a06a72')}${RC(132,36,6,100,'#2a2a30')}<circle cx="135" cy="80" r="3" fill="#c9ced6" />${RC(96,54,24,28,'#e8e4da','rx="1"')}${RC(99,57,18,18,'#8aa0b0')}${RC(96,98,24,24,'#e8e4da','rx="1"')}${RC(99,101,18,16,'#b0a080')}${RC(92,40,4,90,'#4a1420','opacity=".5"')}</g>`;
+
 /* ---------- mapa EVA ---------- */
 Object.assign(EVA,{
- tabua:['book',{c:'#2a4a5a',t1:'TÁBUA DE MARÉS',t2:'Porto de Santos',band:1}],
- chapelaria:['book',{c:'#3a2a1c',t1:'CHAPELARIA',t2:'Livro de retiradas',band:1}],
+ tabua:['e5tabua'],
+ chapelaria:['e5chapelaria'],
  lama:['e5lama'],
- chaveiro:['book',{c:'#3a3f2a',t1:'CHAVES',t2:'Administração',band:1}],
+ chaveiro:['e5chaveiro'],
  guincho:['e5guincho'],
  corpo:['e5laudo'],
- diario:['book',{c:'#2a2f1e',t1:'DIÁRIO',t2:'de bordo · farol',band:1}],
+ diario:['e5diario'],
  base:['e5base'],
  radio:['e5radio'],
  caixa:['e5caixa'],
- gerador:['book',{c:'#3a2a20',t1:'REVISÃO',t2:'Gerador · contator',band:1}],
+ gerador:['e5gerador'],
  chave:['e5chave'],
  luvas:['e5luvas'],
  caixas:['e5caixas'],
@@ -67,7 +80,7 @@ Object.assign(EVA,{
  videobrinde:['e5brinde'],
  portao:['paper',{h:'PORTÃO DO PORTO',tbl:[['HORA','EVENTO','VISTO'],['22h12','saída','vigia 2'],['22h25','a bordo','assinou'],['22h45','a bordo','assinou'],['23h20','a bordo','assinou']]}],
  cofre:['paper',{h:'COFRE · ADMINISTRAÇÃO',tbl:[['HORA','AÇÃO','CÓDIGO'],['22h12','abertura','G.M.'],['22h58','fechamento','G.M.']]}],
- diarioi:['book',{c:'#4a3a2a',t1:'DIÁRIO',t2:'J. Maciel',band:1,lb:'#efe3c4'}],
+ diarioi:['e5diarioi'],
  extrato:['paper',{h:'EXTRATO DE CHAMADAS',tbl:[['HORA','CONTATO','DURAÇÃO'],['22h14','Lúcia (filha)','41 min']]}]
 });
 
@@ -128,7 +141,7 @@ const IXV5={};
 IXV5.camera=t=>{const m=Math.round(t*90),hh=p2((22+Math.floor(m/60))%24),mm=p2(m%60),ss=p2(Math.floor(t*600)%60);
  const bx=t<.044?96:t<.2?lp(96,-90,sg(t,.044,.2)):t<.8?null:lp(-60,96,sg(t,.8,.86));
  const bo=bx!==null&&bx>-70?`<g transform="translate(${bx} 118)"><path d="M-26 0 L26 0 L20 8 L-20 8Z" fill="#e8e4da" /><rect x="-10" y="-10" width="18" height="10" fill="#d8d4ca" /><circle cx="-2" cy="-14" r="3" fill="#06080a" /></g>`:'';
- const rp=t>=.067&&t<.683?PE(205,96,1,'#06080a',true):(t>=.683&&t<.75?PE(lp(205,250,sg(t,.683,.75)),86,1,'#06080a',false):(t>=.967?PE(200,86,1,'#06080a',false):''));
+ const rp=t>=.067&&t<.683?PE(205,96,2.2,'#06080a',true):(t>=.683&&t<.75?PE(lp(205,250,sg(t,.683,.75)),86,2.2,'#06080a',false):(t>=.967?PE(200,86,2.2,'#06080a',false):''));
  return `<rect width="240" height="180" fill="#0b110e" /><rect y="112" width="240" height="68" fill="#132a3a" />${Array.from({length:6},(_,i)=>PA(`M0 ${124+i*9} q15 -4 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0`,'none',`stroke="#2c4e62" stroke-width="1" transform="translate(${Math.round(Math.sin(t*6.28+i)*4)} 0)"`)).join('')}<rect x="130" y="96" width="110" height="10" fill="#3a2e22" />${Array.from({length:5},(_,i)=>`<rect x="${136+i*22}" y="106" width="3" height="18" fill="#2a2016" />`).join('')}<rect x="176" y="40" width="4" height="60" fill="#2a323a" /><circle cx="178" cy="38" r="8" fill="#ffe0a0" opacity=".6" />${bo}${rp}${HUD('CÂMERA DA MARINA · PÍER',hh+':'+mm+':'+ss,t)}`;};
 IXV5.videobrinde=t=>{const tot=23*60+58+t*7,hh=p2(Math.floor(tot/60)%24),mm=p2(Math.floor(tot)%60),ss=p2(Math.floor(t*420)%60);
  const luz=t<.286?.55:.05,dx=t<.571?null:lp(250,150,sg(t,.571,.66));
