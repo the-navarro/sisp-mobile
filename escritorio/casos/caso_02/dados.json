@@ -61,7 +61,7 @@
      "q_g4",
      "O registro do cofre mostra a administração aberta das 22h12 às 22h58. A senhora não estava no palco.",
      "cofre",
-     "[silêncio; tira os óculos e limpa devagar] Estava no escritório, contando a bilheteria. E tirando oito mil dela, pronto, falei. Foi por dinheiro, delegado, não por morte.",
+     "[silêncio; tira os óculos e limpa devagar] Estava no escritório, contando a bilheteria. Tirei oito mil dela, pronto, falei. Foi por dinheiro, delegado, não por morte.",
      "Admite o desvio e o escritório",
      "q_g3"
     ]
@@ -141,13 +141,13 @@
      "q_d4",
      "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03.",
      "gerador",
-     "[mexe no rabo de cabelo] Então alguém desligou. Quando a Graça me mandou ver, às 00h20, ele estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
-     "Passa a ter rearmado o gerador às 00h20; insiste que estava no brinde até a luz apagar",
+     "[mexe no rabo de cabelo] Então alguém desligou. Quando a Graça me mandou ver, à meia-noite e vinte, ele estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
+     "Passa a ter rearmado o gerador à meia-noite e vinte; insiste que estava no brinde até a luz apagar",
      "q_d2"
     ],
     [
      "q_d5",
-     "O vídeo do brinde a mostra no salão até as 23h58, depois fora dele, e voltando ofegante às 00h02, o minuto em que o feixe apagou.",
+     "O vídeo do brinde a mostra deixando o salão às 23h58 e voltando ofegante às 00h02, o minuto em que o feixe apagou.",
      "videobrinde",
      "[silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno e ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.",
      "Confessa; epílogo gravado",
@@ -422,7 +422,7 @@
   "radio": "Perícia: gravação da Capitania, 22h14, voz do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\" O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?",
   "celular": "Perícia: o aparelho é do Capitão, senha de quatro dígitos. A galeria, as notas e as conversas ajudam a refazer a semana dele. Que quarta, que sexta e que sábado foram esses?",
   "caixa": "Perícia (pó): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital nenhuma, só um borrão de borracha laranja com graxa de guincho: foi apertado por quem usava luvas. Quem usa luvas de borracha laranja neste porto?",
-  "gerador": "Perícia: o livro de revisão lista as rondas do gerador a cada meia hora. As linhas das 22h, 23h e 23h30 (\"tudo ok\") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A linha das 22h30, a hora da baixa-mar, está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?",
+  "gerador": "Perícia: o livro de revisão tem rondas marcadas de meia em meia hora. As revisões das 22h, 23h e 23h30 (\"tudo ok\") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A revisão das 22h30, a hora da baixa-mar, não foi feita: a linha está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?",
   "chave": "Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão e o formato é compatível com o golpe na nuca. No painel, a silhueta pintada no lugar dela estava vazia até alguém a recolocar. Quem lavou isto?",
   "luvas": "Perícia: luvas de borracha laranja de uso náutico, modelo vendido a técnicos e a tripulações, com graxa de guincho, lama de areia com sal e uma fibra de lona azul. Estão de molho, limpas por fora. Quem as calçou, e onde mais há graxa de guincho e lona azul?",
   "caixas": "Perícia: dez caixas de uísque, guia de \"bebida para a festa\" falsificada, rubrica de Graça na guia e o código da lancha de Lauro na etiqueta. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
@@ -432,7 +432,7 @@
   "cofre": "Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, pela senha da diretora. Saíram oito mil reais da bilheteria. Quem esteve ali durante esses 46 minutos?",
   "diarioi": "Perícia: caderno de capa dura, letra do faroleiro Juvenal Maciel. Fala da lanterna, do freio, da chave geral e de um túnel que só se atravessa \"com a maré baixa de lua\", e da escada de serviço, só do faroleiro e do técnico. Quem mais sabia disso?",
   "extrato": "Perícia: a videochamada de Irene com a filha começou às 22h14 e terminou às 22h55: 41 minutos, sem cortes. Irene estava em casa. Quem mais pode ter estado em casa?",
-  "videobrinde": "Perícia: vídeo contínuo, sem cortes, das 23h55 às 00h03, com o contador de tempo no canto do celular. Mostra o salão cheio e o brinde. O que cada pessoa fez entre 23h58 e 00h02?"
+  "videobrinde": "Perícia: vídeo contínuo, sem cortes, das 23h58 às 00h04, com o contador de tempo no canto do celular. Mostra o salão cheio e o brinde. O que cada pessoa fez entre 23h58 e 00h02?"
  },
  "TL": [
   [
@@ -544,16 +544,16 @@
    "c:chapelaria"
   ],
   [
-   "23:58",
-   "Dora sai de novo do salão",
-   "No vídeo do brinde, ela deixa o salão pela porta da casa de máquinas e só volta às 00h02.",
-   "c:videobrinde"
-  ],
-  [
    "23:45",
    "A maré fecha o túnel",
    "A água sobe a 0,30 m. Ninguém mais passa até domingo, 09h40.",
    "c:tabua"
+  ],
+  [
+   "23:58",
+   "Dora sai de novo do salão",
+   "No vídeo do brinde, ela deixa o salão pela porta da casa de máquinas e só volta às 00h02.",
+   "c:videobrinde"
   ],
   [
    "00:00",
@@ -599,7 +599,7 @@
   "caixas|q_g3": "As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30.",
   "celular|q_w2": "Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30.",
   "tabua|q_n3": "Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30.",
-  "gerador|q_d1": "Dora disse que revisou o gerador das 22h às 23h30, mas a linha das 22h30, a hora da baixa-mar, está em branco no livro, e as outras foram escritas de uma vez.",
+  "gerador|q_d1": "Dora disse que revisou o gerador das 22h às 23h30, mas a revisão das 22h30, a hora da baixa-mar, não foi feita (linha em branco), e as outras foram escritas de uma vez.",
   "cofre|q_g4": "O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30."
  },
  "DH": {
@@ -637,7 +637,7 @@
   "luvas|q_b2": "alto",
   "tabua|q_d3": "alto (CT A)",
   "videobrinde|q_d4": "alto (CT C)",
-  "camera|q_b1": "alto (pista falsa parcial; CT F)",
+  "camera|q_b1": "alto (CT F; testemunha, não pista falsa)",
   "camera|q_n1": "alto (pista falsa: álibi da lancha)",
   "portao|q_w1": "alto (pista falsa: álibi do navio)",
   "cofre|q_g4": "alto (pista falsa: álibi do cofre)",
@@ -1226,7 +1226,7 @@
   ],
   [
    "A meia-noite de todos",
-   "Todos assumem que ele morreu à meia-noite, quando a luz parou. E à meia-noite todos têm álibi: estavam no brinde ou longe. Regina: \"A Superintendência recebeu uma ligação dele na sexta: ele dizia ter achado uma coisa embaixo da casa.\""
+   "Todos assumem que ele morreu à meia-noite, quando a luz parou. E à meia-noite todos têm álibi: estavam no brinde ou longe. A Superintendência recebeu uma ligação dele na sexta: ele dizia ter achado uma coisa embaixo da casa."
   ],
   [
    "A maré manda",
@@ -1234,7 +1234,7 @@
   ],
   [
    "Seis nomes",
-   "A diretora de sorriso largo. O prático dono de lancha. A técnica da lanterna. A viúva do faroleiro anterior. Dois outros nomes vão surgir conforme a investigação avançar. Todos escondem algo, mas só uma escondia a hora da morte."
+   "A diretora de sorriso largo. O prático dono de lancha. A técnica da lanterna. A viúva do faroleiro anterior. Dois outros nomes vão surgir conforme a investigação avançar. Todos escondem algo. Resta saber o que cada um escondeu, e de quando."
   ]
  ],
  "reconstrucao": [
@@ -1502,49 +1502,6 @@
   }
  ],
  "interativos": {
-  "sec": {
-   "lama": [
-    0.5,
-    0.6,
-    "Entre as marcas, um fio de alga seco e um risco de graxa preta: quem subiu veio do mar e passou perto de um guincho."
-   ],
-   "base": [
-    0.5,
-    0.5,
-    "Atrás do bilhete, a chave de ferro leva uma etiqueta amarelada: \"porta do túnel\". O Capitão a guardou junto do aviso."
-   ],
-   "porta": [
-    0.4,
-    0.8,
-    "Na parede, a marca d'água sobe a 0,90 m. Fora da maré baixa, o túnel é um poço de água salgada."
-   ],
-   "chave": [
-    0.7,
-    0.4,
-    "Uma estria de sangue seco na rosca, que o solvente não alcançou: a chave foi lavada às pressas."
-   ],
-   "luvas": [
-    0.5,
-    0.5,
-    "Presa à costura do punho, uma fibra de lona azul."
-   ]
-  },
-  "ix": {
-   "caixa": {
-    "col": "dust",
-    "lab": "Levantar digitais do botão LIGA",
-    "pz": "dust",
-    "seed": 11,
-    "ok": 0,
-    "cand": [
-     "Dora",
-     "Graça",
-     "Lauro",
-     "Gastão"
-    ],
-    "ttl": "Levantar digitais da caixa de comando"
-   }
-  },
   "pg": {
    "tabua": [
     {
