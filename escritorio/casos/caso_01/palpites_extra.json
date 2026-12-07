@@ -1,0 +1,22 @@
+[
+ {
+  "id": "pc",
+  "quando": "apos_p1",
+  "aponta_para": "neide",
+  "correto": false,
+  "texto": {
+   "marcos": "Um fiapo azul ficou preso no cadeado, e a zeladora usa avental azul e guarda o molho de chaves da porta de serviço. Isso tem gosto de bolo que parece assado e está cru. Meu faro diz que a zeladora tem tudo na mão.",
+   "beatriz": "Faísca acesa! O fiapo azul no cadeado combina com o avental da zeladora, e a porta de serviço fica com as chaves dela. Deixa que eu ilumino: vale desconfiar da Neide."
+  }
+ },
+ {
+  "id": "pd",
+  "quando": "apos_p7",
+  "aponta_para": "gilson",
+  "correto": false,
+  "texto": {
+   "marcos": "A câmera da portaria pôs o Gilson na garagem às 14h08, com um alicate no bolso e uma briga antiga com o Ítalo. Cheiro de sopa que ferveu demais: a gente sente o gosto da encrenca. Meu faro diz que o rival merece outra olhada.",
+   "beatriz": "Faísca acesa! A portaria pegou o Gilson entrando na garagem às 14h08 com um alicate no bolso, e ele tinha briga antiga com o Ítalo. Deixa que eu ilumino: esse alicate merece uma conferência."
+  }
+ }
+]
