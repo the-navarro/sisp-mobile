@@ -1,22 +1,318 @@
 # Caso 02: A Noite do Farol Branco (premium e5, Santos)
 
-Modo: **premium** (Arquivo Reservado), o último caso novo e o último de Santos. Fecha a história da Rede Boreal: ao terminar, o delegado acha o caderno de pagamentos no túnel e a revelação da Regina começa (`revAbrir()`).
+Modo: **premium** (Arquivo Reservado), o último caso novo e o último de Santos. Fecha a história da Rede Boreal: ao terminar, o delegado desce ao túnel, acha o caderno de pagamentos e a revelação da Regina começa (`revAbrir()`).
 
 ## Briefing da CEO (Lary)
-A proposta está **aprovada** em `ROTEIRO_NOITE_DO_FAROL_BRANCO.md` (leia inteira): culpada **Dora Falcão** (técnica em sinalização náutica, 44), vítima **Capitão Otacílio Vasques** (72, último faroleiro), mecânica própria **"a maré manda"** (o túnel só dá passagem na baixa-mar; a tábua de marés decide os álibis), virada: a lanterna foi parada à mão às 00h00 e religada às 00h25 para fixar uma hora falsa. Elenco proposto: Graça Meireles (52, pista falsa), Nelson Cardim (41, pista falsa), Dr. Wilson Amaral (58, álibi forte), Dora Falcão (44, culpada), Bernardo Lessa (21, testemunha-chave), Irene Maciel (67, viúva do faroleiro anterior). 6 locais: salão do museu, escada em caracol, sala da lanterna, casa de máquinas, adega, túnel.
-Decisões já tomadas: seis vídeos finais (b0 a b5) como nos outros premium; as regras do `CHECKLIST_CASO.md` valem integralmente.
-Pontos a verificar pelo roteirista: (1) nomes e idades contra o `escritorio/referencias/15_catalogo_casos.md` (se algum repetir, proponha troca e avise); (2) a profissão da culpada não repete a de nenhum culpado; (3) o caso precisa fechar a história: o caderno de pagamentos cita "R.V.", e a revelação usa `casos/revelacao.js` (confira o que ela espera).
-Dúvidas de enredo vão à CEO no chat (`DÚVIDA:`), nunca decida sozinho.
+A proposta está **aprovada** em `ROTEIRO_NOITE_DO_FAROL_BRANCO.md`: culpada **Dora Falcão** (técnica em sinalização náutica, 44), vítima **Capitão Otacílio Vasques** (72, último faroleiro), mecânica **"a maré manda"** (o túnel só dá passagem na baixa-mar; a tábua de marés decide os álibis), virada: a lanterna foi parada à mão às 00h00 e religada às 00h25 para fixar uma hora falsa. Seis locais, seis vídeos finais (b0 a b5). Regras do `CHECKLIST_CASO.md` valem integralmente. Dúvidas de enredo vão à CEO no chat (`DÚVIDA:`).
+
+---
 
 ## Resumo
-(preencher)
+Santos, sábado à noite. O Farol Branco (inventado), farol histórico da ponta do cais hoje Centro Cultural do Porto, faz 120 anos e acende a lanterna pela primeira vez em anos. Na virada, no brinde, o feixe de luz **para**. Quando sobem, acham **Capitão Otacílio Vasques**, 72, último faroleiro, morto na sala da lanterna. A luz volta sozinha às 00h25. Todos assumem que ele morreu à meia-noite, quando a luz parou, e à meia-noite **todos** têm álibi (estavam no brinde ou longe). Sexta, o Capitão telefonou à Superintendente Regina Vaz dizendo que "tinha achado uma coisa embaixo da casa". O jogo é desmontar a hora falsa (a luz parada à mão), descobrir a hora verdadeira (cerca de 22h30, na baixa-mar) e provar quem sobe com um corpo por uma escada que só duas pessoas usam. A tábua de marés é a prova que decide quem **podia** estar onde, e quando.
+
+As duas perguntas do caso: (1) quem matou o Capitão, e a que horas de verdade? (2) o que ele tinha achado embaixo do farol? A segunda só se responde no túnel, no fim.
+
 ## Culpado e motivo
-(preencher)
-## Suspeitos (ids, idade, profissão)
-(preencher)
-## Provas (ids) e locais
-(preencher)
-## Ordem de revelação
-(preencher)
-## Ligações (suspeitos, chefe Regina, fim de cidade)
-(preencher)
+**Dora Falcão** (44, técnica em sinalização náutica; cuida da lanterna e do gerador).
+- **Motivo:** ela é a ponta local da Boreal. O túnel do contrabando (adega do farol até a boca no cais) é a rota de saída das peças. O Capitão achou a porta aberta na quarta e, no fim do túnel, o **caderno de pagamentos** da Boreal. Ele não mexeu ("prova fica onde está"), avisou a Superintendência na sexta e ia lacrar a porta e entregar tudo no domingo.
+- **Como:** no sábado ele desceu na baixa-mar para fotografar e lacrar a porta. Dora, avisada, o seguiu e o matou no túnel às 22h30 com a chave inglesa grande do gerador. Trouxe o corpo pela adega, pelo **guincho de serviço** e pela escada de serviço (só ela e o Capitão têm chave) até a sala da lanterna, de luvas laranja. Às 00h00, pela caixa de comando da casa de máquinas, **desligou o feixe à mão** (para o mundo achar que ele morreu naquele instante, quando todos estavam no brinde) e às 00h25 o **religou** à mão, dizendo que o gerador "rearmou sozinho". Não conseguiu pegar o caderno: o túnel alagou às 23h45 e só reabre domingo.
+- **Por que não é a mais óbvia:** é a técnica, está sempre no gerador, e a luz "parou e voltou sozinha". As pistas falsas (Graça, Nelson, Wilson) têm muito mais cheiro de crime.
+
+## A virada e o "como" (linha do tempo detalhada, sábado)
+Tábua do dia: preamar 16h15 (1,30 m); **baixa-mar 22h30 (0,20 m)**; preamar domingo 04h40 (1,40 m); baixa-mar domingo 10h55 (0,25 m). O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Janela do sábado: **21h15 às 23h45**. Janela de domingo: **09h40 às 12h10**. O túnel tem cerca de 200 m, da adega até a boca no cais velho, ao lado da marina (5 minutos a pé).
+
+| Hora | O que acontece de verdade | Prova |
+|---|---|---|
+| Qua 07h35 | Baixa-mar da manhã. O Capitão acha a porta do túnel cedida, desce, vê o caderno no fim e fotografa a porta. Não mexe. | `celular`, `base`, `tabua` |
+| Sex 17h42 | O Capitão telefona à Superintendência (6 min): "achei uma coisa embaixo da casa". | `celular` |
+| 19h00 | Abre a festa dos 120 anos. | `chapelaria` |
+| 20h00 | O Capitão acende a lanterna (cerimônia, todos veem). | `diario` |
+| 21h00 | Última anotação do Capitão no diário: "giro ok, gerador ok". | `diario` |
+| 21h12 | O Capitão liga para Dora (52 s): pede que cuide do gerador na virada. | `celular` |
+| 21h15 | A maré libera o túnel. Graça retira a chave da adega (rubrica G.M.) e a empresta ao pessoal do Nelson. | `tabua`, `chaveiro` |
+| 21h20 | Wilson discute com o Capitão no salão (Graça ouve): o Capitão diz que "o que está embaixo desta casa vai para a polícia". | `celular` |
+| 21h45 | O Capitão sai do salão pela portinha da escada de serviço, lanterna de mão. Irene o vê da porta. | EV da Irene |
+| 21h47 | Irene retira o casaco e vai para casa. | `chapelaria` |
+| 21h52 | Wilson retira o casaco e sai (Capitão ainda vivo). | `chapelaria` |
+| 22h00 | Wilson passa no portão do porto (22h12 registrado) e assina a bordo do navio. | `portao` |
+| 22h02 | **Dora retira uma trouxa** (macacão e luvas) na chapelaria e some do salão. | `chapelaria` |
+| 22h04 | A lancha de Nelson sai da marina, sozinho a bordo. | `camera` |
+| 22h06 | Bernardo senta no fim do píer da marina, a mando de Nelson. | `camera` |
+| 22h12 | Graça abre o cofre da administração (conta e desvia a bilheteria). | `cofre` |
+| 22h14 | O Capitão avisa a Capitania pelo rádio: desce à adega na baixa-mar e volta em meia hora. O microfone fica preso 9 s: passos, estalo de trava, uma pancada surda. | `radio` |
+| **22h30** | **Baixa-mar. Dora o encontra no túnel e o mata** com a chave inglesa. Hora verdadeira da morte (laudo: entre 22h e 23h30). | `corpo`, `chave`, `radio` |
+| 22h45 a 23h20 | Dora arrasta o corpo da porta do túnel ao pé do guincho, sobe o cesto pela escada de serviço (lama do túnel nos degraus, sangue no cesto) e deixa o corpo na sala da lanterna, junto ao freio. Limpa a chave inglesa e a recoloca no painel. | `lama`, `guincho`, `porta` |
+| 22h58 | Graça fecha o cofre e volta ao salão. | `cofre` |
+| 23h01 | Bernardo sai do quadro da câmera rumo ao farol: vai à adega pela boca do túnel (a maré ainda deixa) pegar uma garrafa das caixas do Nelson. | `camera` |
+| 23h12 | De dentro da adega, Bernardo vê, pela grade do poço do guincho, uma pessoa de **luvas laranja e lanterna de cabeça** puxando a corrente, com uma lona. Foge pelo túnel. Nesse minuto a lancha de Nelson volta. | testemunho |
+| 23h27 | Bernardo reaparece no píer, pálido. | `camera` |
+| 23h31 | Dora devolve a trouxa à chapelaria e volta ao salão (cabelo molhado). Graça vê. | `chapelaria` |
+| 23h35 | Irene volta para o brinde. | `chapelaria` |
+| 23h45 | **A maré fecha o túnel.** Ninguém mais passa até domingo 09h40. | `tabua` |
+| 23h58 | Dora diz que vai "ver o gerador, que esquenta na virada" e sai. Bernardo filma o brinde. | `videobrinde` |
+| **00h00** | O brinde. O Capitão não desce. **Dora desliga o feixe à mão** (botão DESLIGA, luvas), contator aberto às 00h00:03. A luz apaga na janela do salão. Hora falsa fixada. | `gerador`, `caixa`, `videobrinde` |
+| 00h02 | Dora reaparece no vídeo, ofegante. | `videobrinde` |
+| 00h05 a 00h12 | O grupo sobe e acha o corpo. O contador de voltas começa a perder o compasso. | `diario` |
+| 00h20 | Graça manda Dora "ver o gerador". | testemunho |
+| **00h25** | Dora **religa à mão** (botão LIGA, contator fechado 00h25:10). Diz que o gerador "rearmou sozinho". | `gerador`, `caixa` |
+| 01h00 | Contador de voltas: 42 525, 75 voltas a menos que o esperado (42 600). Exatamente 25 minutos parado. | `diario` |
+| Dom 09h40 a 12h10 | O túnel reabre. O delegado desce e acha o caderno. | final |
+
+**Virada em uma frase:** quem sabe parar e religar o feixe, e quem usa a escada de serviço, é a técnica; e a hora que "todos viram" (meia-noite) foi fabricada.
+
+## Elenco final (ids, idade, profissão, aparência, álibi)
+
+Conferência contra `15_catalogo_casos.md`. **Nomes:** nenhum repete. Aviso: o primeiro nome "Irene" existe (Irene Tavares, O Diário Fora da Vitrine), mas o sobrenome e o perfil (67 anos, viúva) são outros. "Vasques" (vítima) soa perto de "Vaz" (Regina): mantenho, mas é o único risco de confusão com "R.V."; se a CEO preferir, trocar para "Otacílio Barros".
+**Trocas propostas por repetição de idade com mesmo gênero e perfil (a CEO decide; a ficha já usa as idades novas):**
+- Graça 52 para **53** (Noêmia, Rosângela e Helga Brandt têm 52).
+- Nelson 41 para **43** (Leandro Sabino, homem, 41).
+- Wilson 58 para **59** (Wagner Lacerda e Seu Duarte, homens, 58).
+- Dora 44: **mantida** (a outra 44 culpada é Victor Vance, homem, de outra cidade e profissão).
+**Profissão:** Dora (técnica em sinalização náutica) não repete nenhum culpado. **Troca proposta:** Wilson deixa de ser "Despachante aduaneiro" (é a profissão do culpado Adalberto Freire, Carga Desviada, também em Santos) e vira **"Agente marítimo"**.
+
+| id | Nome | Idade | Profissão / papel | Aparência (retrato) | Álibi |
+|---|---|---|---|---|---|
+| `dora` | Dora Falcão | 44 | Técnica em sinalização náutica (culpada) | Pele morena queimada de sol, cabelo castanho-escuro em trança curta presa, olhos pretos atentos, pequena cicatriz na sobrancelha. Camisa de linho azul-clara, crachá "Sinalização Náutica", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo. | Diz: na casa de máquinas das 22h às 23h30 (livro de revisão assinado de hora em hora), no brinde às 00h00. **Quebra:** `videobrinde` (ausente até 00h02), `gerador`, `luvas`, tábua. |
+| `graca` | Graça Meireles | 53 | Diretora do Centro Cultural (pista falsa) | Cabelo grisalho platinado em chanel, óculos de aro vermelho, blazer verde-musgo, colar de pérolas, batom vinho, sorriso de anfitriã, crachá "Diretora". Fundo vinho. | Mente que ficou no palco a noite toda. `cofre`: administração, 22h12 a 22h58 (conta e desvia a bilheteria). Cobre o tiro, não o resto, mas fica livre pelas outras provas. |
+| `nelson` | Nelson Cardim | 43 | Prático do porto e dono de lancha (pista falsa) | Bronzeado, barba rala com fios brancos, cabeça raspada, jaqueta náutica amarela sobre polo azul-marinho, relógio grande, cicatriz na mão. Fundo amarelo-mostarda. | `camera` da marina: lancha sai 22h04 e volta 23h12. |
+| `wilson` | Dr. Wilson Amaral | 59 | Agente marítimo (pista falsa; cliente da Boreal) | Alto, cabelo branco penteado para trás, bigode fino, terno cinza risca de giz, gravata vinho, pasta de couro, anel de sinete. Fundo cinza-chumbo. | `portao`: portão do porto às 22h12 e assinaturas a bordo do navio às 22h25, 22h45 e 23h20. |
+| `bernardo` | Bernardo Lessa | 21 | Guia e aprendiz de marinheiro (testemunha-chave) | Magro, cabelo cacheado castanho-claro, sardas, camiseta "GUIA" do Centro Cultural, boné ao contrário, tênis encharcados, olhar esquivo. Fundo verde-limão. | `camera`: no píer das 22h06 às 23h01 (cobre a hora do crime); sumiu das 23h01 às 23h27. |
+| `irene` | Irene Maciel | 67 | Viúva do faroleiro anterior e vizinha | Cabelo branco em coque, xale de crochê lilás, óculos presos por corrente, bengala de madeira, broche de âncora do marido, olhar doce e firme. Fundo lilás-acinzentado. | `extrato`: videochamada com a filha das 22h14 às 22h55. |
+| (vítima) | Capitão Otacílio Vasques | 72 | Último faroleiro, guardião do farol | Barba branca cheia, boné de faroleiro, suéter de lã azul. Só nos papéis e provas. | n/a |
+
+Suspeitos iniciais (no caso desde o começo): **Graça, Dora, Irene, Nelson** (todos estão no salão quando a polícia chega). Ondas (`WV`): **Wilson** entra com `c:chapelaria` (o livro mostra que saiu cedo e quem o conhece); **Bernardo** entra com `c:camera` (aparece no píer). Os dois entram só ao tocar em "Adicionar aos contatos".
+
+Bios (resumo para `bio`/`selo`): Dora, "calada e precisa, cuida do que ninguém vê"; Graça, "anfitriã de sorriso largo"; Nelson, "conhece cada maré do porto"; Wilson, "cliente de muita gente que ninguém nomeia"; Bernardo, "guia que tem medo de abrir a boca"; Irene, "guardiã das histórias do marido".
+
+## Locais e provas
+
+Mecânica de abertura (`LOCT`): cada local abre quando a pergunta indicada foi feita **e** todas as provas do local anterior foram coletadas. `start`: salao. Tipos interativos usados: **vídeo** (camera, videobrinde), **livro para folhear** (tabua, chapelaria, chaveiro, diario, gerador, diarioi), **digitais** (caixa), **detalhe escondido** (lama, base, porta, chave), **áudio** (radio), **celular apreendido** (celular, via `cela('e5','celular',...)`).
+
+| Local | `LOCT` | Provas |
+|---|---|---|
+| 1. Salão do museu (a festa) | start | `tabua`, `chapelaria` |
+| 2. Escada em caracol e escada de serviço | `q_g1` | `lama`, `chaveiro`, `guincho` |
+| 3. Sala da lanterna (cena do crime) | `q_d1` | `corpo`, `diario`, `base`, `radio`, `celular` |
+| 4. Casa de máquinas | `q_d2` | `caixa`, `gerador`, `chave`, `luvas` |
+| 5. Adega | `q_g2` | `caixas`, `porta` |
+| 6. Túnel do contrabando | final (veja DÚVIDA técnica 1) | `nicho` (caderno), sem uso no Quadro |
+
+**Provas entregues em conversa** (`ENT`, entram na pergunta indicada): `camera` (q_n1), `portao` (q_w1), `cofre` (q_g3), `diarioi` (q_i1), `extrato` (q_i3), `videobrinde` (q_b2).
+
+### Salão do museu
+- **`tabua` Tábua de marés do porto** (livro para folhear, a prova da mecânica; afixada no mural do salão, impressa pela Capitania). 4 páginas: (1) Tábua de sábado: preamar 16h15 (1,30 m), **baixa-mar 22h30 (0,20 m)**, preamar dom. 04h40 (1,40 m), baixa-mar dom. 10h55 (0,25 m). (2) Altura hora a hora, com marca "passa" nas linhas de 0,30 m ou menos: 18h00 1,10; 19h00 0,85; 20h00 0,58; 21h00 0,35; **21h15 0,30**; 21h30 0,27; 22h00 0,22; **22h30 0,20**; 23h00 0,22; 23h30 0,27; **23h45 0,30**; 00h00 0,35; 00h30 0,46; 01h00 0,58; 02h00 0,85 (linhas 21h15 a 23h45 em destaque, `hl`). (3) A regra do túnel, anotação a lápis do faroleiro anterior: "O piso fica a 0,30 m. Acima disso a água cobre e sobe até o joelho. Só se passa abaixo de 0,30." (4) A semana: baixas-mares de qua. 07h35, qui. 08h25, sex. 09h15, sáb. 10h05 e 22h30, dom. 10h55; janela de domingo 09h40 às 12h10.
+- **`chapelaria` Livro da chapelaria** (livro para folhear): hora em que cada convidado retirou e devolveu casaco ou bolsa. Wilson retirou 21h52 (não devolveu). Irene retirou 21h47, devolveu 23h35. Nelson retirou 22h03 (jaqueta), devolveu 23h27. **Dora retirou "1 trouxa" às 22h02 e devolveu às 23h31.** Abre Wilson (onda).
+
+### Escada em caracol
+- **`lama` Pegadas de lama seca na escada de serviço** (detalhe escondido: ampliação): lama de areia clara com **cristais de sal e um fio de alga** nos degraus, só na escada de serviço, subindo; entre as marcas, um risco de graxa preta e um fio de lona azul. Veio do túnel.
+- **`chaveiro` Quadro de chaves da administração** (livro para folhear): chave da escada de serviço, **só duas cópias, Capitão Otacílio e D. Falcão (técnica)**; chave da adega no cofre, **retirada às 21h20 com a rubrica G.M. e devolvida às 22h07**.
+- **`guincho` Cesto do guincho de serviço**: o monta-cargas que leva óleo e peças do porão ao topo; no cesto, **sangue** diluído, graxa fresca e fibra de lona azul. Laudo: sangue do Capitão. Carga máxima 120 kg: o corpo cabe.
+
+### Sala da lanterna
+- **`corpo` Corpo do Capitão Otacílio** (perícia do Dr. José): golpe na nuca com objeto metálico pesado e cilíndrico; rigidez e temperatura indicam morte **entre 22h00 e 23h30, não à meia-noite**; a barra da calça e as botas têm lama de baixa-mar com sal, já seca. Destrói a hora oficial.
+- **`diario` Diário de bordo do farol** (livro para folhear): lanterna anotada hora a hora com a coluna "voltas" (180 por hora). Letra do Capitão até 21h00: "giro ok, gerador ok" (voltas 41 880). Linhas 22h e 23h na letra de outra pessoa, "giro ok, D.F." (42 060 e 42 240). 00h00 "luz parou" (42 420). **01h00 "D.F." voltas 42 525: faltam 75 voltas = 25 minutos parado.** Margem com a letra do Capitão (quarta): "Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na baixa-mar." Destaque (`hl`) na página das voltas.
+- **`base` Compartimento sob a base da lanterna** (detalhe escondido): bilhete a lápis do Capitão e uma chave de ferro: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta falei com a Superintendência. Sábado, na baixa-mar, desço para lacrar a porta. Se eu não voltar, procurem o caderno." **Não diz o que há no caderno nem cita "R.V.".** (É aqui que o caderno é apresentado, mas ele só é achado no túnel.)
+- **`radio` Gravação do rádio do farol** (áudio): 22h14, o Capitão à Capitania: "Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora." Microfone preso por 9 s: passos de bota, estalo seco de trava (guincho), uma pancada surda. Marca que ele estava vivo às 22h14.
+- **`celular` Celular do Capitão** (celular apreendido, `casos/celulares.js`, `cela('e5','celular',...)`): chamadas, sexta 17h42 "Superintendente Regina Vaz" (6 min), sábado 21h12 "Dora Falcão" (52 s); galeria, quarta 07h34 a porta aberta e lama, 07h41 corredor escuro; notas, "baixa-mar sáb. 21h15 a 23h45: descer, fotografar, trancar. Domingo: entregar"; mensagens, Irene (diário do Juvenal sobre o túnel), Wilson (sáb. 20h40: "Preciso falar com o senhor antes de ir. Sozinhos."), Graça ("devolva a chave da adega amanhã"). Senha de quatro dígitos (data de aniversário do farol).
+
+### Casa de máquinas
+- **`caixa` Caixa de comando do feixe** (digitais, `ix col:'dust'`): botões LIGA e DESLIGA. Resultado: LIGA tem digital de **Dora** (esperado, ela admite que religou); **DESLIGA não tem digital**, só um borrão de borracha laranja com graxa de guincho: apertado por quem usava luvas.
+- **`gerador` Livro de revisão e registro do contator do gerador** (livro para folhear): revisões de hora em hora com "D.F." (22h, 22h30, 23h, 23h30, mesma caneta e mesma pressão, em fila); registro do contator: **aberto manualmente 00h00:03, fechado manualmente 00h25:10; nenhuma falha, tensão estável**. Desmente a "proteção que desarma sozinha".
+- **`chave` Chave inglesa grande do painel de ferramentas** (detalhe escondido): no painel há uma silhueta pintada; a chave está lavada com solvente, mas na rosca do cabo sobra sangue. Laudo: sangue do Capitão, compatível com o golpe.
+- **`luvas` Luvas laranja de borracha** (no balde da pia, de molho): graxa de guincho, lama de areia com sal e uma fibra de lona azul. Do armário da técnica.
+
+### Adega
+- **`caixas` Caixas de uísque sem nota** (pista falsa): dez caixas empilhadas com etiqueta de "bebida para a festa" falsificada; rubrica de Graça na guia e código da lancha do Nelson. Sugere contrabando local.
+- **`porta` Porta do túnel** (detalhe escondido): marca d'água a 0,90 m na parede (a maré alta enche o túnel), cadeado novo aberto e, no chão de pedra, **dois sulcos paralelos de calcanhares arrastados da porta até o pé do poço do guincho**.
+
+### Túnel do contrabando (final, maré de domingo)
+Ver "Como o jogo chega ao `revAbrir()`".
+
+## A mecânica "a maré manda" (em detalhe)
+
+**Regra do jogo:** o túnel só dá passagem com a maré em 0,30 m ou menos. No sábado, das **21h15 às 23h45**. Fora disso, ninguém passa por ele, e a adega e o resto do farol continuam acessíveis. O jogador pega a **tábua de marés** (`tabua`) no primeiro local, antes de qualquer pergunta; ela vale para o caso todo.
+
+**Como entra no motor, sem código novo** (padrão dos outros premiums: `mec` + `pg` + pares `DD` + `CT`):
+1. `E.mec=['🌊 A maré manda']` e `mecanica:["🌊 A maré manda"]` (o rótulo do caso).
+2. `tabua` é uma prova comum, com livro para folhear definido em `reservado-interativo.js` (`ix('e5','tabua',{pg:[...]})`, como `chaves` de e2 e `cadmed` de e1), com a janela em destaque (`hl`).
+3. A tábua é **prova exigida** em perguntas (`q_d3`, `q_n3`, `q_b2`) e **parceira** em pares de dedução (`corpo|tabua`, `tabua|q_d3`).
+4. Cada deslocamento de um suspeito pelo túnel é uma "pergunta à tábua", sempre com resposta de sim ou não:
+
+| Quem diz que passou ou podia passar | Hora | A tábua responde |
+|---|---|---|
+| Dora ("só passa depois da meia-noite") | qualquer coisa antes das 00h00 | **Mentira.** A janela é 21h15 a 23h45; depois da meia-noite alaga. Ela inverte a janela para empurrar a morte para depois do brinde, e entrega que sabe da maré. (CT A) |
+| O Capitão desce às 21h58 e morre às 22h30 | 22h30 | Baixa-mar exata, 0,20 m. Cabe. |
+| Graça pega a chave da adega às 21h20 | 21h20 | A janela abriu cinco minutos antes: ela empresta a chave **na hora em que o túnel abre**, para Nelson e Bernardo mexerem nas caixas. |
+| Nelson ("voltei pela lancha às 23h12") | 22h04 a 23h12 | Às 22h30 a boca no cais velho está seca: lancha não atraca ali. Ele só podia estar no mar. Álibi reforçado. |
+| Bernardo (entra pela boca às 23h03) | 23h03 | Dentro da janela. Cabe, e mostra por que ele viu o guincho às 23h12 (e por que não podia sair depois das 23h45). |
+| Wilson (navio a 1,2 km, 15 min a pé de cada lado) | 22h25 a 22h45 | A janela permitiria a travessia, mas ele assina a bordo às 22h25 e 22h45: 20 minutos não bastam. Álibi mantido. |
+| Dora volta do túnel com o corpo | 22h45 a 23h20 | Dentro da janela. A escada de serviço é a única saída que não passa pelo salão. |
+| Corpo com lama seca de baixa-mar às 00h12 | 00h12 | O túnel já estava alagado desde 23h45: a lama é de antes. Reforça a hora falsa. |
+| O delegado vai ao túnel | sábado de madrugada | Fechado. Só abre **domingo 09h40 a 12h10**. É por isso que o caderno fica esperando. |
+
+5. **O túnel como local trancado pela tábua:** é por causa da maré que o caderno não pode ser pego na noite do crime, e por isso o jogo termina com o delegado descendo no domingo.
+
+**Cuidado de design (anti-óbvio):** a tábua em si nunca aponta ninguém. Ela só permite checar. Quem a usa errado, ou mente sobre ela, é a culpada; os pistas falsas (Nelson, Graça) mexem com a maré de outro jeito, por dinheiro.
+
+## Ordem de revelação (pistas abertas ao mesmo tempo, guia a cada 130 s parado)
+
+1. Abre no **salão**: `tabua` e `chapelaria`. Perguntas abertas: `q_g1`, `q_d1`, `q_n1`, `q_i1`. O guia manda abrir o Caderno antes do primeiro local.
+2. `c:chapelaria` analisada: **Wilson** entra (Adicionar aos contatos). `q_w1` abre.
+3. `q_g1` feita (e provas do salão): abre a **escada**. Provas: `lama`, `chaveiro`, `guincho`. `q_g2` abre com `chaveiro`.
+4. `q_n1` entrega `camera`: **Bernardo** entra. `q_b1` abre com `camera`.
+5. `q_d1` feita (e provas da escada): abre a **lanterna**. Provas: `corpo`, `diario`, `base`, `radio`, `celular`. Primeira virada: o laudo do corpo derruba a meia-noite.
+6. `q_d2` feita (e provas da lanterna): abre a **casa de máquinas**. Provas: `caixa`, `gerador`, `chave`, `luvas`. Segunda virada: a luz foi parada à mão.
+7. `q_g2` feita (e provas da casa de máquinas): abre a **adega**. Provas: `caixas`, `porta`. Fecha as pistas falsas (Graça, Nelson).
+8. `q_i1` entrega `diarioi`; `q_i3` entrega `extrato`; `q_b2` entrega `videobrinde`; `q_g3` entrega `cofre`; `q_w1` entrega `portao`.
+9. Deduções, mandado (11 de 16), acusação, perguntas finais, Prisão, reconstrução, epílogo e descida ao túnel.
+
+Cada prova termina com um "fio" que aponta a próxima sem dar a resposta (texto em `TH`/`guia.fios`, escrito na etapa de dados).
+
+## Perguntas por suspeito (19)
+
+Formato: `id` · pergunta · **prova exigida** · depoisDe · resposta (resumo) · nota. Nenhuma pergunta cita prova que o jogador ainda não tem.
+
+### Dora Falcão (5)
+- `q_d1` · "Onde a senhora estava às 22h30?" · nenhuma · sem depoisDe · "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia; está tudo no livro, de hora em hora. Depois voltei ao salão e fiquei no brinde." · Casa de máquinas das 22h às 23h30; brinde à meia-noite.
+- `q_d2` · "A luz parou à meia-noite e voltou às 00h25. Isso é normal?" · nenhuma · `q_d1` · "O gerador tem proteção térmica: desarma e rearma sozinho, já vi acontecer. Quando cheguei lá embaixo, às 00h06, ele ainda estava desarmado. Rearmei eu mesma às 00h25." · Diz que a luz parou sozinha e que ela só rearmou.
+- `q_d3` · "Alguém podia usar o túnel antes da meia-noite?" · **`tabua`** · `q_d1` · "Impossível. A maré enche às oito da noite e só vai embora depois da meia-noite. Antes disso o túnel alaga até o joelho. Ninguém passava." · **Mentira sobre a janela** (CT A). Pergunta nova só abre depois de analisada a `tabua`.
+- `q_d4` · "O registro do contator mostra desligamento manual às 00h00:03. A senhora disse que chegou ao gerador às 00h06." · **`gerador`** · `q_d2` · "[mexe na trança] Então alguém desligou. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um." · Insiste que estava no brinde até 00h02 (CT C, quebra com `videobrinde`).
+- `q_d5` · "O vídeo do brinde mostra o salão inteiro, sem a senhora, até 00h02. E o DESLIGA tem borracha laranja com graxa de guincho." · **`videobrinde`** (e ela ouve a menção às luvas, que o jogador já tem) · `q_d4` · Confissão calma, em voz baixa: ela era a ponta de Santos da Boreal; o Capitão achou a porta e o caderno e ia levar tudo à polícia; "o caderno que paga a minha casa e o tratamento da minha mãe". Ela nunca fala de "R.V." nem da Superintendente. · Confessa; epílogo gravado.
+
+### Graça Meireles (3)
+- `q_g1` · "Onde a senhora estava às 22h30?" · nenhuma · sem depoisDe · "No palco, recebendo os convidados, a noite inteira. Pergunte a quem quiser. A chave da adega? No cofre, nunca saiu de lá." · No palco; chave no cofre (duas mentiras).
+- `q_g2` · "O quadro mostra a chave da adega retirada às 21h20 com a sua rubrica." · **`chaveiro`** · `q_g1` · "[tira os óculos] Está bem, emprestei ao pessoal do Nelson para guardar umas caixas de bebida. Eu cobro um aluguel, delegado, é só isso." · Admite emprestar a chave por dinheiro.
+- `q_g3` · "As caixas da adega têm a sua rubrica. E a senhora não estava no palco." · **`caixas`** · `q_g2` · "Estava no escritório contando a bilheteria. E tirando oito mil dela, pronto, falei. O cofre registra: abri às 22h12 e fechei às 22h58. Quer ver?" (entrega `cofre`) · Admite o desvio; entrega o registro do cofre. EV r_g chega depois.
+
+### Nelson Cardim (3)
+- `q_n1` · "Onde o senhor estava às 22h30?" · nenhuma · sem depoisDe · "Na lancha, fui buscar umas caixas num navio fundeado. Saí da marina às dez e pouco e voltei às onze e doze. A câmera da marina mostra." (entrega `camera`) · Fora do farol; marina.
+- `q_n2` · "As caixas da adega têm o código da sua lancha." · **`caixas`** · `q_n1` · "[levanta as mãos] Uísque, delegado, contrabando de uísque. Pago a Graça pela adega, só isso. Nada a ver com o Capitão." · Admite o uísque.
+- `q_n3` · "O túnel dá no cais perto da marina. O senhor usa a boca?" · **`tabua`** · `q_n2` · "Só na baixa-mar, com a água abaixo de trinta centímetros: das nove e quinze à onze e quarenta e cinco. Eu não passei hoje. Mas o Bernardo costuma descer para pegar uma garrafa. Eu dizia: 'desce depois das nove e quinze'." · Revela o hábito de Bernardo e confirma a janela.
+
+### Dr. Wilson Amaral (2)
+- `q_w1` · "Onde o senhor estava às 22h30?" · nenhuma · sem depoisDe · "Saí às nove e cinquenta, passei no portão do porto às dez e doze e fui assinar a conferência a bordo do Cabo Frio. Estão todos os registros." (entrega `portao`) · Navio.
+- `q_w2` · "O senhor escreveu ao Capitão pedindo para falar a sós." · **`celular`** · `q_w1` · "Sim. Eu despacho a carga de uns exportadores e um deles usa uma rota... digamos, que prefere o silêncio. Fui pedir ao Capitão que não fizesse barulho antes de a poeira baixar. Ele me disse que o que estava embaixo da casa ia para a polícia. Não o matei." · Cliente da Boreal; discussão às 21h20; álibi forte.
+
+### Irene Maciel (3)
+- `q_i1` · "A senhora conheceu bem este farol?" · nenhuma · sem depoisDe · "Meu marido o guardou por trinta anos. Escreveu tudo no diário dele. Leve, delegado, está comigo." (entrega `diarioi`) · Entrega o diário do Juvenal.
+- `q_i2` · "O diário diz que a lanterna só para por mãos de gente." · **`diarioi`** · `q_i1` · "Para pelo freio na sala ou pela chave geral na casa de máquinas, nunca sozinha. E o túnel o Juvenal marcava: só passa quando a maré está baixa de lua. A escada de serviço, só ele e o técnico." · Explica a lanterna, a maré e a escada.
+- `q_i3` · "A senhora retirou o casaco às 21h47 e voltou às 23h35. Onde estava?" · **`chapelaria`** · `q_i2` · "Em casa, falando com a minha Lúcia, que liga todo sábado. Quarenta e um minutos. Olhe o meu celular." (entrega `extrato`) · Álibi com prova.
+
+### Bernardo Lessa (3)
+- `q_b1` · "O senhor ficou no píer das 22h06 às 23h01 e saiu do quadro até 23h27. Onde estava?" · **`camera`** · sem depoisDe · "[olha para os pés] No banheiro da marina. Só isso." · Mente (CT F).
+- `q_b2` · "O Nelson disse que o senhor desce à adega para pegar garrafa. A tábua diz que o túnel estava aberto às 23h03." · **`tabua`** · `q_b1` e `q_n3` · "[mãos tremendo] Eu fui. Da adega ouvi a corrente e olhei pela grade do poço. Uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto com uma lona por cima. Eu achei que era o seu Otacílio, mas ele era maior. Foi às 23h12, olhei o relógio. Tive medo. Eu filmei o brinde, olha." (entrega `videobrinde`) · Testemunha; não viu o rosto.
+- `q_b3` · "O que a pessoa de luva tinha de diferente?" · **`luvas`** · `q_b2` · "Essas aí. Eram essas. E o cabelo preso em trança, saindo do capacete." · Liga as luvas à pessoa (o jogador já tem `luvas`).
+
+## Ligações (EV, EVW, EVCHEFE)
+
+**Lembranças dos suspeitos (EV, três chegam por telefone, só depois de ação do jogador).** `EVW`: depois de qual pergunta e quantas ações.
+
+| id | De quem | Quando (`EVW`) | Fala (resumo) |
+|---|---|---|---|
+| `r_i` | Irene | depois de `q_i1`, 8 ações | "Lembrei: quando eu saía, o Capitão descia pela portinha da escada de serviço, com a lanterna de mão. Eram quase dez menos um quarto." |
+| `r_g` | Graça | depois de `q_g3`, 10 ações | "Lembrei: quando perguntei pelo Capitão para o brinde, a Dora respondeu 'ele já subiu para a lanterna, ele desce'. Ninguém tinha dito a ela que ele subiu." |
+| `r_w` | Wilson | depois de `q_w1`, 8 ações | "Lembrei: o Capitão me disse, às nove e vinte, que o que estava embaixo daquela casa não era dele nem meu, era do Estado." |
+
+**Chefe Regina (EVCHEFE):** `r_regina`, depois de **8 deduções**: "[ao telefone] Delegado, Regina. O Capitão me falou de 'uma coisa embaixo da casa'. Quando você achar o que era, não mexa em nada: me ligue antes. A Graça e o Wilson têm segredos, mas segredo não é crime." (Regina nunca fala da Boreal.) A versão "delegada" só troca o tratamento.
+
+**Ligação de fim de cidade:** veja DÚVIDA 2. Recomendação: **a fala `fim` de `revelacao.js` (Leonor Bittencourt) faz o papel da ligação de fim de Santos**; não há ligação de Regina depois do túnel. A fala da Regina ao fim do caso (antes do túnel) é o `desfecho`: "Hoje você provou o como e a hora: o Capitão morreu às dez e meia, não à meia-noite. Amanhã a maré abre às nove e quarenta. Desça, mas me mande o relatório antes de agir. (Regina)".
+
+**Mensagem da Malu** (ponte, aparece depois do caso): "Delegado, o relatório do Farol já está protocolado. Boa noite." (como `casos/pontes.js`).
+
+## Contradições (CT) e álibis (AL)
+
+`CT` = [pergunta, prova, texto]. Apenas com prova de hora ou lugar.
+
+| Id | Quem | Pergunta × prova | Texto |
+|---|---|---|---|
+| A | Dora | `q_d3` × `tabua` | Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra baixa-mar às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga. |
+| B | Dora | `q_d2` × `gerador` | Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O `diario` confirma: 75 voltas a menos.) |
+| C | Dora | `q_d4` × `videobrinde` | Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra o salão inteiro sem ela até 00h02, quando entra ofegante pela porta da casa de máquinas. |
+| D | Graça | `q_g1` × `chaveiro` | Graça disse que a chave da adega nunca saiu do cofre, mas o quadro mostra retirada às 21h20 com a rubrica dela. |
+| E | Graça | `q_g1` × `cofre` | Graça disse que ficou no palco a noite toda, mas o cofre registra a administração aberta das 22h12 às 22h58. (A mesma prova a **inocenta** das 22h12 às 22h58.) |
+| F | Bernardo | `q_b1` × `camera` | Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, em direção ao farol, e voltando às 23h27. |
+
+`TOTAL_C` = 6 (contradições). `AL` (`[prova que sustenta o álibi, prova que o quebra]`):
+- `dora`: `["", "c:videobrinde"]`
+- `graca`: `["c:cofre", ""]` (cobre 22h12 a 22h58; o resto é coberto por `chapelaria` e vídeo)
+- `nelson`: `["c:camera", ""]`
+- `wilson`: `["c:portao", ""]`
+- `bernardo`: `["c:camera", "c:camera"]` (cobre 22h06 a 23h01; quebra a mentira de 23h01 a 23h27)
+- `irene`: `["c:extrato", ""]`
+
+## Deduções (DD, DH, pesos) — 16 pares
+
+| # | Par | O que prova | Peso |
+|---|---|---|---|
+| 1 | `corpo|tabua` | A lama seca de baixa-mar e a rigidez dizem que o Capitão esteve no túnel na janela e morreu entre 22h e 23h30. A meia-noite não vale. | alto |
+| 2 | `diario|gerador` | 75 voltas a menos = 25 minutos parado; contator aberto e fechado à mão. A luz foi parada por uma pessoa. (CT B) | alto |
+| 3 | `corpo|radio` | O Capitão estava vivo às 22h14 e morto antes das 23h30: janela estreita. | alto |
+| 4 | `base|celular` | Achou a porta na quarta, ligou na sexta e ia lacrar no sábado: o motivo (o que ele achou). | alto (motivo) |
+| 5 | `lama|guincho` | A lama do túnel sobe pela escada de serviço e o sangue está no cesto: o corpo subiu por ali. | alto |
+| 6 | `lama|chaveiro` | Só duas chaves da escada de serviço: Capitão e Dora. | alto |
+| 7 | `porta|guincho` | Sulcos de calcanhares da porta do túnel ao pé do poço do guincho. | médio |
+| 8 | `chave|corpo` | Sangue na rosca da chave inglesa e golpe cilíndrico na nuca. | alto |
+| 9 | `caixa|luvas` | DESLIGA com borracha laranja e graxa de guincho; luvas laranja com a mesma graxa, lama e sal. | alto |
+| 10 | `luvas|q_b2` | Bernardo viu luvas laranja e lanterna de cabeça às 23h12. | alto |
+| 11 | `tabua|q_d3` | A mentira da janela (CT A). | alto |
+| 12 | `videobrinde|q_d4` | Dora fora do quadro até 00h02 (CT C). | alto |
+| 13 | `camera|q_b1` | Bernardo mentiu sobre os 26 minutos (CT F). | médio |
+| 14 | `camera|q_n1` | Nelson no mar de 22h04 a 23h12. | baixo (pista falsa) |
+| 15 | `portao|q_w1` | Wilson no navio às 22h25, 22h45, 23h20. | baixo (pista falsa) |
+| 16 | `cofre|q_g3` | Graça no escritório de 22h12 a 22h58 (e a mentira da chave, CT D e E). | baixo (pista falsa) |
+
+(Álibi da Irene fecha com `extrato|q_i3` em `AL`, sem ocupar um par de `DD`. `caixas` serve às pistas falsas e ao laudo da adega.) `NT`=16, `thr`=8, `solveAt`=12 (valores finais a conferir ao montar). `DH` = um texto-pergunta curto por par.
+
+## Linha do tempo (TL) e pontos por suspeito (PT)
+
+`TL` do Caderno (cada linha: hora, título, descrição, prova): 07h35 qua A porta cede (`celular`) · 17h42 sex O Capitão liga (`celular`) · 20h00 A lanterna acesa (`diario`) · 21h00 Última anotação do Capitão (`diario`) · 21h15 A maré libera o túnel (`tabua`) · 21h52 Wilson sai (`chapelaria`) · 22h02 Dora retira a trouxa (`chapelaria`) · 22h04 A lancha sai (`camera`) · 22h12 Graça no cofre (`cofre`) · 22h14 Última chamada do Capitão (`radio`) · **22h30 Baixa-mar e morte** (`corpo`) · 23h01 Bernardo sai do quadro (`camera`) · 23h12 A pessoa de luvas laranja (`q:q_b2`) · 23h45 A maré fecha o túnel (`tabua`) · 00h00 A luz para à mão (`gerador`) · 00h25 A luz volta à mão (`gerador`) · 01h00 Voltas que faltam (`diario`).
+
+`PT` (alguns, formato `[hora, texto, ref, tipo c/f, prova]`): **Dora**: `22:02 Retira a trouxa da chapelaria (c:chapelaria, f)`, `22:30 Mata o Capitão no túnel (c:corpo, f)`, `23:12 Puxa o guincho com luvas laranja (q:q_b2, f)`, `00:00 Desliga o feixe à mão (c:gerador, f)`, `— Diz que estava no brinde (q:q_d4, c, c:videobrinde)`, `— Diz que o túnel só passava depois da meia-noite (q:q_d3, c, c:tabua)`. **Graça**: `21:20 Retira a chave da adega (c:chaveiro, f)`, `22:12 Abre o cofre (c:cofre, f)`, `— Diz que ficou no palco (q:q_g1, c, c:cofre)`. **Nelson**: `22:04 Sai de lancha (c:camera, f)`, `23:12 Volta (c:camera, f)`. **Wilson**: `21:52 Retira o casaco (c:chapelaria, f)`, `22:12 Portão do porto (c:portao, f)`. **Bernardo**: `23:01 Sai do quadro (c:camera, f)`, `23:12 Vê a pessoa de luvas (q:q_b2, f)`, `— Diz que foi ao banheiro (q:q_b1, c, c:camera)`. **Irene**: `21:47 Retira o casaco (c:chapelaria, f)`, `22:14 Chamada com a filha (c:extrato, f)`.
+
+## Reconstrução em passos (`reconstrucao`, 6 telas; cenários `e5:<local>`)
+
+1. **Quarta, 07h35** (`e5:lanterna`): O Capitão acha a porta do túnel cedida, entra pela maré baixa e vê o caderno. Não mexe; na sexta liga para a Superintendência e escreve o bilhete sob a base. Provas: `base`, `celular`.
+2. **Sábado, 21h15 a 22h14** (`e5:adega`): A maré libera o túnel. Graça empresta a chave da adega; o Capitão desce às 21h58 e avisa a Capitania às 22h14. Provas: `tabua`, `chaveiro`, `radio`.
+3. **22h30** (`e5:adega`): Dora o encontra no túnel, na baixa-mar, e o mata com a chave inglesa. Provas: `chave`, `corpo`, `porta`.
+4. **22h45 a 23h20** (`e5:escada`): Ela arrasta o corpo, sobe o guincho com luvas laranja e deixa-o na sala da lanterna. Bernardo vê às 23h12. Provas: `lama`, `guincho`, `luvas`.
+5. **00h00** (`e5:maquinas`): No brinde, Dora, ausente do quadro, desliga o feixe à mão. Contator aberto às 00h00:03. Provas: `caixa`, `gerador`, `videobrinde`.
+6. **00h25 e 01h00** (`e5:maquinas`): Ela religa à mão e diz que foi "o gerador". As voltas do diário mostram os 25 minutos. A tábua mostra que o túnel só reabre domingo. Provas: `diario`, `tabua`.
+
+**Perguntas finais (`xq`, duas):** (1) "Qual era a hora verdadeira da morte?" alternativas: meia-noite (a luz parou) · **por volta das 22h30, na baixa-mar** · 23h45, quando a maré fechou o túnel · 21h58, quando o Capitão desceu. (2) "Como a luz foi parada?" alternativas: queda do gerador · **à mão, pelo botão DESLIGA, por quem usava luvas** · pelo freio da sala, pelo próprio Capitão · por um temporizador da caixa de comando.
+**Prisão (`wp` / `mo`):** como: golpe com a chave inglesa no túnel, corpo levado pelo guincho e luz parada à mão para fixar a meia-noite (vs. queda na escada, afogamento na maré, golpe na sala da lanterna à meia-noite); motivo: impedir que o Capitão entregasse à polícia o caderno de pagamentos que a Boreal guardava no túnel (vs. desvio da bilheteria, contrabando de uísque, herança do farol).
+**Vitória (`win`, `vicTxt`) e derrota (`fail`, `fail_por`):** a escrever na etapa de dados; `fail_por` com um texto por suspeito errado (Graça: o desvio dela está no cofre; Nelson: a lancha está na câmera; Wilson: o navio está no portão; Bernardo: ele viu, não fez; Irene: o extrato a cobre; sempre com a Regina dizendo "Você sabe que não é essa pessoa").
+
+## O que o caderno de pagamentos mostra no fim e como o jogo chega ao `revAbrir()`
+
+O caderno é a contabilidade da Boreal, achada no túnel no domingo. Em `casos/revelacao.js` (`cad`) ele lista nove vazamentos, todos pagos a **"R.V."**, sempre no dia seguinte ao aviso: penhor de Tiradentes, apreensão no antiquário, batida na gráfica, lote 214, Atlas, penhor de Nova Friburgo (com o detalhe da alavanca), campana de Piracicaba, resultado da perita, vistoria do porão do Aurora do Sul. Nenhuma linha traz outro nome. Nada disso aparece no Farol antes do túnel; o bilhete de `base` só diz que há um caderno de contas.
+
+Caminho do fim:
+1. Acusação, perguntas finais, Prisão, fila de reconhecimento e reconstrução animada (b0 a b5), como os outros premiums; epílogo gravado de Dora ("Era só um caderno, delegado. Mas pagava tudo.", com versão delegada).
+2. Depois do epílogo aparece o botão **"Descer ao túnel (maré de domingo, 09h40)"**. A tela do túnel (cenário `e5:tunel`) mostra a tábua de domingo e a boca no cais. Duas interações: a porta aberta e o **nicho no fim do túnel** (`nicho`), de onde sai o caderno.
+3. Ao pegar o caderno, o código chama **`revAbrir()`** (sem argumento; o botão provisório "▶ Teste" do Dossiê sai). A Corregedora Leonor Bittencourt liga (`lig1`), o jogador acusa a Regina com o caderno (`acu`), a Regina responde (`lig2`) e a Leonor fecha (`fim`).
+4. Ao fim, `soon:1` de Santos sai de `js/47-trilha.js`, `cs` de Santos ganha `['e','e5']`, e o Dossiê ganha: ficha de vazamento `e5` (veja DÚVIDA 3), ponto novo da rede "Túnel do Farol" (`{caso:'e5',n:'Túnel do Farol',tipo:'túnel do contrabando',ic:'🔦',c:'Santos',o:'rota das peças'}`) e a mensagem da Corregedoria depois da ligação de fim de cidade.
+
+## Pontos a verificar (briefing)
+1. **Nomes/idades/profissões vs catálogo:** feito. Trocas propostas: Graça 53, Nelson 43, Wilson 59 e profissão "Agente marítimo". Culpada com profissão única. Nenhum nome repete.
+2. **Profissão da culpada:** técnica em sinalização náutica, única.
+3. **Fecha a história:** conferi `casos/revelacao.js`. Ela espera: o caderno achado no túnel, nove linhas pagas a "R.V." (os nove casos do Dossiê), `acu.certo:'chefe'`, e as três falas finais. Nada no Farol altera esses dados; o Farol só precisa chamar `revAbrir()`.
+
+## DÚVIDAS
+
+DÚVIDA: **1. Onde está o caderno?** A proposta aprovada diz duas coisas: o Capitão descobriu o caderno "escondido sob a base da lanterna" e "o delegado acha o caderno no túnel". Resolvi assim: o caderno fica no **nicho no fim do túnel**; sob a base da lanterna há só o **bilhete e a chave** do Capitão, que apontam para ele. Posso trocar se a CEO preferir o caderno no compartimento, mas aí o túnel não teria o que mostrar.
+
+DÚVIDA: **2. Ligação de fim de cidade de Santos.** Os outros fins de cidade são a Regina apresentando a próxima cidade, mas depois do Farol a Regina é desmascarada. Proposta: **não haver ligação de Regina depois do túnel**; a fala `fim` da Corregedoria em `revelacao.js` serve de fim de Santos (voz já existe em `rev_leonor_*`). A fala `desfecho` da Regina (antes do túnel) já a mostra dizendo "me mande o relatório antes de agir". A CEO confirma ou prefere uma ligação extra?
+
+DÚVIDA: **3. O vazamento do Farol no Dossiê.** Qual foi o aviso à Boreal neste caso? Proposta: o telefonema do Capitão à Superintendência, sexta 17h42; Dora, a ponta local, foi avisada em seguida ("R.V." só tinha uma fonte para saber). Ficha sugerida: `tit` "A porta do túnel", `o` "O telefonema do Capitão à Superintendência", `tl` ['Sex 17h42','Sex 18h30','Sáb 22h30'], `r` "A Boreal soube que o Capitão achara a porta antes de ele chegar à polícia"; `quem`: chefe 1 (recebeu a ligação às 17h42), jose 1 (Regina o avisou às 17h55 para preparar a perícia de domingo), marcos 0 (de folga), beatriz 0 (sem acesso ao rádio), malu 0 (a ligação foi direta à Superintendente). **Atenção:** como `revelacao.js` trata o Dr. José como o suspeito que só o caderno exculpa, Dr. José deve continuar com "1" (sem 0) aqui. Quer que o caderno tenha também uma décima linha para o Farol? Hoje ele tem nove; a lista de `cad.linhas` precisaria de uma linha nova, `{caso:'e5', txt:'Aviso: o Capitão achou a porta do túnel', val:'R$ 30.000', a:'R.V.'}`. Aprova?
+
+DÚVIDA: **4. A fala da chefe Regina no meio do caso** (`EVCHEFE`). Escrevi uma fala honesta e ambígua ("não mexa em nada, me ligue antes"), que, relida depois da revelação, mostra que ela quer chegar ao caderno primeiro. A CEO aprova esse tom ou prefere que Regina não comente o túnel?
+
+DÚVIDA: **5. Bernardo (ajuste da proposta).** A proposta diz que ele "viu a luz da lanterna acesa às 23h55, quando devia estar apagada". Isso não fecha (às 23h55 a luz devia estar acesa). Mantive o papel de **testemunha-chave com medo**, mas o que ele viu é: às 23h12, da adega, uma pessoa de **luvas laranja e lanterna de cabeça** puxando o guincho com uma lona. O medo vem de ter descido ao túnel para pegar garrafa das caixas do Nelson. Aprova?
+
+DÚVIDA técnica 1: **o túnel como "local" que só abre no fim.** `LOCT` só abre locais por pergunta e por provas do local anterior; não há "local liberado depois da vitória". Proposta de mínimo código: o túnel aparece no mapa trancado ("alagado até domingo 09h40", marcado pela tábua), e depois do epílogo (`espEpiGo`, em `js/41-reservado.js`) um botão chama uma tela própria em `reservado-e5.js` e, ao pegar o caderno, `revAbrir()`. A tela precisa de código novo pequeno em `reservado-e5.js`; nenhum arquivo do motor central muda além de um gancho no epílogo.
+
+DÚVIDA técnica 2: **áudio e vídeo como prova.** O vídeo da câmera da marina e o do brinde cabem em `EVA[...]=['photo',{src,v:'.mp4'}]` (como `portao` de e1). O áudio do rádio (`radio`) não tem tocador genérico: o de e4 (`E.clipes`) só ativa quando o caso tem `clipes`. Posso reaproveitar o `E.clipes` de e4 com **um único clipe** (sem "marcas de som") ou usar o desenho `AR.tape` com um MP3 de ligação (`assets/voz/e5_radio.mp3`). O integrador testa o primeiro; se não encaixar, o segundo.
+
+DÚVIDA técnica 3: **celular em premium.** `cela('e5','celular',...)` é por id de caso e já funciona nos comuns (c6 a c9). Nunca foi usado num premium (e1 a e4 não têm celular). O teste automático dirá se `E.CL`/`EVA` precisam de uma entrada extra para o ícone do celular.
+
+DÚVIDA técnica 4: **tamanho.** O caso tem 22 provas (17 de local e 6 entregues, mais o caderno final) e 19 perguntas, acima de e2 (15 e 18). Se a CEO quiser enxugar, os cortes limpos são `luvas` (a pergunta `q_b3` cai com ela) e `guincho` (o `lama|guincho` vira `lama|porta`).
