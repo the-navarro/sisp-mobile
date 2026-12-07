@@ -1,0 +1,10 @@
+/* A Noite do Farol Branco (e5, Santos): retratos dos suspeitos e da vítima. Parâmetros de PDX, desenhados por js/14-retratos.js. */
+PDX.graca={e:'round',n:'button',b:'arch',bt:.9,lp:1.1,mw:1.05,sp:8,sk:'#e6c8b0',sh:'#c49c82',hc:'#cfcfd6',hs:'bob',bg:['#5a2636','#14080e'],deco:'',out:'blazer',oc:'#4f5e2a',oc2:'#f2ebd8',ic:'#3a2a20',age:53,g:'red',ex:['pearl','lipstick:#7a1f2e','smile','lanyard'],ms:.6};
+PDX.nelson={e:'narrow',n:'wide',b:'straight',bt:1.4,lp:.8,mw:1.05,sp:8.2,fa:19.3,sk:'#b07850',sh:'#8e5c3a',hc:'#7a6a5a',hs:'bald',bg:['#5c4a14','#18140a'],deco:'sea',out:'vest',oc:'#1f3a6a',oc2:'#e0b020',ic:'#3a2a1c',age:43,g:'',ex:['stubble','wr'],ms:-.5};
+PDX.gastao={e:'narrow',n:'pointed',b:'sharp',bt:1.2,lp:.8,mw:.95,sp:8,fa:18.6,sk:'#e4c4a6',sh:'#c6a286',hc:'#d6d4d0',hs:'slick',bg:['#2e3236','#0c0e10'],deco:'',out:'suit',oc:'#5a5e68',oc2:'#7a1a2a',ic:'#4a3a2a',age:59,g:'',ex:['stache','ring'],ms:.4};
+PDX.dora={e:'almond',n:'pointed',b:'straight',bt:1,lp:.9,mw:.95,sp:7.8,fa:18,sk:'#a8714a',sh:'#86553a',hc:'#3a2418',hs:'rabo',bg:['#1b3d4a','#081820'],deco:'helm',out:'uniform',oc:'#9fc7dc',oc2:'#f2efe8',ic:'#100c0a',age:44,g:'',ex:['earr','lanyard'],ms:0};
+PDX.bernardo={e:'down',n:'button',b:'arch',bt:.9,lp:1,mw:.9,sp:8,fa:17.4,sk:'#e6c0a0',sh:'#c49a7a',hc:'#c08a4a',hs:'curly',bg:['#4f6e1e','#101a06'],deco:'',out:'tee',oc:'#e8e2cf',oc2:'#2d6a58',ic:'#4a3322',age:21,g:'',ex:['freckles'],ms:-.2};
+PDX.irene={e:'round',n:'pointed',b:'arch',bt:.7,lp:1,mw:.95,sp:8,fa:18.2,sk:'#d9b8a0',sh:'#b89478',hc:'#dcdfe6',hs:'bun',bg:['#4a4460','#100c1a'],deco:'',out:'shawl',oc:'#b7a2d6',oc2:'#8e74b0',ic:'#5a6a7a',age:67,g:'round',ex:['smile','wr'],ms:.2};
+PDX.otacilio={dead:1,e:'hooded',n:'bulb',b:'straight',bt:1.2,lp:.7,mw:1,sp:8,fa:19,sk:'#c9986e',sh:'#a77a58',hc:'#e6e4de',hs:'short',bg:['#17283f','#070d18'],deco:'lights',out:'sweater',oc:'#2a4a7a',oc2:'#e8e4da',ic:'#4a5a6a',age:72,g:'',ex:['beard','wr','bags','capc:#1d3352'],ms:-1};
+VICN.e5=['otacilio','Capitão Otacílio Vasques','72 anos · Último faroleiro'];
+['graca','dora','irene'].forEach(i=>{try{VFEM.add(i)}catch(e){}});

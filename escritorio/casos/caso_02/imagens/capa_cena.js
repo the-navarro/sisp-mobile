@@ -24,7 +24,7 @@
   function layout(W, H) {
     if (W === 600 && H === 900) return { S: 1, cx: 352, base: 560, moon: [128, 150, 44] };
     if (W === 960 && H === 540) return { S: 0.95, cx: 672, base: 505, moon: [196, 116, 46] };
-    if (W === 1152 && H === 375) return { S: 0.56, cx: 846, base: 338, moon: [236, 90, 30] };
+    if (W === 1152 && H === 375) return { S: 0.56, cx: 846, base: 338, moon: [500, 74, 26] };
     return { S: H / 900, cx: W * 0.7, base: H * 0.62, moon: [W * 0.2, H * 0.2, H * 0.05] };
   }
 
@@ -62,8 +62,8 @@
     <stop offset="1" stop-color="#1b4444"/>
   </linearGradient>
   <linearGradient id="${id}feixe" gradientUnits="userSpaceOnUse" x1="${cx}" y1="${base - 405 * S}" x2="0" y2="${base - 230 * S}">
-    <stop offset="0" stop-color="#b9ddd2" stop-opacity="0.34"/>
-    <stop offset="1" stop-color="#b9ddd2" stop-opacity="0.02"/>
+    <stop offset="0" stop-color="#b9ddd2" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#b9ddd2" stop-opacity="0.0"/>
   </linearGradient>
   <radialGradient id="${id}lua" cx="0.5" cy="0.5" r="0.5">
     <stop offset="0" stop-color="#e4f2ea" stop-opacity="0.55"/>
@@ -97,8 +97,6 @@
     // Lua: halo, disco, e nuvens de banco passando por cima (sem rosto, sem nada reconhecível)
     add(`<circle cx="${mx}" cy="${my}" r="${mr * 3.2}" fill="url(#${id}lua)"/>`);
     add(`<circle cx="${mx}" cy="${my}" r="${mr}" fill="#dfeee6"/>`);
-    add(`<ellipse cx="${mx - mr * 0.2}" cy="${my + mr * 0.9}" rx="${mr * 1.5}" ry="${mr * 0.22}" fill="#0a2624" opacity="0.85"/>`);
-    add(`<ellipse cx="${mx + mr * 1.1}" cy="${my - mr * 0.2}" rx="${mr * 1.3}" ry="${mr * 0.18}" fill="#071b19" opacity="0.7"/>`);
     add(`<ellipse cx="${W * 0.34}" cy="${hy - 150 * S}" rx="${W * 0.44}" ry="${26 * S}" fill="#2f6f68" opacity="0.14"/>`);
     add(`<ellipse cx="${W * 0.66}" cy="${hy - 96 * S}" rx="${W * 0.4}" ry="${20 * S}" fill="#4f9a90" opacity="0.1"/>`);
     add(`<ellipse cx="${W * 0.4}" cy="${hy - 40 * S}" rx="${W * 0.5}" ry="${18 * S}" fill="#5f9d93" opacity="0.1"/>`);
@@ -165,9 +163,8 @@
 
     // --- Feixe PARADO: a lanterna está apagada; um corte fraco, sem brilho, fica preso no ar ---
     const ax = cx, ay = base - 405 * S;
-    const e0 = 40, e1 = base - 40 * S;
-    add(`<polygon points="${ax},${ay} ${-40},${e0} ${-40},${e1 - 60}" fill="url(#${id}feixe)"/>`);
-    add(`<line x1="${ax}" y1="${ay}" x2="${-40}" y2="${e0}" stroke="#cfeee4" stroke-opacity="0.12" stroke-width="1.2"/>`);
+    const e0 = ay - 110 * S, e1 = ay + 10 * S; // feixe estreito, quase horizontal, parado no ar
+    add(`<polygon points="${ax},${ay} ${-40},${e0} ${-40},${e1}" fill="url(#${id}feixe)"/>`);
 
     // Névoa baixa e vinheta
     add(`<rect x="0" y="${hy - 70 * S}" width="${W}" height="${70 * S}" fill="#0a2624" opacity="0.35"/>`);
