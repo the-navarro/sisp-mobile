@@ -7,7 +7,7 @@
 // Uso: node tools/teste-casos.js [endereço]   (padrão: http://localhost:8123)
 const {chromium} = require('playwright');
 const URL = (process.argv[2] || 'http://localhost:8123') + '/index.html';
-const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1', 'e2', 'e3', 'e4'];
+const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1', 'e2', 'e3', 'e4', 'e5'];
 
 (async () => {
   const b = await chromium.launch();
@@ -83,6 +83,41 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
         const [hh, mm] = h.split(':'), alt = [h, `${+hh}h${mm}`, `${hh}h${mm}`, `${+hh}h`, `${hh}:${mm}`, ...porExtenso(+hh, +mm)];
         if (!alt.some(x => txt.toLowerCase().includes(x))) A.push(`Cronologia ${h} "${t[1]}" não tem essa hora na fonte (${src})`);
       });
+      // fim de A Noite do Farol Branco: acusação errada (pode repetir), acusação certa, epílogo, túnel, caderno e revelação
+      if (id === 'e5') {
+        const esp = ms => new Promise(r => setTimeout(r, ms));
+        const ck = (c, m) => { if (!c) F.push('fim e5: ' + m); };
+        try {
+          const set = (acc, wp, mo, xq) => { S.acc = acc; S.wp = wp; S.mo = mo; (C.xq || []).forEach((q, i) => { S['x_' + q[0]] = xq ? q[3] : q[2][(q[2].indexOf(q[3]) + 1) % q[2].length]; }); };
+          ck(S.ded.length >= C.solveAt, 'deduções insuficientes para o mandado (' + S.ded.length + ' de ' + C.solveAt + ')');
+          ck(typeof window.e5Tunel === 'function', 'tela do túnel não registrada');
+          window.e5Tunel(0); ck(!document.getElementById('e5tun'), 'o túnel abriu antes da acusação certa'); ck(!document.getElementById('revov'), 'revelação abriu antes da hora');
+          // acusação errada: pode repetir
+          set('graca', C.sol[1], C.sol[2], 1); accuse();
+          ck(S.strikes === 1 && !S.won && V && !V.w, 'acusação errada devia dar "tentativa 1" sem vitória');
+          ck(V && /cofre/.test(V.m || ''), 'texto de derrota por suspeito errado (Graça) não apareceu');
+          set(C.sol[0], 'e5_queda', C.sol[2], 1); accuse();
+          ck(S.strikes === 2 && !S.won, 'meio errado devia negar o mandado (strikes=' + S.strikes + ')');
+          // acusação certa
+          set(C.sol[0], C.sol[1], C.sol[2], 1); accuse();
+          ck(S.won === 1 && META.done.e5, 'acusação certa não expediu o mandado');
+          ck(CUT && CUT.k === 'end', 'a sequência final não começou');
+          for (let k = 0; k < 6; k++) { try { CUT = {k: 'end', n: k}; render(); } catch (e) { F.push('fim e5: erro na tela final ' + k + ': ' + e.message); } }
+          cutEnd(); await esp(700);
+          ck(document.getElementById('espepi'), 'epílogo não abriu');
+          if (window.espEpiGo) espEpiGo(); await esp(120);
+          const bt = document.querySelector('#espepc .dbtn');
+          ck(bt && /Descer ao túnel/.test(bt.textContent), 'botão "Descer ao túnel" não apareceu depois do epílogo');
+          if (bt) bt.click(); await esp(150);
+          ck(document.getElementById('e5tun'), 'tela do túnel não abriu');
+          for (let k = 1; k <= 3; k++) { const b = document.querySelector('#e5tun button'); ck(b, 'sem botão no toque ' + k + ' do túnel'); if (b) b.click(); await esp(60); ck(document.getElementById('e5tun'), 'túnel fechou cedo no toque ' + k); }
+          const b4 = document.querySelector('#e5tun button'); if (b4) b4.click(); await esp(900);
+          ck(!document.getElementById('e5tun'), 'túnel não fechou depois do caderno');
+          ck(document.getElementById('revov'), 'revAbrir() não abriu a revelação');
+          ck(S.tunel === 1, 'S.tunel não gravado');
+          const rv = document.getElementById('revov'); if (rv) { const at = rv.querySelector('.rvatn'); ck(at, 'sem botão Atender na ligação da Corregedora'); if (window.revFechar) revFechar(); }
+        } catch (e) { F.push('fim e5: exceção ' + e.message); }
+      }
       return {nome, F: [...new Set(F)], A: [...new Set(A)]};
     }, id);
     console.log(`\n${r.F.length ? '✗' : '✓'} ${r.nome}`);

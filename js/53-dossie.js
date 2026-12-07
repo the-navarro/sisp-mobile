@@ -123,7 +123,7 @@ function vzModal(){const v=D.vm&&DOS.vz.find(x=>x.caso===D.vm);if(!v)return '';
 function telaDos(){const R=regs(),c=cidAtual(),ct=ctNaoLidas(),nv=novos();
  const tabs=[['vz','Vazamentos',nv],['su','Suspeitos',0],['rede','A rede',0],['ct','Contato',ct]];
  const body=D.tab==='su'?abaSu():D.tab==='rede'?abaRede():D.tab==='ct'?abaCt():abaVz();
- return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Dossiê dos Vazamentos<small>${c?E(c.n)+' · ':''}${R.length} ${R.length===1?'vazamento':'vazamentos'}</small></b>${window.revBtn?revBtn():''}<button class=ponx onclick="dosFechar()">Fechar</button></div>
+ return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Dossiê dos Vazamentos<small>${c?E(c.n)+' · ':''}${R.length} ${R.length===1?'vazamento':'vazamentos'}</small></b><button class=ponx onclick="dosFechar()">Fechar</button></div>
  <div class=dstb>${tabs.map(([k,t,d])=>`<button class="${D.tab===k?'on':''}" onclick="dosTab('${k}')">${t}${d?'<i></i>':''}</button>`).join('')}</div>
  <div class=dsbd>${body}</div>${D.tab==='rede'?vzModal():''}${D.tab==='vz'||(D.tab==='rede'&&D.vm)?sheet():''}</div>`}
 function draw(){let el=document.getElementById('dosov');

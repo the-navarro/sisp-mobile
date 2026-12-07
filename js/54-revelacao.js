@@ -1,7 +1,6 @@
 /* Revelação da informante (dados em casos/revelacao.js).
    Etapas: ligação da Corregedora (lig1) → caderno de pagamentos (cad) → acusação (acu) → ligação da Regina (lig2) → fim.
-   Por enquanto abre pelo botão provisório "Revelação (teste)" no Dossiê, considerando todos os vazamentos.
-   Quando A Noite do Farol Branco existir, chamar revAbrir() ao fim dela (e tirar o botão de teste). */
+   Abre no fim de A Noite do Farol Branco: depois do epílogo, o delegado desce ao túnel e, ao pegar o caderno, casos/reservado-e5.js chama revAbrir(). */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tit=()=>{const g=(typeof plv==='function'&&plv().g)||'f';return g==='f'?'Delegada':g==='n'?'Delegade':'Delegado'};
@@ -75,8 +74,6 @@ function draw(){let el=document.getElementById('revov');
  const C=REV.corr;
  el.innerHTML=R.st==='lig1'?ligacao(C.id,C.n,C.c,REV.lig1,"revIr('cad')",'Abrir o caderno'):R.st==='cad'?caderno():R.st==='acu'?acusacao():R.st==='lig2'?ligacao('chefe','Regina Vaz','Superintendente',REV.lig2,"revIr('fim')",'Encerrar a ligação'):fim()}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(R)draw()}catch(e){}return r}}
-/* botão provisório no Dossiê, enquanto A Noite do Farol Branco não existe */
-window.revBtn=()=>`<button class=ponx style="color:#f0c75e" onclick="dosFechar();revAbrir(1)">▶ Teste</button>`;
 
 document.head.insertAdjacentHTML('beforeend',`<style>
 #revov{position:fixed;inset:0;z-index:1900;background:rgba(5,7,11,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;padding:14px;color:#e8edf5}

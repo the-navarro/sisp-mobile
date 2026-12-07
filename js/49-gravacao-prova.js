@@ -1,7 +1,7 @@
 /* Provas de áudio dos casos comuns: o arquivo só toca depois que o Dr. José recupera na Perícia (laudo lido);
    a transcrição abre depois da primeira escuta completa. Definição em C.gravs = {idDaProva:{src,dur,nome,transc}} */
 (function(){
-const has=id=>!!(typeof C!=='undefined'&&C&&!C.esp&&C.gravs&&C.gravs[id]&&!(typeof MENU!=='undefined'&&MENU));
+const has=id=>!!(typeof C!=='undefined'&&C&&(!C.esp||C.id==='e5')&&C.gravs&&C.gravs[id]&&!(typeof MENU!=='undefined'&&MENU));
 const heard=()=>(S.gph=S.gph||[]);
 const mm=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const IPL='<svg class=ecs1 viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',IPA='<svg class=ecs1 viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';

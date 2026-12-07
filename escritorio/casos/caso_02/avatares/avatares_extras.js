@@ -1,0 +1,10 @@
+/* A Noite do Farol Branco (e5, Santos): retratos dos suspeitos e da vítima. Parâmetros de PDX, desenhados por js/14-retratos.js. Valores da biblia_visual.md (seção 3). */
+PDX.graca={e:'round',n:'button',b:'arch',bt:.9,lp:1.1,mw:1.05,sp:8,sk:'#e6c8b0',sh:'#c49c82',hc:'#e0dcd4',hs:'bob',bg:['#2e0e1a','#12050a'],deco:'',out:'blazer',oc:'#56683c',oc2:'#f2ebd8',ic:'#3a2a20',age:53,g:'red',ex:['pearl','lipstick:#7a1f3a','smile','lanyard'],ms:.6};
+PDX.lauro={e:'narrow',n:'button',b:'straight',bt:1.4,lp:.8,mw:1.05,sp:8.2,fa:19.3,sk:'#b07850',sh:'#8e5c3a',hc:'#a8a4a0',hs:'bald',bg:['#4a3d12','#16120a'],deco:'keys',out:'vest',oc:'#1b3566',oc2:'#f2c94c',ic:'#3a2a1c',age:43,g:'',ex:['stubble'],ms:-.5};
+PDX.gastao={e:'hooded',n:'pointed',b:'sharp',bt:1.2,lp:.8,mw:.95,sp:8,fa:18.6,sk:'#e4c4a6',sh:'#c6a286',hc:'#f4f2ee',hs:'comb',bg:['#3c4048','#101216'],deco:'',out:'suit',oc:'#50566a',oc2:'#5e1a2c',ic:'#4a3a2a',age:59,g:'',ex:['mustache','ring','wr'],ms:.4};
+PDX.dora={e:'almond',n:'pointed',b:'straight',bt:1,lp:.9,mw:.95,sp:7.8,fa:18,sk:'#b9825c',sh:'#94643f',hc:'#3a2414',hs:'rabo',bg:['#0f3440','#05161c'],deco:'',out:'tee',oc:'#8fb9cf',oc2:'#5a8aa0',ic:'#100c0a',age:46,g:'',ex:['scar','lanyard','earr'],ms:0};
+PDX.bernardo={e:'wide',n:'button',b:'straight',bt:.9,lp:1,mw:.9,sp:8,fa:17.4,sk:'#e6c0a0',sh:'#c49a7a',hc:'#a07a46',hs:'cap',bg:['#4a6a1e','#131c05'],deco:'',out:'tee',oc:'#c8862a',oc2:'#2d6a58',ic:'#4a3322',age:21,g:'',ex:['freckles','capc:#b8462a'],ms:-.2};
+PDX.irene={e:'round',n:'button',b:'arch',bt:.7,lp:1,mw:.95,sp:8,fa:18.2,sk:'#d9b8a0',sh:'#b89478',hc:'#eeeae0',hs:'bun',bg:['#4d4a5e','#141218'],deco:'',out:'sweater',oc:'#c4a8dc',oc2:'#9a84b8',ic:'#5a6a7a',age:67,g:'rect',ex:['smile','wr'],ms:.2};
+PDX.otacilio={dead:1,e:'down',n:'wide',b:'straight',bt:1.2,lp:.7,mw:1,sp:8,fa:19,sk:'#c9986e',sh:'#a77a58',hc:'#b8b4ae',hs:'cap',bg:['#17223a','#070a12'],deco:'',out:'sweater',oc:'#2f4f80',oc2:'#e8e1d2',ic:'#4a5a6a',age:72,g:'',ex:['longbeard','wr','capc:#1f2e4a'],ms:-1};
+VICN.e5=['otacilio','Capitão Otacílio Vasques','72 anos · Último faroleiro'];
+['graca','dora','irene'].forEach(i=>{try{VFEM.add(i)}catch(e){}});
