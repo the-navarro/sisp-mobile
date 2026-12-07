@@ -149,7 +149,7 @@ O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sá
 | 00h00 | O brinde. Dora, de luvas, aperta DESLIGA (contator aberto 00h00:03). A luz apaga na janela do salão. | gerador, caixa |
 | 00h02 | Dora reaparece no vídeo, ofegante. | videobrinde |
 | 00h05 a 00h12 | O grupo sobe e acha o corpo. | diario |
-| 00h20 / 00h25 | Graça manda Dora "ver o gerador"; Dora aperta LIGA (00h25:10) e diz que "rearmou sozinho". | gerador |
+| 00h20 / 00h25 | Dora volta à casa de máquinas e aperta LIGA (00h25:10); depois diz que chegou à meia-noite e vinte e "rearmou" o gerador desarmado. | gerador |
 | 01h00 | Contador de voltas 42 525: 75 voltas a menos (25 min parado). | diario |
 | Dom 09h40 a 12h10 | O túnel reabre. O delegado desce e acha o caderno no nicho do fim. | final |
 
@@ -270,7 +270,7 @@ Formato: id, pergunta, prova exigida, depois de, resposta.
 - `q_d3` · "Alguém podia usar o túnel antes da meia-noite?" · exige: tabua · depois de: q_d2
   - Impossível. A maré enche às oito da noite e só vai embora depois da meia-noite. Antes disso o túnel alaga até o joelho. Ninguém passava.
 - `q_d4` · "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03." · exige: gerador · depois de: q_d2
-  - [mexe no rabo de cabelo] Então alguém desligou. Quando a Graça me mandou ver, à meia-noite e vinte, ele estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.
+  - [mexe no rabo de cabelo] Então alguém desligou. Quando cheguei, à meia-noite e vinte, o contator estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.
 - `q_d5` · "O vídeo do brinde a mostra deixando o salão às 23h58 e voltando ofegante às 00h02, o minuto em que o feixe apagou." · exige: videobrinde · depois de: q_d4
   - [silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno e ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.
 
@@ -315,10 +315,10 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 ## Contradições e álibis
 
 - **A** (q_d3 × tabua): Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra baixa-mar às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga.
-- **B** (q_d2 × gerador): Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O diário confirma: 75 voltas a menos.)
+- **B** (q_d4 × gerador): Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O diário confirma: 75 voltas a menos.)
 - **C** (q_d4 × videobrinde): Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou, ofegante, pela porta da casa de máquinas às 00h02.
 - **D** (q_g1 × chaveiro): Graça disse que a chave da adega nunca saiu, mas o quadro mostra retirada às 21h20 com a rubrica dela.
-- **E** (q_g1 × cofre): Graça disse que ficou no palco a noite toda, mas o cofre registra a administração aberta das 22h12 às 22h58.
+- **E** (q_g4 × cofre): Graça disse que ficou no palco a noite toda, mas o cofre registra a administração aberta das 22h12 às 22h58.
 - **F** (q_b1 × camera): Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e voltando às 23h27.
 
 Álibis: dora [ | c:videobrinde]; graca [c:cofre | ]; lauro [c:camera | ]; gastao [c:portao | ]; bernardo [c:camera | c:camera]; irene [c:extrato | ].
@@ -338,14 +338,14 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 | `luvas|q_b2` | Bernardo viu, às 23h12, uma pessoa de luvas laranja e lanterna de cabeça puxando o guincho: as luvas do balde são essas. | alto |
 | `tabua|q_d3` | Dora disse que o túnel só passava depois da meia-noite. A tábua mostra o contrário: a janela vai das 21h15 às 23h45 e depois da meia-noite alaga. | alto (CT A) |
 | `videobrinde|q_d4` | Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou às 00h02. | alto (CT C) |
-| `camera|q_b1` | Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27. | alto (CT F; testemunha, não pista falsa) |
-| `camera|q_n1` | A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12: ele não estava no farol às 22h30. | alto (pista falsa: álibi da lancha) |
-| `portao|q_w1` | O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20: 20 minutos não bastam para ir ao farol e voltar. | alto (pista falsa: álibi do navio) |
-| `caixas|q_g3` | As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30. | alto (pista falsa) |
-| `celular|q_w2` | Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30. | alto (pista falsa) |
-| `tabua|q_n3` | Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30. | alto (pista falsa) |
+| `camera|q_b1` | Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27. | médio (CT F; testemunha) |
+| `camera|q_n1` | A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12: ele não estava no farol às 22h30. | médio (pista falsa) |
+| `portao|q_w1` | O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20: 20 minutos não bastam para ir ao farol e voltar. | médio (pista falsa) |
+| `caixas|q_g3` | As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30. | médio (pista falsa) |
+| `celular|q_w2` | Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30. | médio (pista falsa) |
+| `tabua|q_n3` | Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30. | médio (pista falsa) |
 | `gerador|q_d1` | Dora disse que revisou o gerador das 22h às 23h30, mas a revisão das 22h30, a hora da baixa-mar, não foi feita (linha em branco), e as outras foram escritas de uma vez. | médio |
-| `cofre|q_g4` | O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30. | alto (pista falsa: álibi do cofre) |
+| `cofre|q_g4` | O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30. | médio (pista falsa) |
 
 **Equilíbrio de pistas:** Dora tem 3 contradições (A, B, C) e as provas materiais, mas nenhuma delas a nomeia antes do jogador cruzar os dados. Graça (cópia da escada na administração, rubrica nas caixas, chave da adega, desvio), Lauro (conhece a janela do túnel, código da lancha nas caixas, mesmo modelo de luva), Gastão (motivo declarado, discussão às 21h20) têm pares de peso alto, como os da Dora; cada um só cai com prova de hora ou lugar (cofre, câmera, portão). Bernardo, a testemunha-chave, tem os 26 minutos fora do quadro (contradição F) e o que viu às 23h12; ele não é pista falsa.
 

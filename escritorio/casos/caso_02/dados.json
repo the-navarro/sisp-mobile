@@ -141,7 +141,7 @@
      "q_d4",
      "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03.",
      "gerador",
-     "[mexe no rabo de cabelo] Então alguém desligou. Quando a Graça me mandou ver, à meia-noite e vinte, ele estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
+     "[mexe no rabo de cabelo] Então alguém desligou. Quando cheguei, à meia-noite e vinte, o contator estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
      "Passa a ter rearmado o gerador à meia-noite e vinte; insiste que estava no brinde até a luz apagar",
      "q_d2"
     ],
@@ -164,7 +164,7 @@
    "hi": "[apoia-se na bengala, o olhar doce e firme] Irene Maciel, delegado. Meu marido guardou este farol por trinta anos. Eu vim ver a luz acender de novo, e agora isto.",
    "al": "Em casa, em videochamada com a filha, das 22h14 às 22h55.",
    "bio": "Viúva do faroleiro que precedeu o Capitão. Mora perto e guarda as memórias do marido.",
-   "ap": "Mulher de 67 anos, cabelo branco em coque, suéter lilás, óculos presos por corrente, bengala de madeira, broche de âncora do marido, olhar doce e firme. Fundo lilás-acinzentado.",
+   "ap": "Mulher de 67 anos, cabelo branco em coque, xale de crochê lilás, óculos presos por corrente, bengala de madeira, broche de âncora do marido, olhar doce e firme. Fundo lilás-acinzentado.",
    "q": [
     [
      "q_i1",
@@ -637,13 +637,13 @@
   "luvas|q_b2": "alto",
   "tabua|q_d3": "alto (CT A)",
   "videobrinde|q_d4": "alto (CT C)",
-  "camera|q_b1": "alto (CT F; testemunha, não pista falsa)",
-  "camera|q_n1": "alto (pista falsa: álibi da lancha)",
-  "portao|q_w1": "alto (pista falsa: álibi do navio)",
-  "cofre|q_g4": "alto (pista falsa: álibi do cofre)",
-  "caixas|q_g3": "alto (pista falsa)",
-  "celular|q_w2": "alto (pista falsa)",
-  "tabua|q_n3": "alto (pista falsa)",
+  "camera|q_b1": "médio (CT F; testemunha)",
+  "camera|q_n1": "médio (pista falsa)",
+  "portao|q_w1": "médio (pista falsa)",
+  "cofre|q_g4": "médio (pista falsa)",
+  "caixas|q_g3": "médio (pista falsa)",
+  "celular|q_w2": "médio (pista falsa)",
+  "tabua|q_n3": "médio (pista falsa)",
   "gerador|q_d1": "médio"
  },
  "EV": {
@@ -828,7 +828,7 @@
   ],
   [
    "c:chapelaria",
-   "Uma trouxa retirada e devolvida. O que cabe numa trouxa, e para onde ela foi?"
+   "Quem retirou algo da chapelaria, e quando?"
   ],
   [
    "c:lama",
@@ -882,7 +882,7 @@
    "Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra baixa-mar às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga."
   ],
   [
-   "q_d2",
+   "q_d4",
    "gerador",
    "Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O diário confirma: 75 voltas a menos.)"
   ],
@@ -897,7 +897,7 @@
    "Graça disse que a chave da adega nunca saiu, mas o quadro mostra retirada às 21h20 com a rubrica dela."
   ],
   [
-   "q_g1",
+   "q_g4",
    "cofre",
    "Graça disse que ficou no palco a noite toda, mas o cofre registra a administração aberta das 22h12 às 22h58."
   ],
@@ -949,8 +949,8 @@
    ],
    [
     "—",
-    "Diz que a luz parou sozinha",
-    "q:q_d2",
+    "Diz que a luz parou sozinha (e, diante do registro, que o encontrou desarmado)",
+    "q:q_d4",
     "c",
     "c:gerador"
    ]
@@ -1433,7 +1433,7 @@
    "rotulo": "A luz",
    "versao": "q_d2",
    "quebra": "diario|gerador",
-   "ct": "q_d2"
+   "ct": "q_d4"
   },
   {
    "id": "C",
@@ -1765,9 +1765,9 @@
         "dia": "Sábado"
        },
        {
-        "t": "Otacílio, a chave da adega fica comigo esta noite. Devolvo antes de amanhecer.",
+        "t": "Otacílio, estou com a chave da adega, devolvo já já.",
         "h": "21:25",
-        "nota": "Sábado, 21h25: Graça avisa que a chave da adega fica com ela esta noite."
+        "nota": "Sábado, 21h25: Graça diz que está com a chave da adega e que a devolve já já."
        },
        {
         "eu": 1,
