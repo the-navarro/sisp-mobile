@@ -38,7 +38,7 @@ body.bootw .hts,body.bootw .htl .nsub,body.bootw .hrl{visibility:hidden}
 </head>
 <body class="bootw"><!-- v10 -->
 <div id="boot" aria-live="polite" role="status"><div class="bt">SISP</div><i class="bh"></i><div class="bs">Sistema de Investigação Policial</div><div class="bl"><div class="bb"><i id="bbar"></i></div><span id="btxt">Carregando</span></div></div>
-<script>(function(){var p=0,b=document.getElementById('bbar'),t=setInterval(function(){if(window.BOOTP)return;p+=(38-p)*.06;if(b)b.style.width=p+'%'},120);window.BOOT={set:function(v){p=Math.max(p,v);if(b)b.style.width=p+'%'},stop:function(){window.BOOTP=1;clearInterval(t)}}})()</script>
+<script>(function(){var p=0,b=document.getElementById('bbar'),t=setInterval(function(){if(window.BOOTP)return;p+=(38-p)*.06;if(b)b.style.width=p+'%'},120);window.BOOT={set:function(v){p=Math.max(p,v);if(b)b.style.width=p+'%'},stop:function(){window.BOOTP=1;clearInterval(t);try{sessionStorage.removeItem('sisp_rl')}catch(e){}}};/* se os scripts não chegarem (atualização em andamento), recarrega uma vez sozinho */setTimeout(function(){try{if(!window.BOOTP&&!sessionStorage.getItem('sisp_rl')){sessionStorage.setItem('sisp_rl','1');location.reload()}}catch(e){}},10000)})()</script>
 <link rel="stylesheet" href="css/00-base-artifact.css">
 <link rel="stylesheet" href="css/01-base.css">
 <link rel="stylesheet" href="css/02-guia-dock.css">

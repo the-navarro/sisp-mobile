@@ -24,10 +24,13 @@ async function daRede(req) {
       const u = new URL(req.url);
       // guarda só o pacote mais novo de scripts e estilos
       if (/\/(js|css)\/app\.[0-9a-f]+\.(js|css)$/.test(u.pathname)) {
+        const ext = u.pathname.split('.').pop(), outros = [];
         for (const k of await c.keys()) {
           const p = new URL(k.url).pathname;
-          if (p !== u.pathname && /\/(js|css)\/app\.[0-9a-f]+\.(js|css)$/.test(p) && p.split('.').pop() === u.pathname.split('.').pop()) await c.delete(k);
+          if (p !== u.pathname && /\/(js|css)\/app\.[0-9a-f]+\.(js|css)$/.test(p) && p.split('.').pop() === ext) outros.push(k);
         }
+        // mantém o pacote da geração anterior (uma página aberta pode ainda estar pedindo esse arquivo)
+        for (const k of outros.slice(0, Math.max(0, outros.length - 1))) await c.delete(k);
       }
       await c.put(req, r.clone());
     }
@@ -82,11 +85,16 @@ async function revalidar(req) {
       const f = new URL(k.url).pathname.split('/').pop();
       if (k.url !== req.url && !/\.[a-z0-9]+$/i.test(f)) await c.delete(k);
     }
+    // a página que está aberta agora (a guardada até este momento) ainda pode estar pedindo os pacotes dela:
+    // eles ficam guardados mais uma geração, senão a primeira abertura depois de uma atualização trava no carregamento
+    const antiga = await c.match(req, {ignoreSearch: true});
+    const manter = new Set(usados);
+    if (antiga) for (const n of nomes(await antiga.clone().text())) manter.add(n);
     await c.put(req, r);
-    // apaga pacotes antigos que a página nova não usa
+    // apaga pacotes mais antigos que nenhuma das duas páginas usa
     for (const k of await c.keys()) {
       const m = new URL(k.url).pathname.match(/(?:js|css)\/app\.[0-9a-f]+\.(?:js|css)$/);
-      if (m && !usados.has(m[0])) await c.delete(k);
+      if (m && !manter.has(m[0])) await c.delete(k);
     }
   } catch (e) {}
 }
