@@ -6,7 +6,7 @@
  "num": "Arquivo Reservado nº 05/2026",
  "n": "A Noite do Farol Branco",
  "place": "Farol Branco, Centro Cultural do Porto, Santos (SP)",
- "blurb": "Na festa dos 120 anos do Farol Branco, a luz apaga na hora do brinde e o último faroleiro é achado morto. Todos acham que ele morreu à meia-noite, e à meia-noite todos têm álibi. O túnel embaixo do farol só abre com a maré baixa, e a tábua de marés mostra quem podia estar onde.",
+ "blurb": "Na festa dos 120 anos do Farol Branco, a luz apaga na hora do brinde e o último faroleiro é achado morto. Todos acham que ele morreu à meia-noite. E à meia-noite todos têm álibi. O túnel embaixo do farol só abre na maré baixa. A tábua de marés mostra quando a água está baixa ou alta, e quem podia estar onde.",
  "dif": 4,
  "mecanica": [
   "🌊 A maré manda"
@@ -29,7 +29,7 @@
    "r": "Diretora do Centro Cultural",
    "b": 88,
    "selo": "💰 Anfitriã de sorriso largo",
-   "hi": "[ajeita o colar de pérolas e sorri, de anfitriã] Graça Meireles, diretora do Centro Cultural. Estou à disposição, delegado, mas peço discrição: hoje era a noite mais importante do Farol em vinte anos.",
+   "hi": "[ajeita o colar de pérolas e sorri, de anfitriã] Graça Meireles, diretora do Centro Cultural. Estou à disposição, delegado. Peço só discrição: hoje era a noite mais importante do Farol em vinte anos.",
    "al": "No palco, recebendo os convidados, a noite inteira.",
    "bio": "Dirige o Centro Cultural do Porto. Sorriso largo, agenda cheia e um olho sempre na bilheteria.",
    "ap": "Mulher de 53 anos, cabelo grisalho platinado em chanel, óculos de aro vermelho, blazer verde-musgo, colar de pérolas, batom vinho, sorriso de anfitriã, crachá \"Diretora\". Fundo vinho.",
@@ -38,31 +38,31 @@
      "q_g1",
      "Onde a senhora estava às 22h30?",
      null,
-     "No palco, recebendo os convidados, a noite inteira. Pergunte a quem quiser. A adega? Está trancada, ninguém desce lá. A chave fica guardada na administração e nunca saiu de lá.",
+     "No palco, recebendo os convidados. A noite inteira. Pergunte a quem quiser. A adega? Está trancada. Ninguém desce lá. A chave fica na administração e nunca saiu de lá.",
      "No palco a noite toda; a chave da adega nunca saiu"
     ],
     [
      "q_g2",
-     "O quadro de chaves mostra a chave da adega retirada às 21h20, com a sua rubrica.",
+     "O quadro de chaves mostra que a chave da adega saiu às 21h20, com a sua assinatura.",
      "chaveiro",
-     "[tira os óculos] Está bem, emprestei ao pessoal do Lauro para guardar umas caixas de bebida. Eu cobro um aluguel, delegado, é só isso. Quer conferir a administração? O registro do cofre está ali, pode levar. Não tenho nada a esconder.",
+     "[tira os óculos] Está bem. Emprestei a chave ao pessoal do Lauro, para guardar caixas de bebida. Eu cobro aluguel, delegado. É só isso. Quer ver a administração? O registro do cofre está lá. Pode levar. Não tenho nada a esconder.",
      "Admite emprestar a chave por dinheiro; entrega o registro do cofre",
      "q_g1"
     ],
     [
      "q_g3",
-     "As caixas da adega têm a sua rubrica na guia. A senhora sabia o que havia nelas?",
+     "As caixas da adega têm o seu nome no papel de entrega. A senhora sabia o que havia nelas?",
      "caixas",
-     "[ajeita o colar] A guia é minha, sim, é só a assinatura de aluguel. O que há nas caixas é problema do Lauro. E eu estava no palco, já disse, a noite inteira.",
-     "Admite a guia; mantém que estava no palco",
+     "[ajeita o colar] O papel é meu, sim. É só a assinatura do aluguel. O que há nas caixas é problema do Lauro. E eu estava no palco, já disse. A noite inteira.",
+     "Admite o papel de entrega; mantém que estava no palco",
      "q_g2"
     ],
     [
      "q_g4",
      "O registro do cofre mostra a administração aberta das 22h12 às 22h58. A senhora não estava no palco.",
      "cofre",
-     "[silêncio; tira os óculos e limpa devagar] Estava no escritório, contando a bilheteria. Tirei oito mil dela, pronto, falei. Foi por dinheiro, delegado, não por morte.",
-     "Admite o desvio e o escritório",
+     "[silêncio; tira os óculos e limpa devagar] Eu estava no escritório, contando a bilheteria. Tirei oito mil dela. Pronto, falei. Foi por dinheiro, delegado. Não foi por morte.",
+     "Admite que tirou dinheiro e que estava no escritório",
      "q_g3"
     ]
    ]
@@ -73,32 +73,32 @@
    "r": "Prático do porto e dono de lancha",
    "b": 84,
    "selo": "⚓ Conhece cada maré",
-   "hi": "[sacode a poeira da jaqueta amarela] Lauro Cardim, prático do porto. Conheço cada maré dessa baía, delegado. Se é sobre o Capitão, eu gostava do velho.",
+   "hi": "[sacode a poeira da jaqueta amarela] Lauro Cardim, prático do porto. Conheço bem as marés dessa baía, delegado. Se é sobre o Capitão, eu gostava do velho.",
    "al": "Na lancha, fora da marina, das 22h04 às 23h12.",
-   "bio": "Pilota navios para dentro do porto e tem uma lancha própria. Fala pouco e olha muito para a água.",
+   "bio": "Guia os navios para dentro do porto e tem uma lancha. Fala pouco e olha muito para a água.",
    "ap": "Homem de 43 anos, bronzeado, barba rala com fios brancos, cabeça raspada, jaqueta náutica amarela sobre polo azul-marinho, relógio grande, cicatriz na mão. Fundo amarelo-mostarda.",
    "q": [
     [
      "q_n1",
      "Onde o senhor estava às 22h30?",
      null,
-     "Na lancha, fui buscar umas caixas num navio fundeado. Saí da marina às dez e pouco e voltei às onze e doze. A câmera da marina mostra.",
+     "Na lancha. Fui buscar umas caixas num navio parado ao largo. Saí da marina às dez e pouco e voltei às onze e doze. A câmera da marina mostra.",
      "Fora do farol, de lancha; a câmera da marina mostra"
     ],
     [
      "q_n2",
      "As caixas da adega têm o código da sua lancha.",
      "caixas",
-     "[levanta as mãos] Uísque, delegado, contrabando de uísque. Pago a Graça pela adega, só isso. Nada a ver com o Capitão.",
+     "[levanta as mãos] Uísque, delegado. Contrabando de uísque. Pago a Graça pela adega. Só isso. Nada a ver com o Capitão.",
      "Admite o uísque",
      "q_n1"
     ],
     [
      "q_n3",
-     "O túnel dá no cais perto da marina. O senhor usa a boca?",
+     "O túnel sai no cais, perto da marina. O senhor usa essa saída?",
      "tabua",
-     "Só na maré baixa, com a água em trinta centímetros ou menos: das nove e quinze às onze e quarenta e cinco. Eu não passei hoje. Mas o Bernardo costuma descer para pegar uma garrafa. Eu dizia: desce depois das nove e quinze.",
-     "Revela o hábito de Bernardo e confirma a janela",
+     "Só na maré baixa, quando a água está em trinta centímetros ou menos. Isso vai das nove e quinze às onze e quarenta e cinco. Eu não passei hoje. Mas o Bernardo costuma descer para pegar uma garrafa. Eu dizia: desce depois das nove e quinze.",
+     "Conta o hábito de Bernardo e confirma o horário em que dá para passar",
      "q_n2"
     ]
    ]
@@ -111,21 +111,21 @@
    "selo": "🔧 Calada e precisa",
    "hi": "[roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado.",
    "al": "Na casa de máquinas das 22h às 23h30, revisando o gerador, e no brinde à meia-noite.",
-   "bio": "Cuida da lanterna e do gerador do farol. Calada, metódica, cuida do que ninguém vê.",
+   "bio": "Cuida da lanterna e do gerador do farol. Calada e cuidadosa, cuida do que ninguém vê.",
    "ap": "Mulher de 46 anos, pele morena queimada de sol, cabelo castanho preso em rabo, olhos pretos atentos, pequena cicatriz na sobrancelha. Camiseta azul-clara, crachá \"Sinalização Náutica\", brinco de âncora, unhas curtas com graxa. Roe o canto do lábio. Fundo azul-petróleo.",
    "q": [
     [
      "q_d1",
      "Onde a senhora estava às 22h30?",
      null,
-     "Na casa de máquinas, delegado, revisando o gerador das dez às onze e meia, na rotina de revisão. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.",
+     "Na casa de máquinas, delegado. Revisando o gerador das dez às onze e meia, como de rotina. Depois, por volta das onze e meia, voltei ao salão e fiquei no brinde.",
      "Casa de máquinas das 22h às 23h30; depois o salão e o brinde"
     ],
     [
      "q_d2",
      "A luz parou à meia-noite e depois voltou. Isso é normal?",
      null,
-     "O gerador tem proteção térmica: desarma e rearma sozinho, já vi acontecer. Foi isso que aconteceu hoje.",
+     "O gerador tem uma proteção contra calor. Ele desliga e religa sozinho. Já vi acontecer. Foi isso que houve hoje.",
      "Diz que a luz parou e voltou sozinha",
      "q_d1"
     ],
@@ -133,23 +133,23 @@
      "q_d3",
      "Alguém podia usar o túnel antes da meia-noite?",
      "tabua",
-     "Impossível. A maré enche às oito da noite e só vai embora depois da meia-noite. Antes disso o túnel alaga até o joelho. Ninguém passava.",
-     "Diz que o túnel só passava depois da meia-noite",
+     "Impossível. A maré sobe às oito da noite e só baixa depois da meia-noite. Antes disso, o túnel alaga até o joelho. Ninguém passava.",
+     "Diz que o túnel só dava passagem depois da meia-noite",
      "q_d2"
     ],
     [
      "q_d4",
-     "A senhora disse que a proteção desarmou sozinha. O registro do contator mostra desligamento manual às 00h00:03.",
+     "A senhora disse que a proteção desligou sozinha. O registro do contator (a chave que liga e desliga a luz) mostra um desligamento à mão às 00h00:03.",
      "gerador",
-     "[mexe no rabo de cabelo] Então alguém desligou. Quando cheguei, à meia-noite e vinte, o contator estava desarmado, e eu o rearmei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
-     "Passa a ter rearmado o gerador à meia-noite e vinte; insiste que estava no brinde até a luz apagar",
+     "[mexe no rabo de cabelo] Então alguém desligou. Quando cheguei, à meia-noite e vinte, o contator estava desligado e eu o religuei. O Capitão, a Graça, o menino... Eu estava no brinde até a luz apagar. Pergunte a qualquer um.",
+     "Diz que religou o gerador à meia-noite e vinte; insiste que estava no brinde até a luz apagar",
      "q_d2"
     ],
     [
      "q_d5",
-     "O vídeo do brinde a mostra deixando o salão às 23h58 e voltando ofegante às 00h02, o minuto em que o feixe apagou.",
+     "O vídeo do brinde mostra a senhora saindo do salão às 23h58 e voltando ofegante às 00h02, o minuto em que a luz apagou.",
      "videobrinde",
-     "[silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno e ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.",
+     "[silêncio longo, a voz baixa e calma] Eu era a ponta de Santos da Boreal, delegado. O Capitão achou a porta e o caderno. Ia levar tudo à polícia. O caderno paga a minha casa e o tratamento da minha mãe. Eu o segui até o túnel. O resto o senhor já sabe.",
      "Confessa; epílogo gravado",
      "q_d4"
     ]
@@ -161,23 +161,23 @@
    "r": "Viúva do faroleiro anterior e vizinha",
    "b": 78,
    "selo": "📔 Guardiã das histórias do marido",
-   "hi": "[apoia-se na bengala, o olhar doce e firme] Irene Maciel, delegado. Meu marido guardou este farol por trinta anos. Eu vim ver a luz acender de novo, e agora isto.",
+   "hi": "[apoia-se na bengala, o olhar doce e firme] Irene Maciel, delegado. Meu marido cuidou deste farol por trinta anos. Vim ver a luz acender de novo. E agora isto.",
    "al": "Em casa, em videochamada com a filha, das 22h14 às 22h55.",
-   "bio": "Viúva do faroleiro que precedeu o Capitão. Mora perto e guarda as memórias do marido.",
+   "bio": "Viúva do faroleiro que veio antes do Capitão. Mora perto e guarda as lembranças do marido.",
    "ap": "Mulher de 67 anos, cabelo branco em coque, xale de crochê lilás, óculos presos por corrente, bengala de madeira, broche de âncora do marido, olhar doce e firme. Fundo lilás-acinzentado.",
    "q": [
     [
      "q_i1",
      "A senhora conheceu bem este farol?",
      null,
-     "Meu marido o guardou por trinta anos. Escreveu tudo no diário dele. Leve, delegado, está comigo.",
+     "Meu marido cuidou dele por trinta anos. Escreveu tudo no diário dele. Leve, delegado. Está comigo.",
      "Entrega o diário do Juvenal"
     ],
     [
      "q_i2",
-     "O diário diz que a lanterna só para por mãos de gente.",
+     "O diário diz que a lanterna só para se alguém a parar.",
      "diarioi",
-     "Para pelo freio na sala ou pela chave geral na casa de máquinas, nunca sozinha. E o túnel o Juvenal marcava: só passa quando a maré está baixa. A escada de serviço, só ele e o técnico.",
+     "Ela para pelo freio, na sala, ou pela chave geral, na casa de máquinas. Nunca sozinha. E o Juvenal marcava o túnel: só dá para passar com a maré baixa. A escada de serviço era só dele e do técnico.",
      "Explica a lanterna, a maré e a escada",
      "q_i1"
     ],
@@ -185,7 +185,7 @@
      "q_i3",
      "A senhora retirou o casaco às 21h47 e voltou às 23h35. Onde estava?",
      "chapelaria",
-     "Em casa, falando com a minha Neide, que liga todo sábado. Quarenta e um minutos. Olhe o meu celular.",
+     "Em casa, falando com a minha Neide, que liga todo sábado. Foram quarenta e um minutos. Olhe o meu celular.",
      "Álibi com prova: videochamada com a filha",
      "q_i2"
     ]
@@ -197,24 +197,24 @@
    "r": "Agente marítimo",
    "b": 80,
    "selo": "🚢 Cliente de muita gente",
-   "hi": "[ajeita o anel de sinete e a pasta de couro] Gastão Amaral, agente marítimo. Se puder ser breve, delegado, tenho um navio a atender.",
+   "hi": "[ajeita o anel e a pasta de couro] Gastão Amaral, agente marítimo. Cuido dos navios no porto. Se puder ser breve, delegado, tenho um navio a atender.",
    "al": "No porto: portão às 22h12 e a bordo do navio Cabo Frio até depois das 23h.",
-   "bio": "Agente de navios no porto de Santos. Educado, de ternos caros e clientes que ninguém nomeia.",
+   "bio": "Cuida dos navios no porto de Santos. Educado, de ternos caros e clientes que ninguém nomeia.",
    "ap": "Homem de 59 anos, alto, cabelo branco penteado para trás, bigode fino, terno cinza risca de giz, gravata vinho, pasta de couro, anel de sinete. Fundo cinza-chumbo.",
    "q": [
     [
      "q_w1",
      "Onde o senhor estava às 22h30?",
      null,
-     "Saí às nove e cinquenta, passei no portão do porto às dez e doze e fui assinar a conferência a bordo do Cabo Frio. Estão todos os registros.",
+     "Saí às nove e cinquenta. Passei no portão do porto às dez e doze. Fui assinar a conferência a bordo do Cabo Frio. Os registros estão todos aí.",
      "No navio; portão às 22h12"
     ],
     [
      "q_w2",
      "O senhor escreveu ao Capitão pedindo para falar a sós.",
      "celular",
-     "Sim. Eu despacho a carga de uns exportadores e um deles usa uma rota... digamos, que prefere o silêncio. Fui pedir ao Capitão que não fizesse barulho antes de a poeira baixar. Ele me disse que o que estava embaixo da casa ia para a polícia. Não o matei.",
-     "Cliente da Boreal; discussão às 21h20; álibi forte",
+     "Sim. Eu cuido da carga de uns exportadores. Um deles usa uma rota que prefere o silêncio. Fui pedir ao Capitão que não fizesse barulho por uns dias. Ele me disse que o que estava embaixo da casa ia para a polícia. Eu não o matei.",
+     "Atende um cliente da Boreal; conversa com o Capitão às 21h20; álibi forte",
      "q_w1"
     ]
    ]
@@ -227,21 +227,21 @@
    "selo": "😨 Tem medo de abrir a boca",
    "hi": "[mexe no boné, sem olhar nos olhos] Bernardo, guia aqui do Centro Cultural. Eu... eu só mostro o farol para as pessoas, delegado.",
    "al": "No fim do píer da marina, das 22h06 às 23h01.",
-   "bio": "Guia do Centro Cultural e aprendiz de marinheiro. Trabalha para o Lauro nas horas vagas.",
+   "bio": "Guia do Centro Cultural e aprendiz de marinheiro. Ajuda o Lauro nas horas vagas.",
    "ap": "Rapaz de 21 anos, magro, cabelo cacheado castanho-claro, sardas, camiseta \"GUIA\" do Centro Cultural, boné de lã tijolo, tênis encharcados, olhar esquivo. Fundo verde-limão.",
    "q": [
     [
      "q_b1",
-     "O senhor ficou no píer das 22h06 às 23h01 e saiu do quadro até 23h27. Onde estava?",
+     "A câmera o mostra no píer das 22h06 às 23h01. Depois o senhor some até 23h27. Onde estava?",
      "camera",
      "[olha para os pés] No banheiro da marina. Só isso.",
      "Diz que foi ao banheiro"
     ],
     [
      "q_b2",
-     "A câmera o perdeu às 23h01 e a tábua mostra o túnel aberto até as 23h45. A boca fica ao lado da marina. O senhor desceu à adega?",
+     "A câmera o perdeu às 23h01 e o túnel ficou aberto até as 23h45. A saída fica ao lado da marina. O senhor desceu à adega?",
      "tabua",
-     "[as mãos tremem] Eu fui. Da adega ouvi a corrente e olhei pela grade do poço. Uma pessoa de luva laranja e lanterna de cabeça, puxando o cesto com uma lona por cima. Eu achei que era o seu Otacílio, mas a pessoa era menor que ele. Foi às vinte e três e doze, olhei o relógio. Tive medo. Eu filmei o brinde, olha.",
+     "[as mãos tremem] Eu fui. Da adega ouvi uma corrente e olhei pela grade do poço. Havia uma pessoa de luva laranja e lanterna na cabeça, puxando um cesto coberto com uma lona. Achei que era o seu Otacílio, mas a pessoa era menor que ele. Eram vinte e três e doze. Olhei o relógio. Tive medo. Eu filmei o brinde. Olha.",
      "Testemunha; não viu o rosto; entrega o vídeo do brinde",
      "q_b1"
     ],
@@ -249,7 +249,7 @@
      "q_b3",
      "O que a pessoa de luva tinha de diferente?",
      "luvas",
-     "Essas aí. Eram essas. E o cabelo castanho preso em rabo, saindo da lanterna de cabeça.",
+     "Essas aí. Eram essas. E o cabelo castanho preso em rabo de cavalo, saindo por baixo da lanterna.",
      "Liga as luvas à pessoa",
      "q_b2"
     ]
@@ -260,21 +260,21 @@
   {
    "id": "salao",
    "n": "Salão do museu (a festa)",
-   "d": "Salão amplo do Centro Cultural, com mesas de brinde, painéis da história do porto e um mural de avisos. Ainda há taças sobre o balcão da chapelaria.",
-   "obj": "Veja quem entrou e saiu da festa, e o que o porto diz sobre a noite.",
+   "d": "Salão grande do Centro Cultural, com mesas de brinde, painéis da história do porto e um mural de avisos. Ainda há taças sobre o balcão da chapelaria, onde se guardam casacos.",
+   "obj": "Veja quem entrou e saiu da festa e o que o porto diz sobre a noite.",
    "c": [
     [
      "tabua",
      "Tábua de marés do porto",
      "🌊",
-     "Tábua oficial da Capitania, afixada no mural do salão: alturas da maré de sábado e de domingo.",
+     "Tábua oficial do porto, no mural do salão. Mostra quando a maré está alta ou baixa, no sábado e no domingo.",
      0
     ],
     [
      "chapelaria",
      "Livro da chapelaria",
      "🧥",
-     "Livro do balcão da chapelaria, com a hora em que cada convidado retirou e devolveu casaco ou bolsa na festa dos 120 anos.",
+     "Livro do balcão onde se guardam casacos e bolsas. Mostra a hora em que cada convidado pegou e devolveu o que guardou na festa dos 120 anos.",
      0
     ]
    ]
@@ -282,28 +282,28 @@
   {
    "id": "escada",
    "n": "Escada em caracol e escada de serviço",
-   "d": "Escada em caracol de ferro para o público e, ao lado, a escada de serviço, estreita, atrás de uma portinha. Um monta-cargas antigo, o guincho de serviço, sobe pelo vão.",
+   "d": "Escada de ferro em caracol, para o público. Ao lado, a escada de serviço, estreita, atrás de uma portinha. Um guincho antigo, que sobe cargas, corre pelo vão.",
    "obj": "Quem sobe e desce por aqui sem passar pelo salão?",
    "c": [
     [
      "lama",
      "Pegadas de lama seca na escada de serviço",
      "👣",
-     "Marcas de lama seca nos degraus da escada de serviço, só no sentido da subida.",
+     "Marcas de lama seca nos degraus da escada de serviço. Só no sentido da subida.",
      0
     ],
     [
      "chaveiro",
      "Quadro de chaves da administração",
      "🔑",
-     "Quadro de chaves com o livro de retiradas, achado na administração, ao lado do cofre.",
+     "Quadro de chaves com o livro de retiradas. Estava na administração, ao lado do cofre.",
      0
     ],
     [
      "guincho",
      "Cesto do guincho de serviço",
      "🧺",
-     "Cesto de ferro do monta-cargas que leva óleo e peças do porão ao topo, parado no último andar.",
+     "Cesto de ferro do guincho, que leva óleo e peças do porão ao topo. Está parado no último andar.",
      0
     ]
    ]
@@ -311,7 +311,7 @@
   {
    "id": "lanterna",
    "n": "Sala da lanterna (cena do crime)",
-   "d": "Sala de vidro no topo do farol, com a grande lente de Fresnel parada, o freio da lanterna, uma mesa de navegação, o rádio e o corpo do Capitão ao lado da base.",
+   "d": "Sala de vidro no topo do farol. Tem a grande lente parada, o freio da lanterna, uma mesa de navegação e o rádio. O corpo do Capitão está ao lado da base.",
    "obj": "Descubra quando o Capitão morreu de verdade e o que ele guardava aqui.",
    "c": [
     [
@@ -325,28 +325,28 @@
      "diario",
      "Diário de bordo do farol",
      "📖",
-     "Diário de bordo da lanterna, com a hora, o giro e o contador de voltas anotados de hora em hora.",
+     "Diário de bordo da lanterna. Anota de hora em hora a hora, o giro e quantas voltas a lanterna deu.",
      0
     ],
     [
      "base",
      "Compartimento sob a base da lanterna",
      "🔩",
-     "Tampa solta sob a base da lanterna, com um espaço escondido.",
+     "Uma tampa solta sob a base da lanterna, com um espaço escondido.",
      0
     ],
     [
      "radio",
      "Gravação do rádio do farol",
      "📻",
-     "Gravação da última chamada do Capitão pelo rádio do farol, guardada na central da Capitania.",
+     "Gravação da última chamada do Capitão pelo rádio do farol. Está guardada na central do porto.",
      0
     ],
     [
      "celular",
      "Celular do Capitão",
      "📱",
-     "Celular do Capitão Otacílio, achado na mesa de navegação. Protegido por senha de quatro dígitos.",
+     "Celular do Capitão Otacílio, achado na mesa de navegação. Tem senha de quatro números.",
      0
     ]
    ]
@@ -354,12 +354,12 @@
   {
    "id": "maquinas",
    "n": "Casa de máquinas",
-   "d": "Sala do gerador, com a caixa de comando do feixe, o painel de ferramentas pintado com silhuetas e uma pia com um balde.",
+   "d": "Sala do gerador. Tem a caixa de comando da luz, um painel de ferramentas com o desenho de cada ferramenta e uma pia com um balde.",
    "obj": "A luz parou e voltou. Quem mexeu, e como?",
    "c": [
     [
      "caixa",
-     "Caixa de comando do feixe",
+     "Caixa de comando da luz",
      "🎛️",
      "Caixa de comando da lanterna, com os botões LIGA e DESLIGA.",
      0
@@ -368,14 +368,14 @@
      "gerador",
      "Livro de revisão e registro do contator",
      "📒",
-     "Livro de revisão do gerador e impressão do registro do contator.",
+     "Livro de revisão do gerador e a impressão do registro do contator, a chave que liga e desliga a luz.",
      0
     ],
     [
      "chave",
      "Chave inglesa grande do painel de ferramentas",
      "🔧",
-     "Chave inglesa grande, no painel de ferramentas, no lugar da silhueta pintada.",
+     "Chave inglesa grande, no painel de ferramentas. Está no lugar do desenho dela.",
      0
     ],
     [
@@ -390,67 +390,67 @@
   {
    "id": "adega",
    "n": "Adega",
-   "d": "Adega de pedra sob o salão, com caixas empilhadas, uma grade sobre o poço do guincho e, ao fundo, uma porta baixa de ferro.",
+   "d": "Adega de pedra sob o salão. Tem caixas empilhadas, uma grade sobre o poço do guincho e, ao fundo, uma porta baixa de ferro.",
    "obj": "O que se guarda aqui embaixo, e para onde vai a porta?",
    "c": [
     [
      "caixas",
      "Caixas de uísque sem nota",
      "📦",
-     "Dez caixas de uísque empilhadas, com guia de \"bebida para a festa\".",
+     "Dez caixas de uísque empilhadas, com um papel que diz \"bebida para a festa\".",
      0
     ],
     [
      "porta",
      "Porta do túnel",
      "🚪",
-     "Porta baixa de ferro no fundo da adega, com marca de água na parede e cadeado novo.",
+     "Porta baixa de ferro no fundo da adega. Tem uma marca de água na parede e um cadeado novo.",
      0
     ]
    ]
   }
  ],
  "RES": {
-  "tabua": "Conferida na Capitania: tábua oficial. Sábado, maré alta 16h15 (1,30 m), maré baixa 22h30 (0,20 m), maré alta de domingo 04h40 (1,40 m) e maré baixa de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?",
-  "chapelaria": "Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Lauro retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?",
-  "lama": "Perícia: lama de areia clara com cristais de sal e um fio de alga, igual à da maré baixa. Só nos degraus da escada de serviço, subindo. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com a lama do mar?",
-  "chaveiro": "Perícia: a chave da escada de serviço tem três cópias: a do faroleiro (Capitão Otacílio), a da manutenção de sinalização e a da administração, esta guardada no cofre, com lacre. A chave da adega ficou fora do quadro das 21h20 às 22h07, com a rubrica G.M. Quem, das três, tinha a chave na mão?",
-  "guincho": "Laudo: sangue diluído no fundo do cesto, graxa fresca e fibra de lona azul. O sangue é do Capitão. A carga máxima é de 120 kg: o corpo cabe. Quem puxa o cesto, e de onde?",
-  "corpo": "Dr. José: golpe na nuca com objeto metálico pesado e cilíndrico. Rigidez e temperatura indicam morte entre 22h00 e 23h30, não à meia-noite. A barra da calça e as botas têm lama de maré baixa com sal, já seca. Se ele morreu antes da meia-noite, o que a luz parada à meia-noite quis dizer?",
-  "diario": "Perícia: a letra do Capitão vai até as 21h00 (\"giro ok, gerador ok\", 41 880 voltas). As linhas das 22h e das 23h, \"giro ok\", estão em outra letra, sem assinatura. À 00h00 consta \"luz parou\" e à 01h00 o contador marca 42 525: a lanterna dá 180 voltas por hora, e o esperado seria 42 600. Faltam 75 voltas, ou 25 minutos. Na margem, na letra do Capitão, de quarta: \"Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na maré baixa.\" Quem fez esses 25 minutos?",
-  "base": "Perícia: papel e lápis do próprio Capitão, escritos esta semana. O bilhete diz: \"Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno.\" Junto, uma chave de ferro. Onde fica esse caderno? O túnel só dá passagem na maré baixa, e a próxima janela livre é a de domingo.",
-  "radio": "Perícia: gravação da Capitania, 22h14, voz do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\" O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?",
-  "celular": "Perícia: o aparelho é do Capitão, senha de quatro dígitos. A galeria, as notas e as conversas ajudam a refazer a semana dele. Que quarta, que sexta e que sábado foram esses?",
-  "caixa": "Perícia (pó): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital nenhuma, só um borrão de borracha laranja com graxa de guincho: foi apertado por quem usava luvas. Quem usa luvas de borracha laranja neste porto?",
-  "gerador": "Perícia: o livro de revisão tem rondas marcadas de meia em meia hora. As revisões das 22h, 23h e 23h30 (\"tudo ok\") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A revisão das 22h30, a hora da maré baixa, não foi feita: a linha está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?",
-  "chave": "Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão e o formato é compatível com o golpe na nuca. No painel, a silhueta pintada no lugar dela estava vazia até alguém a recolocar. Quem lavou isto?",
-  "luvas": "Perícia: luvas de borracha laranja de uso náutico, modelo vendido a técnicos e a tripulações, com graxa de guincho, lama de areia com sal e uma fibra de lona azul. Estão de molho, limpas por fora. Quem as calçou, e onde mais há graxa de guincho e lona azul?",
-  "caixas": "Perícia: dez caixas de uísque, guia de \"bebida para a festa\" falsificada, rubrica de Graça na guia e o código da lancha de Lauro na etiqueta. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
-  "porta": "Perícia: marca d'água a 0,90 m na parede, de maré alta; cadeado novo, aberto; e no chão de pedra, dois sulcos paralelos de calcanhares arrastados, da porta ao pé do poço do guincho. Alguém foi arrastado até ali. Quem arrasta um corpo até um guincho? Do outro lado da porta fica o túnel, que só dá passagem na maré baixa; a próxima janela livre é a de domingo.",
-  "camera": "Perícia: a câmera do píer está com a hora certa. A lancha de Lauro sai às 22h04 e volta às 23h12. Um rapaz de camiseta de guia senta no fim do píer às 22h06, sai do quadro às 23h01 em direção ao farol e reaparece às 23h27. Onde ele esteve nesses 26 minutos?",
-  "portao": "Perícia: o Dr. Gastão passou no portão do porto às 22h12 e assinou a conferência a bordo do Cabo Frio às 22h25, 22h45 e 23h20. O navio fica a 1,2 km do farol, a 15 minutos a pé de cada lado. Dá tempo de ir e voltar entre as assinaturas?",
-  "cofre": "Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, pela senha da diretora. Saíram oito mil reais da bilheteria. Quem esteve ali durante esses 46 minutos?",
-  "diarioi": "Perícia: caderno de capa dura, letra do faroleiro Juvenal Maciel. Fala da lanterna, do freio, da chave geral e de um túnel que só se atravessa \"com a maré baixa de lua\", e da escada de serviço, só do faroleiro e do técnico. Quem mais sabia disso?",
-  "extrato": "Perícia: a videochamada de Irene com a filha começou às 22h14 e terminou às 22h55: 41 minutos, sem cortes. Irene estava em casa. Quem mais pode ter estado em casa?",
-  "videobrinde": "Perícia: vídeo contínuo, sem cortes, das 23h58 às 00h04, com o contador de tempo no canto do celular. Mostra o salão cheio e o brinde. O que cada pessoa fez entre 23h58 e 00h02?"
+  "tabua": "Conferida no porto: é a tábua oficial. Ela mostra a que horas a água está alta ou baixa. Sábado: maré alta às 16h15 (1,30 m) e maré baixa às 22h30 (0,20 m). Domingo: maré alta às 04h40 (1,40 m) e maré baixa às 10h55 (0,25 m). Uma nota a lápis na margem diz que o piso do túnel fica a 0,30 m. Só dá para passar se a água estiver em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?",
+  "chapelaria": "Perícia: a atendente anotou as horas na hora, sempre com a mesma caneta. Irene pegou o casaco às 21h47 e o devolveu às 23h35. Lauro pegou a jaqueta às 22h03 e a devolveu às 23h27. O Dr. Gastão pegou o casaco às 21h52 e não o devolveu. Graça pegou a pasta às 22h08 e a devolveu às 23h00. Dora pegou uma trouxa às 22h02, quando saiu do salão, e a devolveu às 23h31, quando voltou. Quem saiu, e quem só trocou de roupa?",
+  "lama": "Perícia: é lama de areia clara, com cristais de sal e um fio de alga. É igual à lama da maré baixa. Só aparece nos degraus da escada de serviço, na subida. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com lama do mar?",
+  "chaveiro": "Perícia: a chave da escada de serviço tem três cópias. Uma é do faroleiro (Capitão Otacílio). Outra é da manutenção da sinalização. A terceira é da administração e fica no cofre, com lacre. A chave da adega ficou fora do quadro das 21h20 às 22h07, com a assinatura G.M. Quem tinha uma das três chaves na mão?",
+  "guincho": "Laudo: há sangue diluído no fundo do cesto, graxa fresca e fibra de lona azul. O sangue é do Capitão. O cesto aguenta até 120 kg, então o corpo cabe. Quem puxa o cesto, e de onde?",
+  "corpo": "Dr. José: o golpe foi na nuca, com um objeto de metal, pesado e redondo. Pela rigidez e pela temperatura do corpo, a morte foi entre 22h00 e 23h30, e não à meia-noite. A barra da calça e as botas têm lama seca de maré baixa, com sal. Se ele morreu antes da meia-noite, por que a luz parou à meia-noite?",
+  "diario": "Perícia: a letra do Capitão vai até as 21h00 (\"giro ok, gerador ok\", 41 880 voltas). As linhas das 22h e das 23h (\"giro ok\") estão em outra letra, sem assinatura. À 00h00 está escrito \"luz parou\". À 01h00 o contador marca 42 525. A lanterna dá 180 voltas por hora, então o certo seria 42 600. Faltam 75 voltas, que são 25 minutos. Na margem, na letra do Capitão, de quarta: \"Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na maré baixa.\" Quem causou esses 25 minutos sem luz?",
+  "base": "Perícia: o papel e o lápis são do próprio Capitão, escritos esta semana. O bilhete diz: \"Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno.\" Junto, uma chave de ferro. Onde fica esse caderno? O túnel só dá passagem na maré baixa, e a próxima vez livre é domingo.",
+  "radio": "Perícia: gravação do porto, às 22h14. A voz é a do Capitão: \"Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora.\" Depois da fala, o microfone ficou preso por 9 segundos. Dá para ouvir passos de bota, o estalo de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?",
+  "celular": "Perícia: o aparelho é do Capitão e tem senha de quatro números. A galeria, as notas e as conversas ajudam a refazer a semana dele. O que aconteceu na quarta, na sexta e no sábado?",
+  "caixa": "Perícia (pó de digitais): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital. Só tem um borrão de borracha laranja com graxa de guincho. Foi apertado por alguém de luvas. Quem usa luvas de borracha laranja neste porto?",
+  "gerador": "Perícia: o livro de revisão tem rondas marcadas de meia em meia hora. As revisões das 22h, 23h e 23h30 (\"tudo ok\") foram escritas de uma vez, com a mesma caneta e a mesma pressão. Não têm assinatura. A revisão das 22h30, hora da maré baixa, não foi feita: a linha está em branco. O registro do contator (a chave que liga e desliga a luz) mostra que ele foi desligado à mão às 00h00:03. Foi religado à mão às 00h25:10. Não houve falha e a energia estava estável. Nenhuma proteção desligou sozinha. Quem estava perto do botão à meia-noite, e quem deixou em branco a linha das 22h30?",
+  "chave": "Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão. O formato combina com o golpe na nuca. No painel, o desenho dela estava vazio até alguém a recolocar. Quem lavou isto?",
+  "luvas": "Perícia: são luvas de borracha laranja de uso no mar, do tipo vendido a técnicos e tripulantes. Têm graxa de guincho, lama de areia com sal e uma fibra de lona azul. Estão de molho e limpas por fora. Quem as usou, e onde mais há graxa de guincho e lona azul?",
+  "caixas": "Perícia: são dez caixas de uísque. O papel \"bebida para a festa\" é falso e tem a assinatura de Graça. A etiqueta traz o código da lancha de Lauro. É contrabando de bebida, de pequeno porte. O que isso tem a ver com o Capitão?",
+  "porta": "Perícia: há uma marca de água a 0,90 m na parede, de maré alta. O cadeado é novo e está aberto. No chão de pedra, dois sulcos de calcanhares arrastados vão da porta até o pé do poço do guincho. Alguém foi arrastado até ali. Quem arrasta um corpo até um guincho? Do outro lado da porta fica o túnel. Só dá para passar na maré baixa, e a próxima vez livre é domingo.",
+  "camera": "Perícia: a câmera do píer está com a hora certa. A lancha de Lauro sai às 22h04 e volta às 23h12. Um rapaz de camiseta de guia senta no fim do píer às 22h06. Ele sai do quadro às 23h01, rumo ao farol, e reaparece às 23h27. Onde ele esteve nesses 26 minutos?",
+  "portao": "Perícia: o Dr. Gastão passou no portão do porto às 22h12. A bordo do Cabo Frio, ele assinou a conferência às 22h25, 22h45 e 23h20. O navio fica a 1,2 km do farol, a 15 minutos a pé. Dá tempo de ir e voltar entre as assinaturas?",
+  "cofre": "Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, com a senha da diretora. Saíram oito mil reais da bilheteria. Quem esteve ali durante esses 46 minutos?",
+  "diarioi": "Perícia: caderno de capa dura, com a letra do faroleiro Juvenal Maciel. Fala da lanterna, do freio e da chave geral. Fala de um túnel que só se atravessa \"com a maré baixa de lua\". E fala da escada de serviço, que era só do faroleiro e do técnico. Quem mais sabia disso?",
+  "extrato": "Perícia: a videochamada de Irene com a filha começou às 22h14 e terminou às 22h55. Foram 41 minutos, sem cortes. Irene estava em casa. Quem mais pode ter estado em casa?",
+  "videobrinde": "Perícia: vídeo seguido, sem cortes, das 23h58 às 00h04, com o relógio no canto do celular. Mostra o salão cheio e o brinde. O que cada pessoa fez entre 23h58 e 00h02?"
  },
  "TL": [
   [
    "Qua 07:35",
-   "A porta do túnel cede",
-   "O Capitão acha a porta aberta na maré baixa, fotografa e não mexe em nada.",
+   "A porta do túnel se abre",
+   "O Capitão acha a porta aberta na maré baixa, tira fotos e não mexe em nada.",
    "c:celular"
   ],
   [
    "Sex 17:42",
-   "O Capitão liga à Superintendência",
+   "O Capitão liga para a Superintendência",
    "Chamada de 6 minutos: \"achei uma coisa embaixo da casa\".",
    "c:celular"
   ],
   [
    "20:00",
    "A lanterna acesa",
-   "Cerimônia dos 120 anos: o Capitão acende a lanterna diante de todos.",
+   "Na festa dos 120 anos, o Capitão acende a lanterna diante de todos.",
    "c:diario"
   ],
   [
@@ -462,31 +462,31 @@
   [
    "21:15",
    "A maré libera o túnel",
-   "A água cai a 0,30 m: o túnel dá passagem até 23h45.",
+   "A água baixa a 0,30 m. O túnel dá passagem até 23h45.",
    "c:tabua"
   ],
   [
    "21:20",
-   "Graça retira a chave da adega",
-   "Rubrica G.M. no quadro de chaves; a chave volta às 22h07.",
+   "Graça pega a chave da adega",
+   "Assinatura G.M. no quadro de chaves. A chave volta às 22h07.",
    "c:chaveiro"
   ],
   [
    "21:47",
-   "Irene retira o casaco",
-   "A vizinha deixa a festa e vai para casa.",
+   "Irene pega o casaco",
+   "A vizinha sai da festa e vai para casa.",
    "c:chapelaria"
   ],
   [
    "21:52",
-   "Gastão retira o casaco",
-   "O agente marítimo deixa a festa.",
+   "Gastão pega o casaco",
+   "O agente marítimo sai da festa.",
    "c:chapelaria"
   ],
   [
    "22:02",
-   "Dora retira uma trouxa",
-   "Uma trouxa guardada na chapelaria; ela some do salão, rumo à casa de máquinas.",
+   "Dora pega uma trouxa",
+   "Ela pega uma trouxa na chapelaria e some do salão, rumo à casa de máquinas.",
    "c:chapelaria"
   ],
   [
@@ -497,7 +497,7 @@
   ],
   [
    "22:08",
-   "Graça retira a pasta",
+   "Graça pega a pasta",
    "Graça pega a pasta na chapelaria e vai à administração.",
    "c:chapelaria"
   ],
@@ -522,43 +522,43 @@
   [
    "22:30",
    "Maré baixa e morte",
-   "Maré em 0,20 m. O Capitão morre no túnel, golpeado na nuca.",
+   "Maré em 0,20 m. O Capitão morre no túnel, com um golpe na nuca.",
    "c:corpo"
   ],
   [
    "23:01",
    "Bernardo sai do quadro da câmera",
-   "Ele segue para o farol e só reaparece às 23h27.",
+   "Ele vai para o farol e só reaparece às 23h27.",
    "c:camera"
   ],
   [
    "23:12",
    "Uma pessoa de luvas laranja",
-   "Bernardo vê, da adega, alguém puxando o guincho com uma lona.",
+   "Da adega, Bernardo vê alguém puxando o guincho, com uma lona.",
    "q:q_b2"
   ],
   [
    "23:31",
    "Dora devolve a trouxa",
-   "Ela volta ao salão, de cabelo molhado, e fica entre os convidados: o álibi do brinde começa aqui.",
+   "Ela volta ao salão, de cabelo molhado, e fica entre os convidados. O álibi do brinde começa aqui.",
    "c:chapelaria"
   ],
   [
    "23:45",
    "A maré fecha o túnel",
-   "A água sobe a 0,30 m. Ninguém mais passa até domingo, 09h40.",
+   "A água sobe acima de 0,30 m. Ninguém mais passa até domingo, 09h40.",
    "c:tabua"
   ],
   [
    "23:58",
    "Dora sai de novo do salão",
-   "No vídeo do brinde, ela deixa o salão pela porta da casa de máquinas e só volta às 00h02.",
+   "No vídeo do brinde, ela sai pela porta da casa de máquinas e só volta às 00h02.",
    "c:videobrinde"
   ],
   [
    "00:00",
    "A luz para à mão",
-   "O contator é aberto manualmente às 00h00:03. Hora falsa fixada.",
+   "A luz é desligada à mão às 00h00:03. Nasce a hora falsa.",
    "c:gerador"
   ],
   [
@@ -570,7 +570,7 @@
   [
    "00:25",
    "A luz volta à mão",
-   "O contator é fechado manualmente às 00h25:10.",
+   "A luz é religada à mão às 00h25:10.",
    "c:gerador"
   ],
   [
@@ -581,29 +581,29 @@
   ]
  ],
  "DD": {
-  "corpo|tabua": "A lama seca de maré baixa e a rigidez dizem que o Capitão esteve no túnel, dentro da janela da maré (21h15 às 23h45), e morreu entre 22h e 23h30. A meia-noite não vale.",
-  "diario|gerador": "O diário perde 75 voltas (25 minutos) e o contator foi aberto às 00h00:03 e fechado às 00h25:10, ambos à mão. A luz foi parada por uma pessoa, sem falha nenhuma.",
-  "corpo|radio": "O Capitão estava vivo às 22h14 e o corpo indica morte antes das 23h30: a janela do crime fica entre 22h14 e 23h30.",
-  "base|celular": "O Capitão achou a porta na quarta, ligou à Superintendência na sexta e ia lacrar a porta no sábado: o motivo é o que ele achou no fim do túnel.",
-  "lama|guincho": "A lama do túnel sobe pela escada de serviço e o sangue está no cesto: o corpo subiu por ali.",
-  "lama|chaveiro": "Três cópias abrem a escada de serviço: a do Capitão, a da administração (guardada no cofre, com lacre) e a da manutenção de sinalização. Quem sobe com lama do túnel precisa de uma chave.",
-  "porta|guincho": "Os sulcos de calcanhares vão da porta do túnel ao pé do poço do guincho, e o cesto do guincho tem sangue: o corpo foi arrastado e içado.",
-  "chave|corpo": "Há sangue do Capitão na rosca da chave inglesa e o golpe na nuca é cilíndrico e pesado: a chave é a arma.",
-  "caixa|luvas": "O botão DESLIGA tem borracha laranja com graxa de guincho e as luvas laranja têm a mesma graxa, lama e sal: quem desligou a luz usava essas luvas.",
-  "luvas|q_b2": "Bernardo viu, às 23h12, uma pessoa de luvas laranja e lanterna de cabeça puxando o guincho: as luvas do balde são essas.",
-  "tabua|q_d3": "Dora disse que o túnel só passava depois da meia-noite. A tábua mostra o contrário: a janela vai das 21h15 às 23h45 e depois da meia-noite alaga.",
-  "videobrinde|q_d4": "Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou às 00h02.",
-  "camera|q_b1": "Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27.",
-  "camera|q_n1": "A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12: ele não estava no farol às 22h30.",
-  "portao|q_w1": "O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20: 20 minutos não bastam para ir ao farol e voltar.",
-  "caixas|q_g3": "As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30.",
-  "celular|q_w2": "Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30.",
-  "tabua|q_n3": "Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30.",
-  "gerador|q_d1": "Dora disse que revisou o gerador das 22h às 23h30, mas a revisão das 22h30, a hora da maré baixa, não foi feita (linha em branco), e as outras foram escritas de uma vez.",
-  "cofre|q_g4": "O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30."
+  "corpo|tabua": "A lama seca de maré baixa e a rigidez do corpo dizem que o Capitão esteve no túnel. Isso foi entre 21h15 e 23h45, quando dava para passar. Ele morreu entre 22h e 23h30. A meia-noite não vale.",
+  "diario|gerador": "O diário perdeu 75 voltas (25 minutos). O contator foi desligado às 00h00:03 e religado às 00h25:10, os dois à mão. A luz foi parada por uma pessoa, sem falha nenhuma.",
+  "corpo|radio": "O Capitão estava vivo às 22h14 e o corpo indica morte antes das 23h30. O crime aconteceu entre 22h14 e 23h30.",
+  "base|celular": "O Capitão achou a porta na quarta, ligou à Superintendência na sexta e ia lacrar a porta no sábado. O motivo do crime é o que ele achou no fim do túnel.",
+  "lama|guincho": "A lama do túnel sobe pela escada de serviço e há sangue no cesto. O corpo subiu por ali.",
+  "lama|chaveiro": "Três cópias abrem a escada de serviço: a do Capitão, a da administração (no cofre, com lacre) e a da manutenção de sinalização. Quem sobe com lama do túnel precisa de uma chave.",
+  "porta|guincho": "Os sulcos de calcanhares vão da porta do túnel ao pé do poço do guincho, e o cesto tem sangue. O corpo foi arrastado e levado para cima pelo guincho.",
+  "chave|corpo": "Há sangue do Capitão na rosca da chave inglesa, e o golpe na nuca foi de um objeto pesado e redondo. A chave é a arma.",
+  "caixa|luvas": "O botão DESLIGA tem borracha laranja com graxa de guincho. As luvas laranja têm a mesma graxa, além de lama e sal. Quem desligou a luz usava essas luvas.",
+  "luvas|q_b2": "Bernardo viu, às 23h12, uma pessoa de luvas laranja e lanterna na cabeça puxando o guincho. As luvas do balde são essas.",
+  "tabua|q_d3": "Dora disse que o túnel só dava passagem depois da meia-noite. A tábua mostra o contrário: dava passagem das 21h15 às 23h45, e depois da meia-noite alaga.",
+  "videobrinde|q_d4": "Dora disse que estava no brinde até a luz apagar. Mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou às 00h02.",
+  "camera|q_b1": "Bernardo disse que foi ao banheiro. Mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27.",
+  "camera|q_n1": "A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12. Ele não estava no farol às 22h30.",
+  "portao|q_w1": "O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20. Em 20 minutos, não dá para ir ao farol e voltar.",
+  "caixas|q_g3": "As caixas têm a assinatura de Graça no papel de entrega, e ela tem acesso à adega e a uma cópia da escada de serviço. A pista a põe perto do túnel, até conferir onde ela estava às 22h30.",
+  "celular|q_w2": "Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia. Tinha motivo de sobra, até conferir onde ele estava às 22h30.",
+  "tabua|q_n3": "Lauro conhece bem o horário do túnel, e a saída fica ao lado da marina. Ele podia passar, até conferir onde a lancha estava às 22h30.",
+  "gerador|q_d1": "Dora disse que revisou o gerador das 22h às 23h30. Mas a revisão das 22h30, hora da maré baixa, não foi feita (linha em branco), e as outras foram escritas de uma vez.",
+  "cofre|q_g4": "O cofre mostra Graça na administração das 22h12 às 22h58. Ela mentiu sobre o palco, mas foi por dinheiro. Ela não podia estar no túnel às 22h30."
  },
  "DH": {
-  "corpo|tabua": "O corpo e a tábua de marés. A hora da morte cabe na janela do túnel?",
+  "corpo|tabua": "O corpo e a tábua de marés. A hora da morte cabe no horário em que o túnel dava passagem?",
   "diario|gerador": "O diário de voltas e o registro do contator. Quanto tempo a luz ficou parada, e por quê?",
   "corpo|radio": "O laudo do corpo e a última chamada do Capitão. Entre que horas ele morreu?",
   "base|celular": "O bilhete sob a base e o celular do Capitão. O que ele achou, e quando?",
@@ -649,15 +649,15 @@
  "EV": {
   "r_i": [
    "irene",
-   "Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão subiu pela portinha da escada de serviço, com a lanterna de mão. Eram quinze para as dez."
+   "Delegado, é a Irene Maciel. Lembrei de uma coisa. Quando eu saía da festa, o Capitão subiu pela portinha da escada de serviço. Levava uma lanterna de mão. Eram nove e quarenta e cinco."
   ],
   "r_g": [
    "graca",
-   "Delegado, é a Graça Meireles. Lembrei: quando perguntei pelo Capitão, para o brinde, a Dora respondeu: ele já subiu para a lanterna, ele desce. Ninguém tinha dito a ela que ele subiu."
+   "Delegado, é a Graça Meireles. Lembrei de uma coisa. Eu perguntei pelo Capitão, para o brinde. A Dora respondeu: ele já subiu para a lanterna, ele desce. Mas ninguém tinha dito a ela que ele subiu."
   ],
   "r_w": [
    "gastao",
-   "Delegado, é o Gastão Amaral. Lembrei: o Capitão me disse, às nove e vinte da noite, que o que estava embaixo daquela casa não era dele nem meu, era do Estado."
+   "Delegado, é o Gastão Amaral. Lembrei de uma coisa. Às nove e vinte da noite, o Capitão me disse que o que estava embaixo daquela casa não era dele, nem meu. Era do Estado."
   ]
  },
  "EVW": {
@@ -677,7 +677,7 @@
  "EVCHEFE": {
   "r_regina": {
    "depois": "8 deduções",
-   "texto": "Delegado, é a Regina. O Capitão me falou de uma coisa embaixo da casa. Quando você achar o que era, não mexa em nada: me ligue antes. A Graça e o Gastão têm segredos, mas segredo não é crime."
+   "texto": "Delegado, é a Regina. O Capitão me falou de uma coisa embaixo da casa. Quando você descobrir o que era, não mexa em nada. Me ligue antes. A Graça e o Gastão têm segredos. Mas segredo não é crime."
   }
  },
  "TS": {
@@ -749,7 +749,7 @@
   },
   "r_g": {
    "s": "Graça",
-   "t": "Dora disse que o Capitão já tinha subido para a lanterna, sem ninguém ter dito isso a ela"
+   "t": "Dora disse que o Capitão já tinha subido para a lanterna, e ninguém tinha contado isso a ela"
   },
   "r_w": {
    "s": "Dr. Gastão",
@@ -824,11 +824,11 @@
  "TH": [
   [
    "c:tabua",
-   "A água só deixa passar abaixo de uma altura. Quem disser que passou, ou que não passava, será confrontado com esta tábua."
+   "A água só deixa passar abaixo de certa altura. Quem disser que passou, ou que não passava, será conferido com esta tábua."
   ],
   [
    "c:chapelaria",
-   "Quem retirou algo da chapelaria, e quando?"
+   "Quem pegou algo na chapelaria, e quando?"
   ],
   [
    "c:lama",
@@ -836,31 +836,31 @@
   ],
   [
    "c:corpo",
-   "A meia-noite não vale. A luz parou antes da hora da morte, ou a luz mentiu?"
+   "A morte não foi à meia-noite. Então por que a luz parou à meia-noite?"
   ],
   [
    "c:diario",
-   "O contador de voltas não mente. Quanto tempo ele perdeu?"
+   "O contador de voltas não mente. Quanto tempo a luz ficou parada?"
   ],
   [
    "c:base",
-   "O Capitão guardava um bilhete e dizia onde procurar. Mas o que há no fim do túnel só se alcança com a maré."
+   "O Capitão guardou um bilhete e disse onde procurar. Mas o que há no fim do túnel só se alcança na maré baixa."
   ],
   [
    "c:gerador",
-   "Aberto e fechado à mão. Quem tem acesso à caixa de comando?"
+   "Desligada e religada à mão. Quem chega perto da caixa de comando?"
   ],
   [
    "c:caixa",
-   "Um botão sem digital, só borracha. Quem aperta com luva?"
+   "Um botão sem digital, só com borracha. Quem aperta com luva?"
   ],
   [
    "c:camera",
-   "Uma lacuna de 26 minutos no píer. Quem a explica?"
+   "Um buraco de 26 minutos no píer. Quem o explica?"
   ],
   [
    "c:videobrinde",
-   "Cada rosto do salão tem um minuto. Quem não estava nele?"
+   "Cada rosto do salão tem um minuto. Quem não estava lá?"
   ],
   [
    "q:q_d3",
@@ -868,50 +868,50 @@
   ],
   [
    "q:q_d4",
-   "Ela insiste no brinde. O vídeo vai dizer onde ela estava."
+   "Ela insiste que estava no brinde. O vídeo vai mostrar onde ela estava."
   ],
   [
    "q:q_b2",
-   "Uma pessoa de luva laranja, rabo de cabelo e lanterna de cabeça. Onde estão essas luvas?"
+   "Uma pessoa de luva laranja, rabo de cavalo e lanterna na cabeça. Onde estão essas luvas?"
   ]
  ],
  "CT": [
   [
    "q_d3",
    "tabua",
-   "Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra maré baixa às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga."
+   "Dora disse que o túnel só dava passagem depois da meia-noite. Mas a tábua mostra maré baixa às 22h30 e túnel livre das 21h15 às 23h45. Depois da meia-noite, o túnel alaga."
   ],
   [
    "q_d4",
    "gerador",
-   "Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O diário confirma: 75 voltas a menos.)"
+   "Dora disse que a luz parou pela proteção contra calor. Mas o registro do contator mostra desligamento à mão às 00h00:03 e religamento à mão às 00h25:10, sem falha nem queda de energia. (O diário confirma: faltam 75 voltas.)"
   ],
   [
    "q_d4",
    "videobrinde",
-   "Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou, ofegante, pela porta da casa de máquinas às 00h02."
+   "Dora disse que estava no brinde até a luz apagar. Mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou, ofegante, pela porta da casa de máquinas às 00h02."
   ],
   [
    "q_g1",
    "chaveiro",
-   "Graça disse que a chave da adega nunca saiu, mas o quadro mostra retirada às 21h20 com a rubrica dela."
+   "Graça disse que a chave da adega nunca saiu. Mas o quadro mostra que ela saiu às 21h20, com a assinatura dela."
   ],
   [
    "q_g4",
    "cofre",
-   "Graça disse que ficou no palco a noite toda, mas o cofre registra a administração aberta das 22h12 às 22h58."
+   "Graça disse que ficou no palco a noite toda. Mas o cofre mostra a administração aberta das 22h12 às 22h58."
   ],
   [
    "q_b1",
    "camera",
-   "Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e voltando às 23h27."
+   "Bernardo disse que foi ao banheiro. Mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e voltando às 23h27."
   ]
  ],
  "PT": {
   "dora": [
    [
     "22:02",
-    "Retira uma trouxa e some do salão",
+    "Pega uma trouxa e some do salão",
     "c:chapelaria",
     "f"
    ],
@@ -929,7 +929,7 @@
    ],
    [
     "00:00",
-    "Desliga o feixe à mão",
+    "Desliga a luz à mão",
     "c:gerador",
     "f"
    ],
@@ -942,14 +942,14 @@
    ],
    [
     "—",
-    "Diz que o túnel só passava depois da meia-noite",
+    "Diz que o túnel só dava passagem depois da meia-noite",
     "q:q_d3",
     "c",
     "c:tabua"
    ],
    [
     "—",
-    "Diz que a luz parou sozinha (e, diante do registro, que o encontrou desarmado)",
+    "Diz que a luz parou sozinha (e, diante do registro, que o gerador já estava desligado)",
     "q:q_d4",
     "c",
     "c:gerador"
@@ -958,7 +958,7 @@
   "graca": [
    [
     "21:20",
-    "Retira a chave da adega",
+    "Pega a chave da adega",
     "c:chaveiro",
     "f"
    ],
@@ -970,7 +970,7 @@
    ],
    [
     "22:08",
-    "Retira a pasta da chapelaria",
+    "Pega a pasta na chapelaria",
     "c:chapelaria",
     "f"
    ],
@@ -983,7 +983,7 @@
    ],
    [
     "—",
-    "Admite o escritório e o desvio",
+    "Admite que estava no escritório e tirou dinheiro",
     "q:q_g4",
     "c",
     "c:cofre"
@@ -1019,7 +1019,7 @@
   "gastao": [
    [
     "21:52",
-    "Retira o casaco e sai da festa",
+    "Pega o casaco e sai da festa",
     "c:chapelaria",
     "f"
    ],
@@ -1038,7 +1038,7 @@
    ],
    [
     "21:20",
-    "Discute com o Capitão sobre o que há embaixo da casa",
+    "Conversa com o Capitão sobre o que há embaixo da casa",
     "q:q_w2",
     "c"
    ]
@@ -1052,7 +1052,7 @@
    ],
    [
     "23:12",
-    "Vê a pessoa de luvas da adega",
+    "Vê da adega a pessoa de luvas",
     "q:q_b2",
     "f"
    ],
@@ -1067,7 +1067,7 @@
   "irene": [
    [
     "21:47",
-    "Retira o casaco e vai para casa",
+    "Pega o casaco e vai para casa",
     "c:chapelaria",
     "f"
    ],
@@ -1120,7 +1120,7 @@
  "wp": [
   [
    "chave",
-   "Golpe com a chave inglesa no túnel, corpo içado pelo guincho e luz parada à mão para fixar a meia-noite"
+   "Golpe com a chave inglesa no túnel, corpo levado ao topo pelo guincho e luz desligada à mão para marcar a meia-noite"
   ],
   [
    "queda",
@@ -1128,7 +1128,7 @@
   ],
   [
    "afogou",
-   "Afogamento na maré, preso no túnel quando a água subiu"
+   "Afogamento, preso no túnel quando a água subiu"
   ],
   [
    "lanterna",
@@ -1142,7 +1142,7 @@
   ],
   [
    "bilheteria",
-   "Esconder o desvio da bilheteria da festa"
+   "Esconder o dinheiro tirado da bilheteria da festa"
   ],
   [
    "uisque",
@@ -1168,7 +1168,7 @@
     ],
     [
      "fecha",
-     "23h45, quando a maré fechou o túnel"
+     "23h45, quando a água fechou o túnel"
     ],
     [
      "desce",
@@ -1183,7 +1183,7 @@
    [
     [
      "queda",
-     "Queda do gerador, pela proteção térmica"
+     "Queda do gerador, pela proteção contra calor"
     ],
     [
      "mao",
@@ -1195,29 +1195,29 @@
     ],
     [
      "timer",
-     "Por um temporizador da caixa de comando"
+     "Por um relógio automático da caixa de comando"
     ]
    ],
    "mao"
   ]
  ],
- "win": "Dora Falcão foi presa. Matou o Capitão Otacílio no túnel, na maré baixa das 22h30, trouxe o corpo pelo guincho e parou a luz à mão às 00h00 para fixar uma hora falsa, a que todos tinham álibi. Na manhã de domingo, a maré abre o túnel.",
- "fail": "O juiz não aceitou a sua teoria: ela não explica a hora verdadeira da morte nem como a luz parou. Releia o que cada um disse e confira com a tábua de marés.",
+ "win": "Dora Falcão foi presa. Ela matou o Capitão Otacílio no túnel, na maré baixa das 22h30. Levou o corpo para cima pelo guincho. À meia-noite, desligou a luz à mão para criar uma hora falsa. Nessa hora, todos tinham álibi. Na manhã de domingo, a maré abre o túnel.",
+ "fail": "O juiz não aceitou a sua teoria. Ela não explica a hora verdadeira da morte, nem como a luz parou. Releia o que cada um disse e confira com a tábua de marés.",
  "fail_por": {
-  "graca": "Regina: \"Você sabe que não é essa pessoa.\" Graça mentiu e desviou a bilheteria, mas o cofre a põe na administração das 22h12 às 22h58.",
-  "lauro": "Regina: \"Você sabe que não é essa pessoa.\" Lauro contrabandeia uísque, mas a lancha dele está na câmera da marina no mar das 22h04 às 23h12.",
-  "gastao": "Regina: \"Você sabe que não é essa pessoa.\" O Dr. Gastão tem clientes perigosos, mas o portão e as assinaturas o põem a bordo do navio.",
-  "bernardo": "Regina: \"Você sabe que não é essa pessoa.\" Bernardo mentiu por medo, mas ele viu o que aconteceu, não fez. A câmera o cobre às 22h30.",
-  "irene": "Regina: \"Você sabe que não é essa pessoa.\" Irene conhece a história do farol, mas a videochamada a põe em casa das 22h14 às 22h55."
+  "graca": "Regina: \"Você sabe que não é essa pessoa.\" Graça mentiu e tirou dinheiro da bilheteria. Mas o cofre a põe na administração das 22h12 às 22h58.",
+  "lauro": "Regina: \"Você sabe que não é essa pessoa.\" Lauro faz contrabando de uísque. Mas a câmera da marina mostra a lancha dele no mar das 22h04 às 23h12.",
+  "gastao": "Regina: \"Você sabe que não é essa pessoa.\" O Dr. Gastão tem clientes perigosos. Mas o portão e as assinaturas o põem a bordo do navio.",
+  "bernardo": "Regina: \"Você sabe que não é essa pessoa.\" Bernardo mentiu por medo. Mas ele viu o que aconteceu, não fez. A câmera o mostra no píer às 22h30.",
+  "irene": "Regina: \"Você sabe que não é essa pessoa.\" Irene conhece a história do farol. Mas a videochamada a põe em casa das 22h14 às 22h55."
  },
- "vicTxt": "O Capitão Otacílio foi velado no Salão do museu, e a luz do Farol Branco voltou a girar sobre o porto.",
+ "vicTxt": "Houve um velório para o Capitão Otacílio no salão do museu. A luz do Farol Branco voltou a girar sobre o porto.",
  "paper": {
   "name": "Morte no Farol Branco",
   "sub": "Vítima: Capitão Otacílio Vasques, 72 anos · Último faroleiro",
   "loc": "Farol Branco, Centro Cultural do Porto, Santos (SP). Sala da lanterna.",
   "time": "A luz apagou à meia-noite, na noite de 14 de setembro, no brinde dos 120 anos do farol.",
-  "body": "O último faroleiro do Farol Branco foi achado morto na sala da lanterna. A luz tinha apagado na hora do brinde dos 120 anos e só voltou às 00h25. Na sexta, o Capitão ligou para a Superintendência e disse que tinha achado uma coisa embaixo da casa.",
-  "lau": "Golpe na nuca com objeto metálico. A hora da morte ainda precisa ser confirmada."
+  "body": "O último faroleiro do Farol Branco foi achado morto na sala da lanterna. A luz apagou na hora do brinde dos 120 anos e só voltou às 00h25. Na sexta, o Capitão ligou para a Superintendência. Disse que tinha achado uma coisa embaixo da casa.",
+  "lau": "Golpe na nuca com objeto de metal. A hora da morte ainda precisa ser confirmada."
  },
  "slides": [
   [
@@ -1226,15 +1226,15 @@
   ],
   [
    "Todo mundo tem álibi",
-   "Todos acham que ele morreu à meia-noite, quando a luz apagou. E à meia-noite todo mundo tem álibi: estava no brinde ou longe daqui. Na sexta, o Capitão ligou para a Superintendência e disse que tinha achado uma coisa embaixo da casa."
+   "Todos acham que ele morreu à meia-noite, quando a luz apagou. E à meia-noite todo mundo tem álibi: estava no brinde ou longe daqui. Na sexta, o Capitão ligou para a Superintendência. Disse que tinha achado uma coisa embaixo da casa."
   ],
   [
    "A maré manda",
-   "Embaixo do farol existe um túnel velho. Só dá para passar por ele quando a maré está baixa. A tábua de marés mostra a hora em que a água está baixa ou alta. Com ela, você descobre quem podia ter passado por ali, e quando."
+   "Embaixo do farol há um túnel velho. Só dá para passar por ele quando a maré está baixa. A tábua de marés mostra quando a água está baixa ou alta. Com ela, você descobre quem podia passar por ali, e quando."
   ],
   [
    "Seis nomes",
-   "A diretora do museu. O dono da lancha. A técnica da luz. A viúva do faroleiro antigo. Mais dois nomes vão aparecer no caminho. Todos escondem alguma coisa. Falta descobrir o quê, e quando."
+   "A diretora do museu. O dono da lancha. A técnica da luz. A viúva do faroleiro antigo. Mais dois nomes vão aparecer no caminho. Todos escondem alguma coisa. Falta descobrir o quê."
   ]
  ],
  "reconstrucao": [
@@ -1248,7 +1248,7 @@
     "tabua",
     "radio"
    ],
-   "texto": "Na quarta, às 07h35, na maré baixa, o Capitão acha a porta do túnel cedida e vê, no fim, um caderno de contas. Não mexe. Na sexta liga à Superintendência. No sábado, deixa o bilhete e a chave sob a base da lanterna e, às 22h14, com a maré em cerca de 0,21 m, avisa a Capitania pelo rádio: desce à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20."
+   "texto": "Na quarta, às 07h35, na maré baixa, o Capitão acha a porta do túnel aberta. No fim do túnel, vê um caderno de contas. Não mexe. Na sexta, liga para a Superintendência. No sábado, deixa um bilhete e uma chave sob a base da lanterna. Às 22h14, com a maré em cerca de 0,21 m, avisa o porto pelo rádio: vai descer à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20."
   },
   {
    "n": 2,
@@ -1259,7 +1259,7 @@
     "corpo",
     "porta"
    ],
-   "texto": "Dora, avisada, o segue com a chave inglesa grande do gerador. Na maré baixa das 22h30, a 0,20 m, encontra o Capitão no túnel e o mata com um golpe na nuca. Depois lava a chave com solvente e a recoloca no painel."
+   "texto": "Dora fica sabendo e o segue, com a chave inglesa grande do gerador. Na maré baixa das 22h30, com a água em 0,20 m, ela encontra o Capitão no túnel. Mata o Capitão com um golpe na nuca. Depois lava a chave com solvente e a põe de volta no painel."
   },
   {
    "n": 3,
@@ -1270,7 +1270,7 @@
     "guincho",
     "luvas"
    ],
-   "texto": "Ainda dentro da janela da maré, Dora arrasta o corpo da porta do túnel ao pé do poço, embrulha-o numa lona e puxa o cesto do guincho com luvas laranja. Bernardo vê a cena da adega às 23h12. Ela sobe pela escada de serviço, só ela, o Capitão e a administração (lacrada) têm chave, e deixa o corpo junto ao freio da lanterna. Às 23h31, de cabelo molhado, devolve a trouxa e volta à festa."
+   "texto": "Ainda com o túnel livre, Dora arrasta o corpo da porta até o pé do poço. Embrulha o corpo numa lona e puxa o cesto do guincho, com luvas laranja. Bernardo vê a cena da adega às 23h12. Ela sobe pela escada de serviço. Só o Capitão, a Dora e a administração (com a chave lacrada) têm chave. Deixa o corpo junto ao freio da lanterna. Às 23h31, de cabelo molhado, devolve a trouxa e volta à festa."
   },
   {
    "n": 4,
@@ -1282,10 +1282,10 @@
     "videobrinde",
     "diario"
    ],
-   "texto": "Às 23h58 Dora sai do salão. Às 00h00:03, de luvas, aperta o botão DESLIGA: a luz apaga e todos fixam a morte nesse minuto. Volta ofegante às 00h02. Às 00h25 religa à mão e diz que o gerador rearmou sozinho, mas o diário perde 75 voltas. A maré fechou o túnel às 23h45: o que o Capitão achou só se alcança no domingo, às 09h40."
+   "texto": "Às 23h58, Dora sai do salão. Às 00h00:03, de luvas, aperta o botão DESLIGA. A luz apaga, e todos fixam a morte nesse minuto. Ela volta ofegante às 00h02. Às 00h25, religa a luz à mão e diz que o gerador religou sozinho. Mas o diário perdeu 75 voltas. A água fechou o túnel às 23h45. O que o Capitão achou só se alcança no domingo, às 09h40."
   }
  ],
- "desfecho": "Hoje você provou o como e a hora: o Capitão morreu às dez e meia, não à meia-noite. Amanhã a maré abre às nove e quarenta. Desça, mas me mande o relatório antes de agir. (Regina)",
+ "desfecho": "Hoje você provou como foi e a hora certa: o Capitão morreu às dez e meia, não à meia-noite. Amanhã a maré baixa abre o túnel às nove e quarenta. Desça, mas me mande o relatório antes de agir. (Regina)",
  "epilogo": {
   "fala": "Eu só queria cuidar da luz, delegado. O resto pagava a casa da minha mãe.",
   "fala_delegada": "Eu só queria cuidar da luz, delegada. O resto pagava a casa da minha mãe.",
@@ -1304,25 +1304,25 @@
    "Escrever sempre \"delegado\"."
   ],
   "objetivos": {
-   "salao": "Veja quem entrou e saiu da festa, e o que o porto diz sobre a noite.",
+   "salao": "Veja quem entrou e saiu da festa e o que o porto diz sobre a noite.",
    "escada": "Quem sobe e desce por aqui sem passar pelo salão?",
    "lanterna": "Descubra quando o Capitão morreu de verdade e o que ele guardava aqui.",
    "maquinas": "A luz parou e voltou. Quem mexeu, e como?",
    "adega": "O que se guarda aqui embaixo, e para onde vai a porta?"
   },
   "fios": {
-   "tabua": "Quem disser que passou pelo túnel, ou que não passava, falou a verdade?",
-   "chapelaria": "Quem saiu da festa, e quem só mudou de roupa?",
+   "tabua": "Quem disse que passou pelo túnel, ou que não passava, falou a verdade?",
+   "chapelaria": "Quem saiu da festa, e quem só trocou de roupa?",
    "lama": "De onde vem esta lama, e quem tem a chave desta escada?",
-   "chaveiro": "Quem mais passa por esta escada sem pedir licença?",
+   "chaveiro": "Quem mais usa esta escada sem pedir licença?",
    "guincho": "Quem puxa este cesto, e de onde?",
-   "corpo": "Se ele morreu antes da meia-noite, o que a luz parada quis dizer?",
-   "diario": "Quem fez esses 25 minutos?",
+   "corpo": "Se ele morreu antes da meia-noite, por que a luz parou à meia-noite?",
+   "diario": "Quem causou esses 25 minutos?",
    "base": "Onde fica o caderno de que ele fala?",
    "radio": "Quem sabia que ele ia descer?",
-   "celular": "Que quarta, que sexta e que sábado foram esses?",
+   "celular": "O que aconteceu na quarta, na sexta e no sábado?",
    "caixa": "Quem usa luvas de borracha laranja nesta casa?",
-   "gerador": "Quem estava ao alcance do botão às 00h00?",
+   "gerador": "Quem estava perto do botão às 00h00?",
    "chave": "Quem lavou esta chave, e por quê?",
    "luvas": "Onde mais há graxa de guincho e lona azul?",
    "caixas": "O que isso tem a ver com o Capitão?",
@@ -1337,7 +1337,7 @@
   "proximo_passo": [
    [
     "Nenhuma prova coletada",
-    "Abra o Caderno e leia o resumo do caso. Depois recolha a tábua de marés e o livro da chapelaria, no salão."
+    "Abra o Caderno e leia o resumo do caso. Depois pegue a tábua de marés e o livro da chapelaria, no salão."
    ],
    [
     "Salão concluído, ninguém interrogado",
@@ -1345,7 +1345,7 @@
    ],
    [
     "Escada aberta",
-    "A lama e o quadro de chaves contam quem sobe por aqui. Veja também o cesto do guincho."
+    "A lama e o quadro de chaves mostram quem sobe por aqui. Veja também o cesto do guincho."
    ],
    [
     "Lanterna aberta",
@@ -1361,11 +1361,11 @@
    ],
    [
     "Gerador analisado",
-    "O registro do contator contradiz Dora. Mostre-o a ela."
+    "O registro do contator contradiz a Dora. Mostre-o a ela."
    ],
    [
     "Adega aberta",
-    "As caixas e a porta fecham as pistas falsas. Mostre as caixas a Graça e a Lauro."
+    "As caixas e a porta esclarecem as pistas falsas. Mostre as caixas a Graça e a Lauro."
    ],
    [
     "Câmera analisada",
@@ -1373,7 +1373,7 @@
    ],
    [
     "Bernardo falou",
-    "Ele viu alguém da adega. Mostre as luvas a ele, e o vídeo a Dora."
+    "Ele viu alguém da adega. Mostre as luvas a ele e o vídeo a Dora."
    ],
    [
     "Tudo coletado, poucas deduções",
@@ -1381,15 +1381,15 @@
    ],
    [
     "Acusação errada",
-    "Reveja o que cada um disse e o que as provas registram. Falta a hora verdadeira e quem sabia parar e religar a luz."
+    "Releia o que cada um disse e o que as provas mostram. Falta a hora verdadeira e quem sabia parar e religar a luz."
    ]
   ]
  },
  "dicas": {
   "por_etapa": {
    "salao": [
-    "A tábua de marés decide quem podia estar onde. Leia a regra do túnel.",
-    "O livro da chapelaria guarda as horas de saída. Quem saiu, e quem só mudou de roupa?",
+    "A tábua de marés mostra quem podia estar onde. Leia a regra do túnel.",
+    "O livro da chapelaria guarda as horas de saída. Quem saiu, e quem só trocou de roupa?",
     "Fale com Graça, Dora, Lauro e Irene."
    ],
    "escada": [
@@ -1398,24 +1398,24 @@
     "Mande a lama, o quadro e o cesto ao Dr. José."
    ],
    "lanterna": [
-    "O corpo, o diário e o rádio contam a hora verdadeira. Compare com a meia-noite.",
-    "O contador de voltas do diário perde algumas voltas. Quantas?",
+    "O corpo, o diário e o rádio mostram a hora verdadeira. Compare com a meia-noite.",
+    "O contador de voltas do diário perdeu algumas voltas. Quantas?",
     "Mande o corpo, o diário e o celular ao Dr. José."
    ],
    "maquinas": [
-    "A caixa de comando e o livro do gerador dizem quem apertou o botão e quando.",
+    "A caixa de comando e o livro do gerador mostram quem apertou o botão e quando.",
     "Uma chave lavada e luvas de molho. O que as duas têm em comum?",
     "Mostre o registro do contator a Dora."
    ],
    "adega": [
-    "As caixas e a porta fecham as pistas falsas.",
+    "As caixas e a porta esclarecem as pistas falsas.",
     "Os sulcos no chão vão até o poço do guincho. Quem arrasta um corpo até lá?",
     "Ligue a porta ao guincho no Quadro."
    ]
   },
   "gerais": [
-   "A hora das 00h00 foi fabricada. Quem sabia parar e religar a luz?",
-   "A tábua nunca acusa ninguém. Quem a usa errado?",
+   "A hora das 00h00 foi inventada. Quem sabia parar e religar a luz?",
+   "A tábua não acusa ninguém. Ela só serve para conferir. Quem falou algo que ela desmente?",
    "Todos têm álibi à meia-noite. Quem tem álibi às 22h30?"
   ]
  },
@@ -1444,10 +1444,10 @@
   }
  ],
  "tunel": {
-  "trancado": "O túnel está alagado até domingo, 09h40 (veja a tábua de marés). Prenda a culpada: depois da prisão, o delegado desce na maré baixa.",
-  "abre": "Domingo, 09h40. A maré baixou a 0,30 m. A porta de ferro está aberta.",
-  "porta": "Porta de ferro aberta no fundo da adega, com o cadeado novo pendurado. Lama de areia clara no chão e marca de água a 0,90 m na parede.",
-  "nicho": "No fim do túnel, na parede, um nicho de pedra tapado por uma tábua solta.",
+  "trancado": "O túnel está alagado até domingo, 09h40 (veja a tábua de marés). Prenda a culpada. Depois da prisão, o delegado desce na maré baixa.",
+  "abre": "Domingo, 09h40. A água baixou a 0,30 m. A porta de ferro está aberta.",
+  "porta": "Porta de ferro aberta no fundo da adega, com o cadeado novo pendurado. No chão há lama de areia clara. Na parede, uma marca de água a 0,90 m.",
+  "nicho": "No fim do túnel, na parede, há um nicho de pedra tapado por uma tábua solta.",
   "pegar": "Pegar o caderno",
   "caderno": "Um caderno de capa preta, de contas, atado com barbante. O delegado o pega. O celular toca."
  },
@@ -1456,7 +1456,7 @@
    "id": "camera",
    "nome": "Câmera da marina",
    "emoji": "📹",
-   "descricao": "Gravação da câmera do píer da marina na noite do crime: a lancha de Lauro sai e volta, e um rapaz de camiseta de guia senta no fim do píer.",
+   "descricao": "Gravação da câmera do píer da marina na noite do crime. A lancha de Lauro sai e volta. Um rapaz de camiseta de guia senta no fim do píer.",
    "opcional": false,
    "na_pergunta": "q_n1"
   },
@@ -1464,7 +1464,7 @@
    "id": "portao",
    "nome": "Registro do portão do porto",
    "emoji": "🛂",
-   "descricao": "Folha do portão do porto, com a passagem do Dr. Gastão às 22h12 e as assinaturas de conferência a bordo do navio Cabo Frio.",
+   "descricao": "Folha do portão do porto. Mostra a passagem do Dr. Gastão às 22h12 e as assinaturas de conferência a bordo do navio Cabo Frio.",
    "opcional": false,
    "na_pergunta": "q_w1"
   },
@@ -1472,7 +1472,7 @@
    "id": "cofre",
    "nome": "Registro do cofre da administração",
    "emoji": "🗄️",
-   "descricao": "Impressão do registro eletrônico do cofre da administração: horas de abertura e de fechamento na noite da festa.",
+   "descricao": "Impressão do registro do cofre da administração: horas em que foi aberto e fechado na noite da festa.",
    "opcional": false,
    "na_pergunta": "q_g2"
   },
@@ -1480,7 +1480,7 @@
    "id": "diarioi",
    "nome": "Diário do faroleiro Juvenal",
    "emoji": "📔",
-   "descricao": "Diário do marido de Irene, faroleiro por trinta anos: notas sobre o farol, a lanterna, o túnel e a escada de serviço.",
+   "descricao": "Diário do marido de Irene, faroleiro por trinta anos. Tem notas sobre o farol, a lanterna, o túnel e a escada de serviço.",
    "opcional": false,
    "na_pergunta": "q_i1"
   },
@@ -1488,7 +1488,7 @@
    "id": "extrato",
    "nome": "Registro da videochamada de Irene",
    "emoji": "📱",
-   "descricao": "Tela do celular de Irene com a videochamada de sábado: filha, hora de início e de fim.",
+   "descricao": "Tela do celular de Irene com a videochamada de sábado: a filha, a hora de início e a hora de fim.",
    "opcional": false,
    "na_pergunta": "q_i3"
   },
@@ -1496,7 +1496,7 @@
    "id": "videobrinde",
    "nome": "Vídeo do brinde (filmado por Bernardo)",
    "emoji": "🎬",
-   "descricao": "Vídeo feito no celular de Bernardo durante o brinde da meia-noite, com o salão cheio e o contador de tempo no canto.",
+   "descricao": "Vídeo feito no celular de Bernardo durante o brinde da meia-noite, com o salão cheio e o relógio no canto.",
    "opcional": false,
    "na_pergunta": "q_b2"
   }
@@ -1508,7 +1508,7 @@
      "h": "TÁBUA DE MARÉS · PORTO DE SANTOS",
      "t": [
       "Capitania dos Portos.",
-      "Sábado e domingo. Alturas em metros."
+      "Sábado e domingo. Alturas da água, em metros."
      ]
     },
     {
@@ -1537,8 +1537,8 @@
      "h": "A REGRA DO TÚNEL (a lápis, letra do faroleiro anterior)",
      "t": [
       "O piso fica a 0,30 m.",
-      "Acima disso a água cobre e sobe até o joelho.",
-      "Só se passa com a maré em 0,30 m ou menos."
+      "Acima disso, a água cobre o piso e sobe até o joelho.",
+      "Só se passa com a água em 0,30 m ou menos."
      ]
     },
     {
@@ -1547,7 +1547,7 @@
       "Marés baixas: qua 07h35, qui 08h25, sex 09h15, sáb 10h05 e 22h30, dom 10h55.",
       "Domingo: 04h40 1,40 · 07h00 0,60 · 09h00 0,36",
       "09h40: 0,30  PASSA   10h55: 0,25   12h10: 0,30  PASSA   13h00: 0,36",
-      "Janela de domingo: 09h40 às 12h10."
+      "Domingo, o túnel dá passagem das 09h40 às 12h10."
      ],
      "hl": 2
     }
@@ -1575,7 +1575,7 @@
     {
      "h": "QUADRO DE CHAVES · ADMINISTRAÇÃO",
      "t": [
-      "Quem retira anota nome, hora e rubrica.",
+      "Quem retira anota nome, hora e assinatura.",
       "Devolver ao fim do uso."
      ]
     },
@@ -1590,7 +1590,7 @@
     {
      "h": "Adega",
      "t": [
-      "Retirada 21h20 · rubrica G.M.",
+      "Retirada 21h20 · assinatura G.M.",
       "Devolvida 22h07."
      ],
      "hl": 0
@@ -1648,11 +1648,11 @@
      "hl": 1
     },
     {
-     "h": "REGISTRO DO CONTATOR",
+     "h": "REGISTRO DO CONTATOR (a chave que liga e desliga a luz)",
      "t": [
-      "Aberto manualmente: 00h00:03",
-      "Fechado manualmente: 00h25:10",
-      "Nenhuma falha. Tensão estável."
+      "Desligado à mão: 00h00:03",
+      "Religado à mão: 00h25:10",
+      "Nenhuma falha. Energia estável."
      ],
      "hl": 0
     }
@@ -1691,7 +1691,7 @@
   "apps": {
    "conversas": {
     "pin": "1409",
-    "dica": "O dia e o mês da festa dos 120 anos do farol estão no livro da chapelaria.",
+    "dica": "O dia e o mês da festa dos 120 anos do farol estão no livro da chapelaria. A senha tem quatro números: dia e mês.",
     "lista": [
      {
       "n": "Chamadas",
