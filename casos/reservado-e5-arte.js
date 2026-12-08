@@ -41,7 +41,7 @@ AR.e5cam=()=>`<rect width="240" height="180" fill="#0b110e" /><rect y="112" widt
 
 AR.e5brinde=()=>`<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity=".55" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" />${RC(0,102,240,78,'#1c1610')}${Array.from({length:8},(_,i)=>`<g transform="translate(${18+i*28} 150)">${PE(0,0,1.1,'#06060a',false)}<rect x="-14" y="-40" width="2" height="0" fill="none" /></g>`).join('')}${RC(88,108,64,10,'#4a3a22')}${T(8,14,7,'CÂMERA DO BRINDE · SALÃO','#7dffb0')}${T(232,172,8,'23:58','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
 
-AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasques','Causa: golpe na nuca, com objeto','metálico, pesado e cilíndrico.','Morte: entre 22h00 e 23h30.','Não à meia-noite.','Rigidez e temperatura confirmam.','Barra da calça e botas: lama de','baixa-mar, com sal, já seca.']});
+AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasques','Causa: golpe na nuca, com objeto','metálico, pesado e cilíndrico.','Morte: entre 22h00 e 23h30.','Não à meia-noite.','Rigidez e temperatura confirmam.','Barra da calça e botas: lama de','maré baixa, com sal, já seca.']});
 
 AR.e5planta=()=>`<rect width="360" height="230" fill="#0c1218" />${T(12,18,9,'FAROL BRANCO · PLANTA SIMPLIFICADA','#e8dcb4')}${RC(20,30,140,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(30,52,9,'SALÃO','#e8dcb4')}${RC(170,30,50,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(176,52,8,'ESCADA','#e8dcb4')}<circle cx="262" cy="66" r="30" fill="#1d2636" stroke="#5a6a80" stroke-width="1.5" />${T(236,70,8,'LANTERNA','#e8dcb4')}${RC(20,120,110,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(28,146,8,'CASA DE MÁQUINAS','#e8dcb4')}${RC(140,120,80,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(152,146,9,'ADEGA','#e8dcb4')}${PA('M220 145 L300 175 L340 190','none','stroke="#eaa73c" stroke-width="2.5" stroke-dasharray="6 4"')}${T(246,198,7,'TÚNEL · boca no cais velho','#eaa73c')}${T(12,214,7,'Túnel passa só com a maré em 0,30 m ou menos.','#8a929c')}`;
 
@@ -79,8 +79,6 @@ Object.assign(EVA,{
  caixas:['e5caixas'],
  porta:['e5porta'],
  nicho:['e5nicho'],
- camera:['e5cam'],
- videobrinde:['e5brinde'],
  portao:['paper',{h:'PORTÃO DO PORTO',tbl:[['HORA','EVENTO','VISTO'],['22h12','saída','vigia 2'],['22h25','a bordo','assinou'],['22h45','a bordo','assinou'],['23h20','a bordo','assinou']]}],
  cofre:['paper',{h:'COFRE · ADMINISTRAÇÃO',tbl:[['HORA','AÇÃO','CÓDIGO'],['22h12','abertura','G.M.'],['22h58','fechamento','G.M.']]}],
  diarioi:['e5diarioi'],
@@ -90,9 +88,9 @@ Object.assign(EVA,{
 /* ---------- detalhes escondidos (ampliação; coordenadas no quadro 240 x 180) ---------- */
 const SE5={
  lama:{x:100,y:129,t:'Lama de areia clara, com cristais de sal e um fio de alga nos degraus. Só aparece na escada de serviço, subindo. Entre as marcas, um risco de graxa preta e um fio de lona azul. Veio do túnel.'},
- base:{x:118,y:122,t:'Bilhete a lápis, dobrado: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na baixa-mar, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro.'},
+ base:{x:118,y:122,t:'Bilhete a lápis, dobrado: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro.'},
  porta:{x:118,y:158,t:'Marca d\'água a 0,90 m na parede: a maré alta enche o túnel. O cadeado é novo e está aberto. No chão de pedra, dois sulcos paralelos de calcanhares arrastados da porta até o pé do poço do guincho.'},
- chave:{x:182,y:90,t:'A chave foi lavada com solvente, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
+ chave:{x:182,y:90,t:'A chave foi lavada com removedor, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
  nicho:{x:120,y:118,t:'Um caderno de capa preta, atado com barbante. Dentro, contas de gente grande: em todas as linhas, o mesmo nome de pagamento: R.V.'}
 };
 /* ---------- livros (só visual aqui: as páginas vêm do dados.json, via reservado-e5.js) ---------- */
@@ -101,7 +99,7 @@ const IXM5={};
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
 IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:1,cand:['Gastão','Dora','Graça','Lauro'],ttl:'Levantar digitais da caixa de comando'};
 /* o tocador é o das gravações (js/49-gravacao-prova.js, C.gravs): clipe único, ligado em reservado-e5.js */
-const RADIO5={dur:16.5,src:'assets/voz/e5_radio.mp3?v=1',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n[som: microfone preso por 9 segundos: passos de bota, estalo seco de trava, porta pesada se fechando]'};
+const RADIO5={dur:15.9,src:'assets/voz/e5_radio.mp3?v=2',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo do porto.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora.\n[som: microfone preso por 9 segundos: passos de bota, estalo seco de trava, porta pesada se fechando]'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};
@@ -125,7 +123,7 @@ SCN['e5:maquinas']={b:RC(0,0,360,150,'#1a2228')+RC(14,58,116,92,'#2e3a3c','rx="4
 SCN['e5:adega']={b:RC(0,0,360,150,'#1e1a16')+PA('M170 150 V60 Q200 20 230 60 V150','#2a241c','stroke="#3a3026" stroke-width="3"')+RC(14,30,110,4,'#5a4026')+RC(14,60,110,4,'#5a4026')+RC(14,90,110,4,'#5a4026')+Array.from({length:6},(_,i)=>RC(18+i*18,18,10,12,'#3a4a3a','rx="3"')).join('')+RC(14,30,110,2,'#0a0a0a','opacity=".4"')+PISO('#2a241c','#211c16',150),h:{caixas:[150,190,.26],porta:[284,100,.3]}};
 SCN['e5:tunel']={b:RC(0,0,360,230,'#070b10')+PA('M0 0 L130 70 L130 170 L0 230Z','#1a2430')+PA('M360 0 L230 70 L230 170 L360 230Z','#141c26')+PA('M0 0 L360 0 L230 70 L130 70Z','#0c1218')+PA('M0 230 L130 170 L230 170 L360 230Z','#1a2a34')+RC(130,70,100,100,'#101820')+PA('M0 230 L130 170 L230 170 L360 230Z','#1a3a4a','opacity=".5"')+PA('M150 196 h40 M170 206 h60 M120 214 h90','none','stroke="#2c5a6a" stroke-width="1"')+PA('M165 150 V112 Q180 96 195 112 V150Z','#05080c','stroke="#2a3540" stroke-width="2"')+LZ(180,40,60,'#9cc4e0',.06)+`<g transform="rotate(12 290 90)">${RC(262,70,56,34,'#e8dcb4','rx="2"')}${T(266,82,5.4,'TÚNEL · DOMINGO','#1b2a4a','font-weight="700"')}${T(266,92,5,'abre 09h40','#2b2418')}${T(266,100,5,'fecha 12h10','#2b2418')}</g>`,h:{nicho:[180,128,.2]}};
 
-window.E5={radio:RADIO5,locais:['salao','escada','lanterna','maquinas','adega','tunel'],provas:Object.keys(EVA).filter(k=>/^(tabua|chapelaria|lama|chaveiro|guincho|corpo|diario|base|radio|celular|caixa|gerador|chave|luvas|caixas|porta|nicho|camera|videobrinde|portao|cofre|diarioi|extrato)$/.test(k)),planta:AR.e5planta};
+window.E5={radio:RADIO5,locais:['salao','escada','lanterna','maquinas','adega','tunel'],provas:Object.keys(EVA).filter(k=>/^(tabua|chapelaria|lama|chaveiro|guincho|corpo|diario|base|radio|celular|caixa|gerador|chave|luvas|caixas|porta|nicho|portao|cofre|diarioi|extrato)$/.test(k)),planta:AR.e5planta};
 
 /* ---------- ligação dos ids à coleção de cada tipo (mesmo formato de reservado-interativo.js) ---------- */
 const def5=(O,T5)=>Object.keys(T5).forEach(id=>{const old=Object.getOwnPropertyDescriptor(O,id);Object.defineProperty(O,id,{configurable:true,enumerable:true,get(){if(typeof C!=='undefined'&&C&&C.id==='e5')return T5[id];return old&&old.get?old.get.call(O):(old?old.value:undefined)}})});

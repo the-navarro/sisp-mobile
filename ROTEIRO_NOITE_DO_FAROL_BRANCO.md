@@ -29,7 +29,7 @@ Esta é a proposta para você aprovar. Depois da aprovação eu escrevo o roteir
 
 Cada premium tem uma regra só dele. A do Farol:
 
-- O túnel só dá passagem na **baixa-mar**. Na maré alta, ele alaga até o joelho e ninguém passa sem se molhar.
+- O túnel só dá passagem na **maré baixa**. Na maré alta, ele alaga até o joelho e ninguém passa sem se molhar.
 - O jogador ganha a **tábua de marés** do porto (prova em papel, que se pode folhear). Cada deslocamento de um suspeito pelo túnel tem que caber numa janela de maré.
 - Cada álibi e cada rota são conferidos contra a tábua: "ele diz que saiu pelo túnel às 22h50, mas a maré só deixava passar às 23h20".
 - Isso troca a lógica de "quem estava onde" por "quem **podia** estar onde, e quando". É diferente dos premium anteriores (suspeito mudo, culpado conhecido, testemunhas cega e surda, só gravações).
@@ -40,7 +40,7 @@ O feixe de luz parou à meia-noite, e todos tomam isso como a hora da morte. Mas
 
 - **Culpada:** **Dora Falcão**, técnica em sinalização náutica, que cuida da lanterna e do gerador do farol.
 - **Motivo:** ela era a ponta local da Boreal. O túnel é a rota das peças. O Capitão descobriu a porta aberta e o **caderno de pagamentos** guardado no nicho do fim do túnel, e ia levar tudo à polícia.
-- **Como:** ela o encontrou no túnel na baixa-mar das 22h30, trouxe o corpo pela escada de serviço (que só ela e o Capitão usavam), parou a lanterna às 00h00 em ponto, para criar o álibi de "estava na festa", e a religou às 00h25, pela caixa de comando.
+- **Como:** ela o encontrou no túnel na maré baixa das 22h30, trouxe o corpo pela escada de serviço (que só ela e o Capitão usavam), parou a lanterna às 00h00 em ponto, para criar o álibi de "estava na festa", e a religou às 00h25, pela caixa de comando.
 
 ## Personagens (todos diferentes dos outros casos)
 
@@ -110,18 +110,18 @@ Mais o **celular apreendido** do Capitão.
 # PARTE 2: ROTEIRO COMPLETO
 
 ## O caso em um parágrafo
-Na noite dos 120 anos do Farol Branco, o feixe de luz para no brinde e o último faroleiro é achado morto na sala da lanterna. Todos assumem que ele morreu à meia-noite, e à meia-noite todos têm álibi. A maré manda: o túnel sob o farol só dá passagem na baixa-mar, e a tábua decide quem podia estar onde. Sexta, o Capitão telefonou à Superintendência dizendo que "tinha achado uma coisa embaixo da casa". As duas perguntas do caso: (1) quem matou o Capitão, e a que horas de verdade? (2) o que ele tinha achado embaixo do farol? A segunda só se responde no túnel, no fim, e abre a revelação da Regina (`revAbrir()`).
+Na noite dos 120 anos do Farol Branco, o feixe de luz para no brinde e o último faroleiro é achado morto na sala da lanterna. Todos assumem que ele morreu à meia-noite, e à meia-noite todos têm álibi. A maré manda: o túnel sob o farol só dá passagem na maré baixa, e a tábua decide quem podia estar onde. Sexta, o Capitão telefonou à Superintendência dizendo que "tinha achado uma coisa embaixo da casa". As duas perguntas do caso: (1) quem matou o Capitão, e a que horas de verdade? (2) o que ele tinha achado embaixo do farol? A segunda só se responde no túnel, no fim, e abre a revelação da Regina (`revAbrir()`).
 
 ## Culpada e motivo
 **Dora Falcão** (46, técnica em sinalização náutica). Ponta local da Rede Boreal: o túnel do contrabando (da adega do farol à boca no cais velho) é a rota das peças. O Capitão achou a porta aberta na quarta e, no fim do túnel, o caderno de pagamentos da Boreal. Não mexeu, avisou a Superintendência na sexta e ia lacrar a porta e entregar tudo no domingo. Dora, avisada, o seguiu ao túnel e o matou às 22h30 com a chave inglesa grande do gerador. Subiu o corpo pelo guincho e pela escada de serviço e, à meia-noite, parou a luz à mão para fixar uma hora em que todos tinham álibi; religou às 00h25 dizendo que "rearmou sozinho". Não alcançou o caderno: o túnel alagou às 23h45 e só reabre domingo, 09h40. Profissão única entre os culpados. **Por que não é óbvia:** a luz "parou e voltou sozinha", nenhuma prova do começo a nomeia, e as pistas falsas (Graça, Lauro, Gastão) pesam tanto quanto as dela e têm mais cheiro de crime; Bernardo é a testemunha-chave, não uma pista falsa.
 
 ## A maré manda (mecânica)
-O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sábado: preamar 16h15 (1,30 m); baixa-mar 22h30 (0,20 m); preamar domingo 04h40 (1,40 m); baixa-mar domingo 10h55 (0,25 m). Janela de sábado **21h15 às 23h45**; de domingo **09h40 às 12h10** (0,30 m nos dois extremos). O túnel tem cerca de 200 m, da adega à boca no cais velho (5 minutos a pé da marina). A tábua nunca aponta ninguém: só permite conferir "quem podia estar onde, e quando". Quem a usa errado (Dora: "só passa depois da meia-noite") se contradiz; quem a usa certo (Lauro, Bernardo) mostra como o hábito dele cabe na janela.
+O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sábado: maré alta 16h15 (1,30 m); maré baixa 22h30 (0,20 m); maré alta domingo 04h40 (1,40 m); maré baixa domingo 10h55 (0,25 m). Janela de sábado **21h15 às 23h45**; de domingo **09h40 às 12h10** (0,30 m nos dois extremos). O túnel tem cerca de 200 m, da adega à boca no cais velho (5 minutos a pé da marina). A tábua nunca aponta ninguém: só permite conferir "quem podia estar onde, e quando". Quem a usa errado (Dora: "só passa depois da meia-noite") se contradiz; quem a usa certo (Lauro, Bernardo) mostra como o hábito dele cabe na janela.
 
 ## Linha do tempo verdadeira (sábado)
 | Hora | O que acontece | Prova |
 |---|---|---|
-| Qua 07h35 | Baixa-mar da manhã. O Capitão acha a porta do túnel cedida, fotografa e não mexe. | celular, diario |
+| Qua 07h35 | Maré baixa da manhã. O Capitão acha a porta do túnel cedida, fotografa e não mexe. | celular, diario |
 | Sex 17h42 | O Capitão liga à Superintendência (6 min): "achei uma coisa embaixo da casa". | celular |
 | 20h00 | O Capitão acende a lanterna na cerimônia dos 120 anos. | diario |
 | 21h00 | Última anotação do Capitão: giro ok, gerador ok (41 880 voltas). | diario |
@@ -135,9 +135,9 @@ O piso do túnel fica a 0,30 m: **passa-se com a maré em 0,30 m ou menos**. Sá
 | 22h06 | Bernardo senta no fim do píer, a mando de Lauro. | camera |
 | 22h07 | A chave da adega volta ao quadro. | chaveiro |
 | 22h12 | Graça abre o cofre e desvia a bilheteria (até 22h58). Gastão passa no portão do porto. | cofre, portao |
-| 22h14 | Da sala da lanterna, o Capitão avisa a Capitania: desce à adega na baixa-mar e volta em meia hora. Microfone preso 9 s: passos, trava, porta pesada. | radio |
+| 22h14 | Da sala da lanterna, o Capitão avisa a Capitania: desce à adega na maré baixa e volta em meia hora. Microfone preso 9 s: passos, trava, porta pesada. | radio |
 | 22h15 a 22h20 | O Capitão desce pela escada de serviço e chega à porta do túnel. | porta |
-| 22h30 | Baixa-mar. Dora o encontra no túnel e o mata com a chave inglesa (golpe na nuca). | corpo, chave |
+| 22h30 | Maré baixa. Dora o encontra no túnel e o mata com a chave inglesa (golpe na nuca). | corpo, chave |
 | 22h45 a 23h20 | Dora arrasta o corpo da porta ao pé do poço, embrulha-o em lona e **iça o cesto à mão, pela corrente** (do pé do poço, na adega). Sobe pela escada de serviço (lama do túnel nos degraus), tira o corpo do cesto e o deixa junto ao freio da lanterna. Lava a chave e a recoloca no painel. | lama, guincho, porta |
 | 23h00 | Graça devolve a pasta. | chapelaria |
 | 23h01 | Bernardo sai do quadro da câmera, rumo à adega pela boca do túnel (a maré deixa) para pegar uma garrafa. | camera |
@@ -172,14 +172,14 @@ Vítima: Capitão Otacílio Vasques, 72, último faroleiro (barba branca cheia, 
 ### Salão do museu (a festa)
 Salão amplo do Centro Cultural, com mesas de brinde, painéis da história do porto e um mural de avisos. Ainda há taças sobre o balcão da chapelaria. Objetivo: Veja quem entrou e saiu da festa, e o que o porto diz sobre a noite.
 - **`tabua` Tábua de marés do porto**: Tábua oficial da Capitania, afixada no mural do salão: alturas da maré de sábado e de domingo.
-  - *Laudo:* Conferida na Capitania: tábua oficial. Sábado, preamar 16h15 (1,30 m), baixa-mar 22h30 (0,20 m), preamar de domingo 04h40 (1,40 m) e baixa-mar de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?
+  - *Laudo:* Conferida na Capitania: tábua oficial. Sábado, maré alta 16h15 (1,30 m), maré baixa 22h30 (0,20 m), maré alta de domingo 04h40 (1,40 m) e maré baixa de domingo 10h55 (0,25 m). A anotação a lápis na margem diz que o piso do túnel fica a 0,30 m: só se passa com a maré em 0,30 m ou menos. No sábado, isso vale das 21h15 às 23h45. Quem disse que passou, ou que não passava, falou a verdade?
 - **`chapelaria` Livro da chapelaria**: Livro do balcão da chapelaria, com a hora em que cada convidado retirou e devolveu casaco ou bolsa na festa dos 120 anos.
   - *Laudo:* Perícia: as horas foram anotadas pela atendente, na hora, com a mesma caneta. Irene retirou às 21h47 e devolveu às 23h35; Lauro retirou a jaqueta às 22h03 e devolveu às 23h27; o Dr. Gastão retirou às 21h52 e não devolveu. Graça retirou a pasta às 22h08 e devolveu às 23h00; Dora retirou uma trouxa às 22h02, quando deixou o salão, e a devolveu às 23h31, quando voltou a ele. Quem saiu, e quem só mudou de roupa?
 
 ### Escada em caracol e escada de serviço
 Escada em caracol de ferro para o público e, ao lado, a escada de serviço, estreita, atrás de uma portinha. Um monta-cargas antigo, o guincho de serviço, sobe pelo vão. Objetivo: Quem sobe e desce por aqui sem passar pelo salão?
 - **`lama` Pegadas de lama seca na escada de serviço**: Marcas de lama seca nos degraus da escada de serviço, só no sentido da subida.
-  - *Laudo:* Perícia: lama de areia clara com cristais de sal e um fio de alga, igual à da baixa-mar. Só nos degraus da escada de serviço, subindo. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com a lama do mar?
+  - *Laudo:* Perícia: lama de areia clara com cristais de sal e um fio de alga, igual à da maré baixa. Só nos degraus da escada de serviço, subindo. Entre as marcas há um risco de graxa preta e um fio de lona azul. Quem sobe por essa escada com a lama do mar?
 - **`chaveiro` Quadro de chaves da administração**: Quadro de chaves com o livro de retiradas, achado na administração, ao lado do cofre.
   - *Laudo:* Perícia: a chave da escada de serviço tem três cópias: a do faroleiro (Capitão Otacílio), a da manutenção de sinalização e a da administração, esta guardada no cofre, com lacre. A chave da adega ficou fora do quadro das 21h20 às 22h07, com a rubrica G.M. Quem, das três, tinha a chave na mão?
 - **`guincho` Cesto do guincho de serviço**: Cesto de ferro do monta-cargas que leva óleo e peças do porão ao topo, parado no último andar.
@@ -188,13 +188,13 @@ Escada em caracol de ferro para o público e, ao lado, a escada de serviço, est
 ### Sala da lanterna (cena do crime)
 Sala de vidro no topo do farol, com a grande lente de Fresnel parada, o freio da lanterna, uma mesa de navegação, o rádio e o corpo do Capitão ao lado da base. Objetivo: Descubra quando o Capitão morreu de verdade e o que ele guardava aqui.
 - **`corpo` Corpo do Capitão Otacílio**: O Capitão Otacílio Vasques, caído junto ao freio da lanterna. O Dr. José examina o corpo.
-  - *Laudo:* Dr. José: golpe na nuca com objeto metálico pesado e cilíndrico. Rigidez e temperatura indicam morte entre 22h00 e 23h30, não à meia-noite. A barra da calça e as botas têm lama de baixa-mar com sal, já seca. Se ele morreu antes da meia-noite, o que a luz parada à meia-noite quis dizer?
+  - *Laudo:* Dr. José: golpe na nuca com objeto metálico pesado e cilíndrico. Rigidez e temperatura indicam morte entre 22h00 e 23h30, não à meia-noite. A barra da calça e as botas têm lama de maré baixa com sal, já seca. Se ele morreu antes da meia-noite, o que a luz parada à meia-noite quis dizer?
 - **`diario` Diário de bordo do farol**: Diário de bordo da lanterna, com a hora, o giro e o contador de voltas anotados de hora em hora.
-  - *Laudo:* Perícia: a letra do Capitão vai até as 21h00 ("giro ok, gerador ok", 41 880 voltas). As linhas das 22h e das 23h, "giro ok", estão em outra letra, sem assinatura. À 00h00 consta "luz parou" e à 01h00 o contador marca 42 525: a lanterna dá 180 voltas por hora, e o esperado seria 42 600. Faltam 75 voltas, ou 25 minutos. Na margem, na letra do Capitão, de quarta: "Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na baixa-mar." Quem fez esses 25 minutos?
+  - *Laudo:* Perícia: a letra do Capitão vai até as 21h00 ("giro ok, gerador ok", 41 880 voltas). As linhas das 22h e das 23h, "giro ok", estão em outra letra, sem assinatura. À 00h00 consta "luz parou" e à 01h00 o contador marca 42 525: a lanterna dá 180 voltas por hora, e o esperado seria 42 600. Faltam 75 voltas, ou 25 minutos. Na margem, na letra do Capitão, de quarta: "Porta da adega cedeu 7h30. Maré 7h35. Voltar sábado na maré baixa." Quem fez esses 25 minutos?
 - **`base` Compartimento sob a base da lanterna**: Tampa solta sob a base da lanterna, com um espaço escondido.
-  - *Laudo:* Perícia: papel e lápis do próprio Capitão, escritos esta semana. O bilhete diz: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na baixa-mar, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro. Onde fica esse caderno? O túnel só dá passagem na maré baixa, e a próxima janela livre é a de domingo.
+  - *Laudo:* Perícia: papel e lápis do próprio Capitão, escritos esta semana. O bilhete diz: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro. Onde fica esse caderno? O túnel só dá passagem na maré baixa, e a próxima janela livre é a de domingo.
 - **`radio` Gravação do rádio do farol**: Gravação da última chamada do Capitão pelo rádio do farol, guardada na central da Capitania.
-  - *Laudo:* Perícia: gravação da Capitania, 22h14, voz do Capitão: "Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora." O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?
+  - *Laudo:* Perícia: gravação da Capitania, 22h14, voz do Capitão: "Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora." O microfone ficou preso por 9 segundos depois da fala: passos de bota, o estalo seco de uma trava e uma porta pesada se fechando. O Capitão estava vivo e descendo às 22h14, com a maré em cerca de 0,21 m. Quem sabia que ele ia descer?
 - **`celular` Celular do Capitão**: Celular do Capitão Otacílio, achado na mesa de navegação. Protegido por senha de quatro dígitos.
   - *Laudo:* Perícia: o aparelho é do Capitão, senha de quatro dígitos. A galeria, as notas e as conversas ajudam a refazer a semana dele. Que quarta, que sexta e que sábado foram esses?
 
@@ -203,7 +203,7 @@ Sala do gerador, com a caixa de comando do feixe, o painel de ferramentas pintad
 - **`caixa` Caixa de comando do feixe**: Caixa de comando da lanterna, com os botões LIGA e DESLIGA.
   - *Laudo:* Perícia (pó): o botão LIGA tem digitais recentes de uma só pessoa, ainda sem comparação. O botão DESLIGA não tem digital nenhuma, só um borrão de borracha laranja com graxa de guincho: foi apertado por quem usava luvas. Quem usa luvas de borracha laranja neste porto?
 - **`gerador` Livro de revisão e registro do contator**: Livro de revisão do gerador e impressão do registro do contator.
-  - *Laudo:* Perícia: o livro de revisão tem rondas marcadas de meia em meia hora. As revisões das 22h, 23h e 23h30 ("tudo ok") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A revisão das 22h30, a hora da baixa-mar, não foi feita: a linha está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?
+  - *Laudo:* Perícia: o livro de revisão tem rondas marcadas de meia em meia hora. As revisões das 22h, 23h e 23h30 ("tudo ok") estão na mesma caneta e na mesma pressão, em fila, escritas de uma vez, sem assinatura. A revisão das 22h30, a hora da maré baixa, não foi feita: a linha está em branco. O registro do contator mostra: aberto manualmente às 00h00:03, fechado manualmente às 00h25:10, sem nenhuma falha e com a tensão estável. Nenhuma proteção desarmou sozinha. Quem estava ao alcance do botão às 00h00, e quem deixou a linha das 22h30 em branco?
 - **`chave` Chave inglesa grande do painel de ferramentas**: Chave inglesa grande, no painel de ferramentas, no lugar da silhueta pintada.
   - *Laudo:* Laudo: a chave inglesa foi lavada com solvente, mas na rosca do cabo sobrou sangue. É sangue do Capitão e o formato é compatível com o golpe na nuca. No painel, a silhueta pintada no lugar dela estava vazia até alguém a recolocar. Quem lavou isto?
 - **`luvas` Luvas laranja de borracha**: Luvas laranja de borracha, de molho no balde da pia.
@@ -258,7 +258,7 @@ Formato: id, pergunta, prova exigida, depois de, resposta.
 - `q_n2` · "As caixas da adega têm o código da sua lancha." · exige: caixas · depois de: q_n1
   - [levanta as mãos] Uísque, delegado, contrabando de uísque. Pago a Graça pela adega, só isso. Nada a ver com o Capitão.
 - `q_n3` · "O túnel dá no cais perto da marina. O senhor usa a boca?" · exige: tabua · depois de: q_n2
-  - Só na baixa-mar, com a água em trinta centímetros ou menos: das nove e quinze às onze e quarenta e cinco. Eu não passei hoje. Mas o Bernardo costuma descer para pegar uma garrafa. Eu dizia: desce depois das nove e quinze.
+  - Só na maré baixa, com a água em trinta centímetros ou menos: das nove e quinze às onze e quarenta e cinco. Eu não passei hoje. Mas o Bernardo costuma descer para pegar uma garrafa. Eu dizia: desce depois das nove e quinze.
 
 ### Dora Falcão (Técnica em sinalização náutica)
 *Cumprimento:* [roe o canto do lábio e acena com a cabeça] Dora Falcão, sinalização náutica. Cuido da lanterna e do gerador. Pergunte o que precisar, delegado.  
@@ -314,7 +314,7 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 
 ## Contradições e álibis
 
-- **A** (q_d3 × tabua): Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra baixa-mar às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga.
+- **A** (q_d3 × tabua): Dora disse que o túnel só passava depois da meia-noite, mas a tábua mostra maré baixa às 22h30 e janela das 21h15 às 23h45; depois da meia-noite o túnel alaga.
 - **B** (q_d4 × gerador): Dora disse que a luz parou por proteção térmica, mas o registro do contator mostra abertura manual às 00h00:03 e fechamento manual às 00h25:10, sem falha nem queda de tensão. (O diário confirma: 75 voltas a menos.)
 - **C** (q_d4 × videobrinde): Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou, ofegante, pela porta da casa de máquinas às 00h02.
 - **D** (q_g1 × chaveiro): Graça disse que a chave da adega nunca saiu, mas o quadro mostra retirada às 21h20 com a rubrica dela.
@@ -326,7 +326,7 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 ## Deduções (20; NT 20, thr 8, solveAt 14, top 17)
 | Par | O que prova | Peso |
 |---|---|---|
-| `corpo|tabua` | A lama seca de baixa-mar e a rigidez dizem que o Capitão esteve no túnel, dentro da janela da maré (21h15 às 23h45), e morreu entre 22h e 23h30. A meia-noite não vale. | alto |
+| `corpo|tabua` | A lama seca de maré baixa e a rigidez dizem que o Capitão esteve no túnel, dentro da janela da maré (21h15 às 23h45), e morreu entre 22h e 23h30. A meia-noite não vale. | alto |
 | `diario|gerador` | O diário perde 75 voltas (25 minutos) e o contator foi aberto às 00h00:03 e fechado às 00h25:10, ambos à mão. A luz foi parada por uma pessoa, sem falha nenhuma. | alto (CT B) |
 | `corpo|radio` | O Capitão estava vivo às 22h14 e o corpo indica morte antes das 23h30: a janela do crime fica entre 22h14 e 23h30. | alto |
 | `base|celular` | O Capitão achou a porta na quarta, ligou à Superintendência na sexta e ia lacrar a porta no sábado: o motivo é o que ele achou no fim do túnel. | alto (motivo) |
@@ -344,13 +344,13 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 | `caixas|q_g3` | As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30. | médio (pista falsa) |
 | `celular|q_w2` | Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30. | médio (pista falsa) |
 | `tabua|q_n3` | Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30. | médio (pista falsa) |
-| `gerador|q_d1` | Dora disse que revisou o gerador das 22h às 23h30, mas a revisão das 22h30, a hora da baixa-mar, não foi feita (linha em branco), e as outras foram escritas de uma vez. | médio |
+| `gerador|q_d1` | Dora disse que revisou o gerador das 22h às 23h30, mas a revisão das 22h30, a hora da maré baixa, não foi feita (linha em branco), e as outras foram escritas de uma vez. | médio |
 | `cofre|q_g4` | O cofre mostra Graça na administração das 22h12 às 22h58: ela mentiu sobre o palco, mas por dinheiro, e não podia estar no túnel às 22h30. | médio (pista falsa) |
 
 **Equilíbrio de pistas:** Dora tem 3 contradições (A, B, C) e as provas materiais, mas nenhuma delas a nomeia antes do jogador cruzar os dados. Graça (cópia da escada na administração, rubrica nas caixas, chave da adega, desvio), Lauro (conhece a janela do túnel, código da lancha nas caixas, mesmo modelo de luva), Gastão (motivo declarado, discussão às 21h20) têm pares de peso alto, como os da Dora; cada um só cai com prova de hora ou lugar (cofre, câmera, portão). Bernardo, a testemunha-chave, tem os 26 minutos fora do quadro (contradição F) e o que viu às 23h12; ele não é pista falsa.
 
 ## Linha do tempo do Caderno (TL)
-- Qua 07:35 · A porta do túnel cede: O Capitão acha a porta aberta na baixa-mar, fotografa e não mexe em nada. (c:celular)
+- Qua 07:35 · A porta do túnel cede: O Capitão acha a porta aberta na maré baixa, fotografa e não mexe em nada. (c:celular)
 - Sex 17:42 · O Capitão liga à Superintendência: Chamada de 6 minutos: "achei uma coisa embaixo da casa". (c:celular)
 - 20:00 · A lanterna acesa: Cerimônia dos 120 anos: o Capitão acende a lanterna diante de todos. (c:diario)
 - 21:00 · Última anotação do Capitão: "Giro ok, gerador ok." Voltas: 41 880. (c:diario)
@@ -363,8 +363,8 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 - 22:08 · Graça retira a pasta: Graça pega a pasta na chapelaria e vai à administração. (c:chapelaria)
 - 22:12 · Graça abre o cofre: A administração fica aberta até 22h58. (c:cofre)
 - 22:12 · Gastão passa no portão do porto: Registro do portão, a caminho do navio Cabo Frio. (c:portao)
-- 22:14 · Última chamada do Capitão: Pelo rádio: desce à adega na baixa-mar e volta em meia hora. (c:radio)
-- 22:30 · Baixa-mar e morte: Maré em 0,20 m. O Capitão morre no túnel, golpeado na nuca. (c:corpo)
+- 22:14 · Última chamada do Capitão: Pelo rádio: desce à adega na maré baixa e volta em meia hora. (c:radio)
+- 22:30 · Maré baixa e morte: Maré em 0,20 m. O Capitão morre no túnel, golpeado na nuca. (c:corpo)
 - 23:01 · Bernardo sai do quadro da câmera: Ele segue para o farol e só reaparece às 23h27. (c:camera)
 - 23:12 · Uma pessoa de luvas laranja: Bernardo vê, da adega, alguém puxando o guincho com uma lona. (q:q_b2)
 - 23:31 · Dora devolve a trouxa: Ela volta ao salão, de cabelo molhado, e fica entre os convidados: o álibi do brinde começa aqui. (c:chapelaria)
@@ -378,8 +378,8 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 ## Solução, prisão, derrota e vitória
 - **Culpada:** dora. **Como:** Golpe com a chave inglesa no túnel, corpo içado pelo guincho e luz parada à mão para fixar a meia-noite. **Motivo:** Impedir que o Capitão levasse à polícia o que ele achou no fim do túnel.
 - Opções erradas de como: Queda na escada de serviço, ao descer à adega no escuro; Afogamento na maré, preso no túnel quando a água subiu; Golpe na sala da lanterna, à meia-noite, com a luz parada pelo freio. De motivo: Esconder o desvio da bilheteria da festa; Proteger o contrabando de uísque da adega; Ficar com o farol e com a herança do Capitão.
-- Perguntas finais: Qual foi a hora verdadeira da morte? (certa: Por volta das 22h30, na baixa-mar) / Como a luz foi parada? (certa: À mão, pelo botão DESLIGA, por quem usava luvas)
-- **Vitória:** Dora Falcão foi presa. Matou o Capitão Otacílio no túnel, na baixa-mar das 22h30, trouxe o corpo pelo guincho e parou a luz à mão às 00h00 para fixar uma hora falsa, a que todos tinham álibi. Na manhã de domingo, a maré abre o túnel.
+- Perguntas finais: Qual foi a hora verdadeira da morte? (certa: Por volta das 22h30, na maré baixa) / Como a luz foi parada? (certa: À mão, pelo botão DESLIGA, por quem usava luvas)
+- **Vitória:** Dora Falcão foi presa. Matou o Capitão Otacílio no túnel, na maré baixa das 22h30, trouxe o corpo pelo guincho e parou a luz à mão às 00h00 para fixar uma hora falsa, a que todos tinham álibi. Na manhã de domingo, a maré abre o túnel.
 - **Derrota (`fail`):** O juiz não aceitou a sua teoria: ela não explica a hora verdadeira da morte nem como a luz parou. Releia o que cada um disse e confira com a tábua de marés.
 - **`fail_por.graca`:** Regina: "Você sabe que não é essa pessoa." Graça mentiu e desviou a bilheteria, mas o cofre a põe na administração das 22h12 às 22h58.
 - **`fail_por.lauro`:** Regina: "Você sabe que não é essa pessoa." Lauro contrabandeia uísque, mas a lancha dele está na câmera da marina no mar das 22h04 às 23h12.
@@ -390,8 +390,8 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 - **Tentativas:** o motor dá 3; acusar errado permite tentar de novo. O túnel, o caderno e `revAbrir()` só são alcançáveis depois da acusação **certa** (S.won) e do epílogo.
 
 ## Reconstrução (4 telas, vídeos b2 a b5; b0 reconhecimento, b1 prisão)
-1. **Quarta a sábado, 22h14** (`e5:lanterna`, provas base, celular, tabua, radio): Na quarta, às 07h35, na baixa-mar, o Capitão acha a porta do túnel cedida e vê, no fim, um caderno de contas. Não mexe. Na sexta liga à Superintendência. No sábado, deixa o bilhete e a chave sob a base da lanterna e, às 22h14, com a maré em cerca de 0,21 m, avisa a Capitania pelo rádio: desce à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20.
-2. **22h30** (`e5:adega`, provas chave, corpo, porta): Dora, avisada, o segue com a chave inglesa grande do gerador. Na baixa-mar das 22h30, a 0,20 m, encontra o Capitão no túnel e o mata com um golpe na nuca. Depois lava a chave com solvente e a recoloca no painel.
+1. **Quarta a sábado, 22h14** (`e5:lanterna`, provas base, celular, tabua, radio): Na quarta, às 07h35, na maré baixa, o Capitão acha a porta do túnel cedida e vê, no fim, um caderno de contas. Não mexe. Na sexta liga à Superintendência. No sábado, deixa o bilhete e a chave sob a base da lanterna e, às 22h14, com a maré em cerca de 0,21 m, avisa a Capitania pelo rádio: desce à adega e volta em meia hora. Chega à porta do túnel por volta das 22h20.
+2. **22h30** (`e5:adega`, provas chave, corpo, porta): Dora, avisada, o segue com a chave inglesa grande do gerador. Na maré baixa das 22h30, a 0,20 m, encontra o Capitão no túnel e o mata com um golpe na nuca. Depois lava a chave com solvente e a recoloca no painel.
 3. **22h45 a 23h31** (`e5:escada`, provas lama, guincho, luvas): Ainda dentro da janela da maré, Dora arrasta o corpo da porta do túnel ao pé do poço, embrulha-o numa lona e puxa o cesto do guincho com luvas laranja. Bernardo vê a cena da adega às 23h12. Ela sobe pela escada de serviço, só ela, o Capitão e a administração (lacrada) têm chave, e deixa o corpo junto ao freio da lanterna. Às 23h31, de cabelo molhado, devolve a trouxa e volta à festa.
 4. **00h00 e 00h25** (`e5:maquinas`, provas caixa, gerador, videobrinde, diario): Às 23h58 Dora sai do salão. Às 00h00:03, de luvas, aperta o botão DESLIGA: a luz apaga e todos fixam a morte nesse minuto. Volta ofegante às 00h02. Às 00h25 religa à mão e diz que o gerador rearmou sozinho, mas o diário perde 75 voltas. A maré fechou o túnel às 23h45: o que o Capitão achou só se alcança no domingo, às 09h40.
 

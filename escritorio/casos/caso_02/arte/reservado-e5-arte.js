@@ -41,7 +41,7 @@ AR.e5cam=()=>`<rect width="240" height="180" fill="#0b110e" /><rect y="112" widt
 
 AR.e5brinde=()=>`<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity=".55" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" />${RC(0,102,240,78,'#1c1610')}${Array.from({length:8},(_,i)=>`<g transform="translate(${18+i*28} 150)">${PE(0,0,1.1,'#06060a',false)}<rect x="-14" y="-40" width="2" height="0" fill="none" /></g>`).join('')}${RC(88,108,64,10,'#4a3a22')}${T(8,14,7,'CÂMERA DO BRINDE · SALÃO','#7dffb0')}${T(232,172,8,'23:58','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
 
-AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasques','Causa: golpe na nuca, com objeto','metálico, pesado e cilíndrico.','Morte: entre 22h00 e 23h30.','Não à meia-noite.','Rigidez e temperatura confirmam.','Barra da calça e botas: lama de','baixa-mar, com sal, já seca.']});
+AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasques','Causa: golpe na nuca, com objeto','metálico, pesado e cilíndrico.','Morte: entre 22h00 e 23h30.','Não à meia-noite.','Rigidez e temperatura confirmam.','Barra da calça e botas: lama de','maré baixa, com sal, já seca.']});
 
 AR.e5planta=()=>`<rect width="360" height="230" fill="#0c1218" />${T(12,18,9,'FAROL BRANCO · PLANTA SIMPLIFICADA','#e8dcb4')}${RC(20,30,140,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(30,52,9,'SALÃO','#e8dcb4')}${RC(170,30,50,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(176,52,8,'ESCADA','#e8dcb4')}<circle cx="262" cy="66" r="30" fill="#1d2636" stroke="#5a6a80" stroke-width="1.5" />${T(236,70,8,'LANTERNA','#e8dcb4')}${RC(20,120,110,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(28,146,8,'CASA DE MÁQUINAS','#e8dcb4')}${RC(140,120,80,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(152,146,9,'ADEGA','#e8dcb4')}${PA('M220 145 L300 175 L340 190','none','stroke="#eaa73c" stroke-width="2.5" stroke-dasharray="6 4"')}${T(246,198,7,'TÚNEL · boca no cais velho','#eaa73c')}${T(12,214,7,'Túnel passa só com a maré em 0,30 m ou menos.','#8a929c')}`;
 
@@ -90,7 +90,7 @@ Object.assign(EVA,{
 /* ---------- detalhes escondidos (ampliação; coordenadas no quadro 240 x 180) ---------- */
 const SE5={
  lama:{x:100,y:129,t:'Lama de areia clara, com cristais de sal e um fio de alga nos degraus. Só aparece na escada de serviço, subindo. Entre as marcas, um risco de graxa preta e um fio de lona azul. Veio do túnel.'},
- base:{x:118,y:122,t:'Bilhete a lápis, dobrado: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na baixa-mar, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro.'},
+ base:{x:118,y:122,t:'Bilhete a lápis, dobrado: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro.'},
  porta:{x:118,y:158,t:'Marca d\'água a 0,90 m na parede: a maré alta enche o túnel. O cadeado é novo e está aberto. No chão de pedra, dois sulcos paralelos de calcanhares arrastados da porta até o pé do poço do guincho.'},
  chave:{x:182,y:90,t:'A chave foi lavada com solvente, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
  nicho:{x:120,y:118,t:'Um caderno de capa preta, atado com barbante. Dentro, contas de gente grande: em todas as linhas, o mesmo nome de pagamento: R.V.'}
@@ -100,7 +100,7 @@ const IXM5={};
 
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
 IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:1,cand:['Gastão','Dora','Graça','Lauro'],ttl:'Levantar digitais da caixa de comando'};
-IXM5.radio={aud:1,dur:16.5,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · porta pesada se fechando)'};
+IXM5.radio={aud:1,dur:16.5,src:'assets/voz/e5_radio.mp3',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo do porto.',transc:'(chiado de rádio)\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora.\n(microfone preso por 9 segundos · passos de bota · estalo seco de trava · porta pesada se fechando)'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};

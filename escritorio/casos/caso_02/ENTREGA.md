@@ -15,7 +15,7 @@
 **Motivo:** o túnel do contrabando (da adega do farol à boca no cais velho) é a rota de saída das peças. O Capitão achou a porta cedida na quarta e, no fim do túnel, o **caderno de pagamentos** da Boreal. Não mexeu, avisou a Superintendência na sexta e ia lacrar a porta e entregar tudo no domingo.
 
 **Como:**
-- Sábado, 22h30, baixa-mar (0,20 m). Dora desce ao túnel e mata o Capitão com a chave inglesa grande do gerador.
+- Sábado, 22h30, maré baixa (0,20 m). Dora desce ao túnel e mata o Capitão com a chave inglesa grande do gerador.
 - Arrasta o corpo até o pé do guincho de serviço, sobe o cesto pela escada de serviço (só ela, o Capitão e a administração têm chave) e deixa o corpo na sala da lanterna.
 - Às 00h00:03, pela caixa de comando, desliga o feixe à mão (botão DESLIGA, de luvas laranja). Às 00h25:10 religa à mão e diz que o gerador "rearmou sozinho".
 - Não pega o caderno: o túnel alaga às 23h45 e só reabre no domingo, às 09h40.
@@ -176,7 +176,7 @@ A ficha diz que `dados.json` é a versão final, mas ainda traz: "peso médio" (
 ---
 
 ## 5. O que só se confirma ouvindo ou olhando no jogo
-- **Pronúncias** (`plano_vozes.md`, seção 9): Otacílio, Vasques, Falcão, Cardim, Amaral, Boreal, Bittencourt; "Delegado" e "Delegada" com D claro; "baixa-mar" sem comer o hífen.
+- **Pronúncias** (`plano_vozes.md`, seção 9): Otacílio, Vasques, Falcão, Cardim, Amaral, Boreal, Bittencourt; "Delegado" e "Delegada" com D claro; "maré baixa" sem comer o hífen.
 - **Vozes:** a confissão da Dora soa calma e convincente, sem parecer ator de novela; Algenib para o Capitão (reserva: Iapetus) no rádio; Autonoe distinta de Erinome (Regina) e de Gacrux (Irene).
 - **Rádio:** os 9 s de microfone aberto depois da fala (DÚVIDA 4 do plano de vozes): decidir se o áudio inclui esses segundos.
 - **Retratos:** semelhança entre Irene e Célia Prado (c2), Gastão e Sérgio Quintela (c5), Dora e Denise Cardoso (d1), mitigadas com `comb`, `tee` e `rabo`. Óculos de Graça e Irene e relógio de Lauro e bengala de Irene não têm token no renderer (pendências P1 e P2 da bíblia; ver CEO).
