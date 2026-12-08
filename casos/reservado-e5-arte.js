@@ -90,7 +90,7 @@ const SE5={
  lama:{x:100,y:129,t:'Lama de areia clara, com cristais de sal e um fio de alga nos degraus. Só aparece na escada de serviço, subindo. Entre as marcas, um risco de graxa preta e um fio de lona azul. Veio do túnel.'},
  base:{x:118,y:122,t:'Bilhete a lápis, dobrado: "Quarta, achei a porta do túnel aberta até o cais. No fim, um caderno de contas de gente grande. Não mexi, é prova. Sexta avisei a Superintendência. Sábado, na maré baixa, desço para lacrar a porta. Se eu não voltar, procurem o caderno." Junto, uma chave de ferro.'},
  porta:{x:118,y:158,t:'Marca d\'água a 0,90 m na parede: a maré alta enche o túnel. O cadeado é novo e está aberto. No chão de pedra, dois sulcos paralelos de calcanhares arrastados da porta até o pé do poço do guincho.'},
- chave:{x:182,y:90,t:'A chave foi lavada com solvente, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
+ chave:{x:182,y:90,t:'A chave foi lavada com removedor, mas na rosca do cabo sobra uma mancha escura. Vai para a perícia.'},
  nicho:{x:120,y:118,t:'Um caderno de capa preta, atado com barbante. Dentro, contas de gente grande: em todas as linhas, o mesmo nome de pagamento: R.V.'}
 };
 /* ---------- livros (só visual aqui: as páginas vêm do dados.json, via reservado-e5.js) ---------- */
