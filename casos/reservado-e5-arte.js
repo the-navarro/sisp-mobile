@@ -41,6 +41,7 @@ AR.e5cam=()=>`<rect width="240" height="180" fill="#0b110e" /><rect y="112" widt
 
 AR.e5brinde=()=>`<rect width="240" height="180" fill="#120f0b" /><rect x="60" y="30" width="120" height="62" fill="#ffe0a0" opacity=".55" /><rect x="60" y="30" width="120" height="62" fill="none" stroke="#3a2e22" stroke-width="3" /><path d="M120 30 V92 M60 61 H180" stroke="#3a2e22" stroke-width="2" />${RC(0,102,240,78,'#1c1610')}${Array.from({length:8},(_,i)=>`<g transform="translate(${18+i*28} 150)">${PE(0,0,1.1,'#06060a',false)}<rect x="-14" y="-40" width="2" height="0" fill="none" /></g>`).join('')}${RC(88,108,64,10,'#4a3a22')}${T(8,14,7,'CÂMERA DO BRINDE · SALÃO','#7dffb0')}${T(232,172,8,'23:58','#7dffb0','text-anchor="end"')}<circle cx="226" cy="10" r="3" fill="#e84a4a" />`;
 
+AR.e5corpo=()=>`${shd(120,156,104,8)}${RC(104,112,86,17,'#2b3a52','rx="8"')}${RC(184,108,30,22,'#17120e','rx="6"')}${RC(190,126,24,6,'#0d0a08','rx="3"')}${RC(52,92,66,38,'#27406a','rx="14"')}${RC(52,92,66,10,'#31507f','rx="8"')}${RC(84,100,3,26,'#c9a25a')}${RC(66,126,56,11,'#27406a','rx="5"')}<circle cx="124" cy="132" r="6.5" fill="#e6c9a8" />${RC(52,119,66,4,'#17120e')}<circle cx="42" cy="108" r="17" fill="#e6c9a8" />${PA('M25 104 Q30 88 46 90 Q58 92 59 104 Q50 97 40 98 Q31 99 25 104Z','#e9e6df')}${PA('M31 116 Q42 132 56 118 Q50 126 42 128 Q35 126 31 116Z','#e9e6df')}<path d="M34 108 h6 M45 109 h6" stroke="#2b2230" stroke-width="1.6" stroke-linecap="round" />${PA('M8 140 Q22 128 38 138 Q24 146 8 140Z','#1b2a44')}<circle cx="23" cy="137" r="3.2" fill="#c9a25a" />${RC(142,142,16,13,'#3a3f47','rx="3"')}${RC(145,138,10,5,'#59616e','rx="2"')}<circle cx="150" cy="150" r="3" fill="#ffd98a" opacity=".7" />`;
 AR.e5laudo=()=>AR.paper({h:'LAUDO · CORPO',t:['Corpo: Capitão Otacílio Vasques','Causa: golpe na nuca, com objeto','metálico, pesado e cilíndrico.','Morte: entre 22h00 e 23h30.','Não à meia-noite.','Rigidez e temperatura confirmam.','Barra da calça e botas: lama de','maré baixa, com sal, já seca.']});
 
 AR.e5planta=()=>`<rect width="360" height="230" fill="#0c1218" />${T(12,18,9,'FAROL BRANCO · PLANTA SIMPLIFICADA','#e8dcb4')}${RC(20,30,140,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(30,52,9,'SALÃO','#e8dcb4')}${RC(170,30,50,70,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(176,52,8,'ESCADA','#e8dcb4')}<circle cx="262" cy="66" r="30" fill="#1d2636" stroke="#5a6a80" stroke-width="1.5" />${T(236,70,8,'LANTERNA','#e8dcb4')}${RC(20,120,110,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(28,146,8,'CASA DE MÁQUINAS','#e8dcb4')}${RC(140,120,80,50,'#1d2636','stroke="#5a6a80" stroke-width="1.5"')}${T(152,146,9,'ADEGA','#e8dcb4')}${PA('M220 145 L300 175 L340 190','none','stroke="#eaa73c" stroke-width="2.5" stroke-dasharray="6 4"')}${T(246,198,7,'TÚNEL · boca no cais velho','#eaa73c')}${T(12,214,7,'Túnel passa só com a maré em 0,30 m ou menos.','#8a929c')}`;
@@ -67,7 +68,7 @@ Object.assign(EVA,{
  lama:['e5lama'],
  chaveiro:['e5chaveiro'],
  guincho:['e5guincho'],
- corpo:['e5laudo'],
+ corpo:['e5corpo'],
  diario:['e5diario'],
  base:['e5base'],
  radio:['e5radio'],
