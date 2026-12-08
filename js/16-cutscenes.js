@@ -54,7 +54,7 @@ const CAR=`<g><ellipse cx=0 cy=1 rx=50 ry=5 fill="#000" opacity=.6 /><defs><line
 const FIG=(hd,cc)=>`<g class=fg><g class=lg1><rect x=-6 y=-20 width=6 height=20 rx=2.5 fill="#1b1f2a" /><rect x=-8 y=-3 width=10 height=4 rx=2 fill="#0c0e12" /></g><g class=lg2><rect x=0 y=-20 width=6 height=20 rx=2.5 fill="#1b1f2a" /><rect x=-2 y=-3 width=10 height=4 rx=2 fill="#0c0e12" /></g><path d="M-12 -20L-9 -54Q0 -60 9 -54L12 -20Q0 -14 -12 -20z" fill="${cc}" /><path d="M0 -55l1 34" stroke="#0006" /><rect x=-11 y=-38 width=22 height=3.4 fill="#0007" /><path d="M-12 -52l-4 22M12 -52l4 22" stroke="${cc}" stroke-width=5 stroke-linecap=round />${hd}</g>`;
 const CCs=['#9a7d4d','#6e7681','#34495e','#7a2a35','#3f5a3a'];
 /* versões dos vídeos corrigidos (evita o cache de 7 dias do navegador) */
-const VV={c7_intro:2,c8_intro:2,c9_intro:2,c0_intro:2,c6_intro:2,c6_b1:2,e1_intro:2,e2_intro:2};
+const VV={c7_intro:2,c8_intro:2,c9_intro:2,c0_intro:2,c6_intro:2,c6_b1:2,e1_intro:2,e2_intro:2,e5_intro:2};
 const vq=n=>VV[n]?'?v='+VV[n]:/^c[789]_b\d$/.test(n)?'?v=4':'';
 const vurl=(tag,ext)=>`assets/v/${C.id}_${tag}.${ext||'mp4'}${vq(C.id+'_'+tag)}`;
 // Trilha sonora da abertura (assets/v/cN_intro.m4a): começa junto com o vídeo, respeita o botão de
