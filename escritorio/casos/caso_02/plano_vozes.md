@@ -84,11 +84,11 @@ Vozes já gravadas em SISP, conferidas em `escritorio/referencias/10_audio__guia
 2. **Idade, tom, ritmo:** 67 anos, viúva de faroleiro. Doce e firme, lúcida. Está lembrando de repente, então o ritmo é um pouco mais lento no meio ("Lembrei:..."), mas sem tremor forte (a idade aparece no timbre e no cuidado com as palavras, não em trêmula). Ao telefone, falando com um delegado.
 3. **Voz:** **Gacrux** (1ª escolha). Risco: soar como as outras avós (Lurdes 78, Iracema 74, Benedita 64). Se soar igual, usar **Despina** (reserva). Arquivos: `e5_r_i` e `e5_r_i_a`.
 4. **Revisão do texto (resumo da ficha):**
-   - "Eram quinze para as dez." (texto final aprovado, 21h45): número por extenso e fala natural.
+   - "Eram nove e quarenta e cinco." (texto final aprovado, 21h45): número por extenso e fala natural.
    - "quando eu saía, o Capitão subiu pela portinha da escada de serviço, com a lanterna de mão": cita a escada de serviço, que é um local do jogo. A ficha diz que o diário de Irene (`diarioi`) já traz o "escada de serviço, só ele e o técnico" depois de `q_i1`. Como a lembrança vem depois de `q_i1` (oito ações), a menção não cita prova que o jogador não tem. Conferir no texto integral que não aparece "lama", "guincho" nem "chaveiro" antes da hora.
-   - Ponto de atenção: "o Capitão subiu" reforça o horário de saída. Conferir número: "quinze para as dez" (21h45), não "dez e pouco".
+   - Ponto de atenção: "o Capitão subiu" reforça o horário de saída. Conferir número: "nove e quarenta e cinco" (21h45), não "dez e pouco".
    - Se o texto integral tiver "Delegado", gerar a versão `_a` com "Delegada".
-5. **Só se confirma ouvindo:** se o "quinze para as dez" sai natural e não como "quinze para as dez-dez". Se a voz é de avó doce demais para uma viúva firme (risco do Gacrux).
+5. **Só se confirma ouvindo:** se o "nove e quarenta e cinco" sai natural e não como "nove e quarenta e cinco-dez". Se a voz é de avó doce demais para uma viúva firme (risco do Gacrux).
 
 ---
 
@@ -137,11 +137,11 @@ Vozes já gravadas em SISP, conferidas em `escritorio/referencias/10_audio__guia
 
 ## 8. Capitão Otacílio Vasques (prova `radio`, 22h14)
 
-1. **Cidade e sotaque:** Santos, sotaque santista leve, faroleiro e portuário de muitos anos. Fala de rádio, com termos de porto (adega, baixa-mar). Sem "uai", sem gíria de outra região.
+1. **Cidade e sotaque:** Santos, sotaque santista leve, faroleiro e portuário de muitos anos. Fala de rádio, com termos de porto (adega, maré baixa). Sem "uai", sem gíria de outra região.
 2. **Idade, tom, ritmo:** 72 anos. Firme, seco, curto, fala de quem usa rádio há décadas. Ritmo um pouco mais lento e marcado que conversa, sem arrastar e sem tremor (ele está vivo e calmo às 22h14). A idade aparece na voz rouca, não no tremor.
 3. **Voz:** **Algenib** (1ª, "arrastada, cansada" no SISP: Augusto c3, Armando c5). Reserva: **Iapetus** (usada por Rui/gravador em c3, não é de Santos). Arquivo: `e5_radio`.
 4. **Revisão do texto (ficha, `radio`):**
-   - "Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora." Por extenso, sem colchete. Ponto de grafia: a ficha escreve "quatorze", o guia de áudio escreve "catorze". Escolher uma das duas para o texto e para o áudio (é a mesma palavra). Sugestão: manter "quatorze" como está na ficha, para não mudar o texto do jogo.
+   - "Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora." Por extenso, sem colchete. Ponto de grafia: a ficha escreve "quatorze", o guia de áudio escreve "catorze". Escolher uma das duas para o texto e para o áudio (é a mesma palavra). Sugestão: manter "quatorze" como está na ficha, para não mudar o texto do jogo.
    - **Efeitos (não são Gemini):** depois de "meia hora", o microfone fica preso 9 s com passos de bota, estalo de trava e uma porta pesada (sem pancada). O Gemini não faz efeito (guia, seção 4). Esses sons são sintetizados (seção 6 do guia) e colocados depois da fala, sem a voz.
    - **Efeito de rádio (prova):** como é prova, pode-se aplicar filtro de rádio e um pouco de chiado (regra do guia: "provas levam chiado feito por nós"). O jogo não põe chiado nas ligações, só nas provas. O `radio` é prova, então pode levar. Confirmar com o integrador (DÚVIDA técnica 2 da ficha).
    - Números: "vinte e duas e quatorze" já está por extenso.
@@ -155,7 +155,7 @@ Vozes já gravadas em SISP, conferidas em `escritorio/referencias/10_audio__guia
 - **"Otacílio", "Vasques"**: pronúncia de nome próprio. Conferir na transcrição (o Whisper erra nomes, guia seção 8).
 - **"Falcão", "Cardim", "Amaral", "Boreal", "Bittencourt"**: conferir a pronúncia de cada um.
 - **"Delegado" e "Delegada"**: D claro, em todas as ligações (guia, seção 5). Gerar as duas versões e conferir f0 e ritmo.
-- **"baixa-mar"**: palavra técnica de porto; conferir se o modelo não come o hífen.
+- **"maré baixa"**: palavra técnica de porto; conferir se o modelo não come o hífen.
 
 ---
 

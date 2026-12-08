@@ -11,7 +11,7 @@ const WHY={gastao:'O livro da chapelaria mostra que o Dr. Gastão Amaral retirou
 /* o túnel aparece na planta, trancado pela maré até o fim do caso (toque mostra o aviso) */
 E.plan=Object.assign({},J.plan,{R:[['Cais velho|e túnel|🔒 alagado até|domingo, 09h40',250,54,100,166,'O túnel está alagado até domingo, 09h40. Veja a tábua de marés. Prenda a culpada: depois da prisão, o delegado desce na maré baixa.']]});
 /* rádio do farol: tocador de gravação de clipe único (js/49-gravacao-prova.js) */
-E.gravs={radio:(window.E5&&window.E5.radio)||{dur:16.5,src:'assets/voz/e5_radio.mp3?v=1',nome:'Gravação do rádio do farol',rec:'',transc:''}};
+E.gravs={radio:(window.E5&&window.E5.radio)||{dur:15.9,src:'assets/voz/e5_radio.mp3?v=2',nome:'Gravação do rádio do farol',rec:'',transc:''}};
 E.esp=true;E.solo=true;E.mec=['🌊 A maré manda'];E.opcional=J.opcional_pericia;E.solveAt=J.solveAt;
 /* o painel de fios do álibi (js/41) é feito para e2 e fixa o nome da culpada: não ligar em e5 (veja DÚVIDA técnica no roteiro) */
 Object.keys(J.TSX).forEach(k=>{E.TS[k]=J.TSX[k]});

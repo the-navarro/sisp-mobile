@@ -82,8 +82,8 @@ Sim, no sentido do caso: as três contradições dela (A: túnel, B: luz, C: bri
 |---|---|---|
 | `chapelaria` (21h47, 21h52, 22h03, 22h08) | Irene, Gastão, Lauro, Graça | 1º local |
 | `celular` ("Sozinhos", 20h40; "a chave da adega fica comigo", 21h25) | Gastão, Graça | 3º local |
-| `chaveiro` (rubrica G.M., 21h20) | Graça | 2º local |
-| `caixas` (rubrica de Graça; código da lancha de Lauro) | Graça, Lauro | adega |
+| `chaveiro` (assinatura G.M., 21h20) | Graça | 2º local |
+| `caixas` (assinatura de Graça; código da lancha de Lauro) | Graça, Lauro | adega |
 | `camera` (lancha de Lauro; Bernardo sai do quadro) | Lauro, Bernardo | entregue em `q_n1` |
 | `portao` (Gastão no portão, 22h12) | Gastão | entregue em `q_w1` |
 | `cofre` (administração, 22h12 a 22h58) | Graça | entregue em `q_g2` |
@@ -99,7 +99,7 @@ Sim, no sentido do caso: as três contradições dela (A: túnel, B: luz, C: bri
 ### 2.1 Dora (P3)
 
 - `q_d1` (22h30): sem prova. "Casa de máquinas, revisando o gerador." Não muda.
-- `q_d2` (luz parou e voltou): sem prova exigida. A história da "proteção térmica" é contradita por `gerador` (`CT` B, `q_d2 × gerador`). Quebra a explicação da luz, não o álibi do brinde.
+- `q_d2` (luz parou e voltou): sem prova exigida. A história da "proteção contra calor" é contradita por `gerador` (`CT` B, `q_d2 × gerador`). Quebra a explicação da luz, não o álibi do brinde.
 - `q_d3` (túnel antes da meia-noite): exige `tabua`. Contradita por `CT` A. Quebra a maré, não o álibi.
 - `q_d4` (gerador desligado à mão): exige `gerador`. Dora passa a dizer que **rearmou às 00h20**, mas mantém "estava no brinde até a luz apagar". **O álibi do brinde não muda em `q_d4`.**
 - `CT` C (`q_d4 × videobrinde`): o álibi do brinde quebra aqui, com a prova do vídeo (sai às 23h58, volta às 00h02).
@@ -133,7 +133,7 @@ Sim, no sentido do caso: as três contradições dela (A: túnel, B: luz, C: bri
 | `q_b2` (`tabua`) | "A boca fica ao lado da marina" já foi dito em `q_n3`. | OK |
 | `q_w2` (`celular`) | "a sós" vem da mensagem de 20h40 de `celular`, que chega no 3º local. `q_w2` só depois de `q_d1`. | OK |
 | `q_i3` (`chapelaria`) | "21h47 e voltou às 23h35" está em `chapelaria`. | OK |
-| `q_n2` e `q_g3` (`caixas`) | "código da sua lancha" e "rubrica na guia" são as duas etiquetas de `caixas`. | OK |
+| `q_n2` e `q_g3` (`caixas`) | "código da sua lancha" e "assinatura na guia" são as duas etiquetas de `caixas`. | OK |
 
 ---
 

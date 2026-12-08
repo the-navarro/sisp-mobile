@@ -120,7 +120,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 - **Hora da cena:** 22h, antes do brinde. Versão de 00h00: a janela sem feixe.
 - **Luz:** lustres âmbar quentes, janela grande para o cais, feixe varrendo a cada 6 s.
 - **Elementos:** toalhas brancas, bandeirolas, mesa do brinde, balcão da chapelaria ao fundo.
-- **Provas:** `tabua` (cartaz da Capitania no mural, superfície livre à esquerda); `chapelaria` (livro no balcão da chapelaria, superfície livre).
+- **Provas:** `tabua` (cartaz do porto no mural, superfície livre à esquerda); `chapelaria` (livro no balcão da chapelaria, superfície livre).
 
 ### 4.2 Escada em caracol (`escada`), escada de serviço, 22h45 a 23h20
 - **Luz:** uma lâmpada de emergência âmbar fraca no topo; a lanterna de cabeça de quem sobe faz um cone branco. Sombra longa nos degraus.
@@ -130,7 +130,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 ### 4.3 Sala da lanterna (`lanterna`), cena do crime, 00h05 a 00h12
 - **Luz:** a lente gigante parada, com **feixe congelado** apontando para o mar, em ângulo fixo. O círculo de luz no chão não gira. Luz de lanternas de convidados, branca-fria, de baixo. Nenhum feixe em movimento.
 - **Elementos:** paredes de vidro com a noite lá fora, mesa do faroleiro, freio da lente, painel de rádio na mesa.
-- **Provas:** `corpo` (no chão, junto ao freio; é a prova principal, desenhar só na versão com a prova); `diario` (livro aberto na mesa, superfície livre); `base` (detalhe escondido sob a base da lente); `radio` (rádio da Capitania na mesa, com o microfone).
+- **Provas:** `corpo` (no chão, junto ao freio; é a prova principal, desenhar só na versão com a prova); `diario` (livro aberto na mesa, superfície livre); `base` (detalhe escondido sob a base da lente); `radio` (rádio do porto na mesa, com o microfone).
 
 ### 4.4 Casa de máquinas (`maquinas`), 00h00 e 00h25
 - **Luz:** lâmpada de painel vermelho-escura no painel de comando e luz âmbar de aviso. Metal cinza-chumbo do gerador. Versão de 00h00: indicador do contador apagado, luz de aviso apagada. Versão de 00h25: luz de aviso âmbar acesa de novo.
@@ -142,7 +142,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 - **Elementos:** caixas empilhadas de uísque sem nota, porta do túnel na parede do fundo, grade do poço do guincho, marca d'água a 0,90 m.
 - **Provas:** `caixas` (topo das caixas, superfície livre; etiqueta de "bebida para a festa"); `porta` (porta do túnel, detalhe escondido: cadeado aberto, sulcos de calcanhar no chão de pedra).
 
-### 4.6 Túnel do contrabando (`tunel`), domingo, 10h30, baixa-mar 10h55 (0,25 m)
+### 4.6 Túnel do contrabando (`tunel`), domingo, 10h30, maré baixa 10h55 (0,25 m)
 - **Luz:** fresta de luz do dia pela boca no cais, cinza-azulada. O resto do túnel é azul-petróleo. Reflexo da água rasa no piso (0,25 m), sem poças fundas.
 - **Elementos:** paredes de pedra com sal, marca d'água a 0,90 m, tábua de domingo na entrada, nicho no fundo.
 - **Prova:** `nicho` (o caderno de pagamentos, no nicho do fim do túnel). É a última cena antes de `revAbrir()`.
@@ -165,7 +165,7 @@ As provas vão em **superfícies livres**, sem cobrir objetos do cenário. Cada 
 ## 7. Capa (`assets/casos/capa_e5.webp`, cena inteira, sem texto)
 - **Cena:** torre branca do Farol Branco na ponta do cais, lanterna acesa. O feixe âmbar corta a névoa azul-noite, e no meio do ar ele **para** num corte reto: a assinatura da lanterna parada.
 - **Paleta:** azul-noite dominante, azul-petróleo no cais, feixe âmbar. Nada de verde.
-- **Detalhe:** a marina ao fundo, com a lancha de luzes apagadas, e um barco da Capitania no canto.
+- **Detalhe:** a marina ao fundo, com a lancha de luzes apagadas, e um barco do porto no canto.
 - **Sem texto na imagem.** O texto é escrito por `tools/capa.py` (ver `BRIEFING_CAPAS_V2.md`).
 
 ## 8. Papel de parede do celular

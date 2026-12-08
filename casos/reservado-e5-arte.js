@@ -99,7 +99,7 @@ const IXM5={};
 /* ---------- digitais (IXM col:'dust') e áudio ---------- */
 IXM5.caixa={col:'dust',lab:'Levantar digitais do botão LIGA',pz:'dust',seed:11,ok:1,cand:['Gastão','Dora','Graça','Lauro'],ttl:'Levantar digitais da caixa de comando'};
 /* o tocador é o das gravações (js/49-gravacao-prova.js, C.gravs): clipe único, ligado em reservado-e5.js */
-const RADIO5={dur:16.5,src:'assets/voz/e5_radio.mp3?v=1',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo da Capitania.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na baixa-mar, volto em meia hora.\n[som: microfone preso por 9 segundos: passos de bota, estalo seco de trava, porta pesada se fechando]'};
+const RADIO5={dur:15.9,src:'assets/voz/e5_radio.mp3?v=2',nome:'Gravação do rádio do farol',rec:'Rádio do farol, sábado, 22h14. Arquivo do porto.',transc:'[som: chiado de rádio]\nCAPITÃO: Farol Branco, vinte e duas e quatorze, desço à adega na maré baixa, volto em meia hora.\n[som: microfone preso por 9 segundos: passos de bota, estalo seco de trava, porta pesada se fechando]'};
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};
