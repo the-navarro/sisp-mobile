@@ -7,7 +7,7 @@ src=open(d+"/index.html",encoding="utf-8").read()
 style=re.search(r"<style>(.*?)</style>",src,re.S).group(1)
 body=re.search(r"<body>(.*?)<script>",src,re.S).group(1)
 script=re.search(r"<script>(.*?)</script>",src,re.S).group(1)
-style=style.replace(".wrap{max-width:760px;margin:0 auto;padding:12px}",".wrap{max-width:760px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}")
+style=re.sub(r"\.wrap\{max-width:\d+px;margin:0 auto;padding:12px\}",lambda m:".wrap{max-width:980px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}",style)
 assert "env(safe-area-inset-left" in style
 i=script.index("function poll(caso)")
 novo='''function usaBanco(db){var first=true,tem=false;
