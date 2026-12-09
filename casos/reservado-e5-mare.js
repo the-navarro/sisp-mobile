@@ -167,41 +167,78 @@ function ui(){let c=document.getElementById('mrchip');const show=e5()&&unlocked(
 /* ================= A Descida (final) ================= */
 const tunelSvg=(z,luz,nicho,gz)=>{gz=gz==null?z:gz;const cx=186,cy=215,D=4,D0=-3;
  const P=(d,xs,zs)=>{const k=Math.pow(.78,d),h=210*k;return[cx+xs*250*k,cy+h*.5-zs*h*1.3]};
- const pl=(a,f,s,op)=>'<polygon points="'+a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+f+'"'+(s?' stroke="'+s+'"':'')+(op?' opacity="'+op+'"':'')+'/>';
- let o='<defs><radialGradient id=dlg cx=.5 cy=.45 r=.6><stop offset=0 stop-color="#ffe9a0" stop-opacity=".5"/><stop offset=1 stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><radialGradient id=dgl cx=.5 cy=.5 r=.5><stop offset=0 stop-color="#ffeeb0" stop-opacity=".85"/><stop offset=1 stop-color="#ffeeb0" stop-opacity="0"/></radialGradient><linearGradient id=dwt x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#2f97b6" stop-opacity=".85"/><stop offset=1 stop-color="#0a3a4e" stop-opacity=".95"/></linearGradient></defs><rect width=372 height=430 fill="#04080c"/>';
+ const pl=(a,f,st,op)=>'<polygon points="'+a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+f+'"'+(st?' stroke="'+st+'"':'')+(op?' opacity="'+op+'"':'')+'/>';
+ const ref=Math.min(1,luz*1.05),wet=z>0?1:.55;
+ const hull=[P(D0,-1,0),P(D,-1,0),P(D,1,0),P(D0,1,0)];
+ let defs='<defs><radialGradient id=dlg cx=.5 cy=.45 r=.6><stop offset=0 stop-color="#ffe9a0" stop-opacity=".5"/><stop offset=1 stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>'
+  +'<radialGradient id=dgl cx=.5 cy=.5 r=.5><stop offset=0 stop-color="#fff3bf" stop-opacity=".95"/><stop offset=.45 stop-color="#ffe08a" stop-opacity=".45"/><stop offset=1 stop-color="#ffe08a" stop-opacity="0"/></radialGradient>'
+  +'<linearGradient id=dwt x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3aa6c4" stop-opacity=".9"/><stop offset=.5 stop-color="#17637f" stop-opacity=".94"/><stop offset=1 stop-color="#072a3c" stop-opacity=".97"/></linearGradient>'
+  +'<linearGradient id=dfr x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff" stop-opacity=".95"/><stop offset=1 stop-color="#fff" stop-opacity=".12"/></linearGradient>'
+  +'<linearGradient id=dsp x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff6c8" stop-opacity=".25"/><stop offset=.5 stop-color="#fff0b0" stop-opacity=".9"/><stop offset=1 stop-color="#ffe9a0" stop-opacity=".55"/></linearGradient>'
+  /* ondulação: desloca o reflexo espelhado como se a superfície se mexesse */
+  +'<filter id=drip x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=".006 .055" numOctaves=2 seed=4 result=n /><feDisplacementMap in=SourceGraphic in2=n scale=22 xChannelSelector=R yChannelSelector=G /></filter>'
+  /* brilho quebrado em tiras horizontais, só dentro da coluna de luz */
+  +'<filter id=dspf x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type=fractalNoise baseFrequency=".004 .16" numOctaves=1 seed=7 result=t /><feColorMatrix in=t type=matrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1.35" result=m /><feComposite in=SourceGraphic in2=m operator=in /></filter>'
+  /* cáusticas: desenhos de luz ondulando nas paredes e no teto */
+  +'<filter id=dcau x="0" y="0" width="100%" height="100%"><feTurbulence type=fractalNoise baseFrequency=".028 .036" numOctaves=2 seed=11 result=t /><feColorMatrix in=t type=matrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .75  1 0 0 0 0" result=c /><feComponentTransfer in=c result=d><feFuncA type=discrete tableValues="0 0 0 0 0 0 0 0 0 .95 0 0 0 0 0 0 0 0 0 0" /></feComponentTransfer><feGaussianBlur in=d stdDeviation=".9" /></filter>'
+  +'<linearGradient id=dcmg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#000"/><stop offset=.55 stop-color="#555"/><stop offset=.95 stop-color="#fff"/></linearGradient><mask id=dcm maskUnits=userSpaceOnUse x=0 y=0 width=372 height=430><rect width=372 height=430 fill="url(#dcmg)"/></mask>'
+  +'<clipPath id=dcw><polygon points="'+P(D0,-1,0)+' '+P(D,-1,0)+' '+P(D,1,0)+' '+P(D0,1,0)+'"/></clipPath><clipPath id=dch><polygon points="'+[P(D0,-1,0),P(D0,-1,1),P(D0,1,1),P(D0,1,0),P(D,1,0),P(D,1,1),P(D,-1,1),P(D,-1,0)].map(q=>q.join(',')).join(' ')+'"/></clipPath></defs>';
+ /* cenário: paredes, teto, piso, porta e nicho */
+ let sc='';
  for(let i=D0;i<D;i++){const c=Math.max(8,Math.round(30-i*3));
-  o+=pl([P(i,-1,0),P(i+1,-1,0),P(i+1,-1,1),P(i,-1,1)],'rgb('+(c+6)+','+(c+10)+','+(c+14)+')','#0a1016');
-  o+=pl([P(i,1,0),P(i+1,1,0),P(i+1,1,1),P(i,1,1)],'rgb('+(c+2)+','+(c+6)+','+(c+10)+')','#0a1016');
-  o+=pl([P(i,-1,1),P(i+1,-1,1),P(i+1,1,1),P(i,1,1)],'rgb('+(c-6)+','+(c-2)+','+(c+2)+')','#0a1016');
-  o+=pl([P(i,-1,0),P(i+1,-1,0),P(i+1,1,0),P(i,1,0)],'rgb(24,'+(34-i*2)+','+(40-i*2)+')','#0a1016');
-  o+='<path d="M'+P(i,-1,.33)+' L'+P(i+1,-1,.33)+' M'+P(i,-1,.66)+' L'+P(i+1,-1,.66)+' M'+P(i,1,.33)+' L'+P(i+1,1,.33)+' M'+P(i,1,.66)+' L'+P(i+1,1,.66)+'" stroke="#0a1016" stroke-width="1.4" fill="none"/>'}
- const bl=P(D,-1,0),tr=P(D,1,1);o+='<rect x="'+bl[0]+'" y="'+tr[1]+'" width="'+(tr[0]-bl[0])+'" height="'+(bl[1]-tr[1])+'" fill="#0b1218" stroke="#0a1016"/>';
- const f=P(D,0,0);o+='<rect x="'+(f[0]-30)+'" y="'+(f[1]-86)+'" width="60" height="86" rx="30" fill="#0e161d" stroke="#7a6a3a" stroke-width="3"/><rect x="'+(f[0]-14)+'" y="'+(f[1]-46)+'" width="28" height="4" fill="#7a6a3a"/><circle cx="'+(f[0]+16)+'" cy="'+(f[1]-34)+'" r="3" fill="#c9a25a"/>';
- if(nicho){const a=P(1.6,1,.52),b=P(2.4,1,.52),c2=P(2.4,1,.26),d=P(1.6,1,.26);o+=pl([a,b,c2,d],'#0d0b09','#59616e');o+=pl([P(1.75,1,.46),P(2.25,1,.46),P(2.25,1,.32),P(1.75,1,.32)],'#241d16','#c9a25a')}
- if(z<=0){for(let q=0;q<6;q++){const pp=P(-1+q*.9,(q%2?.35:-.4),0);o+='<ellipse cx="'+pp[0].toFixed(0)+'" cy="'+pp[1].toFixed(0)+'" rx="'+(30-q*3)+'" ry="'+(5-q*.4).toFixed(1)+'" fill="#2a8aa8" opacity=".35"/>'}}
- o+='<circle cx="186" cy="215" r="200" fill="url(#dlg)" opacity="'+luz+'"/>';
- if(z>0){const fy=P(D0,-1,z)[1];if(fy<430)o+='<rect x="0" y="'+fy.toFixed(1)+'" width="372" height="'+(430-fy).toFixed(1)+'" fill="#1b6f8a" opacity=".95"/>';
-  o+=pl([P(D0,-1,z),P(D,-1,z),P(D,1,z),P(D0,1,z)],'url(#dwt)',null,1);o+=pl([P(D0,-1,0),P(D0,-1,z),P(D,-1,z),P(D,-1,0)],'#1c6c88',null,.55);o+=pl([P(D0,1,0),P(D0,1,z),P(D,1,z),P(D,1,0)],'#1c6c88',null,.55);
-  o+='<path d="M'+P(D0,-1,z)+' L'+P(D,-1,z)+' M'+P(D0,1,z)+' L'+P(D,1,z)+' M'+P(D,-1,z)+' L'+P(D,1,z)+'" stroke="#d6f3fb" stroke-width="2" fill="none" opacity=".8"/>'}
- /* reflexo da lanterna na água (ou nas poças, quando o piso ainda está seco) */
- {const zr=z>0?z:0.012,ref=Math.min(1,luz*1.05),n=9;
-  const c0=P(1.2,0,zr);o+='<ellipse cx="186" cy="'+(c0[1]+4).toFixed(1)+'" rx="'+(150*Math.pow(.78,1.2)).toFixed(1)+'" ry="'+(34*Math.pow(.78,1.2)).toFixed(1)+'" fill="url(#dgl)" opacity="'+(ref*.7).toFixed(2)+'"/>';
-  for(let i=0;i<n;i++){const d=-1.6+i*.62,q=P(d,0,zr),k=Math.pow(.78,d),wd=(26+((i*37)%18))*k,sp=(((i*53)%11)-5)*3.2*k;
-   o+='<rect x="'+(186+sp-wd/2).toFixed(1)+'" y="'+q[1].toFixed(1)+'" width="'+wd.toFixed(1)+'" height="'+Math.max(1.4,3*k).toFixed(1)+'" rx="1.5" fill="#fff6c8" opacity="'+(ref*.75).toFixed(2)+'"><animate attributeName="opacity" values="'+(ref*.35).toFixed(2)+';'+(ref*.85).toFixed(2)+';'+(ref*.5).toFixed(2)+';'+(ref*.8).toFixed(2)+'" dur="'+(1.6+(i%4)*.35).toFixed(2)+'s" begin="-'+(i*.27).toFixed(2)+'s" repeatCount="indefinite"/></rect>'}
-  /* a luz bate também na porta de ferro molhada */
-  if(z>0){const f2=P(D,0,0);o+='<rect x="'+(f2[0]-26)+'" y="'+(f2[1]-12)+'" width="52" height="6" rx="3" fill="#fff6c8" opacity="'+(ref*.35).toFixed(2)+'"/>'}}
+  sc+=pl([P(i,-1,0),P(i+1,-1,0),P(i+1,-1,1),P(i,-1,1)],'rgb('+(c+6)+','+(c+10)+','+(c+14)+')','#0a1016');
+  sc+=pl([P(i,1,0),P(i+1,1,0),P(i+1,1,1),P(i,1,1)],'rgb('+(c+2)+','+(c+6)+','+(c+10)+')','#0a1016');
+  sc+=pl([P(i,-1,1),P(i+1,-1,1),P(i+1,1,1),P(i,1,1)],'rgb('+(c-6)+','+(c-2)+','+(c+2)+')','#0a1016');
+  sc+=pl([P(i,-1,0),P(i+1,-1,0),P(i+1,1,0),P(i,1,0)],'rgb(24,'+(34-i*2)+','+(40-i*2)+')','#0a1016');
+  sc+='<path d="M'+P(i,-1,.33)+' L'+P(i+1,-1,.33)+' M'+P(i,-1,.66)+' L'+P(i+1,-1,.66)+' M'+P(i,1,.33)+' L'+P(i+1,1,.33)+' M'+P(i,1,.66)+' L'+P(i+1,1,.66)+'" stroke="#0a1016" stroke-width="1.4" fill="none"/>'}
+ const bl=P(D,-1,0),tr=P(D,1,1);sc+='<rect x="'+bl[0]+'" y="'+tr[1]+'" width="'+(tr[0]-bl[0])+'" height="'+(bl[1]-tr[1])+'" fill="#0b1218" stroke="#0a1016"/>';
+ const f=P(D,0,0);sc+='<rect x="'+(f[0]-30)+'" y="'+(f[1]-86)+'" width="60" height="86" rx="30" fill="#0e161d" stroke="#7a6a3a" stroke-width="3"/><rect x="'+(f[0]-14)+'" y="'+(f[1]-46)+'" width="28" height="4" fill="#7a6a3a"/><circle cx="'+(f[0]+16)+'" cy="'+(f[1]-34)+'" r="3" fill="#c9a25a"/>';
+ if(nicho){const a=P(1.6,1,.52),b=P(2.4,1,.52),c2=P(2.4,1,.26),d=P(1.6,1,.26);sc+=pl([a,b,c2,d],'#0d0b09','#59616e');sc+=pl([P(1.75,1,.46),P(2.25,1,.46),P(2.25,1,.32),P(1.75,1,.32)],'#241d16','#c9a25a')}
+ const glow='<circle cx="186" cy="215" r="200" fill="url(#dlg)" opacity="'+luz+'"/>';
+ let o='<rect width=372 height=430 fill="#04080c"/>'+sc;
+ const wy=z>0?P(D,0,z)[1]:P(D,0,0)[1];
+ /* caustics: a luz que a água devolve para as paredes e o teto */
+ if(z>0&&ref>.2)o+='<g style="mix-blend-mode:screen" mask="url(#dcm)" opacity="'+(ref*.5).toFixed(2)+'"><g><animateTransform attributeName="transform" type="translate" values="0 0;9 3;-6 1;0 0" dur="7s" repeatCount="indefinite"/><rect x="-40" y="-30" width="460" height="470" filter="url(#dcau)"/></g></g>';
+ o+=glow;
+ if(z>0){
+  const fy=P(D0,-1,z)[1];
+  o+='<g clip-path="url(#dcw)">';
+  if(fy<430)o+='<rect x="0" y="'+fy.toFixed(1)+'" width="372" height="'+(430-fy).toFixed(1)+'" fill="#1b6f8a" opacity=".95"/>';
+  o+=pl([P(D0,-1,z),P(D,-1,z),P(D,1,z),P(D0,1,z)],'url(#dwt)',null,1);
+  /* reflexo espelhado do túnel (porta, paredes, brilho da lanterna), mais forte ao longe e mais fraco perto */
+  o+='<g opacity="'+(.32+.22*ref).toFixed(2)+'"><g><animateTransform attributeName="transform" type="translate" values="0 0;4 0;-3 0;0 0" dur="5s" repeatCount="indefinite"/><g filter="url(#drip)"><g transform="translate(0 '+(2*wy).toFixed(1)+') scale(1 -1)">'+sc+'<circle cx="186" cy="'+(wy-6).toFixed(1)+'" r="120" fill="url(#dgl)" opacity="'+(ref*.9).toFixed(2)+'"/></g></g></g></g>';
+  /* degradê de Fresnel: perto da câmera a água deixa ver o fundo escuro */
+  o+='<rect x="0" y="'+(wy+6).toFixed(1)+'" width="372" height="'+(430-wy).toFixed(1)+'" fill="#06222f" opacity=".0"/>';
+  /* mancha de luz sob a lanterna */
+  o+='<ellipse cx="186" cy="'+(wy+54).toFixed(1)+'" rx="150" ry="34" fill="url(#dgl)" opacity="'+(ref*.75).toFixed(2)+'"/>';
+  /* coluna de brilho quebrada em tiras */
+  o+='<g style="mix-blend-mode:screen" opacity="'+(ref*.95).toFixed(2)+'"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 3;0 -2;0 0" dur="3.2s" repeatCount="indefinite"/><g filter="url(#drip)"><g filter="url(#dspf)"><polygon points="'+(186-7)+','+(wy+1).toFixed(1)+' '+(186+7)+','+(wy+1).toFixed(1)+' 306,430 66,430" fill="url(#dsp)"/></g></g></g></g>';
+  /* faíscas */
+  for(let i=0;i<16;i++){const dd=-1.8+((i*37)%100)/100*5.4,q=P(dd,((i*53)%100)/100*.5-.25,z),r=Math.max(.8,2.2*Math.pow(.78,dd));
+   o+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+r.toFixed(1)+'" fill="#fffbe0" opacity="0"><animate attributeName="opacity" values="0;'+(ref*.95).toFixed(2)+';0" dur="'+(1.1+(i%5)*.3).toFixed(2)+'s" begin="-'+((i*.37)%2).toFixed(2)+'s" repeatCount="indefinite"/></circle>'}
+  o+=pl([P(D0,-1,0),P(D0,-1,z),P(D,-1,z),P(D,-1,0)],'#1c6c88',null,.5)+pl([P(D0,1,0),P(D0,1,z),P(D,1,z),P(D,1,0)],'#1c6c88',null,.5);
+  o+='<path d="M'+P(D0,-1,z)+' L'+P(D,-1,z)+' M'+P(D0,1,z)+' L'+P(D,1,z)+' M'+P(D,-1,z)+' L'+P(D,1,z)+'" stroke="#d6f3fb" stroke-width="2" fill="none" opacity=".8"/>';
+  o+='</g>';
+ }else{
+  /* piso ainda sem água: poças que espelham a luz */
+  for(let q=0;q<7;q++){const pp=P(-1.4+q*.85,(q%2?.34:-.38),0),rx=(34-q*3.4),ry=(6-q*.55);
+   o+='<g><ellipse cx="'+pp[0].toFixed(1)+'" cy="'+pp[1].toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="#0d3a4e" opacity=".8"/><ellipse cx="'+(pp[0]+(q%2?-3:3)).toFixed(1)+'" cy="'+(pp[1]-.5).toFixed(1)+'" rx="'+(rx*.55).toFixed(1)+'" ry="'+(ry*.5).toFixed(1)+'" fill="url(#dgl)" opacity="'+(ref*.9).toFixed(2)+'"/><ellipse cx="'+pp[0].toFixed(1)+'" cy="'+pp[1].toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="none" stroke="#bfe8f5" stroke-opacity=".35"/></g>'}
+  const c0=P(.8,0,0);o+='<ellipse cx="186" cy="'+(c0[1]+8).toFixed(1)+'" rx="120" ry="22" fill="url(#dgl)" opacity="'+(ref*.5).toFixed(2)+'"/>';
+  o+='<g style="mix-blend-mode:screen" opacity="'+(ref*.8).toFixed(2)+'"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 -1;0 0" dur="3.6s" repeatCount="indefinite"/><g filter="url(#drip)"><g filter="url(#dspf)"><polygon points="'+(186-5)+','+(P(D,0,0)[1]+1).toFixed(1)+' '+(186+5)+','+(P(D,0,0)[1]+1).toFixed(1)+' 276,430 96,430" fill="url(#dsp)" opacity=".7"/></g></g></g></g>';
+  for(let i=0;i<9;i++){const dd=-1+((i*41)%100)/100*4,q=P(dd,((i*57)%100)/100*.6-.3,0);o+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+Math.max(.8,1.8*Math.pow(.78,dd)).toFixed(1)+'" fill="#fffbe0" opacity="0"><animate attributeName="opacity" values="0;'+(ref*.9).toFixed(2)+';0" dur="'+(1.2+(i%4)*.35).toFixed(2)+'s" begin="-'+((i*.4)%2).toFixed(2)+'s" repeatCount="indefinite"/></circle>'}
+ }
  const g0=P(2.2,-1,0),g1=P(2.2,-1,1);o+='<rect x="'+(g0[0]+8)+'" y="'+g1[1]+'" width="14" height="'+(g0[1]-g1[1])+'" fill="#111c24" stroke="#33444f"/>';
  const gy=g0[1]-gz*(g0[1]-g1[1]);o+='<rect x="'+(g0[0]+8)+'" y="'+gy+'" width="14" height="'+(g0[1]-gy)+'" fill="#2a8aa0" opacity=".85"/>';
  const ml=g0[1]-.3*(g0[1]-g1[1]);o+='<line x1="'+(g0[0]+2)+'" y1="'+ml+'" x2="'+(g0[0]+30)+'" y2="'+ml+'" stroke="#ffd98a" stroke-width="2"/><text x="'+(g0[0]+34)+'" y="'+(ml+4)+'" font-size="9" fill="#ffd98a" font-weight="700">0,30 m</text>';
- return '<svg viewBox="0 0 372 430" width="100%" style="display:block;border-radius:14px">'+o+'</svg>'};
+ return '<svg viewBox="0 0 372 430" width="100%" style="display:block;border-radius:14px">'+defs+o+'</svg>'};
 const ITENS=[['lanterna','🔦','Lanterna'],['camera','📷','Câmera'],['luvas','🧤','Luvas'],['chave','🔑','Chave nova']];
 let DS=null;
 const dTxt=()=>window.E5TUN||C.tunel||{};
 const LVD=[[9,.36],[9.667,.30],[10.917,.25],[12.167,.30],[13,.36],[14,.55]];
 const lvlD=t=>{for(let i=0;i<LVD.length-1;i++){if(t<=LVD[i+1][0]){const u=(t-LVD[i][0])/(LVD[i+1][0]-LVD[i][0]);return LVD[i][1]+(LVD[i+1][1]-LVD[i][1])*u}}return .6};
-function dDraw(){const o=document.getElementById('e5desc');if(!o||!DS)return;const T=dTxt(),el=Math.floor((Date.now()-DS.t0)/1000),late=el>=DS.total,hg=9.667+Math.min(el,DS.total+90)/DS.total*2.5,Lg=lvlD(hg),z=late?Math.min(.3,(Lg-.30)/.6):0,luz=DS.it.includes('lanterna')?.9:.28,mm=hhmm(Math.min(hg,12.5));
+function dDraw(force){const o=document.getElementById('e5desc');if(!o||!DS)return;const _k=DS.st+'|'+DS.it.join()+'|'+DS.foto+'|'+(Date.now()-DS.t0>=DS.total*1000?1:0)+'|'+lvlD(9.667+Math.min(Math.floor((Date.now()-DS.t0)/1000),DS.total+90)/DS.total*2.5).toFixed(2);if(!force&&DS.k===_k){const c=document.getElementById('e5clk');if(c){const el0=Math.floor((Date.now()-DS.t0)/1000),h0=9.667+Math.min(el0,DS.total+90)/DS.total*2.5;c.textContent='🕘 '+hhmm(Math.min(h0,12.5))}return}DS.k=_k;const T=dTxt(),el=Math.floor((Date.now()-DS.t0)/1000),late=el>=DS.total,hg=9.667+Math.min(el,DS.total+90)/DS.total*2.5,Lg=lvlD(hg),z=late?Math.min(.3,(Lg-.30)/.6):0,luz=DS.it.includes('lanterna')?.9:.28,mm=hhmm(Math.min(hg,12.5));
  let h='<div style="max-width:420px;margin:0 auto;width:100%;display:flex;flex-direction:column;min-height:100%">';
- h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><div><b style="font:700 16px Georgia,serif">Túnel do farol</b><br><small style="color:#8fa0b4">Domingo, 09h40</small></div>'+(DS.st>0?'<div style="padding:6px 12px;border-radius:12px;background:#0b1018;border:1px solid '+(late?'#ff5a5a':'#e8a33d')+';font-weight:700;color:'+(late?'#ffb4b4':'#ffd98a')+';text-align:right">'+(late?'⚠ a água subiu':'🕘 '+mm)+'<br><small style="font-weight:500;color:#8fa0b4">túnel livre até 12:10</small></div>':'')+'</div>';
+ h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><div><b style="font:700 16px Georgia,serif">Túnel do farol</b><br><small style="color:#8fa0b4">Domingo, 09h40</small></div>'+(DS.st>0?'<div style="padding:6px 12px;border-radius:12px;background:#0b1018;border:1px solid '+(late?'#ff5a5a':'#e8a33d')+';font-weight:700;color:'+(late?'#ffb4b4':'#ffd98a')+';text-align:right">'+(late?'⚠ a água subiu':'<span id=e5clk>🕘 '+mm+'</span>')+'<br><small style="font-weight:500;color:#8fa0b4">túnel livre até 12:10</small></div>':'')+'</div>';
  if(DS.st===0){h+='<div style="padding:0 14px"><div class=mrcard style="margin:0 0 10px">'+T.abre+'</div><div class=mrcard style="margin:0 0 10px"><b style="color:#e8a33d">Antes de descer, escolha 3 coisas para levar</b><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">'+ITENS.map(i=>'<button class="mrp '+(DS.it.includes(i[0])?'on':'')+'" onclick="e5DescItem(\''+i[0]+'\')">'+i[1]+' '+i[2]+'</button>').join('')+'</div><div style="margin-top:8px;color:#8fa0b4;font-size:12px">A água vai voltar. O que ficar para trás pode fazer falta.</div></div><button class=mrbt '+(DS.it.length===3?'':'disabled')+' onclick="e5Desc(1)">Descer ao túnel</button></div>'}
  else{h+='<div style="padding:0 14px">'+tunelSvg(z,luz,DS.st>=2,Lg)+'</div><div style="padding:0 14px"><div class=mrcard style="margin:10px 0">'+(DS.st===1?T.porta:DS.st===2?T.nicho:T.caderno)+(DS.it.includes('lanterna')?'':'<br><span style="color:#8fa0b4">Sem a lanterna, você só vê o que a luz do celular alcança.</span>')+(DS.st===2&&DS.it.includes('chave')?'<br><span style="color:#8fa0b4">A chave nova não serve aqui: o cadeado já estava solto.</span>':'')+(late&&DS.st<3?'<br><span class=mrno>A água já chegou aos tornozelos. Pegue o que veio buscar e saia.</span>':'')+(DS.st===3&&DS.it.includes('luvas')?'<br><span style="color:#8fa0b4">Com as luvas, você não deixa digitais no caderno.</span>':'')+'</div>'+
   (DS.st===1?'<button class=mrbt onclick="e5Desc(2)">Seguir até o fim</button>':'')+
