@@ -73,7 +73,7 @@ Object.keys(IX.pg).forEach(id=>addX(IXM,id,{pg:IX.pg[id]}));
 if(typeof cela==='function')cela('e5','celular',J.celular);
 
 /* ---------- túnel: só abre depois do epílogo (acusação certa); pegar o caderno chama revAbrir() ---------- */
-const T=J.tunel;
+const T=J.tunel;window.E5TUN=T;
 window.e5Tunel=(st)=>{let o=document.getElementById('e5tun');st=st||0;
  if(!(C&&C.id==='e5'&&S.won)){try{tst('O túnel está alagado até domingo, 09h40.')}catch(e){}return}
  if(st>=4){if(o)o.remove();S.tunel=1;try{save()}catch(e){}

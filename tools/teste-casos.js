@@ -91,7 +91,7 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
           const set = (acc, wp, mo, xq) => { S.acc = acc; S.wp = wp; S.mo = mo; (C.xq || []).forEach((q, i) => { S['x_' + q[0]] = xq ? q[3] : q[2][(q[2].indexOf(q[3]) + 1) % q[2].length]; }); };
           ck(S.ded.length >= C.solveAt, 'deduções insuficientes para o mandado (' + S.ded.length + ' de ' + C.solveAt + ')');
           ck(typeof window.e5Tunel === 'function', 'tela do túnel não registrada');
-          window.e5Tunel(0); ck(!document.getElementById('e5tun'), 'o túnel abriu antes da acusação certa'); ck(!document.getElementById('revov'), 'revelação abriu antes da hora');
+          window.e5Tunel(0); ck(!document.getElementById('e5tun') && !document.getElementById('e5desc'), 'o túnel abriu antes da acusação certa'); ck(!document.getElementById('revov'), 'revelação abriu antes da hora');
           // acusação errada: pode repetir
           set('graca', C.sol[1], C.sol[2], 1); accuse();
           ck(S.strikes === 1 && !S.won && V && !V.w, 'acusação errada devia dar "tentativa 1" sem vitória');
@@ -109,10 +109,13 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
           const bt = document.querySelector('#espepc .dbtn');
           ck(bt && /Descer ao túnel/.test(bt.textContent), 'botão "Descer ao túnel" não apareceu depois do epílogo');
           if (bt) bt.click(); await esp(150);
-          ck(document.getElementById('e5tun'), 'tela do túnel não abriu');
-          for (let k = 1; k <= 3; k++) { const b = document.querySelector('#e5tun button'); ck(b, 'sem botão no toque ' + k + ' do túnel'); if (b) b.click(); await esp(60); ck(document.getElementById('e5tun'), 'túnel fechou cedo no toque ' + k); }
-          const b4 = document.querySelector('#e5tun button'); if (b4) b4.click(); await esp(900);
-          ck(!document.getElementById('e5tun'), 'túnel não fechou depois do caderno');
+          ck(document.getElementById('e5desc'), 'tela da descida não abriu');
+          const bd = () => [...document.querySelectorAll('#e5desc .mrbt')].filter(b => !b.disabled).pop();
+          ck(!bd(), 'a descida deixou descer sem escolher 3 itens');
+          ['lanterna', 'camera', 'luvas'].forEach(i => window.e5DescItem(i)); await esp(60);
+          for (let k = 1; k <= 3; k++) { const b = bd(); ck(b, 'sem botão no passo ' + k + ' da descida'); if (b) b.click(); await esp(80); ck(document.getElementById('e5desc'), 'descida fechou cedo no passo ' + k); }
+          const b4 = bd(); ck(b4 && /Continuar/.test(b4.textContent), 'sem botão Continuar no fim da descida'); if (b4) b4.click(); await esp(900);
+          ck(!document.getElementById('e5desc') && !document.getElementById('e5tun'), 'descida não fechou depois do caderno');
           ck(document.getElementById('revov'), 'revAbrir() não abriu a revelação');
           ck(S.tunel === 1, 'S.tunel não gravado');
           const rv = document.getElementById('revov'); if (rv) { const at = rv.querySelector('.rvatn'); ck(at, 'sem botão Atender na ligação da Corregedora'); if (window.revFechar) revFechar(); }
