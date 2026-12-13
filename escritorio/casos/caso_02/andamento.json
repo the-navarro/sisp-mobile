@@ -1,7 +1,7 @@
 {
   "caso": "caso_02",
   "fase": "videos",
-  "atualizado": "23:48 UTC",
+  "atualizado": "23:50 UTC",
   "etapas": [
     {
       "id": "roteirista",
@@ -52,14 +52,14 @@
     },
     {
       "id": "videos",
-      "status": "trabalhando",
+      "status": "concluido",
       "arquivos": [
         "assets/v/e5_b0.mp4..e5_b5.mp4 e .jpg",
         "escritorio/casos/caso_02/videos/",
-        "escritorio/casos/caso_02/videos/conferencia_b0_b5.png",
-        "escritorio/revisao_coerencia/videos_farol_b0_b5.md"
+        "escritorio/casos/caso_02/videos/conferencia_dora_feminina.png",
+        "escritorio/revisao_coerencia/videos_farol_dora_feminina.md"
       ],
-      "nota": "3ª rodada: corpo da Dora refeito como feminino (b2 a b5); cabeça do busto, cenas e sons mantidos",
+      "nota": "3ª rodada: corpo da Dora feminino em b2 a b5 (cabeça e rosto do busto); testes ok. Falta Lary ver e ouvir",
       "rodada": 3,
       "pergunta": "Lary: ver e ouvir os seis vídeos; confirmar as provas em destaque (b3 porta, b4 luvas, b5 caixa e depois registro da chave) e a fila (ordem 1 a 6)."
     },
