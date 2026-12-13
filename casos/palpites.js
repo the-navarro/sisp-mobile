@@ -6,8 +6,8 @@ c0:[
  marcos:'Chefe, deixa eu farejar uma coisa. O Lúcio jurou que não saiu do salão em nenhum momento. Mas o registro da chave reserva mostra uma retirada às 20h10 com as iniciais L.P. Cruza a fala dele com esse registro.',
  beatriz:'Deixa que eu ilumino um detalhe: o Lúcio disse que não saiu do salão, mas o registro da chave reserva tem uma retirada às 20h10 assinada L.P. Vale cruzar a fala com o registro.'}},
 {id:'pb',tipo:'achado',quando:{all:['q_m1','q_m2']},ref:'Fala de Marta ("passei o pano no troféu às 19h") × Pano de polir (marcas douradas do polimento).',prova:'rag',texto:{
- marcos:'Sobre a Marta: o pano com marcas douradas bate com o polimento das 19h que ela contou. Ela limpou o troféu, mas isso não a põe diante da vitrine depois. Meu faro diz que dá para riscar a Marta dessa parte.',
- beatriz:'Sobre a Marta: o pano tem as marcas douradas do polimento das 19h que ela contou. Ela limpou o troféu, e isso não a põe diante da vitrine depois. Dá para deixar a Marta de lado nessa parte.'}}
+ marcos:'Sobre a Marta: o pano com marcas douradas bate com o polimento das 19h que ela contou. Ela limpou o troféu, mas isso não a põe diante da vitrine depois. Vale ver se o pano explica tudo sobre a Marta.',
+ beatriz:'Sobre a Marta: o pano tem as marcas douradas do polimento das 19h que ela contou. Ela limpou o troféu, e isso não a põe diante da vitrine depois. Vale ver se o pano explica tudo sobre a Marta.'}}
 ],
 c1:[
 {id:'pa',tipo:'achado',quando:{ask:'q_v5'},ref:'Fala de Victor ("foi engano de número, eu pedia um café") × Registro do interfone (40 segundos de chamada, fone fora do gancho, ninguém no portão).',texto:{
@@ -35,7 +35,7 @@ c3:[
 ],
 c4:[
 {id:'pa',tipo:'achado',quando:{ask:'q_o3'},ref:'Fala de Olívia ("mesa de honra, não saí dali") × Transmissão de Bianca (mesa de honra das 01h20 às 02h30).',prova:'live',texto:{
- marcos:'A transmissão da Bianca mostra a Olívia na mesa de honra das 01h20 às 02h30, com cem testemunhas e uma câmera ligada. Meu faro diz que dá para riscar a Olívia da hora do crime. Confere a fala dela com a transmissão.',
+ marcos:'A transmissão da Bianca mostra a Olívia na mesa de honra das 01h20 às 02h30, com cem testemunhas e uma câmera ligada. Meu faro diz que vale conferir a hora do crime da Olívia. Confere a fala dela com a transmissão.',
  beatriz:'A transmissão da Bianca confirma a Olívia na mesa de honra das 01h20 às 02h30. Com tanta gente olhando, ela fica fora da hora do crime. Confere a fala dela com a transmissão.'}},
 {id:'pb',tipo:'achado',quando:{all:['q_l1','q_l2']},ref:'Fala de Lídia ("atendendo enjoo na enfermaria") × Registro de atendimentos (nenhum paciente entre 01h20 e 02h25).',prova:'visit',texto:{
  marcos:'A doutora disse que atendeu enjoo na enfermaria, mas o registro de atendimentos está vazio entre 01h20 e 02h25. Ou ela atendeu e não anotou, ou não atendeu ninguém. Meu faro quer saber qual. Cruza a fala dela com o registro.',
