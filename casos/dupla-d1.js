@@ -278,7 +278,7 @@ DCC.push({
    "descricao": "Escala impressa: Helga, gerência, 14h às 24h, cartão GER-01. Denise, governança, 14h às 23h, 3º andar das 21h às 23h, cartão CAM-01. Tobias Reis, recepção noite, 19h às 7h, cartão RECEP-02.",
    "dono": "A",
    "disponivel": "inicio",
-   "imagem": "d1_p_escala.png"
+   "imagem": "d1_p_escala.png?v=2"
   },
   {
    "id": "p_manual_armarios",
