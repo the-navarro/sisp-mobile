@@ -59,7 +59,7 @@ São 7 áudios: 3 ligações espontâneas, cada uma nas versões Delegado e Dele
 - **Tom:** voz baixa e controlada, polida, um pouco apressada, como quem fala de um lugar onde não pode ser ouvido. **Com um leve eco de recado de caixa postal**, e com um **bipe curto no começo**.
 - **Duração:** cerca de 12 segundos.
 
-> [baixo, controlado, apressado] Salão sete, é o Ernesto. A van chega à uma e meia, na rua dos fundos. Pode deixar o portão aberto. As quatro e o diário vão no mesmo lote.
+> [baixo, controlado, apressado] Salão sete, é o Ernesto. A van chega à uma e meia, na rua dos fundos. Eu deixo o portão aberto. As quatro e o diário vão no mesmo lote.
 
 ---
 
@@ -78,3 +78,5 @@ Me envie os 7 arquivos com esses nomes, pode ser num zip:
 | `c9_recado.mp3` | Recado de voz do Ernesto |
 
 Até os áudios chegarem, o texto das ligações aparece digitado no jogo.
+
+> Atualização: o recado é uma mensagem enviada numa conversa, não caixa postal. Não leva bipe nem eco de caixa postal.
