@@ -64,7 +64,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 ### O Tempo de Bastos (e2)
 - Local: Museu do Tempo e Relojoaria Bastos, Nova Friburgo (RJ)
 - Culpado: Noêmia Prado, Relojoeira-chefe e restauradora, 52 anos
-- Suspeitos: Noêmia Prado (Relojoeira-chefe e restauradora, 52); Teodoro Bastos (Filho do dono · Administrador, 44); Cecília Moura (Curadora da exposição, 38); Seu Dalmo Siqueira (Vigia e zelador, 67); Rafael Quintela (Aprendiz de relojoaria, 29); Estela Cavalcanti (Colecionadora de relógios, 58)
+- Suspeitos: Noêmia Prado (Relojoeira-chefe e restauradora, 52); Teodoro Bastos (Filho do dono · Administrador, 44); Cecília Moura (Curadora da exposição, 38); Seu Dalmo Siqueira (Vigia e zelador, 67); Rafael Quintela (Aprendiz de relojoaria, 22); Estela Cavalcanti (Colecionadora de relógios, 58)
 
 ### O Último Número (e3)
 - Local: Circo Esperança, Piracicaba (SP)
@@ -273,7 +273,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Priscila Nunes · 34 · Aluna dedicada · O Vaso Sumido do Ateliê
 - Prof. Álvaro Siqueira · 54 · Professor de História · O Livro Raro
 - Profa. Esmeralda Bastos · 58 · Orientadora e curadora da exposição · O Diário Fora da Vitrine
-- Rafael Quintela · 29 · Aprendiz de relojoaria · O Tempo de Bastos
+- Rafael Quintela · 22 · Aprendiz de relojoaria · O Tempo de Bastos
 - Raquel Sousa · ? · Vendedora de mudas · A Orquídea Cortada
 - Rocco Bellini · 48 · Homem forte · O Último Número
 - Rogério Maia · 62 · Sócio e contador · O Último Ato
