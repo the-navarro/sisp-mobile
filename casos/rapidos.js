@@ -113,7 +113,8 @@ const RQC=[
   },
   "dicas": [
    "Compare o horário que cada um diz com o que as provas mostram.",
-   "Só uma pessoa usava avental azul naquele dia."
+   "Só uma pessoa usava avental azul naquele dia.",
+   "Alguém jura que não saiu do lugar. Procure uma prova que mostre essa pessoa andando pela confeitaria."
   ],
   "palpites_parceiro": [
    {
@@ -256,7 +257,8 @@ const RQC=[
   },
   "dicas": [
    "Quem estava na torre na quinta, entre 17h50 e 19h10?",
-   "Veja quem usa o que na praça: boné, touca ou capacete."
+   "Veja quem usa o que na praça: boné, touca ou capacete.",
+   "Alguém diz que não subiu na torre. Procure uma prova que mostre uma pessoa lá em cima na quinta à noite."
   ],
   "palpites_parceiro": [
    {
@@ -399,7 +401,8 @@ const RQC=[
   },
   "dicas": [
    "O registro de acesso diz quem entrou na sala e quando.",
-   "Compare o que o professor disse com o horário do registro."
+   "Compare o que o professor disse com o horário do registro.",
+   "Uma fala sobre os dias de visita não fecha com o registro da sala rara. Descubra de quem é o crachá que aparece nele."
   ],
   "palpites_parceiro": [
    {
