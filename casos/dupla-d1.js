@@ -150,8 +150,8 @@ DCC.push({
    },
    {
     "id": "d3",
-    "pergunta": "A senhora viu algo estranho no lixo do escritório?",
-    "resposta": "Ao trocar o saco de lixo, achei uma metade de bilhete rasgado. Guardei no avental, achei estranho.",
+    "pergunta": "A senhora viu algo estranho no lixo do corredor do escritório?",
+    "resposta": "Ao trocar o saco de lixo do corredor dos fundos, perto da porta do escritório, achei uma metade de bilhete rasgado. Guardei no avental, achei estranho.",
     "registra_afirmacao": "af_d3",
     "libera_prova": "p_bilhete:A"
    },
