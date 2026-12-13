@@ -33,17 +33,23 @@ function iniciarVoz(pref,n){pararVoz();const fem=(typeof plv==='function'&&plv()
  mostrar(0);
  tocar(`assets/voz/rev_${pref}_1${fem?'_a':''}.mp3`,()=>{},()=>tocar(`assets/voz/rev_${pref}_2.mp3`,d=>{const st=(isFinite(d)&&d>1?d:6)/Math.max(1,n-1);for(let i=1;i<n;i++)TM.push(setTimeout(()=>mostrar(i),(i-1)*st*1000))},()=>TM.push(setTimeout(pronto,600)),falha),falha)}
 window.revPular=()=>pronto();
-window.revAbrir=teste=>{R={st:'lig1',on:0,sel:null,att:[],msg:'',teste:!!teste};try{AU.fx('chime')}catch(e){}draw()};
+/* provas a anexar: 3, ou menos se o dossiê ainda não tem tantas (o caderno + os vazamentos de casos concluídos) */
+const nec=()=>Math.max(1,Math.min(3,1+vz().length));
+/* progresso gravado: META.rev={ini,st,end,fim}. Quem fechou o jogo no meio retoma pelo botão do Dossiê */
+const rsv=st=>{if(R&&R.teste)return;try{META.rev=META.rev||{};if(!META.rev.ini)META.rev.ini=Date.now();if(st)META.rev.st=st;if(st==='fim')META.rev.end=1;msave()}catch(e){}};
+window.revPend=()=>{const r=META.rev;return !!(r&&r.ini&&!r.end)};
+window.revAbrir=teste=>{R={st:'lig1',on:0,sel:null,att:[],msg:'',teste:!!teste};rsv('lig1');try{AU.fx('chime')}catch(e){}draw()};
+window.revRetomar=()=>{if(!revPend()||R)return;const r=META.rev;R={st:r.fim&&(!r.st||r.st==='lig1'||r.st==='cad'||r.st==='acu')?'lig2':(r.st||'lig1'),on:0,sel:null,att:[],msg:'',teste:false};try{AU.fx('chime')}catch(e){}draw()};
 window.revAtender=()=>{if(!R)return;R.on=1;R.show=-1;R.done=0;try{AU.fx('tick')}catch(e){}draw();const l=R.st==='lig1';iniciarVoz(l?'leonor':'regina',(l?REV.lig1:REV.lig2).length)};
-window.revIr=st=>{if(!R)return;pararVoz();R.done=0;R.show=-1;R.st=st;R.on=st==='lig2'?0:R.on;R.msg='';if(st==='lig2'){try{AU.fx('chime')}catch(e){}}draw();const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0};
+window.revIr=st=>{if(!R)return;pararVoz();R.done=0;R.show=-1;R.st=st;R.on=st==='lig2'?0:R.on;R.msg='';rsv(st);if(st==='lig2'){try{AU.fx('chime')}catch(e){}}draw();const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0};
 window.revSel=k=>{if(!R)return;R.sel=k;R.msg='';draw()};
-window.revAnexo=id=>{if(!R)return;const i=R.att.indexOf(id);if(i>=0)R.att.splice(i,1);else if(R.att.length<3)R.att.push(id);R.msg='';draw()};
+window.revAnexo=id=>{if(!R)return;const i=R.att.indexOf(id);if(i>=0)R.att.splice(i,1);else if(R.att.length<nec())R.att.push(id);R.msg='';draw()};
 window.revAcusar=()=>{if(!R)return;const A=REV.acu;setTimeout(()=>{const b=document.querySelector('#revov .rvbd');if(b)b.scrollTop=0},0);
  if(!R.sel){R.msg='Escolha quem avisava a Boreal.';draw();return}
- if(R.att.length<3){R.msg='Anexe 3 provas do seu dossiê.';draw();return}
+ if(R.att.length<nec()){R.msg='Anexe '+(nec()===1?'a prova':nec()+' provas')+' do seu dossiê.';draw();return}
  if(R.sel!==A.certo){R.msg=A.errado[R.sel]||A.errado._;draw();return}
  if(!R.att.includes('cad')){R.msg=A.semCaderno;draw();return}
- META.rev={fim:Date.now()};try{msave()}catch(e){}revIr('lig2')};
+ META.rev=Object.assign(META.rev||{},{fim:Date.now()});try{msave()}catch(e){}revIr('lig2')};
 window.revFechar=()=>{pararVoz();R=null;draw()};
 
 function ligacao(id,nome,cargo,txt,prox,rot){
@@ -59,7 +65,7 @@ function acusacao(){const dz=(META.dos&&META.dos.dz)||{},cids=(typeof trCities==
  const pal=cids.filter(c=>dz[c.id]).map(c=>`${E(c.n)}: ${E(susN(dz[c.id]))}`);
  const prov=[{id:'cad',ic:'📒',t:'Caderno de pagamentos',s:'Farol Branco · pagamentos a "R.V."'}].concat(vz().map(v=>{const i=DOS.vz.indexOf(v);return {id:v.caso,ic:'📄',t:`Vazamento ${i+1} · ${v.tit}`,s:`Relatório ${v.tl[0]} → aviso ${v.tl[1]}`}}));
  return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Quem avisava a Boreal?<small>Santos · acusação final</small></b></div><div class="dsbd rvbd">
- <p class=ponint>Escolha o suspeito e anexe 3 provas do seu dossiê (${R.att.length} de 3).</p>
+ <p class=ponint>Escolha o suspeito e anexe ${nec()===1?'a prova':nec()+' provas'} do seu dossiê (${R.att.length} de ${nec()}).</p>
  ${R.msg?`<div class=rvmsg style="margin:0 0 12px">${E(R.msg)}</div>`:''}
  <div class=rvsus>${DOS.sus.map(s=>{const f=fora(s.k);return `<button class="${f?'off':''}${R.sel===s.k?' sel':''}" onclick="revSel('${s.k}')">${face(s.k,54,f?'off':'')}<span>${E(s.n.startsWith('Dr.')?s.n:s.n.split(' ')[0])}</span></button>`}).join('')}</div>
  ${prov.map(p=>`<button class="rvslot${R.att.includes(p.id)?' on':''}" onclick="revAnexo('${p.id}')"><span>${p.ic}</span><span><b>${E(p.t)}</b><small>${E(p.s)}</small></span><i>${R.att.includes(p.id)?'✓':'+'}</i></button>`).join('')}
