@@ -22,8 +22,8 @@ c2:[
  marcos:'A mesa de luz mostra o Caio operando de 20h30 a 20h55, na hora da queda, então ele não estava na passarela. Só que a sabotagem pode ter vindo antes. Dá uma olhada no livro de chaves: quem pegou a chave da passarela depois da inspeção dele, às 16h30?',
  beatriz:'A mesa de luz põe o Caio no posto de 20h30 a 20h55, justo na queda. Então a sabotagem veio antes. Deixa que eu ilumino: veja no livro de chaves quem retirou a chave da passarela depois da inspeção dele.'}},
 {id:'pb',tipo:'achado',quando:{ask:'q_c3'},ref:'Chave de boca 17 mm (caixa do figurino) × Parafusos e porcas da grade da passarela.',prova:'rail_bolts',texto:{
- marcos:'Essa chave de 17 mm estava na caixa de ferramentas do figurino, e a grade da passarela cedeu por causa de porcas soltas. Meu faro diz que vale cruzar a chave com as porcas da grade.',
- beatriz:'Faísca acesa! A chave de 17 mm estava na caixa do figurino, e a grade cedeu por causa de porcas soltas. Vale cruzar a chave com os parafusos da grade.'}}
+ marcos:'Essa chave de boca de 17 mm estava na caixa de ferramentas do figurino, e a grade da passarela cedeu por causa de porcas soltas. Meu faro diz que vale cruzar a chave com as porcas da grade.',
+ beatriz:'Faísca acesa! A chave de boca de 17 mm estava na caixa do figurino, e a grade cedeu por causa de porcas soltas. Vale cruzar a chave de boca com os parafusos da grade.'}}
 ],
 c3:[
 {id:'pa',tipo:'achado',quando:{an:'samples'},ref:'Fala de Helena ("não saí do laboratório") × Planilha dos analisadores (nenhuma amostra entre 21h03 e 21h11).',prova:'samples',texto:{
