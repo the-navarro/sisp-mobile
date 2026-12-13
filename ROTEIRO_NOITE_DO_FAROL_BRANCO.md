@@ -233,7 +233,7 @@ Só abre depois da acusação certa e do epílogo (botão "Descer ao túnel (mar
 - **`videobrinde` Vídeo do brinde (filmado por Bernardo)** (em `q_b2`): Vídeo feito no celular de Bernardo durante o brinde da meia-noite, com o salão cheio e o contador de tempo no canto.
   - *Laudo:* Perícia: vídeo contínuo, sem cortes, das 23h58 às 00h04, com o contador de tempo no canto do celular. Mostra o salão cheio e o brinde. O que cada pessoa fez entre 23h58 e 00h02?
 
-**Tipos interativos:** vídeo (camera, videobrinde), livro para folhear (tabua, chapelaria, chaveiro, diario, gerador, diarioi), digitais (caixa), detalhe escondido (lama, base, porta, chave, luvas), áudio (radio) e celular apreendido (celular, senha 1409 = 14/09, dica no livro da chapelaria).
+**Tipos interativos:** vídeo (camera, videobrinde), livro para folhear (tabua, chapelaria, chaveiro, diario, gerador, diarioi), digitais (caixa), detalhe escondido (lama, base, porta, chave, luvas), áudio (radio) e celular apreendido (celular, senha 1209 = 12/09, dica no livro da chapelaria).
 
 ## Perguntas por suspeito (20)
 Formato: id, pergunta, prova exigida, depois de, resposta.
