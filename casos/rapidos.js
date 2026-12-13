@@ -666,14 +666,14 @@ const RQC=[
    {
     "id": "p1",
     "nome": "Prints do perfil",
-    "descricao": "O perfil @verdadesobreaduda foi criado na terça, às 13h52. O primeiro post é uma foto da prova do simulado, tirada de uma carteira do fundo, com a janela à esquerda.",
+    "descricao": "O perfil @verdadesobreaduda foi criado na terça, às 13h52, de um aparelho conectado à rede Alunos_Savassi. O primeiro post é uma foto da prova do simulado, tirada de uma carteira do fundo, com a janela à esquerda.",
     "ilustracao_nova": "Tela de celular com o perfil anônimo e a foto da prova",
     "disponivel": "inicio"
    },
    {
     "id": "p2",
     "nome": "Registro do Wi-Fi",
-    "descricao": "Terça, das 13h48 às 14h20: o celular cadastrado como \"LA-cel\" usou a rede Alunos_Savassi, no roteador da sala 3.",
+    "descricao": "Terça, das 13h48 às 14h20: o celular \"LA-cel\", cadastrado em nome de Lara Fontana, usou a rede Alunos_Savassi, no roteador da sala 3.",
     "ilustracao_nova": "Lista do roteador com a linha do LA-cel destacada",
     "disponivel": "apos_lara_q1"
    },
@@ -710,7 +710,7 @@ const RQC=[
    "suspeito": "lara",
    "afirmacao": "A1",
    "prova": "p2",
-   "explicacao": "Lara disse que não estava no cursinho na terça à tarde, mas o celular dela, \"LA-cel\", estava na rede da sala 3 das 13h48 às 14h20, e o perfil foi criado às 13h52."
+   "explicacao": "Lara disse que não estava no cursinho na terça à tarde, mas o celular dela, \"LA-cel\" (cadastrado em nome de Lara Fontana), estava na rede da sala 3 das 13h48 às 14h20, e o perfil foi criado às 13h52."
   },
   "solucao": {
    "culpado": "lara",
@@ -720,7 +720,7 @@ const RQC=[
   "dicas": [
    "Compare onde cada um diz que estava com o que as provas mostram.",
    "Repare de onde foi tirada a foto do primeiro post.",
-   "Kauê e Bruna têm papéis que cobrem a hora em que o perfil foi criado."
+   "Kauê e Bruna têm comprovantes de onde estavam. Lembre que o perfil foi criado a partir de um aparelho na rede do cursinho."
   ],
   "palpites_parceiro": [
    {
@@ -794,7 +794,7 @@ const RQC=[
     },
     {
      "pergunta": "Quem sabia que você ia buscar esse contêiner?",
-     "resposta": "Eu só recebo a placa e o horário. O PIN vem depois, e quem passa é o despachante, por e-mail. Eu nem chego a ver.",
+     "resposta": "Eu só recebo a placa e o horário. O PIN o despachante me passa por telefone na hora de sair, e na quarta ninguém me ligou. Eu nem sabia dessa retirada.",
      "libera_prova": "p4"
     }
    ],
@@ -874,7 +874,7 @@ const RQC=[
   },
   "solucao": {
    "culpado": "adalberto",
-   "motivo": "O contêiner valia pelo café e, mais ainda, por já estar liberado pela Receita: podia sair do país sem ninguém abrir.",
+   "motivo": "O café valia quase um milhão de reais e o contêiner, já liberado pela Receita, saía do porto sem ninguém abrir: bastava desviá-lo para revender a carga no Guarujá.",
    "como": "Recebeu o PIN às 16h03, passou a placa e o PIN para o motorista do caminhão clonado e esperou no estacionamento do terminal até o contêiner sair."
   },
   "dicas": [
@@ -905,7 +905,7 @@ const RQC=[
    }
   ],
   "final": {
-   "acerto": "Adalberto foi preso no escritório, com a pasta cheia de ordens de retirada. As 320 sacas foram achadas num galpão do Guarujá. O contêiner vazio, não.",
+   "acerto": "Adalberto foi preso no escritório, com a pasta cheia de ordens de retirada. As 320 sacas foram achadas num galpão do Guarujá, prontas para revenda. O motorista encapuzado do caminhão clonado ainda não foi identificado.",
    "erro": "A pessoa que você acusou tem como provar onde estava às 22h17. O contêiner continua sumido. Releia o e-mail do PIN e o registro da cancela."
   }
  }

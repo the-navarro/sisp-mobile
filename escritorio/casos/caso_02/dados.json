@@ -1215,7 +1215,7 @@
   "name": "Morte no Farol Branco",
   "sub": "Vítima: Capitão Otacílio Vasques, 72 anos · Último faroleiro",
   "loc": "Farol Branco, Centro Cultural do Porto, Santos (SP). Sala da lanterna.",
-  "time": "A luz apagou à meia-noite, na noite de 14 de setembro, no brinde dos 120 anos do farol.",
+  "time": "A luz apagou à meia-noite, na noite de 12 de setembro, no brinde dos 120 anos do farol.",
   "body": "O último faroleiro do Farol Branco foi achado morto na sala da lanterna. A luz apagou na hora do brinde dos 120 anos e só voltou às 00h25. Na sexta, o Capitão ligou para a Superintendência. Disse que tinha achado uma coisa embaixo da casa.",
   "lau": "O corpo está na sala da lanterna. Ainda não foi examinado: a causa e a hora da morte só saem com a perícia do Dr. José."
  },
@@ -1388,7 +1388,7 @@
  "dicas": {
   "por_etapa": {
    "salao": [
-    "A tábua de marés mostra quem podia estar onde. Leia a regra do túnel.",
+    "A tábua de marés mostra quem podia estar onde. Leia a regra do túnel.","Depois de pegar a tábua, toque no botão 🌊 (Relógio da Maré), arraste a hora e confira as falas sobre o túnel.",
     "O livro da chapelaria guarda as horas de saída. Quem saiu, e quem só trocou de roupa?",
     "Fale com Graça, Dora, Lauro e Irene."
    ],
@@ -1557,7 +1557,7 @@
     {
      "h": "CHAPELARIA · FESTA DOS 120 ANOS",
      "t": [
-      "Farol Branco, 14/09.",
+      "Farol Branco, 12/09.",
       "Anotar hora de retirada e de devolução."
      ]
     },
@@ -1691,7 +1691,7 @@
   "aviso": "Capa preta com um adesivo de farol.",
   "apps": {
    "conversas": {
-    "pin": "1409",
+    "pin": "1209",
     "dica": "O dia e o mês da festa dos 120 anos do farol estão no livro da chapelaria. A senha tem quatro números: dia e mês.",
     "lista": [
      {
