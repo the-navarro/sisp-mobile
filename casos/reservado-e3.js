@@ -12,7 +12,7 @@ const WHY={valquiria:'Tico disse que a viu no trapézio na hora da briga, e Mada
 const ENT=X.ent;
 E.CL={};E.LO.forEach(l=>l.c.forEach(x=>{E.CL[x[0]]={id:x[0],n:x[1],i:x[2],d:x[3],h:x[4]}}));ENT.forEach(p=>{E.CL[p.id]={id:p.id,n:p.nome,i:p.emoji,d:p.descricao,h:p.opcional?1:0}});
 const FIO=J.guia?{}:{};const FIOS=X.guia.fios;Object.keys(FIOS).forEach(k=>{if(E.CL[k]&&FIOS[k])E.CL[k].d=E.CL[k].d+' '+FIOS[k]});
-Object.keys(E.CL).forEach(id=>{EVA[id]=['eprop',{src:'assets/provas/e3_'+id+'.png'}]});
+Object.keys(E.CL).forEach(id=>{EVA[id]=['eprop',{src:'assets/provas/e3_'+id+'.png'+(id==='bengala'?'?v=2':'')}]});
 const OPW=X.op.meio,OPM=X.op.motivacao;
 E.wp=E.wp.map(w=>['e3_'+w[0],w[1]]);E.mo=E.mo.map(w=>['e3_'+w[0],w[1]]);E.sol=[E.sol[0],'e3_'+E.sol[1],'e3_'+E.sol[2]];
 OPW.forEach(k=>{WIC['e3_'+k]='<image href="assets/casos/e3_op_'+k+'.webp" width=64 height=64 />'});OPM.forEach(k=>{MIC['e3_'+k]='<image href="assets/casos/e3_op_'+k+'.webp" width=64 height=64 />'});
