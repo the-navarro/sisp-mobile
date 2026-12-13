@@ -628,7 +628,11 @@ window.VSC=window.VSC||[];
   ]
  }
 ];
-L.forEach(c=>{c.final=c.final||{acerto:'O culpado foi identificado e o inquérito está encerrado. Bom trabalho, detetive!',erro:'Essa acusação não se sustenta.'};c.palpites_parceiro=c.palpites_parceiro||[];VSC.push(c);pvReg(c.id,c.provas)});
+const FIN={
+ v1:{acerto:'A caixa apareceu no cais, ainda no gelo, com as lagostas frescas. O leilão do Vento Sul saiu com meia hora de atraso, e o lote 12 foi arrematado por Nilza.',erro:'Essa pessoa tem como explicar onde estava no cais naquela madrugada. A caixa continua sumida e o leilão já começou. Confira cada fala com os horários das provas.'},
+ v2:{acerto:'O diário de Dona Aurélia voltou à vitrine antes das 20h. A exposição abriu às 20h, como previsto.',erro:'Essa pessoa não passou pelo cartão da sala nem pela impressora na hora do sumiço. A vitrine segue vazia. Releia os registros de horário.'},
+ v3:{acerto:'A lente de 1892 foi achada na bolsa grande, e voltou ao telescópio na manhã seguinte. O observatório manteve a visitação dos doadores.',erro:'Essa pessoa tem como explicar o que fez durante a sessão no terraço. A lente continua desaparecida. Compare as falas com as provas.'}};
+L.forEach(c=>{c.final=c.final||FIN[c.id]||{acerto:'O culpado foi identificado e o inquérito está encerrado. Bom trabalho, detetive!',erro:'Essa acusação não se sustenta.'};c.palpites_parceiro=c.palpites_parceiro||[];VSC.push(c);pvReg(c.id,c.provas)});
 const B=PDX.victor,F=PDX.marta,mk=(b,o)=>Object.assign({},b,o),bg=['#2a3a40','#0b151c'];
 PDX.rq_otavio=mk(B,{e:'narrow',n:'pointed',b:'straight',hc:'#b8bcc4',hs:'cap',sk:'#d9b793',sh:'#b99a7e',bg,deco:'',out:'tee',oc:'#e8c030',oc2:'#f2efe8',age:52,g:'',ex:['stubble','wr','capc:#8a8f98']});
 PDX.rq_nilza=mk(F,{e:'round',n:'button',b:'arch',hc:'#4a2e1a',hs:'bun',sk:'#e2c4a6',sh:'#bc9c80',bg,deco:'',out:'sweater',oc:'#3f8a5a',oc2:'#f2efe8',age:38,g:'',ex:['smile']});
