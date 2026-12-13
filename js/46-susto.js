@@ -6,7 +6,7 @@
 const on=()=>typeof C!=='undefined'&&C&&C.id==='e3'&&typeof MENU!=='undefined'&&!MENU&&S&&S.seen>=4;
 const calm=()=>on()&&!CUT&&!RM&&!INS&&!window.MG&&!document.querySelector('#ui .ov');
 const calmGentle=()=>on()&&!CUT&&!RM&&!window.MG;
-const reduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const reduce=()=>{try{return document.body.classList.contains('rm')||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 TH.e3={dt:.7,mode:'pad',per:8,len:5,dark:1,w:'sine',CH:[[55,[220,261.6,329.6,466.2]],[51.9,[207.7,261.6,311.1,415.3]],[43.65,[174.6,207.7,261.6,349.2]],[49,[196,233.1,293.7,415.3]]]};
 Object.assign(AMBM,{'e3:pista':'wind','e3:bilheteria':'hum','e3:som':'hum','e3:camarins':'wind','e3:carretas':'wind','e3:trailer':'hum'});

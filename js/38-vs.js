@@ -15,7 +15,7 @@ const VSG={
  cad:{n:'Troca de caderno',i:'📒',d:'Leva o rival de volta para a primeira aba.'},
  rel:{n:'Relógio roubado',i:'⏱️',d:'Soma 20 segundos ao tempo do rival.'},
  isca:{n:'Isca',i:'🎭',d:'Finge um golpe para o rival gastar o escudo à toa.'}};
-const VSFALSA=['“Vi alguém de chapéu saindo pela porta dos fundos.”','“O culpado é canhoto, tenho certeza.”','“Ouvi dizer que a vítima devia dinheiro a todo mundo.”','“A prova mais importante está no último lugar que você pensa em olhar.”','“Ignore o primeiro suspeito: ele estava em outro lugar a noite toda.”','“Quem mais fala é quem menos sabe.”'];
+const VSFALSA=['“Vi alguém de chapéu saindo pela porta dos fundos.”','“O culpado é canhoto, tenho certeza.”','“A prova mais importante está no último lugar que você pensa em olhar.”','“Desconfie de quem se oferece para ajudar logo de cara.”','“Quem mais fala é quem menos sabe.”'];
 const vsTitle=(t,id)=>{try{if(t==='r'){const c=VSC.concat(RQC).find(x=>x.id===id);return c?c.titulo:id}const c=CASES.find(x=>x.id===id);return c?c.n:id}catch(e){return id}};
 const vsOth=()=>DC.names[1-DC.me]||'Rival';
 const vsMe=()=>DC.names[DC.me]||'Você';

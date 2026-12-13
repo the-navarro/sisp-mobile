@@ -22,6 +22,8 @@ cad:{tit:'Caderno de pagamentos da Boreal',sub:'Achado no túnel do contrabando,
   {caso:'c5',txt:'Aviso: campana na entrega de segunda',val:'R$ 15.000',a:'R.V.'},
   {caso:'c6',txt:'Aviso: resultado da perita, para o restaurador',val:'R$ 20.000',a:'R.V.'},
   {caso:'c4',txt:'Aviso: vistoria do porão do Aurora do Sul',val:'R$ 25.000',a:'R.V.'},
+  {caso:'r6',txt:'Aviso: contêiner de café tirado da lista',val:'R$ 27.000',a:'R.V.'},
+  {caso:'c9',txt:'Aviso: busca no depósito da Rua do Comércio',val:'R$ 28.000',a:'R.V.'},
   {caso:'e5',txt:'Aviso: o Capitão achou a porta do túnel',val:'R$ 30.000',a:'R.V.'}],
  nota:'Cada pagamento cai no dia seguinte ao aviso. Nenhuma linha traz outro nome: todos vão para "R.V.".'},
 /* 3. Acusação: suspeito certo + o caderno entre as 3 provas */

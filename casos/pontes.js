@@ -15,7 +15,7 @@ c0:{de:'chefe',msgs:[
  om:['Oi, {T}! Aqui é a Malu, escrivã júnior da Superintendência. Protocolei o seu primeiro relatório.',
   'Tudo o que você manda pra chefia passa por mim e vai pro sistema. Precisou de algum papel, é só chamar.'],
  jm:['{T}, fiz a perícia do troféu na loja onde ele foi achado, a Boreal Penhores. Tem uma coisa estranha lá.',
-  'O dono contou que, na manhã da busca, alguém ligou avisando: "a polícia vai passar aí". Ele separou o troféu "para não ter problema". Quem ligou não deu nome.']},
+  'O dono contou que, na véspera da busca, no fim da tarde, alguém ligou avisando: "a polícia vai passar aí". Ele separou o troféu "para não ter problema". Quem ligou não deu nome.']},
 r1:{de:'jose',msgs:[
  '{T}, o bolo da Dona Cecília virou lenda aqui no laboratório.',
  'Agora um favor: o Cine Estrela me ligou. Na sessão de gala, a luz apagou por alguns minutos e um rolo de filme raro sumiu da cabine. Dá uma passada lá?']},
@@ -31,7 +31,7 @@ r2:{de:'chefe',msgs:[
  'Agora é sério: na noite da colheita, o dono da Vinícola Serra Dourada foi achado morto entre os tanques, sem nenhum ferimento.',
  'Vá com calma e me reporte cada passo.'],
  jm:['{T}, fui buscar a engrenagem no antiquário. O nome da loja me chamou a atenção: Boreal Antiguidades.',
-  'Um comprador de São Paulo ia buscar a peça no sábado, mas desistiu na véspera, "depois de um telefonema".']},
+  'Um comprador de São Paulo ia buscar a peça no sábado, mas desistiu na quinta à noite, "depois de um telefonema".']},
 c3:{de:'chefe',msgs:[
  'Caso da vinícola encerrado.',
  'Agora o Convento de Santa Clara. Numa noite de tempestade, a abadessa foi achada morta ao pé da escada do coro, e a única pessoa por perto não diz mais nenhuma palavra.',

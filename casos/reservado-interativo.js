@@ -15,10 +15,10 @@ const pg=(h,t,hl)=>hl==null?{h,t}:{h,t,hl};
 /* ---------- caso 01 ---------- */
 sec('e1','terco',.50,.86,'O braço da cruz está rachado e abre como uma tampa. Dentro, enrolado, um papelzinho a lápis com as letras "Lc 8". Margarida guardava ali o que não podia dizer.');
 sec('e1','lanterna',.60,.71,'Uma fita crepe cobre o botão de desligar: Irmã Margarida deixou a lanterna sempre acesa, de propósito.');
-sec('e1','xicara',.80,.34,'No encaixe vazio da bandeja, o anel de umidade da garrafa ainda está fresco: a térmica saiu dali há menos de uma hora.');
+sec('e1','xicara',.80,.34,'No encaixe vazio da bandeja, o anel de umidade da garrafa ainda está fresco: a térmica saiu dali há pouco mais de uma hora.');
 sec('e1','cadmed',.12,.66,'Um post-it vermelho na letra da Irmã Clotilde: "Frei leva o da Madre, estou sem tempo". Ela mesma pediu.');
 sec('e1','termica',.50,.50,'Sob a etiqueta "Vigília" há restos de outra, raspada com a unha. Dá para ler "…adre, chá". A garrafa era da Madre.');
-sec('e1','tombo',.90,.25,'Uma etiqueta presa à capa: "inventário 2022, conferir com o capelão". Nunca foi assinada.');
+sec('e1','tombo',.90,.25,'Uma etiqueta presa à capa: "inventário antigo, conferir com o capelão". Nunca foi assinada.');
 sec('e1','recibo',.62,.70,'O barbante do envelope tem um nó de três voltas, igual ao do cordão que o frade usa na cintura.');
 ix('e1','xicara',{col:'dna',lab:'Coletar resto do chá',seed:3,st:st('e1','xicara',[[.53,.18],[.55,.31],[.22,.36]]),ttl:'Coletar o resto do chá'});
 ix('e1','termica',{col:'dust',lab:'Levantar digitais da tampa',seed:6,ok:1,ttl:'Levantar digitais da tampa'});

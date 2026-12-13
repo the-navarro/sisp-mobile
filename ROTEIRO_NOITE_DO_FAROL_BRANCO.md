@@ -223,9 +223,9 @@ Só abre depois da acusação certa e do epílogo (botão "Descer ao túnel (mar
 - **`camera` Câmera da marina** (em `q_n1`): Gravação da câmera do píer da marina na noite do crime: a lancha de Lauro sai e volta, e um rapaz de camiseta de guia senta no fim do píer.
   - *Laudo:* Perícia: a câmera do píer está com a hora certa. A lancha de Lauro sai às 22h04 e volta às 23h12. Um rapaz de camiseta de guia senta no fim do píer às 22h06, sai do quadro às 23h01 em direção ao farol e reaparece às 23h27. Onde ele esteve nesses 26 minutos?
 - **`portao` Registro do portão do porto** (em `q_w1`): Folha do portão do porto, com a passagem do Dr. Gastão às 22h12 e as assinaturas de conferência a bordo do navio Cabo Frio.
-  - *Laudo:* Perícia: o Dr. Gastão passou no portão do porto às 22h12 e assinou a conferência a bordo do Cabo Frio às 22h25, 22h45 e 23h20. O navio fica a 1,2 km do farol, a 15 minutos a pé de cada lado. Dá tempo de ir e voltar entre as assinaturas?
+  - *Laudo:* Perícia: o Dr. Gastão passou no portão do porto às 22h12 e assinou a conferência a bordo do Cabo Frio às 22h25, 22h45, 23h05 e 23h20. O navio fica a 1,2 km do farol, a 15 minutos a pé de cada lado. Dá tempo de ir e voltar entre as assinaturas?
 - **`cofre` Registro do cofre da administração** (em `q_g2`): Impressão do registro eletrônico do cofre da administração: horas de abertura e de fechamento na noite da festa.
-  - *Laudo:* Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, pela senha da diretora. Saíram oito mil reais da bilheteria. Quem esteve ali durante esses 46 minutos?
+  - *Laudo:* Perícia: o cofre da administração foi aberto às 22h12 e fechado às 22h58, pela senha da diretora. Saíram oito mil reais da bilheteria. O selo da cópia da escada, guardada ali, está intacto. Quem esteve ali durante esses 46 minutos?
 - **`diarioi` Diário do faroleiro Juvenal** (em `q_i1`): Diário do marido de Irene, faroleiro por trinta anos: notas sobre o farol, a lanterna, o túnel e a escada de serviço.
   - *Laudo:* Perícia: caderno de capa dura, letra do faroleiro Juvenal Maciel. Fala da lanterna, do freio, da chave geral e de um túnel que só se atravessa "com a maré baixa de lua", e da escada de serviço, só do faroleiro e do técnico. Quem mais sabia disso?
 - **`extrato` Registro da videochamada de Irene** (em `q_i3`): Tela do celular de Irene com a videochamada de sábado: filha, hora de início e de fim.
@@ -340,7 +340,7 @@ Epílogo da Dora (gravado): "Eu só queria cuidar da luz, delegado. O resto paga
 | `videobrinde|q_d4` | Dora disse que estava no brinde até a luz apagar, mas o vídeo mostra que ela saiu do salão às 23h58 e só voltou às 00h02. | alto (CT C) |
 | `camera|q_b1` | Bernardo disse que foi ao banheiro, mas a câmera o mostra saindo do quadro às 23h01, rumo ao farol, e só voltando às 23h27. | médio (CT F; testemunha) |
 | `camera|q_n1` | A câmera confirma a lancha de Lauro no mar das 22h04 às 23h12: ele não estava no farol às 22h30. | médio (pista falsa) |
-| `portao|q_w1` | O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45 e 23h20: 20 minutos não bastam para ir ao farol e voltar. | médio (pista falsa) |
+| `portao|q_w1` | O portão e as assinaturas a bordo põem o Dr. Gastão no navio às 22h25, 22h45, 23h05 e 23h20: 20 minutos não bastam para ir ao farol e voltar. | médio (pista falsa) |
 | `caixas|q_g3` | As caixas têm a rubrica de Graça na guia, e ela tem acesso à adega e a uma cópia da escada de serviço: a pista a põe perto do túnel, até conferir onde ela estava às 22h30. | médio (pista falsa) |
 | `celular|q_w2` | Gastão pediu para falar a sós com o Capitão e o ouviu dizer que o que estava embaixo da casa iria para a polícia: tinha motivo de sobra, até conferir onde ele estava às 22h30. | médio (pista falsa) |
 | `tabua|q_n3` | Lauro conhece de cor a janela do túnel e a boca fica ao lado da marina: ele podia passar, até conferir onde a lancha estava às 22h30. | médio (pista falsa) |

@@ -78,7 +78,7 @@ cela('c7','celm',{dono:'Márcio Vieira Lima',tela:'Celular do Márcio',
     {t:'filho, vem almoçar?',h:'12:30'},
     {eu:1,t:'tô indo',h:'12:41'}]}]},
   contatos:{lista:[
-   {n:'Dan Cell',num:'(19) 3412-4477',obs:'Cell Fix, assistência técnica',cor:'#1f6a8a',nota:'O contato "Dan Cell" é o telefone comercial da Cell Fix.'},
+   {n:'Dan Cell',num:'(19) 3412-2290',obs:'Cell Fix, assistência técnica',cor:'#1f6a8a',nota:'O contato "Dan Cell" é o telefone comercial da Cell Fix.'},
    {n:'Mãe',num:'(19) 99821-3301',cor:'#9a6ad0'}]}
  }});
 

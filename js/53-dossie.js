@@ -75,7 +75,7 @@ function telaMsg(){const c=D.msg,L=DOS.contato[c],n=L.length;
  ${c==='tir'?`<div class=ponbx style="animation-delay:${.35+n*.8}s"><div class=dschip>📁 <span><b>Dossiê dos Vazamentos</b>${regs().length} vazamentos registrados em Tiradentes.</span></div></div>`:''}</div>
  <div class=ponbt style="animation-delay:${.6+n*.8}s"><button class=ponbtn onclick="dosMsgAbrir()">Abrir o dossiê</button></div></div>`}
 
-function linha(v){return `<div class=dstl><div class=a><b>${E(v.tl[0])}</b>Relatório enviado</div><div class=b><b>${E(v.tl[1])}</b>Aviso à Boreal</div><div class=c><b>${E(v.tl[2])}</b>Polícia chega</div></div>`}
+function linha(v){const lb=v.lb||['Relatório enviado','Aviso à Boreal','Polícia chega'];return `<div class=dstl><div class=a><b>${E(v.tl[0])}</b>${E(lb[0])}</div><div class=b><b>${E(v.tl[1])}</b>${E(lb[1])}</div><div class=c><b>${E(v.tl[2])}</b>${E(lb[2])}</div></div>`}
 function ficha(v){const i=DOS.vz.indexOf(v),n=noCaso(v.caso),nv=!st().vis[v.caso];
  const rost=DOS.sus.map(s=>{const q=v.quem[s.k],off=q&&!q[0],sel=D.sh&&D.sh.v===i&&D.sh.k===s.k;return `<button class=dsbf onclick="dosFace(${i},'${s.k}')" aria-label="${E(susN(s.k))}">${face(s.k,30,(off?'dim ':'')+(sel?'sel':''))}</button>`}).join('');
  return `<div class=dslk id=dsv_${v.caso}>${nv?'<span class=dsnovo>NOVO</span>':''}<b class=dst>${i+1} · ${E(v.tit)}</b><em class=dsc>${E(n?n.t:'')}</em>${linha(v)}

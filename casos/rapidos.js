@@ -7,7 +7,7 @@ const RQC=[
   "cenario": {
    "local": "Confeitaria Doce Vida, dia do concurso Bolo de Ouro",
    "horario_do_crime": "entre 14h e 14h30",
-   "resumo": "O bolo de morango com pimenta-rosa de Dona Cecília, favorito do concurso, sumiu da mesa de exposição meia hora antes do julgamento das 15h."
+   "resumo": "O bolo de morango com pimenta-rosa de Dona Cecília, favorito do concurso, sumiu da mesa de exposição pouco antes do julgamento das 15h."
   },
   "abertura_chefe": "O julgamento é às 15h e o bolo favorito sumiu. Três pessoas passaram pela confeitaria. Descubra quem levou e onde está o bolo.",
   "suspeitos": [
@@ -40,7 +40,7 @@ const RQC=[
    "rogerio": [
     {
      "pergunta": "Onde você estava entre 14h e 14h30?",
-     "resposta": "Na cozinha dos fundos, onde os concorrentes têm bancada, de avental e tudo, vigiando meu bolo no forno. Não saí de lá até as 14h40, juro por todas as colheres.",
+     "resposta": "Na cozinha dos fundos, onde os concorrentes têm bancada, de avental azul e tudo, vigiando meu bolo no forno. Não saí de lá até as 14h40, juro por todas as colheres.",
      "registra_afirmacao": "A1"
     },
     {
@@ -97,7 +97,7 @@ const RQC=[
     "nome": "Caixa da despensa",
     "descricao": "Dentro de uma caixa de forminhas está o bolo de morango, intacto, com um pano azul por cima.",
     "ilustracao_nova": "Caixa de papelão aberta com o bolo rosa escondido sob um pano azul",
-    "disponivel": "apos_p4_liberada_por_helio"
+    "disponivel": "apos_helio_q2"
    }
   ],
   "contradicao": {
@@ -197,7 +197,7 @@ const RQC=[
     },
     {
      "pergunta": "Quem usa o quê aqui na praça?",
-     "resposta": "O Zé usa boné, eu, touca de sorveteira, e capacete amarelo é só o pessoal da obra.",
+     "resposta": "O Zé usa boné, eu, touca de sorveteira, e capacete amarelo é só o pessoal da obra. Na sexta cedo, aliás, vi a caminhonete da Ribeiro Obras parada na porta do antiquário.",
      "libera_prova": "p4"
     }
    ],
@@ -246,7 +246,7 @@ const RQC=[
   "contradicao": {
    "suspeito": "paulo",
    "afirmacao": "A1",
-   "prova": "p3",
+   "prova": ["p3", "p1"],
    "explicacao": "Paulo disse que não subiu na torre desde terça, mas a foto de quinta às 18h07 mostra um homem de capacete amarelo na janela. Só o pessoal da obra usa capacete amarelo."
   },
   "solucao": {
@@ -255,7 +255,7 @@ const RQC=[
    "como": "Subiu na quinta com a chave, retirou a peça e parou o relógio para adiar a inauguração."
   },
   "dicas": [
-   "Quem estava na torre quando o relógio parou?",
+   "Quem estava na torre na quinta, entre 17h50 e 19h10?",
    "Veja quem usa o que na praça: boné, touca ou capacete."
   ],
   "palpites_parceiro": [
@@ -325,7 +325,8 @@ const RQC=[
    "berta": [
     {
      "pergunta": "Quem pode entrar na sala de obras raras?",
-     "resposta": "Só pesquisadores credenciados e eu. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã."
+     "resposta": "Só pesquisadores credenciados e eu. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã.",
+     "libera_prova": "p1"
     },
     {
      "pergunta": "Quando percebeu o sumiço?",
@@ -490,7 +491,7 @@ const RQC=[
    "duarte": [
     {
      "pergunta": "Quando o senhor entregou as verduras?",
-     "resposta": "Às 15h10, certinho. Deixei as caixas na cozinha, assinei o recibo e fui embora. A cozinha estava vazia, nem o Caio estava."
+     "resposta": "Entreguei às 15h10, certinho. Deixei as caixas na cozinha, assinei o recibo, conferi tudo com calma e fui embora. A cozinha estava vazia, nem o Caio estava."
     },
     {
      "pergunta": "O senhor viu algo estranho ao sair?",
@@ -546,7 +547,7 @@ const RQC=[
   "contradicao": {
    "suspeito": "marisa",
    "afirmacao": "A1",
-   "prova": "p4",
+   "prova": ["p4", "p5"],
    "explicacao": "Marisa disse que não saiu do salão desde as 14h, mas o recibo da copiadora às 15h22 está no nome dela e a câmera da rua mostra o avental bordô, que só ela usa."
   },
   "solucao": {
@@ -557,7 +558,7 @@ const RQC=[
   "dicas": [
    "Compare o horário que cada um diz com o que as provas mostram.",
    "Só uma pessoa usava avental bordô naquele dia.",
-   "Caio tem um recibo que cobre o horário todo dele."
+   "Caio tem um recibo que cobre quase todo o horário dele."
   ],
   "palpites_parceiro": [
    {

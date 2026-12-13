@@ -36,7 +36,7 @@ vz:[
   chefe:[1,'Recebeu o seu relatório às 19h00.'],jose:[1,'Rastreou o contêiner e assinou o pedido de abertura.'],marcos:[1,'Leu o relatório no sistema às 19h20.'],beatriz:[1,'Leu o relatório no sistema às 19h30.'],malu:[1,'Protocolou o relatório às 19h10.']}},
  {caso:'c9',tit:'O depósito da Rua do Comércio',o:'A busca no depósito da Rua do Comércio',tl:['Seg 18h30','Ter 1h30','Ter 7h00'],r:'O depósito foi esvaziado seis horas antes de a polícia chegar.',quem:{
   chefe:[1,'Recebeu o seu relatório às 18h30.'],jose:[1,'Periciou a pasta e o catálogo do leilão.'],marcos:[1,'Leu o relatório no sistema às 18h50.'],beatriz:[1,'Leu o relatório no sistema às 19h00.'],malu:[1,'Protocolou o relatório às 18h40.']}},
- {caso:'e5',tit:'A porta do túnel',o:'O telefonema do Capitão à Superintendência',tl:['Sex 17h42','Sex 18h30','Sáb 22h30'],r:'A Boreal soube que o Capitão achara a porta antes de ele chegar à polícia.',quem:{
+ {caso:'e5',tit:'A porta do túnel',o:'O telefonema do Capitão à Superintendência',tl:['Sex 17h42','Sex 18h30','Dom 0h30'],lb:['Ligação do Capitão','Aviso à Boreal','Polícia chega'],r:'A Boreal soube que o Capitão achara a porta antes de ele chegar à polícia.',quem:{
   chefe:[1,'Recebeu a ligação do Capitão às 17h42.'],jose:[1,'A Superintendente o avisou às 17h55 para preparar a perícia de domingo.'],marcos:[0,'Estava de folga e não sabia da ligação.','de folga'],beatriz:[0,'Não tinha acesso ao rádio nem à linha da Superintendência.','sem acesso à linha'],malu:[0,'A ligação foi direta à Superintendente e não passou pelo protocolo.','ligação direta à chefe']}}],
 /* A rede: lugares e pessoas por onde as peças passaram */
 rede:[
