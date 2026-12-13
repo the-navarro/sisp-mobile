@@ -33,15 +33,15 @@ if(!both)return `<p class=dsm>Quando a outra pessoa entrar, vocês poderão esco
 if(!DC.host)return `<p class=dsm>Quando quem criou a sala escolher o caso, o convite aparece aqui.</p>`;
 return `<p class=dsm style="margin:10px 0 6px">Escolha o caso da corrida:</p><label class=vsgf><input type=checkbox ${VS.pk.gf?'checked':''} onchange="VS.pk.gf=this.checked?1:0"> <span><b>Golpes ligados</b><small>Quem investiga bem ganha golpes para atrapalhar o rival.</small></span></label>${VSC.map(c=>`<button class=dopt onclick="vsStart('r','${c.id}')"><b>${esc(c.titulo)}</b><span>${esc(lcl(c))} · ~${c.duracao_min||10} min</span></button>`).join('')}`};
 window.vsPicker=()=>{const m=vsEl('vsm','duo-m'),P=VS.pk,L=VSC.map(c=>[c.id,c.titulo,(c.cenario&&c.cenario.local||'').split(',')[0]]);
-m.innerHTML=`<div class=dcard style="text-align:left;max-height:94vh;overflow:auto"><small>CORRIDA COMPETITIVA</small><h2 style="margin:2px 0 6px">Quem resolve primeiro?</h2><p class=dsm style="margin-top:0">Casos feitos só para a corrida, que ninguém jogou antes. Os dois jogam o mesmo caso, cada um no seu celular. Quem acusar certo primeiro vence.</p>
+m.innerHTML=`<div class=dcard style="text-align:left;max-height:94vh;overflow:auto"><small>CORRIDA COMPETITIVA</small><h2 style="margin:2px 0 6px">Quem resolve primeiro?</h2><p class=dsm style="margin-top:0">Casos feitos só para a corrida, que ninguém jogou antes. Os dois jogam o mesmo caso, cada um no seu celular. Vence quem acusar certo com o menor tempo; cada erro soma 20 segundos.</p>
 <label class=vsgf><input type=checkbox ${P.gf?'checked':''} onchange="VS.pk.gf=this.checked?1:0"> <span><b>Golpes ligados</b><small>Quem investiga bem ganha golpes para atrapalhar o rival. Desligue para uma corrida pura.</small></span></label>
 ${L.map(o=>`<button class=dopt onclick="vsStart('r','${o[0]}')"><b>${esc(o[1])}</b><span>${esc(o[2]||'')}</span></button>`).join('')}<button class="dbtn gh" onclick="vsDel('vsm')">Voltar</button></div>`};
 window.vsStart=(t,id)=>{if(!DC.host)return;const n=1+Math.max(0,...Object.keys(DC.evs).map(i=>+(/^v(\d+)$/.exec(DC.evs[i].x||'')||[0,0])[1]),+(/^v(\d+)$/.exec(VS.g||'')||[0,0])[1]);const g='v'+n;
 NET.set(DC.cod,'k',`v:${t}${VS.pk.gf?1:0}:${id}:${g}`).catch(()=>{});vsDel('vsm');vsSet(t,id,VS.pk.gf,g)};
 function vsSet(t,id,gf,g){if(VS.ph==='run'||VS.ph==='cd')return;vsReset();VS.g=g;VS.t=t;VS.id=id;VS.gf=+gf?1:0;VS.ph='ask';VS.tOpen=Date.now()-1500;const dm=document.getElementById('dcm');if(dm)dm.remove();vsPrompt()}
-function vsReset(){clearInterval(VS.iv);VS.iv=null;Object.assign(VS,{ph:'',rdy:{},t0:0,p:0,ch:0,held:0,pen:0,err:0,lastP:0,sentP:0,sentT:0,rp:0,fx:{},inc:null,q:[],fin:{me:null,ri:null},egg:0,eggN:0,used:0,lf:null,res:null,gone:0});['vsw','vsb','vsn','vsr','vst','vsfog','vsres','vscd','vsg','vshud','vsm'].forEach(vsDel);document.body.classList.remove('vsrun','vs-fog')}
+function vsReset(){clearInterval(VS.iv);VS.iv=null;Object.assign(VS,{ph:'',rdy:{},t0:0,p:0,ch:0,held:0,pen:0,err:0,lastP:0,sentP:0,sentT:0,rp:0,fx:{},inc:null,q:[],fin:{me:null,ri:null},egg:0,eggN:0,used:0,lf:null,res:null,gone:0,wd:0});['vsw','vsb','vsn','vsr','vst','vsfog','vsres','vscd','vsg','vshud','vsm'].forEach(vsDel);document.body.classList.remove('vsrun','vs-fog')}
 window.vsPrompt=()=>{if(VS.ph!=='ask')return;const m=vsEl('vsm','duo-m'),me=VS.rdy[DC.uid],oth=Object.keys(VS.rdy).some(u=>u!==DC.uid);
-m.innerHTML=`<div class=dcard style="text-align:left"><small>🏁 CORRIDA COMPETITIVA</small><h2 style="margin:2px 0 6px">${esc(vsTitle(VS.t,VS.id))}</h2><p class=dsm style="margin-top:0">${esc(DC.host?'Você chamou':vsOth()+' chamou')} ${DC.host?esc(vsOth()):'você'} para uma corrida. Os dois jogam o mesmo caso ao mesmo tempo. Vence quem acusar certo primeiro. Erros custam 20 segundos.</p>
+m.innerHTML=`<div class=dcard style="text-align:left"><small>🏁 CORRIDA COMPETITIVA</small><h2 style="margin:2px 0 6px">${esc(vsTitle(VS.t,VS.id))}</h2><p class=dsm style="margin-top:0">${esc(DC.host?'Você chamou':vsOth()+' chamou')} ${DC.host?esc(vsOth()):'você'} para uma corrida. Os dois jogam o mesmo caso ao mesmo tempo. Vence quem acusar certo com o menor tempo. Cada erro soma 20 segundos ao seu tempo, e o rival pode ter até esse tempo para te alcançar.</p>
 <div class=vsrules><span>${VS.gf?'⚡ Golpes ligados: investigar bem enche a barra e dá um golpe para atrapalhar o rival. Com um golpe guardado, dá para defender ou rebater o do rival.':'🏁 Corrida pura, sem golpes.'}</span></div>
 <p class=dsm>${me?(oth?'Começando…':'Aguardando '+esc(vsOth())+' ficar pronto…'):oth?esc(vsOth())+' já está pronto.':''}</p>
 ${me?'':`<button class=dbtn onclick="vsReady()">Estou pronto</button>`}<button class="dbtn gh" onclick="vsCancel()">${me?'Cancelar':'Recusar'}</button></div>`};
@@ -58,6 +58,7 @@ function vsProg(){try{if(VS.t==='m'){return C&&S?pct():0}const c=rqC(VS.id);if(!
 function vsTick(){if(VS.ph!=='run'&&VS.ph!=='out')return;const now=Date.now();
 if(VS.ph==='run'){
  const p=vsProg();if(p>VS.p){if(VS.gf&&!VS.held){VS.ch=Math.min(VSCH,VS.ch+(p-VS.p));if(VS.ch>=VSCH){VS.held=1;VS.ch=0;vsNote('⚡ Você ganhou um golpe!');vsSnd('chime')}}VS.p=p}
+ if(VS.fin.ri&&VS.fin.ri.ok&&now-VS.t0+VS.pen>VS.fin.ri.tm){vsNote('⌛ O tempo de '+vsOth()+' não foi superado.');vsFinish(0,{out:1});return}
  if(p!==VS.sentP&&(now-VS.sentT>1800)){VS.sentP=p;VS.sentT=now;vsEmit('vp',{p})}
  /* fim */
  if(VS.t==='m'){if(C&&S&&S.won)vsFinish(1,{sc:score().r});else if(C&&S&&S.strikes>=3)vsFinish(0,{out:1});else if(MENU||!C||C.id!==VS.id){VS.gone++;if(VS.gone>=4)vsFinish(0,{ff:1})}else VS.gone=0}
@@ -66,15 +67,16 @@ if(VS.ph==='run'){
 for(const k in VS.fx){if(VS.fx[k]<now){delete VS.fx[k];vsFxOff(k)}}
 vsHud()}
 function vsFinish(ok,x){if(VS.ph!=='run')return;x=x||{};const tm=Date.now()-VS.t0+VS.pen;VS.ph=ok?'end':'out';VS.fin.me={ok,tm,er:VS.err,sc:x.sc==null?'':x.sc,ff:x.ff?1:0,out:x.out?1:0,ts:Date.now()};
-if(VS.t==='m'&&ok){try{CUT=null;clearTimeout(CTM);AU.vstop()}catch(e){}}
-vsEmit('vf',{ok:ok?1:0,tm,er:VS.err,sc:String(x.sc==null?'':x.sc),ff:x.ff?1:0,out:x.out?1:0});if(ok){vsNote('🏁 Acusação enviada! Conferindo o resultado…');setTimeout(vsResolve,1600)}else vsResolve()}
+if(VS.t==='m'&&(ok||x.out)){try{CUT=null;clearTimeout(CTM);AU.vstop()}catch(e){}}
+vsEmit('vf',{ok:ok?1:0,tm,er:VS.err,sc:String(x.sc==null?'':x.sc),ff:x.ff?1:0,out:x.out?1:0});if(ok){vsNote('🏁 Acusação enviada! Conferindo o resultado…');setTimeout(()=>{VS.wd=1;vsResolve()},1600+VS.pen)}else vsResolve()}
 function vsResolve(){const m=VS.fin.me,r=VS.fin.ri;let w=null;
-if(m&&m.ok&&r&&r.ok)w=m.ts<=r.ts?'me':'ri';else if(m&&m.ok)w='me';else if(r&&r.ok)w='ri';else if(m&&r&&r.ff&&!m.ff)w='me';else if(m&&r&&m.ff)w='ri';else if(m&&r)w='draw';
+if(r&&r.ok&&!m)return;if(m&&m.ok&&!r&&!VS.wd)return;
+if(m&&m.ok&&r&&r.ok)w=m.tm<r.tm?'me':m.tm>r.tm?'ri':(m.ts<=r.ts?'me':'ri');else if(m&&m.ok)w='me';else if(r&&r.ok)w='ri';else if(m&&r&&r.ff&&!m.ff)w='me';else if(m&&r&&m.ff)w='ri';else if(m&&r)w='draw';
 if(VS.ph==='out'&&!w){vsHud();return}
 if(w&&!VS.res){VS.res=w;vsResult()}}
 window.vsResult=()=>{const w=VS.res,m=VS.fin.me,r=VS.fin.ri;vsDel('vsw');vsDel('vsg');vsSnd(w==='me'?'chime':'thud');
 const stat=(o,n)=>o?`<div class=vscol><b>${esc(n)}</b><span>${o.ff?'Desistiu':o.ok?'Acusou certo':o.out?'Arquivado':'Não terminou'}</span><span>Tempo: <b>${vsFmt(o.tm)}</b></span><span>Erros: <b>${o.er}</b></span>${o.sc!==''&&o.sc!=null?`<span>Nota: <b>${VS.t==='r'?'★'.repeat(+o.sc||0):esc(o.sc)}</b></span>`:''}</div>`:`<div class=vscol><b>${esc(n)}</b><span>Ainda jogando…</span></div>`;
-const e=vsEl('vsres','duo-m');e.style.zIndex=2500;e.innerHTML=`<div class=dcard><small>🏁 ${esc(vsTitle(VS.t,VS.id))}</small><div class=vsbig style="color:${w==='me'?'#6fd18f':w==='ri'?'#e0645c':'#eaa73c'}">${w==='me'?'VOCÊ VENCEU':w==='ri'?'VOCÊ PERDEU':'EMPATE'}</div><p class=dsm>${w==='me'?(r&&r.ff?esc(vsOth())+' desistiu.':'Você acusou certo primeiro.'):w==='ri'?(m&&m.ff?'Você saiu da corrida.':esc(vsOth())+' acusou certo primeiro.'):'Os dois ficaram sem solução.'}</p><div class=vscols>${stat(m,vsMe())}${stat(r,vsOth())}</div><button class=dbtn onclick="vsEnd(1)">Voltar à sala</button><button class="dbtn gh" onclick="vsEnd(0)">Sair da corrida</button></div>`};
+const e=vsEl('vsres','duo-m');e.style.zIndex=2500;e.innerHTML=`<div class=dcard><small>🏁 ${esc(vsTitle(VS.t,VS.id))}</small><div class=vsbig style="color:${w==='me'?'#6fd18f':w==='ri'?'#e0645c':'#eaa73c'}">${w==='me'?'VOCÊ VENCEU':w==='ri'?'VOCÊ PERDEU':'EMPATE'}</div><p class=dsm>${w==='me'?(r&&r.ff?esc(vsOth())+' desistiu.':(m&&r&&r.ok&&m.ok?'Você acusou certo com o menor tempo.':'Você acusou certo e '+esc(vsOth())+' não te alcançou.')):w==='ri'?(m&&m.ff?'Você saiu da corrida.':esc(vsOth())+' acusou certo com menos tempo.'):'Os dois ficaram sem solução.'}</p><div class=vscols>${stat(m,vsMe())}${stat(r,vsOth())}</div><button class=dbtn onclick="vsEnd(1)">Voltar à sala</button><button class="dbtn gh" onclick="vsEnd(0)">Sair da corrida</button></div>`};
 window.vsEnd=toLobby=>{clearInterval(VS.iv);VS.iv=null;const sn=VS.snap;
 if(sn){try{if(VS.t==='m'){const c=CASES.find(x=>x.id===VS.id);try{save()}catch(e){}toMenu();try{localStorage.removeItem(c.key)}catch(e){}c.key=sn.key;if(sn.ls!=null)localStorage.setItem(sn.key,sn.ls);if(sn.done===undefined)delete META.done[VS.id];else META.done[VS.id]=sn.done;if(sn.p===undefined)delete META.p[VS.id];else META.p[VS.id]=sn.p;if(META.rk){if(sn.rk===undefined)delete META.rk[VS.id];else META.rk[VS.id]=sn.rk}}
  else{const r=RQM();if(sn.prog===undefined)delete r.prog[VS.id];else r.prog[VS.id]=sn.prog;if(sn.done===undefined)delete r.done[VS.id];else r.done[VS.id]=sn.done;if(sn.how===undefined&&META.how)delete META.how.rq;try{rqExit()}catch(e){}}
@@ -86,7 +88,7 @@ window.vsQuit=()=>{if(!confirm('Desistir da corrida? O rival vence.'))return;vsF
 
 /* ---------- barra no topo ---------- */
 function vsHud(){if((VS.ph!=='run'&&VS.ph!=='out')||DC.open)return vsDel('vshud');const e=vsEl('vshud');const now=Date.now(),t=vsFmt(now-VS.t0+VS.pen),ch=Math.round(100*VS.ch/VSCH);
-e.innerHTML=`<span class=vsav>${dcAvParc(24)}</span><span class=vsrb><i style="width:${VS.rp}%"></i><em>${esc(dcFirst(vsOth()))} ${VS.rp}%</em></span><button class=vstm onclick="vsEgg()" aria-label="Tempo">${VS.ph==='out'?'⌛':t}</button>${VS.gf?`<button class="vsgb ${VS.held?'on':''}" onclick="vsGolpes()" aria-label="Golpes"><i style="height:${VS.held?100:ch}%"></i><b>⚡</b></button>`:''}<button class=vsx onclick="vsQuit()" aria-label="Desistir">✕</button>`;
+e.innerHTML=`<span class=vsav>${dcAvParc(24)}</span><span class=vsrb><i style="width:${VS.rp}%"></i><em>${esc(dcFirst(vsOth()))} ${VS.rp}%</em></span><button class=vstm onclick="vsEgg()" aria-label="Tempo">${VS.ph==='out'?'⌛':t+(VS.err?' ✖'+VS.err:'')}</button>${VS.gf?`<button class="vsgb ${VS.held?'on':''}" onclick="vsGolpes()" aria-label="Golpes"><i style="height:${VS.held?100:ch}%"></i><b>⚡</b></button>`:''}<button class=vsx onclick="vsQuit()" aria-label="Desistir">✕</button>`;
 if(VS.ph==='out'&&!VS.res){e.querySelector('.vstm').title='Arquivado'}}
 window.vsEgg=()=>{const now=Date.now();if(now-VS.eggT>2500)VS.eggN=0;VS.eggT=now;VS.eggN++;if(VS.eggN>=7&&!VS.egg&&VS.gf){VS.egg=1;VS.held=1;VS.ch=0;vsNote('🔥 Você achou o isqueiro do chefe! Golpe grátis.');vsSnd('chime');vsHud()}};
 function vsNote(t){try{tst(t)}catch(e){}}
@@ -139,7 +141,7 @@ function vsHold(fn,ctx,args){if(!VS.fx.longo||VS.ph!=='run')return fn.apply(ctx,
  if(e.k==='vp'){VS.rp=d.p|0;vsHud()}
  else if(e.k==='vh')vsIncoming(d,e.u);
  else if(e.k==='vd')vsAnswer(d);
- else if(e.k==='vf'){VS.fin.ri={ok:!!d.ok,tm:d.tm|0,er:d.er|0,sc:d.sc||'',ff:!!d.ff,out:!!d.out,ts:e.t};if(VS.ph==='run'&&(d.ok||d.ff)){VS.ph=d.ok?'lost':'won'}vsResolve2()}
+ else if(e.k==='vf'){VS.fin.ri={ok:!!d.ok,tm:d.tm|0,er:d.er|0,sc:d.sc||'',ff:!!d.ff,out:!!d.out,ts:e.t};if(VS.ph==='run'&&d.ff){VS.ph='won'}else if(VS.ph==='run'&&d.ok)vsNote('🏁 '+vsOth()+' acusou certo em '+vsFmt(d.tm|0)+'. Acerte antes desse tempo para vencer!');vsResolve2()}
 }catch(x){}}}
 function vsResolve2(){if(VS.ph==='lost'||VS.ph==='won'){/* o rival terminou primeiro, ou desistiu */const ok=VS.ph==='won';VS.fin.me=VS.fin.me||{ok:false,tm:Date.now()-VS.t0+VS.pen,er:VS.err,sc:'',ff:ok?0:0,ts:Date.now()};VS.ph='end';if(VS.t==='m'){try{CUT=null;clearTimeout(CTM);AU.vstop()}catch(e){}}}vsResolve()}
 /* corrida chamada pelo outro celular */

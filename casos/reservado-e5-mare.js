@@ -20,7 +20,7 @@ const CLAIMS=[
  {id:'q_d3',who:'dora',txt:'“Ninguém passava pelo túnel antes da meia-noite.”',kind:'closed',ct:['q_d3','tabua'],dica:'Procure uma hora, antes da meia-noite, em que a água esteja em 0,30 m ou menos.'},
  {id:'q_n3',who:'lauro',txt:'“O túnel só dá passagem com a água em 0,30 m ou menos, das 21h15 às 23h45.”',kind:'rule',dica:'Confira o relógio dentro e fora dessa janela.'},
  {id:'q_i2',who:'irene',txt:'“O túnel só passa com a maré baixa.”',kind:'rule',dica:'Confira uma hora de maré baixa e uma de maré alta.'},
- {id:'q_b2',who:'bernardo',txt:'“Fui pelo túnel e, da adega, vi alguém puxando o guincho.” (entre 23h01 e 23h27)',kind:'pass',from:23.02,to:23.45,dica:'Ponha o ponteiro entre 23h01 e 23h27 e confira a água.'}
+ {id:'q_b2',who:'bernardo',txt:'“Eu fui. Da adega ouvi uma corrente e vi uma pessoa de luva laranja puxando um cesto coberto com uma lona. Eram 23h12.” (a câmera o perdeu das 23h01 às 23h27)',kind:'pass',from:23.0167,to:23.45,dica:'Ponha o ponteiro entre 23h01 e 23h27 e confira a água.'}
 ];
 const avail=()=>CLAIMS.filter(c=>S.asked.includes(c.id));
 const unlocked=()=>!!(e5()&&S&&S.inv&&S.inv.includes('tabua'));
@@ -129,7 +129,7 @@ window.mareFechar=fechar;
 const infoHtml=h=>{const l=lvl(h),p=pass(h);return '<b style="color:#ffd98a">'+hhmm(h)+' · água em '+fm(l)+' m</b><br>'+(p?'<span class=mrok>O túnel dá passagem.</span>':'<span class=mrno>O túnel não dá passagem: a água está acima de 0,30 m.</span>')+(MR.lay.luz?' A lanterna está '+(lampOn(h)?'acesa':'apagada')+'.':'')};
 const verdict=(c,h)=>{const l=lvl(h),p=pass(h);
  if(c.kind==='closed'){if(h<20||h>24)return{ok:null,t:'Essa fala é sobre o período das 20h à meia-noite. Mova o ponteiro para dentro dele.'};return p?{ok:false,t:'À '+hhmm(h)+' a água estava em '+fm(l)+' m, e o túnel dava passagem. A fala não fecha.'}:{ok:true,t:'À '+hhmm(h)+' a água estava em '+fm(l)+' m, acima de 0,30 m. Nesta hora a fala fecha. Procure outra hora.'}}
- if(c.kind==='pass'){if(h<c.from||h>c.to)return{ok:null,t:'A fala é sobre as '+hhmm(c.from)+' às '+hhmm(c.to-0.30)+'. Mova o ponteiro para dentro desse período.'};return p?{ok:true,t:'À '+hhmm(h)+' a água estava em '+fm(l)+' m: o túnel dava passagem. A fala fecha.'}:{ok:false,t:'Nesta hora a água estava acima de 0,30 m. A fala não fecha.'}}
+ if(c.kind==='pass'){if(h<c.from||h>c.to)return{ok:null,t:'A fala é sobre o período das '+hhmm(c.from)+' às '+hhmm(c.to)+'. Mova o ponteiro para dentro desse período.'};return p?{ok:true,t:'À '+hhmm(h)+' a água estava em '+fm(l)+' m: o túnel dava passagem. A fala fecha.'}:{ok:false,t:'Nesta hora a água estava acima de 0,30 m. A fala não fecha.'}}
  return{ok:true,t:'À '+hhmm(h)+' a água estava em '+fm(l)+' m: '+(p?'o túnel dava passagem':'o túnel não dava passagem')+'. A régua confirma a regra.'}};
 window.mareConferir=id=>{const c=CLAIMS.find(x=>x.id===id);if(!c||!e5())return;const m=st(),h=m.h,v=verdict(c,h);m.t=m.t||{};m.t[id]=v.t;
  if(v.ok===null){try{tst(v.t)}catch(e){}save();redraw();return}
@@ -163,6 +163,9 @@ function ui(){let c=document.getElementById('mrchip');const show=e5()&&unlocked(
  c.innerHTML='<span>🌊</span><b>'+n+'/'+Math.max(A.length,1)+'</b>';if(n>(window.MRAN||0)){c.classList.remove('jump');void c.offsetWidth;c.classList.add('jump')}window.MRAN=n;
  if(!S.mareSeen){S.mareSeen=1;try{save()}catch(x){}setTimeout(()=>{try{tst('🌊 Relógio da Maré liberado: confira as falas com a maré.')}catch(x){}},700)}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{ui()}catch(e){}return r}}
+
+/* a mensagem da chefe Regina no Farol também toca a voz gravada (e5_r_regina) */
+{const _gs=window.espGuiaShow;if(typeof _gs==='function')window.espGuiaShow=function(t){const r=_gs.apply(this,arguments);try{if(e5()&&window.E5REGINA&&t===window.E5REGINA&&typeof AU!=='undefined'&&AU.f&&typeof VOZ!=='undefined'){const f=(typeof plv==='function'&&plv().g==='f'&&VOZ.e5_r_regina_a)||VOZ.e5_r_regina;if(f){const a=new Audio(f);a.volume=.9;a.play().catch(()=>{});window.__e5rg=a}}}catch(x){}return r}}
 
 /* ================= A Descida (final) ================= */
 const tunelSvg=(z,luz,nicho,gz)=>{gz=gz==null?z:gz;const cx=186,cy=215,D=4,D0=-3;

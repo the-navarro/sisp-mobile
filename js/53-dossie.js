@@ -66,7 +66,7 @@ window.dosChip=id=>{if(!aberto())return '';const i=DOS.vz.findIndex(v=>v.caso===
  return `<div class=dschip>📁 <span><b>Vazamento registrado no Dossiê</b>${E(DOS.vz[i].tit)}</span></div>`};
 /* mensagem da Corregedoria depois da ligação de fim de cidade */
 window.dosCidade=cid=>{if(!DOS.contato[cid])return false;const d=st();if(d.ct[cid])return false;if(cid!=='tir'&&!d.ini)return false;
- if(cid==='tir')d.ini=Date.now();d.ct[cid]=Date.now();sv();D={msg:cid,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
+ if(cid==='tir'){d.ini=Date.now();const f=META.trfin||{};['nf','pir','bh'].forEach(c=>{if(f[c]&&!d.ct[c])d.ct[c]=Date.now()})}d.ct[cid]=Date.now();sv();D={msg:cid,novo:1};draw();try{AU.fx('chime')}catch(e){}return true};
 window.dosMsgAbrir=()=>{const c=D&&D.msg;D={tab:c==='tir'?'vz':'ct'};st().ctl=ctLista().length;sv();draw()};
 
 function telaMsg(){const c=D.msg,L=DOS.contato[c],n=L.length;
@@ -125,7 +125,7 @@ function telaDos(){const R=regs(),c=cidAtual(),ct=ctNaoLidas(),nv=novos();
  const body=D.tab==='su'?abaSu():D.tab==='rede'?abaRede():D.tab==='ct'?abaCt():abaVz();
  return `<div class=dsw><span class=dsst>CONFIDENCIAL<br>CORREGEDORIA</span><div class=dshd><b>Dossiê dos Vazamentos<small>${c?E(c.n)+' · ':''}${R.length} ${R.length===1?'vazamento':'vazamentos'}</small></b><button class=ponx onclick="dosFechar()">Fechar</button></div>
  <div class=dstb>${tabs.map(([k,t,d])=>`<button class="${D.tab===k?'on':''}" onclick="dosTab('${k}')">${t}${d?'<i></i>':''}</button>`).join('')}</div>
- <div class=dsbd>${body}</div>${D.tab==='rede'?vzModal():''}${D.tab==='vz'||(D.tab==='rede'&&D.vm)?sheet():''}</div>`}
+ <div class=dsbd>${window.revPend&&revPend()?`<button class=ponbtn style="width:100%;margin:0 0 12px" onclick="dosFechar();revRetomar()">Retomar: o caderno da Boreal</button>`:''}${body}</div>${D.tab==='rede'?vzModal():''}${D.tab==='vz'||(D.tab==='rede'&&D.vm)?sheet():''}</div>`}
 function draw(){let el=document.getElementById('dosov');
  if(!D||(typeof MENU!=='undefined'&&!MENU)){if(el)el.remove();D=null;return}
  if(!el){el=document.createElement('div');el.id='dosov';el.setAttribute('role','dialog');document.body.appendChild(el)}

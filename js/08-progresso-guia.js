@@ -1,5 +1,5 @@
 let SU,LO,CL,RES,TL,DD,DH,EV,TS,NT,TOTAL_Q,TOTAL_C,LOCT,SL;
-const isLk=id=>!!(C&&C.lock&&(id===C.lock.id||(C.lock.libera||[]).includes(id)));const isOpc=id=>!!(C&&C.opcional&&C.opcional.includes(id));
+const isLk=id=>!!(C&&C.lock&&!S.dec&&(id===C.lock.id||(C.lock.libera||[]).includes(id)));const isOpc=id=>!!(C&&C.opcional&&C.opcional.includes(id));
 const qOk=q=>(!q[2]||S.an.includes(q[2]))&&(!q[5]||S.asked.includes(q[5]));
 const roomDone=l=>l.c.every(c=>S.inv.includes(c[0])&&(isLk(c[0])||isOpc(c[0])||(CL[c[0]]&&CL[c[0]].h)||S.an.includes(c[0])));
 const solveOk=()=>{if(!C.esp)return S.ded.length>=C.thr&&!LO.some(l=>!locOpen(l.id))&&!toAn().length&&!lbWt().length;const r=rdState();return !LO.some(l=>!isLo(l.id))&&r.col[0]===r.col[1]&&!toAn().length&&!lbWt().length};
@@ -35,6 +35,7 @@ const nxt=()=>{const r=rdState(),un=LO.filter(l=>locOpen(l.id)&&l.c.some(c=>!S.i
 if(!S.cd1&&S.seen>=4&&!S.inv.length&&!S.asked.length)return G('Comece pelo Caderno ('+(S.cdv||[]).filter(x=>CDT.some(t=>t[0]===x)).length+'/'+CDT.length+')','Abra o app Caderno e visite todas as abas: Ocorrência, Cronologia e Anotações. Depois dele, o app Locais chega por notificação.','caderno','Abrir Caderno');
 if(un.length){const l=un.find(l=>l.id===S.loc)||un[0];return G('1. Colete as provas da cena ('+r.col[0]+'/'+r.col[1]+')',`No app Locais, toque em "Coletar" nos itens de "${l.n}". Recolha tudo antes de seguir: o próximo passo é a perícia.`,'locations','Abrir Locais',`S.loc='${l.id}';`)}
 if(!C.tut&&(S.ld||[]).length)return G('Leia o laudo do Dr. José','O laudo de '+(CL[S.ld[0]]?CL[S.ld[0]].n:'uma prova')+' ficou pronto. Abra a conversa com ele: só depois de ler o laudo as perguntas novas e as conexões do Quadro ficam liberadas.',lbTab?lbTab():'interrogate','Abrir a conversa com o Dr. José','LBO=1;S.lun=0;');
+if(pa.length&&S.dec&&pa.includes(C.lock.id))return G('2. Mande '+((CL[C.lock.id]&&CL[C.lock.id].n)||'a prova destrancada')+' para a Perícia','Você abriu a trava. O que estava guardado ali ainda precisa do laudo do Dr. José: mande para a Perícia e converse enquanto espera. É o laudo que revela o motivo.','lab','Ir à Perícia');
 if(pa.length)return G('2. Leve as provas à Perícia',`${pa.length} prova(s) aguardam envio ao laboratório. O Dr. José demora um pouco em cada laudo, então mande tudo e converse enquanto espera: cada laudo libera perguntas mais duras.`,'lab','Ir à Perícia');
 const sq=SU.find(s=>nq(s)&&s.id===S.su)||SU.find(s=>nq(s));
 if(sq)return G('3. Converse com os suspeitos ('+r.talk+' pergunta(s))',`${fn(sq)} tem ${nq(sq)} pergunta(s) nova(s). Converse com todos antes de ir ao Quadro: cada resposta pode abrir cenários e pistas.`,'interrogate','Interrogar '+fn(sq),`S.su='${sq.id}';CHPRE=1;`);
