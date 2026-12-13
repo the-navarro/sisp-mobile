@@ -260,7 +260,7 @@ def frame_b1(t):
         q.cola(cola, 225, cy, ang=ang, a=min(1.0, prog(t, 4.4, 4.7)))
     if t >= 6.2:
         e = lerp(1.8, 1.0, ease(prog(t, 6.2, 6.7)))
-        q.cola(carimbo('PRESO'), 268, 342, ang=-14, esc=e, a=0.92 * prog(t, 6.2, 6.5))
+        q.cola(carimbo('PRESO'), 286, 362, ang=-14, esc=e, a=0.92 * prog(t, 6.2, 6.5))
     poeira(q, t, 28, 21, a=0.4)
     return q.final()
 
