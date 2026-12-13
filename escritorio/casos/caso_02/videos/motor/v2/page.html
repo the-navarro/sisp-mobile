@@ -16,7 +16,7 @@
 </svg>
 <script src="lib.js"></script><script src="scenes.js"></script>
 <script>
-const ASSETS=['dora_busto_600','dora_600','graca_600','lauro_600','irene_600','gastao_600','bernardo_600','radio','porta','luvas','caixa','gerador','chave','guincho','lama','tabua','diario'];
+const ASSETS=['dora_busto_600','dora_cabeca_600','dora_rabo_600','dora_600','graca_600','lauro_600','irene_600','gastao_600','bernardo_600','radio','porta','luvas','caixa','gerador','chave','guincho','lama','tabua','diario'];
 window.PRONTO=(async()=>{
   const st=document.getElementById('stat');
   window.__imgs=[];await Promise.all(ASSETS.map(n=>new Promise((ok,er)=>{const im=new Image();im.onload=()=>{im.decode().then(ok,ok)};im.onerror=()=>er(n);im.src='img/'+n+'.png';window.__imgs.push(im);})));

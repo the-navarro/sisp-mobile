@@ -118,20 +118,23 @@ function ik2(S, T, l1, l2, lado) {
   const E = cs.reduce((m, e) => (lado * (e[0] - S[0]) > lado * (m[0] - S[0]) ? e : m));
   return [E, [S[0] + ux * dok, S[1] + uy * dok]];
 }
-// calcula as juntas em unidades (pés = 0,0)
+// calcula as juntas em unidades (pés = 0,0). o.fem = true: proporções femininas (só Dora); o capitão usa as medidas originais.
+const MEDIDAS = { masc: { ombro: 9.0, ombroY: 2.2, braco: [17, 15], maoX: 3, maoY: 28.5, quad: 4.8, coxa: [24.5, 22.5], pe: 5.2 },
+  fem: { ombro: 6.3, ombroY: 2.4, braco: [16.2, 14.2], maoX: 2.6, maoY: 26.8, quad: 4.2, coxa: [24.2, 22.0], pe: 4.4 } };
 function juntas(o) {
+  const M = o.fem ? MEDIDAS.fem : MEDIDAS.masc;
   const P = o.P || [0, -50], L = o.lean || 0;
   const n0 = rot2([0, -32], L), N = [P[0] + n0[0], P[1] + n0[1]];
   const hh = rot2([0, -9.6], L), Hc = [N[0] + hh[0], N[1] + hh[1]];
   const S = {}, E = {}, Wr = {}, HJ = {}, K = {}, A = {};
   for (const side of [-1, 1]) {
-    const off = rot2([side * 9.0, 2.2], L);
+    const off = rot2([side * M.ombro, M.ombroY], L);
     S[side] = [N[0] + off[0], N[1] + off[1]];
-    const alvo = (o.hands && o.hands[side]) || [S[side][0] + side * 3, S[side][1] + 28.5];
-    [E[side], Wr[side]] = ik2(S[side], alvo, 17, 15, side);
-    HJ[side] = [P[0] + side * 4.8, P[1] + 2];
-    const pe = (o.feet && o.feet[side]) || [side * 5.2, -2.4];
-    [K[side], A[side]] = ik2(HJ[side], pe, 24.5, 22.5, side);
+    const alvo = (o.hands && o.hands[side]) || [S[side][0] + side * M.maoX, S[side][1] + M.maoY];
+    [E[side], Wr[side]] = ik2(S[side], alvo, M.braco[0], M.braco[1], side);
+    HJ[side] = [P[0] + side * M.quad, P[1] + 2];
+    const pe = (o.feet && o.feet[side]) || [side * M.pe, -2.4];
+    [K[side], A[side]] = ik2(HJ[side], pe, M.coxa[0], M.coxa[1], side);
   }
   return { P, N, Hc, S, E, W: Wr, HJ, K, A };
 }
@@ -156,57 +159,72 @@ function luva(Wp, d, s, side, fecha = 0.4) {
   return `<g transform="translate(${f(Wp[0])} ${f(Wp[1])}) rotate(${f(ang)})"><g fill="${_MAO}" stroke="${_MAO2}" stroke-width="${f(0.28 * u)}" stroke-linejoin="round">${pol}${dedos}${palma}</g>${lin}${cuff}<rect x="${f(-2.2 * u)}" y="${f(0.5 * u)}" width="${f(1.0 * u)}" height="${f(3.2 * u)}" rx="${f(0.5 * u)}" fill="${_MAO3}" opacity=".45"/></g>`;
 }
 const _ROUPA = '#8fb9cf', _ROUPA2 = '#6f98b0', _ROUPA3 = '#a9cfe2', _BOTA = '#2a1d16';
-// Dora (culpada): macacão azul-claro, busto do jogo (rosto), crachá no pescoço, luvas laranja, botas.
-// o: x,y (pés, px), s (px por unidade), lean, P, hands{-1,1}, feet{-1,1}, fecha{-1,1}, seg(side)->svg (objeto na mão), modo ('cor'|'sil')
+// Dora (culpada): corpo feminino adulto (o.fem = true nas cenas). Cabeça = busto do jogo (retrato av('dora')) sem o rabo
+// e sem os ombros (img/dora_cabeca_600.png), com 6% a mais; rabo de cavalo em img/dora_rabo_600.png, girando de leve;
+// macacão azul-claro ajustado, cinto na cintura, mangas arregaçadas, luvas laranja menores, botas.
+// o: x,y (pés, px), s (px por unidade), lean, P, hands{-1,1}, feet{-1,1}, fecha{-1,1}, seg(side)->svg (objeto na mão),
+// rabo (graus extras de balanço), contorno (true: contorno de luz fino, para cenas escuras)
+const _PELE = '#b98660', _PELE2 = '#9c6d4c', _CINTO = '#4b3a2a';
 function dora(o) {
-  const s = o.s, J = juntas(o), px = p => [o.x + p[0] * s, o.y + p[1] * s];
-  const idm = 'url(#gRoupa)';
-  let out = '';
+  const s = o.s, J = juntas(Object.assign({}, o, { fem: true })), px = p => [o.x + p[0] * s, o.y + p[1] * s];
   const P = J.P, L = o.lean || 0;
-  // pernas (macacão)
+  const pt = p => px([P[0] + rot2(p, L)[0], P[1] + rot2(p, L)[1]]);
+  let corpo = '';
+  // pernas (macacão, coxa e canela finas) e botas
   for (const side of [-1, 1]) {
     const hj = px(J.HJ[side]), k = px(J.K[side]), a = px(J.A[side]);
-    out += `<path d="${cap(hj, 4.6 * s, k, 3.4 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.45 * s)}" stroke-linejoin="round"/>`;
-    out += `<path d="${cap(k, 3.4 * s, a, 2.5 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.45 * s)}" stroke-linejoin="round"/>`;
-    // prega e bolso do joelho
-    out += ell(k[0], k[1], 3.1 * s, 2.0 * s, '#7ea6bd', 'opacity=".8"');
-    // bota
-    const bx = a[0] + side * 0.8 * s, by = a[1] + 0.8 * s;
-    out += `<path d="M${f(bx - 2.6 * s)} ${f(by - 3.4 * s)}L${f(bx + 2.6 * s)} ${f(by - 3.4 * s)}L${f(bx + 3.0 * s)} ${f(by + 0.3 * s)}Q${f(bx + side * 5.6 * s)} ${f(by + 0.6 * s)} ${f(bx + side * 5.6 * s)} ${f(by + 2.0 * s)}L${f(bx - 3 * s)} ${f(by + 2.0 * s)}Z" fill="${_BOTA}" stroke="#120b08" stroke-width="${f(0.3 * s)}"/>`;
-    out += `<rect x="${f(bx - 3 * s)}" y="${f(by + 1.6 * s)}" width="${f(8.6 * s)}" height="${f(0.8 * s)}" fill="#0d0907" transform="${side < 0 ? `translate(${f(-2.6 * s)} 0)` : ''}"/>`;
+    corpo += `<path d="${cap(hj, 3.9 * s, k, 2.7 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    corpo += `<path d="${cap(k, 2.7 * s, a, 2.0 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    corpo += ell(k[0], k[1], 2.5 * s, 1.7 * s, '#7ea6bd', 'opacity=".8"');
+    const bx = a[0] + side * 0.6 * s, by = a[1] + 0.8 * s;
+    corpo += `<path d="M${f(bx - 2.1 * s)} ${f(by - 3.0 * s)}L${f(bx + 2.1 * s)} ${f(by - 3.0 * s)}L${f(bx + 2.5 * s)} ${f(by + 0.3 * s)}Q${f(bx + side * 4.8 * s)} ${f(by + 0.6 * s)} ${f(bx + side * 4.8 * s)} ${f(by + 1.8 * s)}L${f(bx - 2.4 * s)} ${f(by + 1.8 * s)}Z" fill="${_BOTA}" stroke="#120b08" stroke-width="${f(0.3 * s)}"/>`;
   }
-  // tronco (afina na cintura), cintura, bolso, zíper
-  const torso = [[-7.2, 4.6], [7.2, 4.6], [8.3, -1], [7.0, -8], [6.4, -14], [7.8, -20], [10.4, -26], [10.8, -31.6], [-10.8, -31.6], [-10.4, -26], [-7.8, -20], [-6.4, -14], [-7.0, -8], [-8.3, -1]].map(p => { const r = rot2(p, L); return px([P[0] + r[0], P[1] + r[1]]); });
-  out += `<polygon points="${torso.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-  const cinto = [[-7.6, 1.4], [7.6, 1.4], [7.9, -1.6], [-7.9, -1.6]].map(p => { const r = rot2(p, L); return px([P[0] + r[0], P[1] + r[1]]); });
-  out += poly(cinto, '#4b3a2a', 'stroke="#2a1e14" stroke-width="0.6"');
-  const fi = rot2([0, -0.1], L), fiv = px([P[0] + fi[0], P[1] + fi[1]]);
-  out += rect(fiv[0] - 1.1 * s, fiv[1] - 1.1 * s, 2.2 * s, 2.0 * s, '#c9a24a', 'rx="0.5"');
-  const z0 = rot2([0, -2], L), z1 = rot2([0, -30], L);
-  const za = px([P[0] + z0[0], P[1] + z0[1]]), zb = px([P[0] + z1[0], P[1] + z1[1]]);
-  out += line(za[0], za[1], zb[0], zb[1], '#5d7f95', 0.7);
-  // bolsos do peito/quadril
+  // tronco feminino: quadril largo, cintura marcada, ombros mais estreitos que o quadril
+  const torso = [[-6.8, 4.8], [6.8, 4.8], [8.5, -1], [7.6, -6], [5.5, -13.5], [6.9, -19], [7.2, -23], [6.4, -27.5], [4.8, -30.4], [3.4, -31.6], [-3.4, -31.6], [-4.8, -30.4], [-6.4, -27.5], [-7.2, -23], [-6.9, -19], [-5.5, -13.5], [-7.6, -6], [-8.5, -1]].map(pt);
+  corpo += `<polygon points="${torso.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+  // cinto na cintura, fivela e zíper
+  corpo += poly([[-6.0, -15.2], [6.0, -15.2], [5.8, -12.4], [-5.8, -12.4]].map(pt), _CINTO, 'stroke="#2a1e14" stroke-width="0.6"');
+  const fiv = pt([0, -13.8]);
+  corpo += rect(fiv[0] - 1.0 * s, fiv[1] - 0.9 * s, 2.0 * s, 1.8 * s, '#c9a24a', 'rx="0.5"');
+  corpo += line(...pt([0, -2]), ...pt([0, -29]), '#5d7f95', 0.6);
   for (const side of [-1, 1]) {
-    const b = rot2([side * 5, -9], L), bb = px([P[0] + b[0], P[1] + b[1]]);
-    out += rect(bb[0] - 2.3 * s, bb[1] - 2.2 * s, 4.6 * s, 4.8 * s, 'none', 'stroke="#5d7f95" stroke-width="0.7" rx="0.8" transform="rotate(' + f(L) + ' ' + f(bb[0]) + ' ' + f(bb[1]) + ')"');
+    const bb = pt([side * 4.4, -7.5]);
+    corpo += rect(bb[0] - 1.9 * s, bb[1] - 1.8 * s, 3.8 * s, 4.0 * s, 'none', 'stroke="#5d7f95" stroke-width="0.6" rx="0.7" transform="rotate(' + f(L) + ' ' + f(bb[0]) + ' ' + f(bb[1]) + ')"');
   }
-  // busto do jogo: cabeça, pescoço, ombros, cordão e crachá
-  const bw = 24.5 * s, N = px(J.N);
-  out += `<g transform="rotate(${f(L * 0.8)} ${f(N[0])} ${f(N[1])})">${use('im_dora_busto_600', N[0] - bw / 2, N[1] - 0.77 * bw, bw, bw)}</g>`;
-  // braços (mangas) e luvas
+  // cordão (em V a partir do pescoço) e crachá
+  corpo += line(...pt([-2.4, -31.2]), ...pt([0, -24.2]), '#c0392b', 0.9 * s) + line(...pt([2.4, -31.2]), ...pt([0, -24.2]), '#c0392b', 0.9 * s);
+  const cr = pt([0, -23.2]);
+  corpo += `<rect x="${f(cr[0] - 1.3 * s)}" y="${f(cr[1] - 0.2 * s)}" width="${f(2.6 * s)}" height="${f(3.4 * s)}" rx="0.5" fill="#f3efe6" stroke="#8a8f96" stroke-width="${f(0.3 * s)}" transform="rotate(${f(L)} ${f(cr[0])} ${f(cr[1])})"/>`;
+  // cabeça: busto do jogo sem o rabo e sem os ombros, 6% maior; o rabo atrás, com balanço
+  const bw = 24.5 * s * 1.06, N = px(J.N);
+  const topo = [N[0] - bw / 2, N[1] - 0.77 * bw];
+  const pivo = [topo[0] + bw * 380 / 600, topo[1] + bw * 200 / 600];
+  const balanco = -0.5 * L + (o.rabo || 0);
+  const cabeca = `<g transform="rotate(${f(L * 0.8)} ${f(N[0])} ${f(N[1])})">`
+    + `<g transform="rotate(${f(balanco)} ${f(pivo[0])} ${f(pivo[1])})">${use('im_dora_rabo_600', topo[0], topo[1], bw, bw)}</g>`
+    + `${use('im_dora_cabeca_600', topo[0], topo[1], bw, bw)}</g>`;
+  // braços: manga do macacão até o meio do antebraço (dobrada), depois a pele; luvas laranja menores
+  let bracos = '';
   for (const side of [-1, 1]) {
     const S0 = px(J.S[side]), E0 = px(J.E[side]), W0 = px(J.W[side]);
-    out += `<path d="${cap(S0, 3.6 * s, E0, 3.0 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    out += circ(S0[0], S0[1], 3.2 * s, _ROUPA);
-    out += `<path d="${cap(E0, 3.0 * s, W0, 2.4 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    out += ell(E0[0], E0[1], 3.1 * s, 2.4 * s, '#7ea6bd', 'opacity=".55"');
+    const C0 = [E0[0] + (W0[0] - E0[0]) * 0.5, E0[1] + (W0[1] - E0[1]) * 0.5];
+    bracos += `<path d="${cap(S0, 2.5 * s, E0, 2.3 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    bracos += circ(S0[0], S0[1], 2.4 * s, _ROUPA);
+    bracos += `<path d="${cap(E0, 2.4 * s, C0, 2.3 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    bracos += ell(E0[0], E0[1], 2.4 * s, 1.9 * s, '#7ea6bd', 'opacity=".5"');
+    bracos += `<path d="${cap(C0, 2.3 * s, W0, 1.7 * s)}" fill="${_PELE}" stroke="${_PELE2}" stroke-width="${f(0.3 * s)}" stroke-linejoin="round"/>`;
+    { const ax = W0[0] - E0[0], ay = W0[1] - E0[1], al = Math.hypot(ax, ay) || 1, nx = -ay / al, ny = ax / al; // dobra da manga (perpendicular ao antebraço)
+      bracos += line(C0[0] + nx * 2.3 * s, C0[1] + ny * 2.3 * s, C0[0] - nx * 2.3 * s, C0[1] - ny * 2.3 * s, '#4d6e84', 0.4 * s); }
     const dx = W0[0] - E0[0], dy = W0[1] - E0[1], d = Math.hypot(dx, dy) || 1, u = [dx / d, dy / d];
     const hold = o.seg && o.seg[side] ? o.seg[side](W0, u, s) : '';
-    out += hold && hold.antes ? hold.antes : '';
-    out += luva(W0, u, s * 0.98, side, (o.fecha && o.fecha[side]) !== undefined ? o.fecha[side] : 0.35);
-    out += hold && hold.depois ? hold.depois : '';
+    bracos += hold && hold.antes ? hold.antes : '';
+    bracos += luva(W0, u, s * 0.86, side, (o.fecha && o.fecha[side]) !== undefined ? o.fecha[side] : 0.35);
+    bracos += hold && hold.depois ? hold.depois : '';
   }
-  return out;
+  const figura = corpo + cabeca + bracos;
+  if (!o.contorno) return figura;
+  // contorno de luz fino (cenas escuras): dilatação da silhueta em azul-claro, atrás da figura
+  return `<defs><filter id="rimDora" x="-30%" y="-20%" width="160%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.8" result="g"/><feFlood flood-color="#cfe9ff" flood-opacity=".9"/><feComposite in2="g" operator="in" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#rimDora)">${figura}</g>`;
 }
 // Capitão: só silhueta (casaco longo, quepe), sem rosto. rim: contorno de luz
 function capitao(o) {

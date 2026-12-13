@@ -1,1 +1,130 @@
-{"caso": "caso_02", "fase": "videos", "atualizado": "23:40 UTC", "etapas": [{"id": "roteirista", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/dados.json", "escritorio/casos/caso_02/reservado-e5.js", "escritorio/casos/caso_02/falas_para_audio.md", "ROTEIRO_NOITE_DO_FAROL_BRANCO.md"], "nota": "correções de redação aplicadas", "rodada": 1}, {"id": "companheiros", "status": "dispensado", "arquivos": []}, {"id": "avatares", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/avatares/avatares_extras.js", "escritorio/casos/caso_02/avatares/folha.png"], "nota": "7 retratos conferidos"}, {"id": "provas", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/arte/reservado-e5-arte.js", "escritorio/casos/caso_02/arte/conferencia_provas.png", "escritorio/casos/caso_02/arte/conferencia_cenarios.png"], "nota": "arte alinhada aos dados", "rodada": 2}, {"id": "capa", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/imagens/capa.png", "escritorio/casos/caso_02/imagens/mini.png", "escritorio/casos/caso_02/imagens/cartao.png"], "nota": "capa, mini e cartão"}, {"id": "videos", "status": "concluido", "arquivos": ["assets/v/e5_b0.mp4..e5_b5.mp4 e .jpg", "escritorio/casos/caso_02/videos/", "escritorio/casos/caso_02/videos/conferencia_b0_b5.png", "escritorio/revisao_coerencia/videos_farol_b0_b5.md"], "nota": "b0 a b5 refeitos (2ª rodada, Sonnet); falta Lary ver e ouvir", "pergunta": "Lary: ver e ouvir os seis vídeos; confirmar as provas em destaque (b3 porta, b4 luvas, b5 caixa e depois registro da chave) e a fila (ordem 1 a 6)."}, {"id": "audios", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/audios/", "assets/voz/", "casos/voz.js"], "nota": "9 áudios regravados (falta ouvir)"}, {"id": "texto", "status": "concluido", "arquivos": [], "nota": "apontamentos de redação aplicados", "rodada": 3}, {"id": "coerencia", "status": "concluido", "arquivos": [], "nota": "termos sincronizados", "rodada": 3}, {"id": "falhas", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/mapa_de_pistas.md"], "nota": "pontos de enredo ficam para a Lary decidir", "rodada": 3}, {"id": "sotaque", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/plano_vozes.md"], "nota": "plano de vozes pronto"}, {"id": "diretor-arte", "status": "concluido", "arquivos": ["escritorio/casos/caso_02/biblia_visual.md"], "nota": "bíblia visual pronta"}, {"id": "integrador", "status": "concluido", "arquivos": [], "nota": "textos novos no jogo; teste-casos 0 falhas"}, {"id": "gerente-code", "status": "concluido", "nota": "ENTREGA.md pronto (estado antes da integração)", "arquivos": ["escritorio/casos/caso_02/ENTREGA.md"]}]}
+{
+  "caso": "caso_02",
+  "fase": "videos",
+  "atualizado": "23:48 UTC",
+  "etapas": [
+    {
+      "id": "roteirista",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/dados.json",
+        "escritorio/casos/caso_02/reservado-e5.js",
+        "escritorio/casos/caso_02/falas_para_audio.md",
+        "ROTEIRO_NOITE_DO_FAROL_BRANCO.md"
+      ],
+      "nota": "correções de redação aplicadas",
+      "rodada": 1
+    },
+    {
+      "id": "companheiros",
+      "status": "dispensado",
+      "arquivos": []
+    },
+    {
+      "id": "avatares",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/avatares/avatares_extras.js",
+        "escritorio/casos/caso_02/avatares/folha.png"
+      ],
+      "nota": "7 retratos conferidos"
+    },
+    {
+      "id": "provas",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/arte/reservado-e5-arte.js",
+        "escritorio/casos/caso_02/arte/conferencia_provas.png",
+        "escritorio/casos/caso_02/arte/conferencia_cenarios.png"
+      ],
+      "nota": "arte alinhada aos dados",
+      "rodada": 2
+    },
+    {
+      "id": "capa",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/imagens/capa.png",
+        "escritorio/casos/caso_02/imagens/mini.png",
+        "escritorio/casos/caso_02/imagens/cartao.png"
+      ],
+      "nota": "capa, mini e cartão"
+    },
+    {
+      "id": "videos",
+      "status": "trabalhando",
+      "arquivos": [
+        "assets/v/e5_b0.mp4..e5_b5.mp4 e .jpg",
+        "escritorio/casos/caso_02/videos/",
+        "escritorio/casos/caso_02/videos/conferencia_b0_b5.png",
+        "escritorio/revisao_coerencia/videos_farol_b0_b5.md"
+      ],
+      "nota": "3ª rodada: corpo da Dora refeito como feminino (b2 a b5); cabeça do busto, cenas e sons mantidos",
+      "rodada": 3,
+      "pergunta": "Lary: ver e ouvir os seis vídeos; confirmar as provas em destaque (b3 porta, b4 luvas, b5 caixa e depois registro da chave) e a fila (ordem 1 a 6)."
+    },
+    {
+      "id": "audios",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/audios/",
+        "assets/voz/",
+        "casos/voz.js"
+      ],
+      "nota": "9 áudios regravados (falta ouvir)"
+    },
+    {
+      "id": "texto",
+      "status": "concluido",
+      "arquivos": [],
+      "nota": "apontamentos de redação aplicados",
+      "rodada": 3
+    },
+    {
+      "id": "coerencia",
+      "status": "concluido",
+      "arquivos": [],
+      "nota": "termos sincronizados",
+      "rodada": 3
+    },
+    {
+      "id": "falhas",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/mapa_de_pistas.md"
+      ],
+      "nota": "pontos de enredo ficam para a Lary decidir",
+      "rodada": 3
+    },
+    {
+      "id": "sotaque",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/plano_vozes.md"
+      ],
+      "nota": "plano de vozes pronto"
+    },
+    {
+      "id": "diretor-arte",
+      "status": "concluido",
+      "arquivos": [
+        "escritorio/casos/caso_02/biblia_visual.md"
+      ],
+      "nota": "bíblia visual pronta"
+    },
+    {
+      "id": "integrador",
+      "status": "concluido",
+      "arquivos": [],
+      "nota": "textos novos no jogo; teste-casos 0 falhas"
+    },
+    {
+      "id": "gerente-code",
+      "status": "concluido",
+      "nota": "ENTREGA.md pronto (estado antes da integração)",
+      "arquivos": [
+        "escritorio/casos/caso_02/ENTREGA.md"
+      ]
+    }
+  ]
+}

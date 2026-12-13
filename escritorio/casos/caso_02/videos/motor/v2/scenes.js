@@ -171,9 +171,9 @@ SCENES.b3 = function (t) {
   const hR = kf(t, [[0, rest], [1.7, rest], [2.45, [7, -106]], [2.88, [8, -108]], [3.08, [-27, -58]], [3.9, [-24, -54]], [5.0, [-9, -42]], [7, [-9, -42]]]);
   const resp = Math.sin(t * 2.6) * 0.5;
   const doraO = {
-    x: dX, y: dY, s: ds, lean: t > 3.1 ? -3 : 1, P: [0, -50 + resp * 0.3 + (t < 1.7 ? Math.abs(Math.sin(t * 6)) * -0.8 : 0)],
+    x: dX, y: dY, s: ds, lean: t > 3.1 ? -3 : 1, P: [0.5 * Math.sin(t * 0.9), -50 + resp * 0.3 + (t < 1.7 ? Math.abs(Math.sin(t * 6)) * -0.8 : 0)],
     hands: { 1: hR, '-1': [-12.5, -43 + resp] }, fecha: { 1: 1, '-1': 0.7 },
-    feet: { '-1': [-6.5, -2.4], 1: [6.5, -2.4] },
+    feet: { '-1': [-6.5, -2.4], 1: [6.5, -2.4] }, fem: true, rabo: 2 * Math.sin(t * 4.2) * (t > 3.0 ? 1.6 : 1),
     seg: { 1: (W0, u, s2) => ({ antes: chaveInglesa(W0, Math.atan2(u[1], u[0]) * 180 / Math.PI - 90, s2) }) }
   };
   const doraSvg = dora(doraO);
@@ -489,7 +489,7 @@ SCENES.b5 = function (t) {
   else if (t < 6.8) hL = kf(t, [[6.15, pLig], [6.3, pLig], [6.8, [pLig[0] + 4, pLig[1] - 5]]]);
   else hL = kf(t, [[6.8, [pLig[0] + 4, pLig[1] - 5]], [7.8, rest]]);
   const resp = Math.sin(t * 2.4) * 0.4;
-  const doraO = { x: dx0, y: dy0, s: ds, lean: -2, P: [0, -50 + resp * 0.3], hands: { '-1': hL, 1: [12, -42 + resp] }, fecha: { '-1': 0.55, 1: 0.35 }, feet: { '-1': [-7, -2.4], 1: [7, -2.4] } };
+  const doraO = { x: dx0, y: dy0, s: ds, lean: -2, P: [0.6 * Math.sin(t * 0.9) + 0.3, -50 + resp * 0.3], hands: { '-1': hL, 1: [12, -42 + resp] }, fecha: { '-1': 0.55, 1: 0.35 }, feet: { '-1': [-7, -2.4], 1: [7, -2.4] }, fem: true, rabo: 1.8 * Math.sin(t * 2.4), contorno: true };
   const d = dora(doraO);
   // quando escuro, Dora fica quase só silhueta (apenas luz do relógio)
   const esc = kk === 0 ? 0.9 : (t >= volta && t < volta + 0.4 ? 0.35 : 0);
@@ -655,8 +655,8 @@ SCENES.b4 = function (t) {
   let mundo = escadaCena(t, p);
   // Dora
   const ds = 2.25, dx0 = 236, dy0 = 540;
-  const bob = pausa ? 0 : -1.6 * Math.sin(ciclo * Math.PI);
-  const feet = { '-1': [-6.5 + (quem === -1 ? 1.5 * levanta : 0), -2.4 - (quem === -1 ? 11 * levanta : 0)], 1: [6.5 + (quem === 1 ? -1.5 * levanta : 0), -2.4 - (quem === 1 ? 11 * levanta : 0)] };
+  const bob = pausa ? 0 : -2.2 * Math.sin(ciclo * Math.PI);
+  const feet = { '-1': [-6.5 + (quem === -1 ? 2.2 * levanta : 0), -2.4 - (quem === -1 ? 13 * levanta : 0)], 1: [6.5 + (quem === 1 ? -2.2 * levanta : 0), -2.4 - (quem === 1 ? 13 * levanta : 0)] };
   // mão direita no corrimão; esquerda com a lanterna
   const hR = kf(t, [[0, [20, -52]], [0.8, [21, -56]], [4.0, [22, -57]], [7, [22, -57]]]);
   const hL = [-13 + (pausa ? 0 : 1.2 * Math.sin(ciclo * Math.PI * 2)), -52 + (pausa ? 0 : 1.2 * Math.sin(ciclo * Math.PI))];
@@ -664,7 +664,7 @@ SCENES.b4 = function (t) {
     const ang = -32;
     return { antes: `<g transform="translate(${f(W0[0])} ${f(W0[1])}) rotate(${ang})"><rect x="${f(-2.2 * s2)}" y="${f(-14 * s2)}" width="${f(4.4 * s2)}" height="${f(15 * s2)}" rx="${f(1.2 * s2)}" fill="#1a2128" stroke="#5d6a76" stroke-width="0.6"/><rect x="${f(-3 * s2)}" y="${f(-18 * s2)}" width="${f(6 * s2)}" height="${f(4.6 * s2)}" rx="${f(1 * s2)}" fill="#9aa6b4"/><rect x="${f(-2.4 * s2)}" y="${f(-18.6 * s2)}" width="${f(4.8 * s2)}" height="${f(1.4 * s2)}" fill="#fff4c8"/></g>` };
   };
-  const doraO = { x: dx0, y: dy0, s: ds, lean: 1.5 + 2 * levanta * quem, P: [quem * 0.6 * levanta, -50 + bob * 0.8], hands: { 1: hR, '-1': hL }, fecha: { 1: 1, '-1': 0.8 }, feet, seg: { '-1': flash } };
+  const doraO = { x: dx0, y: dy0, s: ds, lean: 1.5 + 2 * levanta * quem, P: [quem * 1.0 * levanta, -50 + bob], hands: { 1: hR, '-1': hL }, fecha: { 1: 1, '-1': 0.8 }, feet, seg: { '-1': flash }, fem: true, rabo: 2.5 * Math.sin(ciclo * Math.PI * 2) * (pausa ? 0 : 1) };
   const dSvg = dora(doraO);
   // lanterna: cone de luz
   const J = juntas(doraO), wl = [dx0 + J.W[-1][0] * ds, dy0 + J.W[-1][1] * ds];
@@ -827,7 +827,7 @@ SCENES.b2 = function (t) {
   const ds = 1.95, dx0 = 160, dy0 = 582;
   const kn = [(110 - dx0) / ds, (492 - dy0) / ds];            // botão do receptor
   const hL = kf(t, [[0, [-12.5, -42]], [2.2, [-12.5, -42]], [2.9, [kn[0] + 3, kn[1] - 3]], [3.1, kn], [3.7, [kn[0] - 1, kn[1] + 1]], [4.4, [kn[0] + 4, kn[1] - 6]], [5.4, [kn[0] + 4, kn[1] - 6]], [6.2, [-12, -50]]]);
-  const doraO = { x: dx0, y: dy0, s: ds, lean: 2, P: [0, -50 + Math.sin(t * 2.4) * 0.2], hands: { '-1': hL, 1: [12, -42] }, fecha: { '-1': 0.5, 1: 0.35 } };
+  const doraO = { x: dx0, y: dy0, s: ds, lean: 2, P: [0.6 * Math.sin(t * 0.8), -50 + Math.sin(t * 2.4) * 0.2], hands: { '-1': hL, 1: [12, -42] }, fecha: { '-1': 0.5, 1: 0.35 }, fem: true, rabo: 1.8 * Math.sin(t * 2.6) };
   m += ell(dx0, dy0 + 3, 32, 6, '#02060a', 'opacity=".6" filter="url(#b2)"') + dora(doraO);
   // anel dourado no rádio
   const a0 = easeOut(prog(t, 3.9, 4.6));
