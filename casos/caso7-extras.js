@@ -9,7 +9,7 @@ ordem:['receipt',{h:'CELL FIX',s:'Ordem de conserto',l:[['Cliente','Cris Belém'
 clientes:['book',{c:'#c0527a',t1:'CLIENTES',t2:'Unhas da Cris',band:1}],
 esmalte:['vial'],
 chips:['paper',{h:'GAVETA DE CHIPS',tbl:[['SÉRIE','SITUAÇÃO'],['…4476','lacrado'],['…4477','ATIVADO'],['…4478','lacrado']],hl:2}],
-notebook:['monitor',{l:['SÁB 22:10 RESTAURAR BACKUP','WHATSAPP · CRIS B.','ÁUDIO 7:42 · ROSÂNGELA','SÁB 22:31 CÓPIA OK']}],
+notebook:['monitor',{l:['SÁB 22:10 COPIAR CONVERSAS','WHATSAPP · CRIS B.','ÁUDIO 7:42 · ROSÂNGELA','SÁB 22:31 CÓPIA OK']}],
 campainha:['sensor'],
 telas:['phone',{m:['tela','trincada','descarte']}],
 celm:['phone',{m:['te pago 300','caiu','passei']}],
