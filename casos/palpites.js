@@ -26,9 +26,9 @@ c2:[
  beatriz:'Faísca acesa! A chave de 17 mm estava na caixa do figurino, e a grade cedeu por causa de porcas soltas. Vale cruzar a chave com os parafusos da grade.'}}
 ],
 c3:[
-{id:'pa',tipo:'achado',quando:{an:'samples'},ref:'Fala de Helena ("não saí do laboratório") × Planilha dos analisadores (nenhuma amostra entre 21h03 e 21h11; exaustor desligado às 21h05).',prova:'samples',texto:{
- marcos:'A Helena jurou que não saiu do laboratório. Mas a planilha dos analisadores tem uma pausa de 21h03 a 21h11, sem nenhuma amostra, e o exaustor foi desligado às 21h05. Meu faro quer saber onde ela estava nesses oito minutos. Cruza a fala dela com a planilha.',
- beatriz:'Deixa que eu ilumino: a Helena disse que não saiu do laboratório, mas a planilha não tem nenhuma amostra entre 21h03 e 21h11, justo quando o exaustor foi desligado. Confere a fala dela com a planilha.'}},
+{id:'pa',tipo:'achado',quando:{an:'samples'},ref:'Fala de Helena ("não saí do laboratório") × Planilha dos analisadores (nenhuma amostra entre 21h03 e 21h11).',prova:'samples',texto:{
+ marcos:'A Helena jurou que não saiu do laboratório. Mas a planilha dos analisadores tem uma pausa de 21h03 a 21h11, sem nenhuma amostra. Meu faro quer saber onde ela estava nesses oito minutos. Cruza a fala dela com a planilha.',
+ beatriz:'Deixa que eu ilumino: a Helena disse que não saiu do laboratório, mas a planilha não tem nenhuma amostra entre 21h03 e 21h11. Vale saber onde ela estava nesses minutos. Confere a fala dela com a planilha.'}},
 {id:'pb',tipo:'achado',quando:{ask:'q_r2'},ref:'Fala de Rui ("sempre desligo para limpar os filtros") × Registro do painel (exaustor 21h05) e Sensor de CO₂ da parede.',prova:'sensor',texto:{
  marcos:'O Rui falou em limpar filtros em plena festa. Mas o painel mostra o exaustor desligado às 21h05, e o sensor de CO₂ também foi desligado. Duas proteções desligadas quase juntas não parecem limpeza de filtro. Cruza o painel com o sensor.',
  beatriz:'Deixa que eu ilumino: o painel registra o exaustor desligado às 21h05, e o sensor de CO₂ também foi desligado. Duas proteções quase juntas. Filtro de ar não se limpa assim. Cruza o registro do painel com o sensor.'}}
