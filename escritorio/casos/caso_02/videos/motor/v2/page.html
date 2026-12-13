@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style></head><body>
+<svg id="root" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="450" height="800" viewBox="0 0 450 800">
+<defs id="stat">
+<filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="b16" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -0.35"/></filter>
+<filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050a" stop-opacity=".78"/><stop offset=".6" stop-color="#02050a" stop-opacity=".35"/><stop offset="1" stop-color="#02050a" stop-opacity="0"/></linearGradient>
+<linearGradient id="gAco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c7886"/><stop offset=".45" stop-color="#c3ccd8"/><stop offset="1" stop-color="#58626f"/></linearGradient>
+<linearGradient id="gLaton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a1c"/><stop offset=".4" stop-color="#e9c55e"/><stop offset=".7" stop-color="#c79a35"/><stop offset="1" stop-color="#6a4c14"/></linearGradient>
+</defs>
+<g id="dyn"></g>
+</svg>
+<script src="lib.js"></script><script src="scenes.js"></script>
+<script>
+const ASSETS=['dora_busto_600','dora_600','graca_600','lauro_600','irene_600','gastao_600','bernardo_600','radio','porta','luvas','caixa','gerador','chave','guincho','lama','tabua','diario'];
+window.PRONTO=(async()=>{
+  const st=document.getElementById('stat');
+  window.__imgs=[];await Promise.all(ASSETS.map(n=>new Promise((ok,er)=>{const im=new Image();im.onload=()=>{im.decode().then(ok,ok)};im.onerror=()=>er(n);im.src='img/'+n+'.png';window.__imgs.push(im);})));
+  document.getElementById('dyn').innerHTML='';
+  await document.fonts.ready;
+  return true;
+})();
+window.draw=(v,t)=>{document.getElementById('dyn').innerHTML=SCENES[v](t);};
+</script></body></html>

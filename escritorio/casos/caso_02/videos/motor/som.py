@@ -143,7 +143,7 @@ def ambiente_sala(n, nivel, seed=21):
     return passa_faixa(ruido(n, seed), 60, 500) * nivel
 
 
-def _normaliza(x, media_db=-25.0, pico_db=-6.0):
+def _normaliza(x, media_db=-25.0, pico_db=-4.5):
     rms = math.sqrt(np.mean(x ** 2) + 1e-12)
     alvo = 10 ** (media_db / 20)
     x = x * (alvo / rms)
@@ -163,57 +163,134 @@ def faixa_fades(x, dur_entrada=0.5, dur_saida=0.6):
     return x * e
 
 
+def sino(n, at, f=880, dur=0.9, ganho=0.12):
+    """Sininho discreto do anel dourado: senoide com harmônico e queda lenta."""
+    tt = np.arange(int(dur * SR)) / SR
+    x = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 2.01 * tt)) * np.exp(-tt * 5.5)
+    return pulso(n, at, x * env_ataque_queda(len(tt), 0.004, 0.05), ganho)
+
+
+def whoosh(n, at, dur=0.4, ganho=0.1, sobe=True, seed=71):
+    """Passagem de ar: ruído de faixa média com envelope em sino."""
+    m = int(dur * SR)
+    x = passa_faixa(_rng(seed).standard_normal(m), 500, 3200)
+    e = np.sin(np.linspace(0, np.pi, m)) ** (2.0 if sobe else 1.2)
+    return pulso(n, at, x * e, ganho)
+
+
+def obturador(n, at, ganho=0.35):
+    """Disparo de câmera: dois cliques secos e um estalo de flash."""
+    x = clique(n, at, ganho=ganho, seed=41) + clique(n, at + 0.07, ganho=ganho * 0.8, seed=42)
+    return x + baque(n, at + 0.02, f=190, dur=0.08, ganho=ganho * 0.25)
+
+
+def impacto(n, at, ganho=0.6):
+    """Carimbo batendo: baque grave, estalo seco e cauda curta de sala."""
+    x = baque(n, at, f=78, dur=0.55, ganho=ganho)
+    x += clique(n, at, ganho=ganho * 0.8, seed=51)
+    tt = np.arange(int(0.45 * SR)) / SR
+    cauda = passa_faixa(_rng(52).standard_normal(len(tt)), 200, 1400) * np.exp(-tt * 9)
+    return x + pulso(n, at + 0.01, cauda, ganho * 0.22)
+
+
+def passo_agua(n, at, ganho=0.12, seed=61):
+    tt = np.arange(int(0.22 * SR)) / SR
+    x = passa_faixa(_rng(seed).standard_normal(len(tt)), 250, 1800) * np.exp(-tt * 16)
+    return pulso(n, at, x, ganho) + baque(n, at, f=95, dur=0.12, ganho=ganho * 0.5)
+
+
+def clang(n, at, ganho=0.25, seed=81):
+    tt = np.arange(int(0.6 * SR)) / SR
+    x = (np.sin(2 * np.pi * 410 * tt) + 0.6 * np.sin(2 * np.pi * 1130 * tt) + 0.3 * np.sin(2 * np.pi * 1870 * tt)) * np.exp(-tt * 11)
+    x += passa_faixa(_rng(seed).standard_normal(len(tt)), 900, 3500) * np.exp(-tt * 40) * 0.5
+    return pulso(n, at, x, ganho)
+
+
+def tique(n, at, ganho=0.08):
+    return clique(n, at, ganho=ganho, seed=int(at * 100) % 97 + 3)
+
+
 def cena(nome):
     if nome == 'b0':
         n = int(9.0 * SR)
-        x = mar(n, 0.55, 1) * 0.6 + ambiente_sala(n, 0.02, 4)
-        x += gerador(n, 0.012)
-        for k in range(4):
-            x += clique(n, 1.2 + k * 2.0, ganho=0.10, seed=30 + k)
+        x = mar(n, 0.5, 1) * 0.6 + ambiente_sala(n, 0.02, 4) + gerador(n, 0.012)
+        for k, at in enumerate((0.9, 2.0, 3.1, 4.2, 5.3, 6.4)):
+            x += clique(n, at, ganho=0.22, seed=30 + k) + baque(n, at, f=120, dur=0.12, ganho=0.1) + sino(n, at + 0.05, 660 + 40 * k, 0.5, 0.05)
+        x += whoosh(n, 7.1, 1.0, 0.07) + sino(n, 7.75, 880, 1.2, 0.13) + sino(n, 7.85, 1320, 1.0, 0.05)
         return x
     if nome == 'b1':
         n = int(8.2 * SR)
         x = ambiente_sala(n, 0.03, 5)
-        x += pulso(n, 3.3, passa_faixa(ruido(int(0.5 * SR), 8), 400, 2500) * env_ataque_queda(int(0.5 * SR), 0.2, 0.3), 0.18)
-        x += clique(n, 5.2, ganho=0.35, seed=9)
-        x += baque(n, 6.4, f=85, dur=0.4, ganho=0.22)
+        x += pulso(n, 0.6, passa_faixa(ruido(int(1.6 * SR), 8), 1200, 4200) * 0.03 * np.sin(np.linspace(0, np.pi, int(1.6 * SR))) , 1.0)
+        x += pulso(n, 2.2, passa_faixa(ruido(int(1.0 * SR), 9), 1200, 4200) * 0.03 * np.sin(np.linspace(0, np.pi, int(1.0 * SR))), 1.0)
+        x += obturador(n, 3.42) + whoosh(n, 3.45, 0.6, 0.10, False)
+        x += whoosh(n, 3.7, 0.75, 0.09, False, seed=72)
+        x += whoosh(n, 5.2, 0.32, 0.12, True, seed=73)
+        x += impacto(n, 5.5, 0.62)
         return x
     if nome == 'b2':
         n = int(7.0 * SR)
         est = estatica(n, 0.05, 17) * env_ataque_queda(n, 0.6, 0.8)
-        x = est + mar(n, 0.22, 2) * 0.5
-        x += bipe(n, 1.3, 880, 0.16, 0.12) + bipe(n, 1.5, 880, 0.12, 0.10)
-        x += bipe(n, 4.2, 660, 0.18, 0.12)
+        jan = np.zeros(n)
+        t_ = np.arange(n) / SR
+        jan = np.where((t_ > 1.6) & (t_ < 3.7), 1.0, 0.25)
+        x = est * jan * 1.6 + mar(n, 0.18, 2) * 0.5 + ambiente_sala(n, 0.02, 3) + gerador(n, 0.01)
+        x += bipe(n, 1.4, 880, 0.14, 0.11) + bipe(n, 1.58, 880, 0.12, 0.09) + bipe(n, 4.9, 660, 0.18, 0.08)
+        for k in range(8):
+            x += tique(n, 3.0 + k * 0.09, 0.09)
+        x += sino(n, 3.95, 880, 1.2, 0.12) + sino(n, 4.05, 1320, 1.0, 0.04)
         return x
     if nome == 'b3':
         n = int(7.0 * SR)
         x = passa_baixas(ruido(n, 40), 110) * 0.06
-        x += gota(n, n, 0.8, grave=True) * 0.6
-        x += gota(n, n, 2.5, seed=4) * 0.55
-        x += gota(n, n, 4.9, grave=True) * 0.55
-        x += gota(n, n, 6.1, seed=5) * 0.45
-        x += pulso(n, 1.2, passa_faixa(ruido(int(0.5 * SR), 50), 300, 1400) * env_ataque_queda(int(0.5 * SR), 0.05, 0.4), 0.14)
-        x += baque(n, 3.4, f=65, dur=0.5, ganho=0.22)
+        # gotas nos instantes em que tocam a poça
+        for per, ph in ((1.7, 0.2), (2.3, 1.1), (2.9, 2.0)):
+            k = 0
+            while True:
+                at = k * per + 0.28 * per - ph
+                k += 1
+                if at < 0:
+                    continue
+                if at > 6.7:
+                    break
+                x += gota(n, n, at, grave=(k % 2 == 0), seed=3 + k) * 0.5
+        for at in (0.55, 0.95, 1.3, 1.65):
+            x += passo_agua(n, at, 0.12, seed=int(at * 100))
+        x += pulso(n, 2.3, passa_faixa(ruido(int(0.6 * SR), 50), 300, 1400) * env_ataque_queda(int(0.6 * SR), 0.1, 0.4), 0.07)
+        x += clang(n, 3.04, 0.32) + baque(n, 3.04, f=110, dur=0.3, ganho=0.35) + whoosh(n, 2.85, 0.22, 0.12, True, seed=74)
+        x += baque(n, 3.7, f=62, dur=0.5, ganho=0.3) + passo_agua(n, 3.72, 0.16, seed=75)
+        x += sino(n, 4.35, 880, 1.2, 0.1) + sino(n, 5.45, 740, 1.2, 0.1)
         return x
     if nome == 'b4':
         n = int(7.0 * SR)
-        x = ambiente_sala(n, 0.02, 6) + gerador(n, 0.0)
-        for at in (0.6, 1.4, 2.2):
-            x += ferro(n, at, ganho=0.13, seed=int(at * 10))
+        x = ambiente_sala(n, 0.02, 6) + mar(n, 0.12, 9) * 0.5
+        for at in (1.48, 2.38, 3.28, 4.1):
+            x += ferro(n, at, ganho=0.15, seed=int(at * 10)) + clang(n, at, 0.05, seed=int(at * 7))
+        t_ = np.arange(n) / SR
         rangido = passa_faixa(ruido(n, 60), 700, 2600)
-        t = np.arange(n) / SR
-        jan = np.where((t > 1.5) & (t < 4.6), 0.5 + 0.5 * np.sin(2 * np.pi * 1.1 * t), 0.0)
-        x += rangido * jan * 0.07
-        x += clique(n, 4.2, ganho=0.25, seed=12)
+        jan = np.where((t_ > 1.5) & (t_ < 4.6), 0.5 + 0.5 * np.sin(2 * np.pi * 1.1 * t_), 0.0)
+        x += rangido * jan * 0.04
+        x += clique(n, 4.2, ganho=0.22, seed=12) + whoosh(n, 4.95, 0.45, 0.08, True, seed=76)
+        x += sino(n, 4.55, 880, 1.2, 0.1) + sino(n, 5.65, 740, 1.2, 0.1)
         return x
     if nome == 'b5':
         n = int(9.0 * SR)
-        x = gerador(n, 0.07, cai_em=2.6, volta_em=6.2)
+        x = gerador(n, 0.07, cai_em=2.62, volta_em=6.3)
         x += ambiente_sala(n, 0.02, 8)
-        x += clique(n, 2.6, ganho=0.5, seed=14)
-        x += clique(n, 5.9, ganho=0.4, seed=15)
-        x += baque(n, 5.9, f=110, dur=0.2, ganho=0.12)
-        x += clique(n, 6.4, ganho=0.2, seed=16)
+        # clique do interruptor e queda
+        x += clique(n, 2.52, ganho=0.5, seed=14) + baque(n, 2.6, f=95, dur=0.25, ganho=0.22)
+        tt = np.arange(int(1.4 * SR)) / SR
+        x += pulso(n, 2.62, np.sin(2 * np.pi * np.cumsum(180 * np.exp(-tt * 2.4) + 40) / SR) * np.exp(-tt * 2.2), 0.05)
+        # relógio andando no escuro (batidas aceleradas)
+        at = 3.0
+        passo = 0.5
+        while at < 5.5:
+            x += clique(n, at, ganho=0.12, seed=int(at * 50) % 90 + 1)
+            passo = max(0.1, passo * 0.93)
+            at += passo
+        x += clique(n, 6.13, ganho=0.4, seed=15) + baque(n, 6.3, f=110, dur=0.22, ganho=0.16) + clique(n, 6.3, ganho=0.35, seed=16)
+        x += clique(n, 6.4, ganho=0.15, seed=17) + clique(n, 6.5, ganho=0.1, seed=18)
+        x += whoosh(n, 7.0, 0.7, 0.07, False, seed=77) + sino(n, 7.65, 880, 1.2, 0.1) + sino(n, 8.25, 1320, 0.9, 0.05)
         return x
     raise SystemExit(f'cena desconhecida: {nome}')
 
