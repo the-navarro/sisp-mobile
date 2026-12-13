@@ -42,6 +42,6 @@ RECON.c1[3]=['c1:office',['tea_cup'],'22:45','Arthur bebe o chá no escritório 
 /* c1: a linha do tempo de Eleanor e de Clara não pode citar Victor antes de as provas o ligarem ao caso */
 {const c1=CASES.find(c=>c.id==='c1');if(c1&&c1.PT){
  c1.PT.eleanor[1]=['22:45','Ouviu um estalo e o leitor de cartão do laboratório; não viu quem entrou','q:q_e1','c'];
- c1.PT.clara[3]=['22:15','Diz que alguém envenenou a xícara enquanto ela estava fora','q:q_c2','c'];
+ c1.PT.clara[3]=['—','Diz que alguém envenenou a xícara enquanto ela estava fora','q:q_c2','c'];
  c1.PT.clara[4]=['—','A copa cheirava a colônia de homem, forte e cara','q:r_c','c'];
  c1.PT.victor[4]=['—','Digitais dele no frasco de veneno','c:poison_vial','f']}}
