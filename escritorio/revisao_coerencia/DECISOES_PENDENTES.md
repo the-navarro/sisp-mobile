@@ -45,3 +45,14 @@ Cada item traz a minha recomendação. Responda só com o número e "ok" ou a al
 ## Eu resolvo sozinha, sem precisar de você
 - Conferir áudios regravados por transcrição (c7_ligacao, c9_recado, ligações da Vera).
 - Atualizar HISTORIA_BOREAL.md e PENDENTES.md.
+
+## Reservados e1 a e4 (acrescentado depois)
+33. e1: o que o frade recolhe ao pé da escada, e por que Margarida espera 21 minutos para gritar? Recomendo: ele recolhe a vela caída; ela espera porque achou que era a própria sombra e só gritou ao ver o sangue.
+34. e1: a "véspera" da festa de Santa Clara está correta? Recomendo ajustar o texto para "na noite da festa".
+35. e2: o deslize da Noêmia vira "alavanca na posição de manutenção"? Recomendo sim (liga com o item 16).
+36. e2: o autômato volta ao salão antes da polícia chegar (frase que acrescentei na reconstrução). Recomendo manter.
+37. e2: horário "22h15" da câmera. Recomendo conferir com o texto da câmera; eu acerto a fonte.
+38. e3: o Tico vê tudo da mesma carreta? Recomendo sim.
+39. e4: o "frasco das gotas" deve existir como prova? Recomendo não, e tirar a menção.
+40. Regravações que só você decide (voz): r_t e r_b do e1, r_r e r_z do e3, r_c do e4, e a imagem e1_diario_1.png. Recomendo deixar como estão até você ouvir.
+41. Conferir o visual dos retratos do Tadeu e da Cléo no e4, o capítulo "23h45" e os bips do recado do e4 (precisam de ouvido/olho).
