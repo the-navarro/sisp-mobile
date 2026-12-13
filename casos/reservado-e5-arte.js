@@ -104,7 +104,7 @@ const RADIO5={dur:15.9,src:'assets/voz/e5_radio.mp3?v=2',nome:'Gravação do rá
 
 /* ---------- vídeos (IXM v:1, IXV) ---------- */
 IXM5.camera={v:1,dur:10,t:'CÂMERA DA MARINA · PÍER',cap:[[0,'Sábado, 22h00. O píer, vazio.'],[.044,'22h04. Uma lancha sai da marina. Um homem sozinho ao leme.'],[.067,'22h06. Um rapaz senta na ponta do píer.'],[.683,'23h01. O rapaz se levanta e sai do quadro, rumo ao farol.'],[.8,'23h12. A lancha volta à marina.'],[.967,'23h27. O rapaz reaparece no píer, pálido.']],key:.683};
-IXM5.videobrinde={v:1,dur:10,t:'CÂMERA DO BRINDE · SALÃO',cap:[[0,'Sábado, 23h58. Brinde, salão de frente para o palco.'],[.06,'23h58. Uma figura de rabo de cavalo sai do salão pela porta da casa de máquinas.'],[.333,'00h00. A luz da janela do farol se apaga.'],[.667,'00h02. A figura de rabo de cavalo volta ao salão pela mesma porta, ofegante.'],[1,'00h04. O salão segue no brinde.']],key:.333};
+IXM5.videobrinde={v:1,dur:10,t:'CÂMERA DO BRINDE · SALÃO',cap:[[0,'Sábado, 23h58. Brinde, salão de frente para o palco.'],[.06,'23h58. Dora, de rabo de cavalo e macacão, sai do salão pela porta da casa de máquinas.'],[.333,'00h00. A luz da janela do farol se apaga.'],[.667,'00h02. Dora volta ao salão pela mesma porta, ofegante.'],[1,'00h04. O salão segue no brinde.']],key:.333};
 
 const IXV5={};
 IXV5.camera=t=>{const m=Math.round(t*90),hh=p2((22+Math.floor(m/60))%24),mm=p2(m%60),ss=p2(Math.floor(t*600)%60);

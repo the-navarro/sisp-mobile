@@ -7,7 +7,7 @@ const RQC=[
   "cenario": {
    "local": "Confeitaria Doce Vida, dia do concurso Bolo de Ouro",
    "horario_do_crime": "entre 14h e 14h30",
-   "resumo": "O bolo de morango com pimenta-rosa de Dona Cecília, favorito do concurso, sumiu da mesa de exposição meia hora antes do julgamento das 15h."
+   "resumo": "O bolo de morango com pimenta-rosa de Dona Cecília, favorito do concurso, sumiu da mesa de exposição pouco antes do julgamento das 15h."
   },
   "abertura_chefe": "O julgamento é às 15h e o bolo favorito sumiu. Três pessoas passaram pela confeitaria. Descubra quem levou e onde está o bolo.",
   "suspeitos": [
@@ -40,7 +40,7 @@ const RQC=[
    "rogerio": [
     {
      "pergunta": "Onde você estava entre 14h e 14h30?",
-     "resposta": "Na cozinha dos fundos, onde os concorrentes têm bancada, de avental e tudo, vigiando meu bolo no forno. Não saí de lá até as 14h40, juro por todas as colheres.",
+     "resposta": "Na cozinha dos fundos, onde os concorrentes têm bancada, de avental azul e tudo, vigiando meu bolo no forno. Não saí de lá até as 14h40, juro por todas as colheres.",
      "registra_afirmacao": "A1"
     },
     {
@@ -97,7 +97,7 @@ const RQC=[
     "nome": "Caixa da despensa",
     "descricao": "Dentro de uma caixa de forminhas está o bolo de morango, intacto, com um pano azul por cima.",
     "ilustracao_nova": "Caixa de papelão aberta com o bolo rosa escondido sob um pano azul",
-    "disponivel": "apos_p4_liberada_por_helio"
+    "disponivel": "apos_helio_q2"
    }
   ],
   "contradicao": {
@@ -113,7 +113,8 @@ const RQC=[
   },
   "dicas": [
    "Compare o horário que cada um diz com o que as provas mostram.",
-   "Só uma pessoa usava avental azul naquele dia."
+   "Só uma pessoa usava avental azul naquele dia.",
+   "Alguém jura que não saiu do lugar. Procure uma prova que mostre essa pessoa andando pela confeitaria."
   ],
   "palpites_parceiro": [
    {
@@ -192,12 +193,12 @@ const RQC=[
    "marlene": [
     {
      "pergunta": "Viu algo na praça na quinta?",
-     "resposta": "Vi o Zé fechando o portão cedo, umas 17h30. À noite tirei uma foto da torre acesa para o meu perfil de sorvete.",
+     "resposta": "Vi o Zé fechando o portão cedo, umas 17h30. Depois fiquei no meu carrinho, em frente ao chafariz, vendendo até as 19h30, e de lá tirei uma foto da torre acesa para o meu perfil de sorvete.",
      "libera_prova": "p3"
     },
     {
      "pergunta": "Quem usa o quê aqui na praça?",
-     "resposta": "O Zé usa boné, eu, touca de sorveteira, e capacete amarelo é só o pessoal da obra.",
+     "resposta": "O Zé usa boné, eu, touca de sorveteira, e capacete amarelo é só o pessoal da obra. Na sexta cedo, aliás, vi a caminhonete da Ribeiro Obras parada na porta do antiquário.",
      "libera_prova": "p4"
     }
    ],
@@ -231,7 +232,7 @@ const RQC=[
    {
     "id": "p3",
     "nome": "Foto da Marlene",
-    "descricao": "Quinta, 18h07: janela da torre acesa e um homem de capacete amarelo.",
+    "descricao": "Quinta, 18h07: janela da torre acesa e um homem de capacete amarelo. Tirada do carrinho da Marlene, em frente ao chafariz, do outro lado da praça.",
     "ilustracao_nova": "Foto de celular da torre à noite, silhueta com capacete amarelo na janela",
     "disponivel": "apos_marlene_q1"
    },
@@ -246,7 +247,7 @@ const RQC=[
   "contradicao": {
    "suspeito": "paulo",
    "afirmacao": "A1",
-   "prova": "p3",
+   "prova": ["p3", "p1"],
    "explicacao": "Paulo disse que não subiu na torre desde terça, mas a foto de quinta às 18h07 mostra um homem de capacete amarelo na janela. Só o pessoal da obra usa capacete amarelo."
   },
   "solucao": {
@@ -255,8 +256,9 @@ const RQC=[
    "como": "Subiu na quinta com a chave, retirou a peça e parou o relógio para adiar a inauguração."
   },
   "dicas": [
-   "Quem estava na torre quando o relógio parou?",
-   "Veja quem usa o que na praça: boné, touca ou capacete."
+   "Quem estava na torre na quinta, entre 17h50 e 19h10?",
+   "Veja quem usa o que na praça: boné, touca ou capacete.",
+   "Alguém diz que não subiu na torre. Procure uma prova que mostre uma pessoa lá em cima na quinta à noite."
   ],
   "palpites_parceiro": [
    {
@@ -325,7 +327,8 @@ const RQC=[
    "berta": [
     {
      "pergunta": "Quem pode entrar na sala de obras raras?",
-     "resposta": "Só pesquisadores credenciados e eu. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã."
+     "resposta": "Só pesquisadores credenciados e eu. Cada um usa um crachá numerado, sem nome: o do Caio é o nº 3, o do professor Álvaro é o nº 7. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã.",
+     "libera_prova": "p1"
     },
     {
      "pergunta": "Quando percebeu o sumiço?",
@@ -359,7 +362,7 @@ const RQC=[
    {
     "id": "p1",
     "nome": "Registro de acesso da sala",
-    "descricao": "Quinta, 19h05 a 19h30: credencial nº 7, Prof. Álvaro Siqueira.",
+    "descricao": "Quinta, 19h05 a 19h30: entrada com o crachá nº 7. O registro guarda só o número, sem nome.",
     "ilustracao_nova": "Folha impressa com linhas de horário e uma linha destacada",
     "disponivel": "apos_berta_q1"
    },
@@ -389,16 +392,17 @@ const RQC=[
    "suspeito": "alvaro",
    "afirmacao": "A1",
    "prova": "p1",
-   "explicacao": "O professor disse que só esteve na biblioteca na quarta, mas o registro mostra a credencial nº 7, dele, na sala rara quinta às 19h05."
+   "explicacao": "O professor disse que só esteve na biblioteca na quarta, mas o registro mostra o crachá nº 7, que a bibliotecária disse ser dele, na sala rara quinta às 19h05."
   },
   "solucao": {
    "culpado": "alvaro",
    "motivo": "Vendeu o Atlas para um leilão particular.",
-   "como": "Usou a própria credencial de pesquisador, abriu a vitrine e saiu com o livro num carrinho de livros coberto por um pano."
+   "como": "Usou o próprio crachá de pesquisador, abriu a vitrine e saiu com o livro num carrinho de livros coberto por um pano."
   },
   "dicas": [
    "O registro de acesso diz quem entrou na sala e quando.",
-   "Compare o que o professor disse com o horário do registro."
+   "Compare o que o professor disse com o horário do registro.",
+   "Uma fala sobre os dias de visita não fecha com o registro da sala rara. Descubra de quem é o crachá que aparece nele."
   ],
   "palpites_parceiro": [
    {
@@ -417,7 +421,7 @@ const RQC=[
     "aponta_para": "alvaro",
     "correto": true,
     "texto": {
-     "marcos": "Professor ensinando mentira, é? A credencial nº 7 é dele. Faro de sabujo, de novo. Alguém me dá um biscoito.",
+     "marcos": "Professor ensinando mentira, é? O crachá nº 7 é dele, a Berta contou. Faro de sabujo, de novo. Alguém me dá um biscoito.",
      "beatriz": "Número 7 da sorte... pra gente. É o professor."
     }
    }
@@ -490,7 +494,7 @@ const RQC=[
    "duarte": [
     {
      "pergunta": "Quando o senhor entregou as verduras?",
-     "resposta": "Às 15h10, certinho. Deixei as caixas na cozinha, assinei o recibo e fui embora. A cozinha estava vazia, nem o Caio estava."
+     "resposta": "Entreguei às 15h10, certinho. Deixei as caixas na cozinha, assinei o recibo, conferi tudo com calma e fui embora. A cozinha estava vazia, nem o Caio estava."
     },
     {
      "pergunta": "O senhor viu algo estranho ao sair?",
@@ -546,7 +550,7 @@ const RQC=[
   "contradicao": {
    "suspeito": "marisa",
    "afirmacao": "A1",
-   "prova": "p4",
+   "prova": ["p4", "p5"],
    "explicacao": "Marisa disse que não saiu do salão desde as 14h, mas o recibo da copiadora às 15h22 está no nome dela e a câmera da rua mostra o avental bordô, que só ela usa."
   },
   "solucao": {
@@ -557,7 +561,7 @@ const RQC=[
   "dicas": [
    "Compare o horário que cada um diz com o que as provas mostram.",
    "Só uma pessoa usava avental bordô naquele dia.",
-   "Caio tem um recibo que cobre o horário todo dele."
+   "Caio tem um recibo que cobre quase todo o horário dele."
   ],
   "palpites_parceiro": [
    {
@@ -806,7 +810,7 @@ const RQC=[
     },
     {
      "pergunta": "Onde você estava às 22h17?",
-     "resposta": "Na guarita do portão 4, das 18h às 6h. Tem câmera em cima de mim, pode ver."
+     "resposta": "Na guarita do portão 4, das 18h às 6h, sem sair do posto. Às 22h17 eu só abri a cancela pela luz verde do sistema, e a câmera do pátio mostra a saída."
     }
    ],
    "adalberto": [
@@ -833,7 +837,7 @@ const RQC=[
    {
     "id": "p2",
     "nome": "Câmera do pátio",
-    "descricao": "Às 22h17, o caminhão sai pelo portão 4. O motorista usa capuz e não olha para a câmera.",
+    "descricao": "Às 22h17, o caminhão sai pelo portão 4. O motorista usa capuz e não olha para a câmera. A cancela abre pela luz verde, com a conferente Akemi dentro da guarita.",
     "ilustracao_nova": "Quadro da câmera do portão com o caminhão saindo",
     "disponivel": "inicio"
    },

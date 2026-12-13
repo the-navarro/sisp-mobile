@@ -15,10 +15,10 @@ const pg=(h,t,hl)=>hl==null?{h,t}:{h,t,hl};
 /* ---------- caso 01 ---------- */
 sec('e1','terco',.50,.86,'O braço da cruz está rachado e abre como uma tampa. Dentro, enrolado, um papelzinho a lápis com as letras "Lc 8". Margarida guardava ali o que não podia dizer.');
 sec('e1','lanterna',.60,.71,'Uma fita crepe cobre o botão de desligar: Irmã Margarida deixou a lanterna sempre acesa, de propósito.');
-sec('e1','xicara',.80,.34,'No encaixe vazio da bandeja, o anel de umidade da garrafa ainda está fresco: a térmica saiu dali há menos de uma hora.');
+sec('e1','xicara',.80,.34,'No encaixe vazio da bandeja, o anel de umidade da garrafa ainda está fresco: a térmica saiu dali há pouco mais de uma hora.');
 sec('e1','cadmed',.12,.66,'Um post-it vermelho na letra da Irmã Clotilde: "Frei leva o da Madre, estou sem tempo". Ela mesma pediu.');
 sec('e1','termica',.50,.50,'Sob a etiqueta "Vigília" há restos de outra, raspada com a unha. Dá para ler "…adre, chá". A garrafa era da Madre.');
-sec('e1','tombo',.90,.25,'Uma etiqueta presa à capa: "inventário 2022, conferir com o capelão". Nunca foi assinada.');
+sec('e1','tombo',.90,.25,'Uma etiqueta presa à capa: "inventário antigo, conferir com o capelão". Nunca foi assinada.');
 sec('e1','recibo',.62,.70,'O barbante do envelope tem um nó de três voltas, igual ao do cordão que o frade usa na cintura.');
 ix('e1','xicara',{col:'dna',lab:'Coletar resto do chá',seed:3,st:st('e1','xicara',[[.53,.18],[.55,.31],[.22,.36]]),ttl:'Coletar o resto do chá'});
 ix('e1','termica',{col:'dust',lab:'Levantar digitais da tampa',seed:6,ok:1,ttl:'Levantar digitais da tampa'});
@@ -31,10 +31,10 @@ sec('e2','bolso',.60,.08,'Manchas de óleo fluorescente na coroa: quem parou o r
 sec('e2','alavanca',.20,.40,'Os parafusos da tampa têm a pintura riscada em círculo: foram soltos há pouco, com uma chave de fenda de relojoeiro.');
 sec('e2','contador',.50,.28,'Entre o oito e a engrenagem há um calço de cera: o contador foi travado, não parou sozinho.');
 sec('e2','molde',.80,.28,'Na cera, uma impressão de dedo manchada de nanquim: quem copiou a chave tinha acabado de mexer em desenho técnico.');
-sec('e2','chaves',.40,.63,'Logo abaixo da última linha, a marca de uma linha raspada com lâmina: houve um terceiro registro, apagado.');
+sec('e2','chaves',.40,.63,'Na margem da última linha, uma mancha de óleo fluorescente: o livro ficou aberto sobre a bancada da oficina.');
 ix('e2','alavanca',{col:'dust',lab:'Levantar digitais',seed:9,ok:2,ttl:'Levantar digitais da alavanca'});
 ix('e2','bolso',{col:'dna',lab:'Coletar suor da corrente',seed:4,st:st('e2','bolso',[[.45,.30],[.55,.52],[.40,.72]]),ttl:'Coletar suor da corrente do relógio'});
-ix('e2','chaves',{pg:[pg('LIVRO DE CHAVES · TORRE',['Cópias registradas da chave da torre.','Preso ao quadro de chaves da guarita.']),pg('Cópias',['Cópia 1: Aurélio Bastos, com o dono.','Cópia 2: Portaria (Seu Daimo), no quadro.'],1),pg('Retiradas desde junho',['nenhuma','(abaixo, uma linha raspada com lâmina)'],1)]});
+ix('e2','chaves',{pg:[pg('LIVRO DE CHAVES · TORRE',['Cópias registradas da chave da torre.','Normalmente preso ao quadro de chaves da guarita.']),pg('Cópias',['Cópia 1: Aurélio Bastos, com o dono.','Cópia 2: Portaria (Seu Dalmo), no quadro.'],1),pg('Retiradas desde junho',['nenhuma','(na margem, uma mancha de óleo fluorescente)'],1)]});
 ix('e2','ronda',{pg:[pg('LIVRO DE RONDAS · PORTARIA',['O vigia anota hora e ocorrências.']),pg('Sexta, 20h',['20h00: ronda do pátio, sem novidade.','20h15: pedestal do autômato vazio, restauro?'],1),pg('Sexta, 21h',['21h00: tudo em ordem.','21h30: tudo em ordem.','(outra caneta, escrita depois)'],2)]});
 ix('e2','agenda',{pg:[pg('AGENDA · AURÉLIO BASTOS',['Compromissos da semana, a mão.']),pg('Sexta',['20h45: torre, conferir o carrilhão.','(escrito na segunda-feira)'],0),pg('Sexta, depois',['Teodoro, conversa séria.','(outra tinta, mais pressão)'],0)]});
 
@@ -44,7 +44,7 @@ sec('e3','cartola',.83,.60,'O valor no bilhete foi riscado e reescrito duas veze
 sec('e3','programa',.60,.76,'Uma migalha seca de bolo de fubá está colada na faixa da meia-noite: alguém comeu enquanto lia o programa.');
 sec('e3','fita',.62,.46,'Na borda da etiqueta, a letra miúda de Aldo: "NÃO REGRAVAR". Todo mundo no som sabia que essa fita ficava ali.');
 sec('e3','deck',.47,.66,'A tecla PLAY está bem mais funda que as outras: foi apertada devagar, com um dedo só, por quem não tem costume de mexer no aparelho.');
-sec('e3','garrafa',.30,.52,'Dentro do gargalo, um papelzinho enrolado: "tenda: Zora, 3 garrafas, fiado". Aldo bebia na conta da cartomante.');
+sec('e3','garrafa',.30,.52,'Dentro do gargalo, um papelzinho enrolado: "3 garrafas, fiado". Aldo bebia no serviço, e a conta não era paga.');
 sec('e3','xale',.50,.68,'Entre as franjas, uma lantejoula roxa: o xale já foi usado por alguém de roupa de cena roxa.');
 sec('e3','giz',.88,.22,'Debaixo da caixinha, um recibo dobrado: "Parque Maravilha, teste de câmera, sexta, 15h". Valquíria já tinha contato com eles.');
 sec('e3','carta',.78,.82,'O lacre de cera está rompido e refeito, e há uma marca redonda de café ainda úmida na dobra: a carta foi aberta e lida esta noite.');
@@ -53,7 +53,7 @@ ix('e3','garrafa',{col:'dna',lab:'Coletar saliva do gargalo',seed:2,st:st('e3','
 ix('e3','bengala',{col:'dna',lab:'Coletar suor do cabo',seed:4,st:st('e3','bengala',[[.55,.10],[.45,.52],[.56,.90]]),ttl:'Coletar suor do cabo'});
 ix('e3','xale',{col:'dna',lab:'Recolher fibras e DNA',seed:6,st:st('e3','xale',[[.30,.40],[.50,.58],[.72,.40]]),ttl:'Recolher fibras e DNA do xale'});
 ix('e3','caderno',{pg:[pg('ESTREIA · CAIXA',['23h34  ingressos  412,00','23h40  balcão  86,50','23h44  troco Zequinha  12,00','23h54  fecho do caixa  539,50'],2),pg('FIADO',['Seu Alcides  8,00','Zora  —','Rocco  bolo','Tico  3,00'],1)]});
-ix('e3','carta',{pg:[pg('PARQUE MARAVILHA · Diversões e Atrações S.A.',['Carta de intenção de compra do Circo Esperança, com todo o seu material, lona e animais.','A venda será comunicada ao público à meia-noite do dia da estreia.']),pg('CLÁUSULAS',['1. Dispensa de toda a trupe na data da assinatura.','2. O Parque assume lona, animais e carretas.','3. O vendedor se compromete a anunciar a venda.'],0),pg('ASSINATURA',['Hermínio Tavares','(lacre de cera vermelha, rompido e refeito)'],1)]});
+ix('e3','carta',{pg:[pg('PARQUE MARAVILHA · Diversões e Atrações S.A.',['Carta de intenção de compra do Circo Esperança, com todo o seu material, lona e animais.','A venda será comunicada ao público à meia-noite do dia da estreia.']),pg('CLÁUSULAS',['1. Dispensa de toda a trupe na data da assinatura.','2. O Parque assume lona, animais e carretas.','3. O vendedor se compromete a anunciar a venda.','4. O Parque contratará apenas a trapezista Valquíria Nunes, para a televisão.'],0),pg('ASSINATURA',['Hermínio Tavares','(lacre de cera vermelha, rompido e refeito)'],1)]});
 
 const def=(O,T)=>Object.keys(T).forEach(id=>Object.defineProperty(O,id,{configurable:true,enumerable:true,get(){return T[id][typeof C!=='undefined'&&C?C.id:'']}}));
 def(SEC,SE);def(IXM,IX);
