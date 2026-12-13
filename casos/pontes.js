@@ -92,7 +92,7 @@ r5:{de:'chefe',msgs:[
  'Relatório antes de agir, como sempre.'],
  om:['{T}, protocolei a ocorrência da Duda. Perfil falso é pior do que parece, viu? Já criaram um de mim na faculdade.']},
 t4:{de:'chefe',msgs:[
- 'O relógio do Sr. Ícaro voltou para o 501.',
+ 'O relógio do Sr. Leôncio voltou para o 501.',
  'Agora é urgente: uma motorista de aplicativo encontrou um celular num ponto da Av. Brasil. A dona, de 24 anos, sumiu, e alguém está mandando mensagens como se a estivesse vendo.',
  'Me mande cada relatório antes de agir.']},
 c8:{de:'jose',msgs:[
