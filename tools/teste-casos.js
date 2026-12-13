@@ -39,6 +39,7 @@ const CASOS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'e1',
         if (C.lock && S.inv.includes(C.lock.id)) S.dec = 1;
         (typeof toAn === 'function' ? toAn() : []).slice().forEach(i => { if (!S.an.includes(i)) S.an.push(i); });
         S.inv.forEach(i => { if (CL[i] && !S.an.includes(i)) S.an.push(i); });
+        try { S.cel = S.cel || {}; Object.keys(window.CELA || {}).forEach(k => { if (k.indexOf(C.id + ':') === 0) { const ap = (window.CELA[k].apps || {}); Object.keys(ap).forEach(n => { if (ap[n] && ap[n].pin) S.cel[k + ':' + n] = 1; }); } }); } catch (e) {}
         for (let k = 0; k < 6; k++) {
           SU.forEach(s => s.q.forEach(q => { if (!S.asked.includes(q[0]) && qOk(q)) { S.asked.push(q[0]); S.tick += 2; } }));
           try { syncWaves(); toca(); } catch (e) {}
