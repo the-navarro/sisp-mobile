@@ -22,9 +22,9 @@ const H={
 'c5:seg':{remote:[130,134,.22],ticket:[185,138,.18],mug:[235,141,.14]},
 'c6:atelie':{celular:[140,138,.16],registro_atelie:[185,136,.19],pincel_lixo:[225,138,.15],cam_atelie:[296,56,.15]},
 'c6:deposito':{guia_transporte:[180,148,.24]},
-'c7:casa':{celvo:[150,161,.15],ligacao:[186,163,.14],comprov:[222,161,.14],jogo:[70,132,.2],agendav:[110,134,.14],tigela:[300,200,.18]},
+'c7:casa':{celvo:[150,161,.15],ligacao:[186,163,.14],comprov:[222,161,.14],jogo:[70,132,.2],agendav:[110,134,.14]},
 'c7:cellfix':{chips:[130,160,.17],notebook:[190,158,.2],campainha:[270,100,.14],ingresso:[215,100,.12],telas:[320,200,.18]},
 'c7:marcio':{celm:[150,157,.17],pix:[200,157,.17],mochila:[330,196,.2]},
-'c7:salao':{ordem:[150,163,.17],clientes:[190,165,.17],esmalte:[226,166,.12]}};
+'c7:salao':{ordem:[150,163,.17],clientes:[190,165,.17]}};
 Object.keys(H).forEach(k=>{const [c,l]=k.split(':');SCN[k]={b:IM(c,l),h:H[k]}});
 })();

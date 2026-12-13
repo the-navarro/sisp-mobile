@@ -192,7 +192,7 @@ const RQC=[
    "marlene": [
     {
      "pergunta": "Viu algo na praça na quinta?",
-     "resposta": "Vi o Zé fechando o portão cedo, umas 17h30. À noite tirei uma foto da torre acesa para o meu perfil de sorvete.",
+     "resposta": "Vi o Zé fechando o portão cedo, umas 17h30. Depois fiquei no meu carrinho, em frente ao chafariz, vendendo até as 19h30, e de lá tirei uma foto da torre acesa para o meu perfil de sorvete.",
      "libera_prova": "p3"
     },
     {
@@ -231,7 +231,7 @@ const RQC=[
    {
     "id": "p3",
     "nome": "Foto da Marlene",
-    "descricao": "Quinta, 18h07: janela da torre acesa e um homem de capacete amarelo.",
+    "descricao": "Quinta, 18h07: janela da torre acesa e um homem de capacete amarelo. Tirada do carrinho da Marlene, em frente ao chafariz, do outro lado da praça.",
     "ilustracao_nova": "Foto de celular da torre à noite, silhueta com capacete amarelo na janela",
     "disponivel": "apos_marlene_q1"
    },
@@ -325,7 +325,7 @@ const RQC=[
    "berta": [
     {
      "pergunta": "Quem pode entrar na sala de obras raras?",
-     "resposta": "Só pesquisadores credenciados e eu. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã.",
+     "resposta": "Só pesquisadores credenciados e eu. Cada um usa um crachá numerado, sem nome: o do Caio é o nº 3, o do professor Álvaro é o nº 7. O cartão registra tudo, mas a impressora do registro estava quebrada, só consegui imprimir hoje de manhã.",
      "libera_prova": "p1"
     },
     {
@@ -360,7 +360,7 @@ const RQC=[
    {
     "id": "p1",
     "nome": "Registro de acesso da sala",
-    "descricao": "Quinta, 19h05 a 19h30: credencial nº 7, Prof. Álvaro Siqueira.",
+    "descricao": "Quinta, 19h05 a 19h30: entrada com o crachá nº 7. O registro guarda só o número, sem nome.",
     "ilustracao_nova": "Folha impressa com linhas de horário e uma linha destacada",
     "disponivel": "apos_berta_q1"
    },
@@ -390,12 +390,12 @@ const RQC=[
    "suspeito": "alvaro",
    "afirmacao": "A1",
    "prova": "p1",
-   "explicacao": "O professor disse que só esteve na biblioteca na quarta, mas o registro mostra a credencial nº 7, dele, na sala rara quinta às 19h05."
+   "explicacao": "O professor disse que só esteve na biblioteca na quarta, mas o registro mostra o crachá nº 7, que a bibliotecária disse ser dele, na sala rara quinta às 19h05."
   },
   "solucao": {
    "culpado": "alvaro",
    "motivo": "Vendeu o Atlas para um leilão particular.",
-   "como": "Usou a própria credencial de pesquisador, abriu a vitrine e saiu com o livro num carrinho de livros coberto por um pano."
+   "como": "Usou o próprio crachá de pesquisador, abriu a vitrine e saiu com o livro num carrinho de livros coberto por um pano."
   },
   "dicas": [
    "O registro de acesso diz quem entrou na sala e quando.",
@@ -418,7 +418,7 @@ const RQC=[
     "aponta_para": "alvaro",
     "correto": true,
     "texto": {
-     "marcos": "Professor ensinando mentira, é? A credencial nº 7 é dele. Faro de sabujo, de novo. Alguém me dá um biscoito.",
+     "marcos": "Professor ensinando mentira, é? O crachá nº 7 é dele, a Berta contou. Faro de sabujo, de novo. Alguém me dá um biscoito.",
      "beatriz": "Número 7 da sorte... pra gente. É o professor."
     }
    }
@@ -807,7 +807,7 @@ const RQC=[
     },
     {
      "pergunta": "Onde você estava às 22h17?",
-     "resposta": "Na guarita do portão 4, das 18h às 6h. Tem câmera em cima de mim, pode ver."
+     "resposta": "Na guarita do portão 4, das 18h às 6h, sem sair do posto. Às 22h17 eu só abri a cancela pela luz verde do sistema, e a câmera do pátio mostra a saída."
     }
    ],
    "adalberto": [
@@ -834,7 +834,7 @@ const RQC=[
    {
     "id": "p2",
     "nome": "Câmera do pátio",
-    "descricao": "Às 22h17, o caminhão sai pelo portão 4. O motorista usa capuz e não olha para a câmera.",
+    "descricao": "Às 22h17, o caminhão sai pelo portão 4. O motorista usa capuz e não olha para a câmera. A cancela abre pela luz verde, com a conferente Akemi dentro da guarita.",
     "ilustracao_nova": "Quadro da câmera do portão com o caminhão saindo",
     "disponivel": "inicio"
    },
