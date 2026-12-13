@@ -36,8 +36,8 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 
 ### A Falsificação na Galeria (c6)
 - Local: Galeria Duarte, Belo Horizonte (MG)
-- Culpado: Heitor Brandão, Restaurador de arte, 61 anos
-- Suspeitos: Iracema Pontes (Dona do quadro (vítima), 74); Álvaro Menezes (Dono da galeria, 52); Camila Rocha (Curadora da mostra, 34); Paula Vieira (Segurança da noite, 30); Rui Salgado (Transportador de obras de arte, 63); Heitor Brandão (Restaurador de arte, 61); Tiago Lemos (Artista, ex-aluno de Heitor, 26)
+- Culpado: Heitor Brandão, Restaurador de arte, 49 anos
+- Suspeitos: Iracema Pontes (Dona do quadro (vítima), 74); Álvaro Menezes (Dono da galeria, 52); Camila Rocha (Curadora da mostra, 34); Paula Vieira (Segurança da noite, 30); Rui Salgado (Transportador de obras de arte, 41); Heitor Brandão (Restaurador de arte, 49); Tiago Lemos (Artista, ex-aluno de Heitor, 26)
 
 ### O Número Novo (c7)
 - Local: Casa da Dona Lurdes, Piracicaba (SP)
@@ -225,7 +225,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Gilda Prado · ? · Presidente do clube · A Orquídea Cortada
 - Graça Meireles · 53 · Diretora do Centro Cultural · A Noite do Farol Branco
 - Gustavo Arantes · 33 · Personal trainer da academia · O Celular Encontrado
-- Heitor Brandão · 61 · Restaurador de arte · A Falsificação na Galeria
+- Heitor Brandão · 49 · Restaurador de arte · A Falsificação na Galeria
 - Helena Lemos · 35 · Filha · Especialista em vinhos · A Última Safra
 - Helga Brandt · 52 · Gerente do hotel · O Colar do Hotel Mirante
 - Hélio Matos · 62 · Jurado do concurso · O Bolo Desaparecido
@@ -281,7 +281,7 @@ Use este arquivo para NÃO repetir nome, idade com o mesmo perfil, profissão do
 - Rosângela Souza · 52 · Tia Rô · filha da vítima · O Número Novo
 - Rubens Saraiva · ? · Sócio, com 40% · O Quiosque em Chamas
 - Rui Barreto · 63 · Encarregado da adega · A Última Safra
-- Rui Salgado · 63 · Transportador de obras de arte · A Falsificação na Galeria
+- Rui Salgado · 41 · Transportador de obras de arte · A Falsificação na Galeria
 - Sabrina Marques · 21 · Estagiária da biblioteca · A Sala Trancada
 - Sérgio Quintela · 55 · Joalheiro rival · A Última Vitrine
 - Seu Adamastro · ? · Bagageiro · A Mala na Estação
