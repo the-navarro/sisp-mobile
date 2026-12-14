@@ -10,10 +10,7 @@ Arquivo de acompanhamento. Atualizado em 13/12. Só o que ainda falta.
 ### Conteúdo e arte
 - [ ] **Arte da Casa da Tia Rô** (cena ilustrada de O Número Novo).
 - [ ] **Cenário do c7 (O Número Novo) em código:** desenhar no código, como os demais cenários.
-- [ ] **Regravar ligações e imagem dos Reservados:**
-  - e1 (O Silêncio de Santa Clara): `r_t` e `r_b`. (A imagem `e1_diario_1.png` foi refeita.)
-  - e3 (O Último Número): `r_r` e `r_z`.
-  - e4 (A Voz da Madrugada): `r_c`.
+- [ ] **Ouvir as cinco ligações regravadas** (e1 `r_t` e `r_b`, e3 `r_r` e `r_z`, e4 `r_c`; versões Delegado e Delegada): conferidas por transcrição; a escuta final é sua. A voz da Madame Zora (Despina) é nova, porque o registro da voz anterior não existe.
 - [ ] **Conferir no e4 (A Voz da Madrugada):** os retratos do Tadeu e da Cléo, e o capítulo das 23h45.
 
 ## Regras e combinados
