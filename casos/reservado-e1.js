@@ -31,7 +31,7 @@ const KEEP=['R02','R04','R11','R13'];
 E.notas=J.notas_frei.notas.map(n=>({id:n.id,txt:n.texto,quando:QN[n.id]})).concat(FR.reacoes.filter(r=>KEEP.includes(r.id)).map(r=>({id:r.id,txt:r.txt,quando:r.quando})));
 E.frei={abertura:FR.abertura,visitas:FR.visitas};
 /* diário com páginas (3 e 4 coladas até a perícia) */
-E.paginas={diario:J.diario.paginas.map(p=>({fecha:p.data,txt:p.texto,img:'assets/provas/e1_diario_'+p.n+'.png',imgC:p.liberada==='pericia'?'assets/provas/e1_diario_'+p.n+'_colada.png':'',lab:p.liberada==='pericia'?1:0}))};
+E.paginas={diario:J.diario.paginas.map(p=>({fecha:p.data,txt:p.texto,img:'assets/provas/e1_diario_'+p.n+'.png'+(p.n===1?'?v=2':''),imgC:p.liberada==='pericia'?'assets/provas/e1_diario_'+p.n+'_colada.png':'',lab:p.liberada==='pericia'?1:0}))};
 
 /* guia: só aparece quando o jogador para (mais avançado primeiro) */
 const G=J.guia;
