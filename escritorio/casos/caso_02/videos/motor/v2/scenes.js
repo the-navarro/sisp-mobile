@@ -204,7 +204,8 @@ SCENES.b3 = function (t) {
 
 // ======================= b0: FILA DE RECONHECIMENTO =======================
 const FILA = [['graca', 'GRAÇA', 'MEIRELES'], ['lauro', 'LAURO', 'CARDIM'], ['dora', 'DORA', 'FALCÃO'], ['irene', 'IRENE', 'MACIEL'], ['gastao', 'GASTÃO', 'AMARAL'], ['bernardo', 'BERNARDO', 'LESSA']];
-const FILA_ON = [0.9, 2.0, 3.1, 4.2, 5.3, 6.4];
+const FILA_ON = [1.0, 1.6, 2.2, 2.8, 3.4, 4.0];   // seis cartões, 0,6 s cada, na ordem Graça, Lauro, Dora, Irene, Gastão, Bernardo
+const REV = 5.2;                                    // batida do 'reveal' no jogo (cutTimer: 5200 ms)
 function fundoSalaFila(t) {
   let s = rect(0, 0, 450, 800, '#050a12');
   s += `<defs>${lg('gFl', 0, 0, 0, 800, [[0, '#14263d'], [0.55, '#0a1424'], [1, '#04070d']])}${rg('gFr', 225, 120, 380, [[0, '#35577d', 0.75], [1, '#35577d', 0]])}</defs>`;
@@ -223,10 +224,11 @@ function fundoSalaFila(t) {
 SCENES.b0 = function (t) {
   const dur = 9;
   let s = DEFS_COMUNS;
-  const zoom = lerp(1.0, 1.04, t / dur);
+  const zoom = kf(t, [[0, 1.0], [REV, 1.02], [9, 1.09]]);
   let mundo = fundoSalaFila(t);
+  const pre = ease(prog(t, 4.55, 4.95)) * (1 - ease(prog(t, REV, REV + 0.12)));   // pausa de tensão: tudo escurece um pouco
   const cx = [88, 225, 362], cy = [246, 458];
-  const ate = ease(prog(t, 7.2, 8.4));          // foco na Dora
+  const ate = ease(prog(t, REV, REV + 0.9));      // foco na Dora a partir da batida
   let cartas = '', ordem = [0, 1, 3, 4, 5, 2];
   for (const i of ordem) {
     const [id, nome, sob] = FILA[i];
@@ -234,9 +236,9 @@ SCENES.b0 = function (t) {
     const on = ease(prog(t, FILA_ON[i], FILA_ON[i] + 0.45));
     const pop = on > 0 && t < FILA_ON[i] + 0.9 ? 1 + 0.05 * Math.sin(prog(t, FILA_ON[i], FILA_ON[i] + 0.9) * Math.PI) : 1;
     let x = cx[col], y = cy[row], k = pop, dim = 0;
-    if (i === 2) { x = lerp(x, 225, ate); y = lerp(y, 330, ate); k = lerp(pop, 1.72, ate); }
+    if (i === 2) { x = lerp(x, 225, ate); y = lerp(y, 330, ate); k = lerp(pop, 1.72, ate) * (1 + 0.012 * Math.sin((t - REV) * 2.2) * ate); }
     else dim = ate * 0.8;
-    const bright = on * (1 - dim) + 0.0;
+    const bright = on * (1 - dim) * (1 - 0.5 * pre);
     const sx = 65;
     const cl = `cl${i}`;
     // cone de luz da lâmpada sobre o cartão
@@ -261,11 +263,22 @@ SCENES.b0 = function (t) {
     if (on > 0) cartas += glow(cx[col], lampY + 8, 34, '#ffe4a8', 0.7 * on * (1 - dim));
   }
   mundo += cartas;
-  // anel dourado e nome grande na Dora
-  const rr = easeOut(prog(t, 7.7, 8.5));
+  // pausa de tensão: feixe de luz varre os cartões (4,6 a 5,2 s)
+  const vu = prog(t, 4.55, REV);
+  if (vu > 0 && vu < 1) mundo += feixe(225, -40, Math.PI / 2 + 0.75 * (1 - 2 * vu), 95, 760, '#ffe6b8', 0.42 * Math.sin(vu * Math.PI), 'b8');
+  // foco sobre a Dora: escurece os outros em volta (vinheta em torno do cartão)
+  mundo += `<defs>${rg('gFoco', 225, 330, 330, [[0, '#02050a', 0], [0.45, '#02050a', 0.1], [1, '#02050a', 0.82]])}</defs>` + rect(-60, -60, 570, 920, 'url(#gFoco)', `opacity="${f(ate)}"`);
+  // anel dourado (desenha em 0,7 s) com pulso de brilho, halo e nome em destaque
+  const rr = easeOut(prog(t, REV, REV + 0.7));
+  const pul = ate > 0.99 ? 0.5 + 0.5 * Math.sin((t - REV) * 2.6) : 0;
+  mundo += glow(225, 330, 210, '#ffd27a', ate * (0.16 + 0.12 * pul));
   mundo += anel(225, 330, 166, 166, rr, t, 1);
-  mundo += `<g opacity="${f(ease(prog(t, 8.1, 8.6)))}">${text(225, 550, 'DORA FALCÃO', 28, '#f6ecca', 'text-anchor="middle" font-weight="700" letter-spacing="2.4"', SERIF)}</g>`;
+  mundo += `<g opacity="${f(ease(prog(t, REV + 0.25, REV + 0.85)))}" transform="translate(0 ${f((1 - ease(prog(t, REV + 0.25, REV + 0.85))) * 8)})">${text(225, 552, 'DORA FALCÃO', 31, '#fbf0cc', 'text-anchor="middle" font-weight="700" letter-spacing="2.6"', SERIF)}${line(112, 570, 338, 570, '#e0b85a', 1.6, 'opacity=".85"')}</g>`;
+  // clarão curto na batida
+  mundo += rect(-60, -60, 570, 920, '#fff2cf', `opacity="${f(0.38 * (1 - prog(t, REV, REV + 0.18)) * (t >= REV ? 1 : 0))}"`);
   mundo += poeira(t, 40, 9, '#ffe9b8', 0.45, 100, 600);
+  // escurecimento da pausa de tensão
+  mundo += rect(-60, -60, 570, 920, '#02050a', `opacity="${f(0.34 * pre)}"`);
   s += `<g transform="${cam(225, 330, zoom)}">${mundo}</g>`;
   // título do alto
   const ta = ease(prog(t, 0.15, 1.1));
@@ -478,7 +491,7 @@ SCENES.b5 = function (t) {
   const rest = [-12.5, -42];
   const alvoDes = [-0.5 + (146 - 205) / 2.3, 0], // placeholder (calculado abaixo)
     ds = 2.3, dx0 = 205, dy0 = 565;
-  const toU = (px, py) => [(px - dx0) / ds, (py - dy0) / ds];
+  const toU = (px, py) => femMaoInv([(px - dx0) / ds, (py - dy0) / ds]);
   const pDes = toU(146, 425 + desl * 3), pLig = toU(76, 425 + liga * 3);
   let hL;
   if (t < 1.3) hL = rest;
@@ -825,7 +838,7 @@ SCENES.b2 = function (t) {
   }
   // Dora
   const ds = 1.95, dx0 = 160, dy0 = 582;
-  const kn = [(110 - dx0) / ds, (492 - dy0) / ds];            // botão do receptor
+  const kn = femMaoInv([(110 - dx0) / ds, (492 - dy0) / ds]);            // botão do receptor
   const hL = kf(t, [[0, [-12.5, -42]], [2.2, [-12.5, -42]], [2.9, [kn[0] + 3, kn[1] - 3]], [3.1, kn], [3.7, [kn[0] - 1, kn[1] + 1]], [4.4, [kn[0] + 4, kn[1] - 6]], [5.4, [kn[0] + 4, kn[1] - 6]], [6.2, [-12, -50]]]);
   const doraO = { x: dx0, y: dy0, s: ds, lean: 2, P: [0.6 * Math.sin(t * 0.8), -50 + Math.sin(t * 2.4) * 0.2], hands: { '-1': hL, 1: [12, -42] }, fecha: { '-1': 0.5, 1: 0.35 }, fem: true, rabo: 1.8 * Math.sin(t * 2.6) };
   m += ell(dx0, dy0 + 3, 32, 6, '#02060a', 'opacity=".6" filter="url(#b2)"') + dora(doraO);

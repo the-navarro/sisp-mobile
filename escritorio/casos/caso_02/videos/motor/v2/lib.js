@@ -120,20 +120,27 @@ function ik2(S, T, l1, l2, lado) {
 }
 // calcula as juntas em unidades (pés = 0,0). o.fem = true: proporções femininas (só Dora); o capitão usa as medidas originais.
 const MEDIDAS = { masc: { ombro: 9.0, ombroY: 2.2, braco: [17, 15], maoX: 3, maoY: 28.5, quad: 4.8, coxa: [24.5, 22.5], pe: 5.2 },
-  fem: { ombro: 6.3, ombroY: 2.4, braco: [16.2, 14.2], maoX: 2.6, maoY: 26.8, quad: 4.2, coxa: [24.2, 22.0], pe: 4.4 } };
+  // fem (segunda rodada): ~6 cabeças (cabeça do retrato = 14,3 un), pernas ~45% da altura, braço curto (dedos até o meio-alto da coxa)
+  fem: { ombro: 6.0, ombroY: 2.4, braco: [15.2, 13.6], maoX: 2.4, maoY: 26.2, quad: 4.0, coxa: [20.3, 18.6], pe: 4.0, N: 29, P0: -41.5 } };
+// Cenas escritas na escala antiga (P = -50, ombro em -79,6): converte alvos de mãos e pés para o corpo mais baixo
+const _FEM_A = 0.851, _FEM_SH0 = -79.6, _FEM_SH1 = -68.1;
+const femMao = p => [p[0] * 0.9, _FEM_SH1 + _FEM_A * (p[1] - _FEM_SH0)];
+// inverso de femMao: alvo em coordenadas do mundo -> escala antiga (para contatos exatos com botões e objetos)
+const femMaoInv = p => [p[0] / 0.9, _FEM_SH0 + (p[1] - _FEM_SH1) / _FEM_A];
+const femPe = p => [p[0] * 0.9, (p[1] + 2.4) * 0.85 - 2.4];
 function juntas(o) {
   const M = o.fem ? MEDIDAS.fem : MEDIDAS.masc;
-  const P = o.P || [0, -50], L = o.lean || 0;
-  const n0 = rot2([0, -32], L), N = [P[0] + n0[0], P[1] + n0[1]];
+  const P = o.fem ? (o.P ? [o.P[0] * 0.9, o.P[1] + 50 + M.P0] : [0, M.P0]) : (o.P || [0, -50]), L = o.lean || 0;
+  const n0 = rot2([0, o.fem ? -M.N : -32], L), N = [P[0] + n0[0], P[1] + n0[1]];
   const hh = rot2([0, -9.6], L), Hc = [N[0] + hh[0], N[1] + hh[1]];
   const S = {}, E = {}, Wr = {}, HJ = {}, K = {}, A = {};
   for (const side of [-1, 1]) {
     const off = rot2([side * M.ombro, M.ombroY], L);
     S[side] = [N[0] + off[0], N[1] + off[1]];
-    const alvo = (o.hands && o.hands[side]) || [S[side][0] + side * M.maoX, S[side][1] + M.maoY];
+    const alvo = (o.hands && o.hands[side] && (o.fem ? femMao(o.hands[side]) : o.hands[side])) || [S[side][0] + side * M.maoX, S[side][1] + M.maoY];
     [E[side], Wr[side]] = ik2(S[side], alvo, M.braco[0], M.braco[1], side);
     HJ[side] = [P[0] + side * M.quad, P[1] + 2];
-    const pe = (o.feet && o.feet[side]) || [side * M.pe, -2.4];
+    const pe = (o.feet && o.feet[side] && (o.fem ? femPe(o.feet[side]) : o.feet[side])) || [side * M.pe, -2.4];
     [K[side], A[side]] = ik2(HJ[side], pe, M.coxa[0], M.coxa[1], side);
   }
   return { P, N, Hc, S, E, W: Wr, HJ, K, A };
@@ -168,16 +175,17 @@ const _PELE = '#b98660', _PELE2 = '#9c6d4c', _CINTO = '#4b3a2a';
 function dora(o) {
   const s = o.s, J = juntas(Object.assign({}, o, { fem: true })), px = p => [o.x + p[0] * s, o.y + p[1] * s];
   const P = J.P, L = o.lean || 0;
-  const pt = p => px([P[0] + rot2(p, L)[0], P[1] + rot2(p, L)[1]]);
+  const KY = 0.9;  // tronco mais curto (29 un do quadril ao pescoço)
+  const pt = p => { const q = rot2([p[0], p[1] * KY], L); return px([P[0] + q[0], P[1] + q[1]]); };
   let corpo = '';
   // pernas (macacão, coxa e canela finas) e botas
   for (const side of [-1, 1]) {
     const hj = px(J.HJ[side]), k = px(J.K[side]), a = px(J.A[side]);
-    corpo += `<path d="${cap(hj, 3.9 * s, k, 2.7 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    corpo += `<path d="${cap(k, 2.7 * s, a, 2.0 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    corpo += ell(k[0], k[1], 2.5 * s, 1.7 * s, '#7ea6bd', 'opacity=".8"');
-    const bx = a[0] + side * 0.6 * s, by = a[1] + 0.8 * s;
-    corpo += `<path d="M${f(bx - 2.1 * s)} ${f(by - 3.0 * s)}L${f(bx + 2.1 * s)} ${f(by - 3.0 * s)}L${f(bx + 2.5 * s)} ${f(by + 0.3 * s)}Q${f(bx + side * 4.8 * s)} ${f(by + 0.6 * s)} ${f(bx + side * 4.8 * s)} ${f(by + 1.8 * s)}L${f(bx - 2.4 * s)} ${f(by + 1.8 * s)}Z" fill="${_BOTA}" stroke="#120b08" stroke-width="${f(0.3 * s)}"/>`;
+    corpo += `<path d="${cap(hj, 3.5 * s, k, 2.4 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    corpo += `<path d="${cap(k, 2.4 * s, a, 1.7 * s)}" fill="${_ROUPA2}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    corpo += ell(k[0], k[1], 2.2 * s, 1.5 * s, '#7ea6bd', 'opacity=".8"');
+    const bx = a[0] + side * 0.5 * s, by = a[1] + 0.7 * s;
+    corpo += `<path d="M${f(bx - 1.8 * s)} ${f(by - 2.6 * s)}L${f(bx + 1.8 * s)} ${f(by - 2.6 * s)}L${f(bx + 2.1 * s)} ${f(by + 0.2 * s)}Q${f(bx + side * 4.0 * s)} ${f(by + 0.5 * s)} ${f(bx + side * 4.0 * s)} ${f(by + 1.5 * s)}L${f(bx - 2.0 * s)} ${f(by + 1.5 * s)}Z" fill="${_BOTA}" stroke="#120b08" stroke-width="${f(0.3 * s)}"/>`;
   }
   // tronco feminino: quadril largo, cintura marcada, ombros mais estreitos que o quadril
   const torso = [[-6.8, 4.8], [6.8, 4.8], [8.5, -1], [7.6, -6], [5.5, -13.5], [6.9, -19], [7.2, -23], [6.4, -27.5], [4.8, -30.4], [3.4, -31.6], [-3.4, -31.6], [-4.8, -30.4], [-6.4, -27.5], [-7.2, -23], [-6.9, -19], [-5.5, -13.5], [-7.6, -6], [-8.5, -1]].map(pt);
@@ -208,17 +216,17 @@ function dora(o) {
   for (const side of [-1, 1]) {
     const S0 = px(J.S[side]), E0 = px(J.E[side]), W0 = px(J.W[side]);
     const C0 = [E0[0] + (W0[0] - E0[0]) * 0.5, E0[1] + (W0[1] - E0[1]) * 0.5];
-    bracos += `<path d="${cap(S0, 2.5 * s, E0, 2.3 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    bracos += circ(S0[0], S0[1], 2.4 * s, _ROUPA);
-    bracos += `<path d="${cap(E0, 2.4 * s, C0, 2.3 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
-    bracos += ell(E0[0], E0[1], 2.4 * s, 1.9 * s, '#7ea6bd', 'opacity=".5"');
-    bracos += `<path d="${cap(C0, 2.3 * s, W0, 1.7 * s)}" fill="${_PELE}" stroke="${_PELE2}" stroke-width="${f(0.3 * s)}" stroke-linejoin="round"/>`;
+    bracos += `<path d="${cap(S0, 2.2 * s, E0, 2.0 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    bracos += circ(S0[0], S0[1], 2.1 * s, _ROUPA);
+    bracos += `<path d="${cap(E0, 2.0 * s, C0, 1.9 * s)}" fill="${_ROUPA}" stroke="#4d6e84" stroke-width="${f(0.4 * s)}" stroke-linejoin="round"/>`;
+    bracos += ell(E0[0], E0[1], 2.0 * s, 1.6 * s, '#7ea6bd', 'opacity=".5"');
+    bracos += `<path d="${cap(C0, 1.9 * s, W0, 1.4 * s)}" fill="${_PELE}" stroke="${_PELE2}" stroke-width="${f(0.3 * s)}" stroke-linejoin="round"/>`;
     { const ax = W0[0] - E0[0], ay = W0[1] - E0[1], al = Math.hypot(ax, ay) || 1, nx = -ay / al, ny = ax / al; // dobra da manga (perpendicular ao antebraço)
-      bracos += line(C0[0] + nx * 2.3 * s, C0[1] + ny * 2.3 * s, C0[0] - nx * 2.3 * s, C0[1] - ny * 2.3 * s, '#4d6e84', 0.4 * s); }
+      bracos += line(C0[0] + nx * 1.9 * s, C0[1] + ny * 1.9 * s, C0[0] - nx * 1.9 * s, C0[1] - ny * 1.9 * s, '#4d6e84', 0.4 * s); }
     const dx = W0[0] - E0[0], dy = W0[1] - E0[1], d = Math.hypot(dx, dy) || 1, u = [dx / d, dy / d];
     const hold = o.seg && o.seg[side] ? o.seg[side](W0, u, s) : '';
     bracos += hold && hold.antes ? hold.antes : '';
-    bracos += luva(W0, u, s * 0.86, side, (o.fecha && o.fecha[side]) !== undefined ? o.fecha[side] : 0.35);
+    bracos += luva(W0, u, s * 0.68, side, (o.fecha && o.fecha[side]) !== undefined ? o.fecha[side] : 0.35);
     bracos += hold && hold.depois ? hold.depois : '';
   }
   const figura = corpo + cabeca + bracos;

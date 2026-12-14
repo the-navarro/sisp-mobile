@@ -214,9 +214,20 @@ def cena(nome):
     if nome == 'b0':
         n = int(9.0 * SR)
         x = mar(n, 0.5, 1) * 0.6 + ambiente_sala(n, 0.02, 4) + gerador(n, 0.012)
-        for k, at in enumerate((0.9, 2.0, 3.1, 4.2, 5.3, 6.4)):
-            x += clique(n, at, ganho=0.22, seed=30 + k) + baque(n, at, f=120, dur=0.12, ganho=0.1) + sino(n, at + 0.05, 660 + 40 * k, 0.5, 0.05)
-        x += whoosh(n, 7.1, 1.0, 0.07) + sino(n, 7.75, 880, 1.2, 0.13) + sino(n, 7.85, 1320, 1.0, 0.05)
+        # cartões acendem a cada 0,6 s (1,0 a 4,0 s), discretos
+        for k, at in enumerate((1.0, 1.6, 2.2, 2.8, 3.4, 4.0)):
+            x += clique(n, at, ganho=0.16, seed=30 + k) + baque(n, at, f=120, dur=0.12, ganho=0.07) + sino(n, at + 0.05, 660 + 40 * k, 0.5, 0.035)
+        # tensão (4,6 a 5,2 s): zumbido grave que sobe e passagem de ar do feixe
+        m = int(0.7 * SR)
+        tt = np.arange(m) / SR
+        tens = np.sin(2 * np.pi * (60 + 30 * tt / 0.7) * tt) * np.linspace(0, 1, m) ** 2
+        x += pulso(n, 4.55, tens, 0.05) + whoosh(n, 4.6, 0.6, 0.06)
+        # revelação (5,2 s): batida grave + acorde curto (lá menor, aberto)
+        x += baque(n, 5.2, f=62, dur=0.9, ganho=0.55) + clique(n, 5.2, ganho=0.2, seed=61)
+        tc = np.arange(int(1.6 * SR)) / SR
+        ac = sum(np.sin(2 * np.pi * f0 * tc) for f0 in (110.0, 164.8, 220.0, 329.6)) * np.exp(-tc * 2.2)
+        x += pulso(n, 5.2, ac * env_ataque_queda(len(tc), 0.01, 0.4), 0.07)
+        x += sino(n, 5.3, 880, 1.6, 0.05)
         return x
     if nome == 'b1':
         n = int(8.2 * SR)

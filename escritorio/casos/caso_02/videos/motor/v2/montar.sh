@@ -7,7 +7,7 @@ VS="${@:-b0 b1 b2 b3 b4 b5}"
 D="$(cd "$(dirname "$0")" && pwd)"
 SC="$(cd "$D/../../../../../scripts" && pwd)"
 mkdir -p "$OUT"
-declare -A POS=( [b0]=8.6 [b1]=6.6 [b2]=5.0 [b3]=6.0 [b4]=5.8 [b5]=8.0 )
+declare -A POS=( [b0]=7.6 [b1]=6.6 [b2]=5.0 [b3]=6.0 [b4]=5.8 [b5]=8.0 )
 for v in $VS; do
   tmp="$W/tmp_$v"
   python3 "$SC/frames_para_mp4.py" "$W/$v/fr" "$tmp" 24 410 "${POS[$v]}"
