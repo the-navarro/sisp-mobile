@@ -120,10 +120,10 @@ function ik2(S, T, l1, l2, lado) {
 }
 // calcula as juntas em unidades (pés = 0,0). o.fem = true: proporções femininas (só Dora); o capitão usa as medidas originais.
 const MEDIDAS = { masc: { ombro: 9.0, ombroY: 2.2, braco: [17, 15], maoX: 3, maoY: 28.5, quad: 4.8, coxa: [24.5, 22.5], pe: 5.2 },
-  // fem (segunda rodada): ~6 cabeças (cabeça do retrato = 14,3 un), pernas ~45% da altura, braço curto (dedos até o meio-alto da coxa)
-  fem: { ombro: 6.0, ombroY: 2.4, braco: [15.2, 13.6], maoX: 2.4, maoY: 26.2, quad: 4.0, coxa: [20.3, 18.6], pe: 4.0, N: 29, P0: -41.5 } };
+  // fem (segunda rodada): ~6 cabeças (cabeça do retrato = 14,3 un), pernas ~42,5% da altura (terceira rodada: pernas encurtadas, tronco e cabeça iguais), braço curto (dedos até o meio-alto da coxa)
+  fem: { ombro: 6.0, ombroY: 2.4, braco: [15.2, 13.6], maoX: 2.4, maoY: 26.2, quad: 4.0, coxa: [17.7, 16.2], pe: 4.0, N: 29, P0: -36.5 } };
 // Cenas escritas na escala antiga (P = -50, ombro em -79,6): converte alvos de mãos e pés para o corpo mais baixo
-const _FEM_A = 0.851, _FEM_SH0 = -79.6, _FEM_SH1 = -68.1;
+const _FEM_A = 0.851, _FEM_SH0 = -79.6, _FEM_SH1 = -63.1;
 const femMao = p => [p[0] * 0.9, _FEM_SH1 + _FEM_A * (p[1] - _FEM_SH0)];
 // inverso de femMao: alvo em coordenadas do mundo -> escala antiga (para contatos exatos com botões e objetos)
 const femMaoInv = p => [p[0] / 0.9, _FEM_SH0 + (p[1] - _FEM_SH1) / _FEM_A];

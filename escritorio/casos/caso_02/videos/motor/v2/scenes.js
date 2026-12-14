@@ -173,7 +173,7 @@ SCENES.b3 = function (t) {
   const doraO = {
     x: dX, y: dY, s: ds, lean: t > 3.1 ? -3 : 1, P: [0.5 * Math.sin(t * 0.9), -50 + resp * 0.3 + (t < 1.7 ? Math.abs(Math.sin(t * 6)) * -0.8 : 0)],
     hands: { 1: hR, '-1': [-12.5, -43 + resp] }, fecha: { 1: 1, '-1': 0.7 },
-    feet: { '-1': [-6.5, -2.4], 1: [6.5, -2.4] }, fem: true, rabo: 2 * Math.sin(t * 4.2) * (t > 3.0 ? 1.6 : 1),
+    feet: { '-1': [-4.6, -2.4], 1: [4.6, -2.4] }, fem: true, rabo: 2 * Math.sin(t * 4.2) * (t > 3.0 ? 1.6 : 1),
     seg: { 1: (W0, u, s2) => ({ antes: chaveInglesa(W0, Math.atan2(u[1], u[0]) * 180 / Math.PI - 90, s2) }) }
   };
   const doraSvg = dora(doraO);
@@ -502,7 +502,7 @@ SCENES.b5 = function (t) {
   else if (t < 6.8) hL = kf(t, [[6.15, pLig], [6.3, pLig], [6.8, [pLig[0] + 4, pLig[1] - 5]]]);
   else hL = kf(t, [[6.8, [pLig[0] + 4, pLig[1] - 5]], [7.8, rest]]);
   const resp = Math.sin(t * 2.4) * 0.4;
-  const doraO = { x: dx0, y: dy0, s: ds, lean: -2, P: [0.6 * Math.sin(t * 0.9) + 0.3, -50 + resp * 0.3], hands: { '-1': hL, 1: [12, -42 + resp] }, fecha: { '-1': 0.55, 1: 0.35 }, feet: { '-1': [-7, -2.4], 1: [7, -2.4] }, fem: true, rabo: 1.8 * Math.sin(t * 2.4), contorno: true };
+  const doraO = { x: dx0, y: dy0, s: ds, lean: -2, P: [0.6 * Math.sin(t * 0.9) + 0.3, -50 + resp * 0.3], hands: { '-1': hL, 1: [12, -42 + resp] }, fecha: { '-1': 0.55, 1: 0.35 }, feet: { '-1': [-5, -2.4], 1: [5, -2.4] }, fem: true, rabo: 1.8 * Math.sin(t * 2.4), contorno: true };
   const d = dora(doraO);
   // quando escuro, Dora fica quase só silhueta (apenas luz do relógio)
   const esc = kk === 0 ? 0.9 : (t >= volta && t < volta + 0.4 ? 0.35 : 0);
