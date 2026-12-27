@@ -37,7 +37,7 @@ deposito:{n:'Depósito de limpeza',d:'Baldes, vassouras e produtos de polimento.
  {id:'bal',x:90,y:590,n:'Balde',t:'Água com sabão. Fria há horas.'}]},
 secretaria:{n:'Secretaria',d:'A mesa e o quadro onde as chaves ficam penduradas.',cap:2,arte:'secretaria',p:[
  {id:'cad',x:150,y:450,n:'Caderno de chaves',pz:'registro',t:'A página de hoje foi arrancada, mas a tinta marcou o mata-borrão.'},
- {id:'gav',x:290,y:520,n:'Gaveta da mesa',pz:'recibo',req:['cap3'],t:'Há um papel em pedaços no fundo.'},
+ {id:'gav',x:290,y:520,n:'Gaveta da mesa',pz:'recibo',req:['cap2'],t:'Há um papel em pedaços no fundo.'},
  {id:'qua',x:300,y:240,n:'Quadro de chaves',t:'Todas no lugar. A reserva da vitrine também.'}]}
 };
 const fones={},arquivo={};
@@ -56,7 +56,7 @@ const caps=[null,
 {n:'Por que hoje?',m:[
  ['z_recibo','Ter a chave não explica o motivo.','Abra a gaveta da Secretaria e monte o papel.','Troque os pedaços de lugar até o recibo aparecer inteiro.'],
  ['q_lucio_recibo','Há uma dívida com data marcada.','Pergunte a quem assinou.','Pergunte ao Lúcio sobre o recibo.'],
- ['z_linha','Falta pôr a noite em ordem.','No Caderno de chaves da Secretaria está a linha da noite.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
+ ['z_linha','Falta pôr a noite em ordem.','Na Secretaria, toque no Mural do jantar.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
 locais.secretaria.p.push({id:'noi',x:100,y:250,n:'Mural do jantar',pz:'linha',req:['q_lucio_recibo'],t:'O programa da noite, com horários. Dá para montar o que aconteceu.'});
 const resumo=[null,
  ['Jantar de premiação do Clube Alvorada. Na hora da entrega, a vitrine está <b>fechada e vazia</b>.','Sua missão: descobrir como o troféu saiu de lá.'],
