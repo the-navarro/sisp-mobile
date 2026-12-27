@@ -17,8 +17,8 @@ def troca(a, b, n=1):
 # vozes: arquivos do SISP em vez do arquivo único
 entre('const SONS=', 'const SOM_ARQ=', "const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};\n")
 entre('const SOM_ARQ=', '/* banco de mentirinha', '')
-entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();if(!cfg.vozes||k!=='marta/q/lembrou')return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
-  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=FEM()?'c0_r_m_a.mp3':'c0_r_m.mp3';u.play().catch(f);return v},
+entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq={'marta/q/lembrou':'fala','lig/marta':'lig'}[k];if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
+  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq+(FEM()?'_a':'')+'.mp3';u.play().catch(f);return v},
 """)
 s = s.replace('mvs_', 'sispp_')
 
@@ -43,7 +43,7 @@ troca('if(n>=5)', 'if(n>=K.confronto.length-1)')
 s = s.replace("'p/fug/n':6", "'p/fug/n':K.confronto.length")
 
 # confronto no salão, não na escada
-troca('${esc4()}${C(195,130,150,\'url(#amb)\')}${sil(K.pessoas.alice.fig', "${parede('#2a3040','#1b1f27',500)}${xadrez(500)}${C(195,200,170,'url(#amb)')}${sil(K.pessoas.lucio.fig")
+troca('${esc4()}${C(195,130,150,\'url(#amb)\')}${sil(K.pessoas.alice.fig', "${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil(K.pessoas.lucio.fig")
 troca('<b>Ela está subindo a escada</b><span>A polícia está a caminho. Ganhe tempo.</span>', '<b>O confronto</b><span>Derrube cada desculpa com uma prova.</span>')
 s = s.replace('Isso não prova que é mentira. Ela sobe mais um degrau.', 'Isso não prova que é mentira. Ele se anima.')
 s = re.sub(r"modal\('<h2>Quase!</h2><p>.*?</p>'\)", "modal('<h2>Quase!</h2><p>Ele pegou o casaco para ir embora. Marta parou na porta. Você ganhou mais uma chance.</p>')", s, count=1)
@@ -71,6 +71,8 @@ troca("['','Ela subiu um degrau.','Ela está cada vez mais perto.','Mais um erro
 troca("n===5?'A polícia chegou'", "n===K.confronto.length-1?'Ouvir a confissão'")
 troca('k=[.5,.58,.67,.78][Math.min(e,3)]', 'k=[1.05,1.12,1.2,1.3][Math.min(e,3)]')
 troca("195,88+520*k,k,'brightness(.55)')", "195,112+520*k,k,'brightness(.92)')")
+
+s=s.replace("/* ---------- partida ---------- */", le('ligacao.js')+"\n/* ---------- partida ---------- */")
 
 assert 'alice.fig' not in s.split('const CASOS=')[1]
 (P/'jogo.js').write_text(s)

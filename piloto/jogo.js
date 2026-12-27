@@ -30,7 +30,7 @@ marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',pele:9,cab:'
  oi:'Marta Veiga, zeladora aqui do clube desde menina, sô. Limpo o salão, sirvo o jantar e cuido do que precisar. Sei de nada de roubo, não, mas pergunte aí.',boi:76,soi:'Enxuga as mãos no avental.',nada:'Disso eu não sei, não, sô.',
  q:[
  {id:'jantar',q:'O que a senhora fez durante o jantar?',a:'Limpei o salão antes e depois fiquei na cozinha servindo, sô. Passei o pano no troféu às 19h.',b:78,s:'Fala sem pressa, olhando nos olhos.'},
- {id:'lembrou',q:'Lembrou de mais alguma coisa sobre aquela noite?',a:'Delegado, lembrei, uai: às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',req:['z_registro'],da:'e_lembranca'}],
+ {id:'lembrou',q:'Pode falar. O que a senhora lembrou?',a:'Às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',req:['t_marta'],da:'e_lembranca'}],
  c:{pano:{a:'É meu, uai, do polimento das 19h. Só isso.',b:80,s:'Calma.'},
   fechadura:{a:'Eu não tenho a chave reserva, não, sô. Só o tesoureiro tem, e ela fica guardada na secretaria.',b:86,s:'Firme. Não desviou o olhar.'},
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
@@ -68,7 +68,7 @@ const caps=[null,
  ['c_marta_fechadura','Sem arrombamento. Quem tem chave?','Mostre a fechadura para a Marta.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.'],
  ['z_registro','A chave reserva tem um registro.','Na Secretaria, use o espelho no mata-borrão.','Está escrito: L.P., retirada às 20h10.'],
  ['q_lucio_chave','L.P. Quem será?','Volte a falar com o tesoureiro.','Pergunte ao Lúcio sobre o registro da chave.'],
- ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Converse de novo com a Marta.','Pergunte à Marta se ela lembrou de mais alguma coisa.']]},
+ ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Atenda o telefone e vá falar com quem ligou.','Converse com a Marta e peça para ela contar o que lembrou.']]},
 {n:'Por que hoje?',m:[
  ['z_recibo','Ter a chave não explica o motivo.','Abra a gaveta da Secretaria e monte o papel.','Troque os pedaços de lugar até o recibo aparecer inteiro.'],
  ['q_lucio_recibo','Há uma dívida com data marcada.','Pergunte a quem assinou.','Pergunte ao Lúcio sobre o recibo.'],
@@ -557,28 +557,114 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 PELE[8]='#d6ad8a';PELE[9]='#c49470';
 Object.assign(CABELO,{sispLucio:'#9c9c9c',sispMarta:'#a8a8ac'});
 Object.assign(COR,{sispColete:'#6b5a46',sispAvental:'#5e7a8a'});
-const trofeu=(c='#e0b04a')=>P('M-34 -60H34C34 -22 18 -6 0 -4C-18 -6 -34 -22 -34 -60Z',c,`stroke="${INK}" stroke-width="3"`)+L('M-34 -50C-56 -50 -52 -22 -26 -22M34 -50C56 -50 52 -22 26 -22',c,7)+R(-7,-4,14,30,c)+R(-28,26,56,18,'#4a2c18',`stroke="${INK}" stroke-width="3"`)+L('M-20 -52C-20 -30 -14 -20 -8 -14','#fff6d0',4,'opacity=".7"');
-const vitrine=(x,y,k,cheia)=>G(x,y,k,R(-70,-110,140,170,'#9fc8d0',`opacity=".22"`)+R(-70,-110,140,170,'none',`stroke="#c79a4b" stroke-width="5"`)+(cheia?trofeu():'')+R(-84,60,168,26,'#6b4527',`stroke="${INK}" stroke-width="3"`)+R(-70,86,140,120,'#4a2c18',`stroke="${INK}" stroke-width="3"`)+C(0,48,8,'#c79a4b',`stroke="${INK}" stroke-width="2"`)+L('M0 48v7',INK,3)+L('M-56 -96L-20 -30','#fff',5,'opacity=".25"'));
-const xadrez=(y)=>[...Array(8)].map((_,r)=>[...Array(8)].map((_,i)=>P(`M${195+(i-4)*(34+r*9)} ${y+r*34}h${34+r*9}l${(i-3)*9} 34h-${43+r*9}Z`,(r+i)%2?'#1b1f27':'#3a3f4a')).join('')).join('');
+
+/* desenhos do caso, no traço do Meia Verdade: contorno de tinta, um lado na sombra, cores fechadas */
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ouro" x1="0" x2="1"><stop offset="0" stop-color="#6e5120"/><stop offset=".22" stop-color="#b8913f"/><stop offset=".34" stop-color="#ead394"/><stop offset=".5" stop-color="#b08a3a"/><stop offset=".78" stop-color="#77581f"/><stop offset=".92" stop-color="#9a7a34"/><stop offset="1" stop-color="#4d3814"/></linearGradient>
+<linearGradient id="mad" x1="0" x2="1"><stop offset="0" stop-color="#6a4126"/><stop offset=".45" stop-color="#54311c"/><stop offset="1" stop-color="#2c180d"/></linearGradient>
+<linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0e6" stop-opacity=".22"/><stop offset=".5" stop-color="#7fa6b0" stop-opacity=".07"/><stop offset="1" stop-color="#0b1418" stop-opacity=".3"/></linearGradient>
+<linearGradient id="barro" x1="0" x2="1"><stop offset="0" stop-color="#a65f42"/><stop offset=".5" stop-color="#8a4831"/><stop offset="1" stop-color="#4e2618"/></linearGradient></defs></svg>`);
+const K3=(w=3)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
+const sombra=(x,y,rx,ry=8,o=.45)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o}" filter="url(#b6)"/>`;
+const caixa=(x,y,w,h,f,e=K3())=>R(x,y,w,h,f,e)+R(x+w*.66,y+2,w*.34-2,h-4,'#000','opacity=".22"');
+
+/* troféu: taça com tampa, rei de xadrez no topo, base de madeira com placa. Origem no pé da base. */
+const trofeu=()=>sombra(0,2,52)
+ +caixa(-42,-22,84,22,'url(#mad)')+caixa(-33,-40,66,19,'url(#mad)')+R(-22,-36,44,11,'url(#ouro)',K3(1.5))+[0,1].map(i=>R(-15+i*3,-33+i*4,30-i*6,1.5,'#3d2c10')).join('')
+ +P('M-20 -40C-18 -46 -8 -48 -7 -54C-6 -60 -5 -64 -5 -70H5C5 -64 6 -60 7 -54C8 -48 18 -46 20 -40Z','url(#ouro)',K3(2.5))+`<ellipse cx="0" cy="-66" rx="12" ry="6" fill="url(#ouro)" ${K3(2)}/>`
+ +['M-31 -122C-54 -128 -58 -100 -44 -92C-36 -86 -26 -88 -20 -82','M31 -122C54 -128 58 -100 44 -92C36 -86 26 -88 20 -82'].map(d=>L(d,INK,8)+L(d,'url(#ouro)',4)+L(d,'#c9a552',3)).join('')
+ +P('M-34 -132C-34 -100 -24 -78 -6 -71H6C24 -78 34 -100 34 -132Z','url(#ouro)',K3())
+ +L('M-30 -108C-10 -101 10 -101 30 -108','#4d3814',2)+L('M-27 -100C-10 -94 10 -94 27 -100','#e6cd8a',1.2)
+ +[-18,-9,0,9,18].map(x=>L(`M${x} -90Q${x*.8} -82 ${x*.45} -76`,'#5c4318',1.6)).join('')
+ +R(-37,-139,74,9,'url(#ouro)',K3(2.5)+' rx="3"')
+ +P('M-30 -139C-28 -152 -12 -156 0 -156C12 -156 28 -152 30 -139Z','url(#ouro)',K3(2.5))
+ +P('M-7 -156C-4 -162 -8 -164 -8 -169H8C8 -164 4 -162 7 -156Z','url(#ouro)',K3(2))+R(-10,-173,20,5,'url(#ouro)',K3(1.8))+P('M-2.5 -173V-180H-7V-185H-2.5V-190H2.5V-185H7V-180H2.5V-173Z','url(#ouro)',K3(1.6))
+ +L('M-24 -127C-23 -108 -17 -92 -9 -83','#fff3cf',3,'opacity=".55"');
+
+/* vitrine sobre pedestal. Origem no tampo do pedestal. */
+const vitrine=(x,y,k,cheia,fech=1)=>G(x,y,k,sombra(0,196,100,14,.55)
+ +caixa(-72,22,144,160,'url(#mad)')+R(-58,40,116,124,'none','stroke="#1f1009" stroke-width="3"')+L('M-55 43H55M-55 43V161','#8a5a36',1.5,'opacity=".7"')+caixa(-84,178,168,18,'url(#mad)')
+ +caixa(-86,0,172,24,'url(#mad)')+L('M-82 4H82','#a9754b',2,'opacity=".6"')
+ +R(-70,-204,140,204,'#0c1a20','opacity=".35"')+P('M-62 0L-50 -16H50L62 0Z','#4a1420',K3(2))
+ +(cheia?G(0,-10,.95,trofeu()):`<ellipse cx="0" cy="-8" rx="34" ry="5" fill="#000" opacity=".4"/>`)
+ +R(-70,-204,140,204,'url(#vidro)')+P('M-58 -190L-30 -196L-64 -96Z','#fff','opacity=".08"')+L('M-52 -186L-62 -148','#fff',3,'opacity=".3"')
+ +R(-70,-204,140,204,'none','stroke="'+INK+'" stroke-width="9"')+R(-70,-204,140,204,'none','stroke="url(#ouro)" stroke-width="5"')
+ +caixa(-78,-216,156,13,'url(#ouro)',K3(2.5))
+ +(fech?C(0,10,8,'url(#ouro)',K3(2))+C(0,8,2.4,INK)+P('M-1.6 9H1.6L2.6 16H-2.6Z',INK):''));
+
+const samambaia=()=>sombra(0,72,46)+[[-96,-30],[-72,-68],[-40,-92],[-6,-104],[30,-90],[64,-72],[94,-34],[-84,8],[82,6]].map(([a,b],i)=>{const q=t=>[2*(1-t)*t*a*.35+t*t*a,2*(1-t)*t*(b-46)+t*t*b];
+  return L(`M0 0Q${a*.35} ${b-46} ${a} ${b}`,'#1f3a28',3)+[.18,.3,.42,.54,.66,.78,.9].map(t=>{const[px,py]=q(t),s=15*(1-t)+5;return P(`M${px} ${py}q${-s} ${-s*.2} ${-s*1.15} ${s*.75}q${s*.9} ${s*.1} ${s*1.15} ${-s*.75}q${s} ${-s*.2} ${s*1.15} ${s*.75}q${-s*.9} ${s*.1} ${-s*1.15} ${-s*.75}Z`,i%2?'#33603f':'#44754c',K3(1))}).join('')}).join('')
+ +P('M-34 6H34L25 70H-25Z','url(#barro)',K3())+R(-40,-4,80,14,'url(#barro)',K3()+' rx="3"')+L('M-28 26H28','#4e2618',2,'opacity=".7"');
+
+/* pano de polir, dobrado, com resto de dourado */
+const pano=()=>sombra(0,32,82,10)
+ +P('M-78 14C-70 -8 -52 -26 -26 -24C-6 -36 26 -34 44 -22C70 -22 82 -2 76 16C60 22 56 34 34 32C10 44 -22 26 -40 34C-56 26 -72 28 -78 14Z','#b9ab90',K3())
+ +P('M6 -30C30 -34 40 -24 46 -20C70 -20 82 -2 76 16C60 22 56 34 34 32C30 12 20 -8 6 -30Z','#000','opacity=".22"')
+ +P('M-60 6C-44 -16 -22 -22 -4 -18C10 -6 4 10 -14 14C-32 6 -46 14 -60 6Z','#cdc0a4',K3(2))
+ +L('M-52 16C-30 24 -8 4 12 14M-26 -24C-16 -10 -2 -14 4 0M24 -28C26 -12 44 -8 62 -8','#6f634e',2.2)
+ +[[-34,-4,9],[-16,4,6],[30,8,11],[46,-6,6],[14,20,5]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r*1.3}" ry="${r*.7}" fill="#a8842f" opacity=".75" transform="rotate(-18 ${x} ${y})"/>`+C(x-r*.4,y-1,1.4,'#f3dc9a')+C(x+r*.6,y+2,1,'#f3dc9a')).join('');
+
+/* fechadura vista de perto: madeira, espelho de latão, cilindro sem arranhão */
+const fechaduraG=()=>sombra(6,76,66,10)
+ +P('M-44 -70C-44 -82 44 -82 44 -70V68C44 80 -44 80 -44 68Z','url(#ouro)',K3())+P('M-35 -64C-35 -72 35 -72 35 -64V62C35 70 -35 70 -35 62Z','none','stroke="#4d3814" stroke-width="2"')
+ +[[-27,-62],[27,-62],[-27,60],[27,60]].map(([x,y])=>C(x,y,4.5,'#8a6a2a',K3(1.5))+L(`M${x-3} ${y+2}l6 -4`,INK,1.4)).join('')
+ +C(0,-10,27,'url(#ouro)',K3())+C(0,-10,19,'#8f7232',K3(1.5))+C(0,-17,6.5,INK)+P('M-3.5 -14H3.5L6 6H-6Z',INK)
+ +L('M-20 -20A23 23 0 0 1 -6 -32','#fff3cf',3,'opacity=".75"')+L('M-36 -58V30','#fff3cf',2,'opacity=".35"');
+
+/* caderno de chaves aberto */
+const caderno=()=>sombra(0,24,66,8)+P('M-66 -16L-2 -10L2 -10L66 -16L74 22L2 28L-2 28L-74 22Z','#3a1d16',K3())+P('M-62 -18C-40 -26 -16 -20 0 -10V22C-18 14 -44 12 -68 18Z','#e3d5b4',K3(2))+P('M62 -18C40 -26 16 -20 0 -10V22C18 14 44 12 68 18Z','#cbbb97',K3(2))
+ +[0,1,2,3].map(i=>L(`M${-52+i} ${-12+i*7}q20 -5 42 2M${10} ${-4+i*6}q22 -9 ${42+i} -7`,'#7d6f55',1.2)).join('')+L('M22 -16l8 8 -5 5 9 9','#5a4a34',1.6)+L('M-30 26q10 14 4 26','#a3222f',3);
+const chave=(x,y,k=1,r=0)=>G(x,y,k,C(0,0,9,'none',`stroke="${INK}" stroke-width="7"`)+C(0,0,9,'none','stroke="#b8913f" stroke-width="4"')+P('M-2.5 9H2.5V30H9V35H2.5V38H8V43H-2.5Z','#b8913f',K3(1.5)),r);
+const papel=(x,y,w,h,r,b='')=>G(x,y,1,R(-w/2+3,-h/2+4,w,h,'#000','opacity=".35"')+R(-w/2,-h/2,w,h,'#e3d5b4',K3(2))+b,r);
+const tabua=(x,y,w,s)=>sombra(x+w/2,y+s+10,w/2,7,.5)+caixa(x,y,w,s,'url(#mad)')+L(`M${x+3} ${y+3}H${x+w-4}`,'#a9754b',1.5,'opacity=".55"');
+const frasco=(x,y,w,h,c,rot=1)=>sombra(x+w/2,y+h,w*.7,4)+R(x+w*.3,y-12,w*.4,14,'#2a2d31',K3(2))+R(x,y,w,h,c,K3(2.5)+' rx="7"')+R(x+w*.62,y+3,w*.34,h-6,'#000','opacity=".28" rx="4"')+(rot?R(x+4,y+h*.42,w-8,h*.3,'#d9ccac',K3(1.2))+R(x+8,y+h*.5,w-18,2,'#5a4a34')+R(x+8,y+h*.6,w-24,2,'#5a4a34'):'')+L(`M${x+6} ${y+7}V${y+h*.34}`,'#fff',2,'opacity=".3"');
+const rodape=(y)=>R(0,y,390,13,'#1f1713')+L(`M0 ${y+2}H390`,'#6b4a2c',1.5,'opacity=".6"');
+const lambri=(y,h,c='url(#mad)')=>R(0,y,390,h,c)+[0,1,2,3,4].map(i=>R(12+i*78,y+14,60,h-28,'none','stroke="#1f1009" stroke-width="3"')+L(`M${15+i*78} ${y+17}H${69+i*78}M${15+i*78} ${y+17}V${y+h-18}`,'#8a5a36',1.2,'opacity=".6"')).join('')+R(0,y-8,390,11,'#6b4527',K3(2));
+const taboas=(y)=>R(0,y,390,760-y,'#2e1e14')+[...Array(9)].map((_,i)=>L(`M${195+(i-4)*44} ${y}L${195+(i-4)*110} 760`,'#1a100a',2.5)).join('')+[...Array(5)].map((_,i)=>L(`M${(i*131)%300+20} ${y+30+i*46}q30 5 62 0`,'#47301f',2,'opacity=".8"')).join('');
+const ladrilho=(y)=>R(0,y,390,760-y,'#1c1f26')+[...Array(6)].map((_,r)=>[...Array(12)].map((_,i)=>{const a=y+r*r*4+r*30,b=y+(r+1)*(r+1)*4+(r+1)*30,xa=c=>195+(c-6)*(34+(a-y)*.17),xb=c=>195+(c-6)*(34+(b-y)*.17);return (r+i)%2?P(`M${xa(i)} ${a}H${xa(i+1)}L${xb(i+1)} ${b}H${xb(i)}Z`,'#3b3f48'):''}).join('')).join('')+R(0,y,390,760-y,'url(#gb)','opacity=".5"');
+const papelParede=(c,l,h)=>R(0,0,390,h,c)+[...Array(14)].map((_,i)=>R(i*30+4,0,9,h,l,'opacity=".5"')+[...Array(9)].map((_,j)=>P(`M${i*30+23} ${30+j*56+(i%2)*28}l5 8l-5 8l-5 -8Z`,l)).join('')).join('');
+const fotoQ=(x,y,w,h)=>R(x,y,w,h,'url(#ouro)',K3(2.5))+R(x+5,y+5,w-10,h-10,'#22262e')+C(x+w/2,y+h*.42,w*.14,'#8d8674')+P(`M${x+w*.2} ${y+h-5}C${x+w*.24} ${y+h*.56} ${x+w*.76} ${y+h*.56} ${x+w*.8} ${y+h-5}Z`,'#565a63');
+const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
+
 Object.assign(OBJ,{
-fechadura:()=>R(60,40,160,130,'#4a2c18',`stroke="${INK}" stroke-width="3"`)+C(140,102,40,'#c79a4b',`stroke="${INK}" stroke-width="4"`)+C(140,92,10,INK)+P('M134 96h12l5 30h-22Z',INK)+L('M112 82a34 34 0 0 1 22 -16','#fff6d0',5,'opacity=".7"'),
-vaso:()=>P('M104 118h72l-12 66h-48Z','#a5553a',`stroke="${INK}" stroke-width="3"`)+[-70,-45,-20,5,30,55,75].map(a=>L(`M140 120q${a*.5} -90 ${a} -50`,'#4f8a5a',9)).join(''),
-pano:()=>P('M70 70q40 -30 80 -4q50 -8 62 34q-20 52 -76 56q-60 14 -76 -28q-4 -34 10 -58Z','#cfc4ae',`stroke="${INK}" stroke-width="3"`)+[[110,96],[150,118],[170,92],[126,132]].map(([x,y])=>C(x,y,11,'#e0b04a','opacity=".85"')).join('')});
+fechadura:()=>G(140,104,1.12,fechaduraG()),
+vaso:()=>G(140,122,1,samambaia()),
+pano:()=>G(140,104,1.55,pano())});
+
 Object.assign(LUG,{
-salao:()=>parede('#2a3040','#1b1f27',500)+xadrez(500)+luzTeto(195)+P('M165 93L40 520H350L225 93Z','url(#cone)','opacity=".45"')+quadroP(36,160,120,130,'#4a3d2e')+[0,1,2].map(r=>[0,1,2].map(i=>C(60+i*36,190+r*36,11,'#c79a4b')).join('')).join('')+quadroP(268,180,88,100,'#2b3340')+TX(312,240,44,'♞','Georgia','#e7d9b6','middle')+vitrine(196,370,1)+`<g transform="translate(250 420) scale(.75)">${OBJ.vaso()}</g>`,
-deposito:()=>parede('#2d3336','#2a2420',520)+[0,1,2].map(r=>R(40,250+r*110,310,14,'#6b4527',`stroke="${INK}" stroke-width="2"`)).join('')+[[60,196],[106,200],[152,190],[290,306],[80,312],[130,310]].map(([x,y],i)=>R(x,y,30,54+(i%2)*6,['#3f6f9c','#c79a4b','#2f6b57','#8f1f2b','#cfc4ae','#5a4a6b'][i],`rx="6" stroke="${INK}" stroke-width="2"`)).join('')+`<g transform="translate(150 368) scale(.65)">${OBJ.pano()}</g>`+P('M60 560h70l-8 70h-54Z','#5e6b72',`stroke="${INK}" stroke-width="3"`)+L('M68 560q28 -40 54 0','#9aa4aa',4)+L('M300 140L330 620','#8a5a30',8)+P('M308 620h50l12 50h-70Z','#c9a95a',`stroke="${INK}" stroke-width="3"`),
-secretaria:()=>parede('#3a3340','#33261c',520)+quadroP(240,180,120,110,'#4a2c18')+[...Array(8)].map((_,i)=>C(262+(i%4)*26,205+((i/4)|0)*44,4,'#c79a4b')+L(`M${262+(i%4)*26} ${208+((i/4)|0)*44}v18`,'#cfd3d6',3)).join('')+quadroP(40,190,130,120,'#e7d9b6')+TX(105,222,15,'JANTAR','elite','#2a2119','middle')+[0,1,2,3].map(i=>R(60,238+i*16,90,4,'#8b7f68')).join('')+mesaG(60,470,270,110)+G(150,455,1,R(-46,-18,92,34,'#e7d9b6',`stroke="${INK}" stroke-width="2"`)+L('M0 -18v34','#8b7f68',2))+R(250,500,80,40,'#4a2c18',`stroke="${INK}" stroke-width="3"`)+C(290,520,5,'#c79a4b')+abajur(90,452)});
+salao:()=>papelParede('#232c3b','#2c384a',420)+lambri(390,112)+rodape(502)+ladrilho(515)
+ +sombra(68,318,52,10)+caixa(22,150,94,164,'url(#mad)')+R(32,162,74,140,'#151b24',K3(2))+TX(69,184,11,'CAMPEÕES','lime','#d9b365','middle')+[0,1,2].map(r=>[0,1].map(i=>fotoQ(38+i*34,194+r*34,28,30)).join('')).join('')
+ +caixa(282,170,78,96,'url(#mad)')+R(290,178,62,80,'#d9ccac',K3(2))+TX(321,235,46,'♞','Georgia','#2a2119','middle')
+ +L('M196 0V66','#0b0d10',5)+P('M160 96L176 66H216L232 96Z','#171b21',K3())+`<ellipse cx="196" cy="97" rx="34" ry="6" fill="#f3e2b2"/>`
+ +P('M164 99L52 560H340L228 99Z','url(#cone)','opacity=".4"')
+ +vitrine(196,410,1,false)+G(336,566,.92,samambaia()),
+deposito:()=>R(0,0,390,540,'#2b3234')+[...Array(12)].map((_,j)=>L(`M0 ${j*46+20}H390`,'#222829',2.5)+[...Array(6)].map((_,i)=>L(`M${i*78+(j%2)*39} ${j*46-26}v46`,'#222829',2.5)).join('')).join('')+rodape(540)+taboas(553)
+ +L('M70 0V60','#0b0d10',3)+C(70,72,13,'#f3e2b2')+R(62,52,16,12,'#2a2d31')+C(70,72,80,'url(#amb)')
+ +[52,374].map(x=>caixa(x-8,130,16,420,'url(#mad)')).join('')
+ +frasco(78,196,34,70,'#3f5f7c')+frasco(120,186,30,80,'#a8843a')+frasco(160,204,40,62,'#35564c')+frasco(226,190,28,76,'#7a2c33')+G(300,238,1,caixa(-32,-22,70,50,'#8a6b48')+L('M-32 -6H38','#5a4229',2))+tabua(46,266,338,15)
+ +frasco(86,304,30,64,'#6b6f74',0)+[0,1,2].map(i=>R(140+i*4,348-i*16,64,15,['#7a8a8e','#b9ab90','#5a6a78'][i],K3(2)+' rx="5"')).join('')+frasco(236,312,30,56,'#35564c')+frasco(280,296,36,72,'#3f5f7c')+tabua(46,368,338,15)
+ +frasco(76,414,38,60,'#7a2c33')+G(240,452,.82,pano())+G(336,452,1,`<ellipse cx="0" cy="0" rx="26" ry="10" fill="#8a8f93" ${K3(2)}/>`+R(-26,0,52,20,'#6b7074',K3(2))+TX(0,14,9,'LUSTRA','Arial','#efe6d0','middle',700))+tabua(46,474,338,15)
+ +sombra(96,664,60,11)+P('M52 570H140L128 662H64Z','#59666c',K3())+P('M108 572H138L127 660H104Z','#000','opacity=".25"')+`<ellipse cx="96" cy="570" rx="44" ry="11" fill="#2c3a40" ${K3()}/><ellipse cx="90" cy="570" rx="28" ry="6" fill="#7f9aa4" opacity=".7"/>`+L('M54 572C60 522 132 522 138 572','#9aa4aa',3.5)+[[78,564],[90,561],[104,566]].map(([x,y])=>C(x,y,5,'#dfe9ea','opacity=".85"')).join('')
+ +L('M322 150L346 640',INK,13)+L('M322 150L346 640','#8a5a30',8)+P('M330 628H364L386 708H312Z','#a8894e',K3())+R(326,620,42,16,'#7a2c33',K3(2))+[...Array(7)].map((_,i)=>L(`M${336+i*4} 640L${320+i*10} 704`,'#6b5326',2)).join(''),
+secretaria:()=>papelParede('#3a2f33','#46383c',520)+rodape(520)+taboas(533)
+ +sombra(100,318,66,9)+caixa(36,178,128,132,'url(#mad)')+R(46,188,108,112,'#8a6b48',K3(2))+papel(98,228,66,58,-4,TX(0,-12,11,'JANTAR','elite','#2a2119','middle')+[0,1,2].map(i=>R(-24,-4+i*9,48-i*8,2.5,'#8b7f68')).join(''))+papel(126,276,44,34,6,TX(0,4,10,'22h','elite','#8f1f2b','middle'))+papel(72,276,38,32,-9)+[[98,200],[126,262],[72,262]].map(([x,y])=>C(x,y,3.5,'#a3222f',K3(1.2))).join('')
+ +sombra(302,314,62,9)+caixa(242,170,120,138,'url(#mad)')+R(252,180,100,118,'#201712',K3(2))+TX(302,196,11,'CHAVES','elite','#d9b365','middle')+[...Array(8)].map((_,i)=>{const x=272+(i%3)*30,y=212+((i/3)|0)*34;return C(x,y-4,3,'#b8913f',K3(1))+chave(x,y+3,.55)+R(x+4,y+14,9,12,'#d9ccac',K3(1))}).join('')
+ +L('M196 0V80','#0b0d10',4)+P('M166 108L180 80H212L226 108Z','#2f4a3e',K3())+`<ellipse cx="196" cy="109" rx="30" ry="5" fill="#f3e2b2"/>`+P('M170 111L60 470H340L222 111Z','url(#cone)','opacity=".28"')
+ +sombra(195,668,180,14)+caixa(36,478,318,30,'url(#mad)')+caixa(50,508,120,150,'url(#mad)')+caixa(236,508,108,150,'url(#mad)')+R(170,508,66,60,'#1c100a')
+ +[[238,524],[238,580]].map(([x,y],i)=>G(x+52,y,1,caixa(-44,-6,90,44,'url(#mad)',K3(2.5))+R(-14,10,28,7,'url(#ouro)',K3(1.5)))).join('')+[524,580].map(y=>R(64,y,92,44,'none','stroke="#1f1009" stroke-width="3"')+R(96,y+18,28,7,'url(#ouro)',K3(1.5))).join('')
+ +G(150,452,1,caderno())+G(322,478,1,sombra(0,0,26,5)+P('M-22 0L-16 -10H16L22 0Z','#1c1f23',K3(2))+L('M0 -10V-58','#8a6a2a',4)+P('M-30 -52L-18 -82H18L30 -52Z','#2f5a47',K3()))+C(322,434,70,'url(#amb)')});
+
 const fundoC=()=>R(0,0,W0,H0,'#0e1116');
 Object.assign(CEN,{
-salaoc:()=>fundoC()+persiana(0,90,W0,500,12,'#eaa73c',.1,-14)+C(195,330,230,'url(#amb)')+vitrine(195,330,1.25,false)+sil(CASO4.pessoas.lucio.fig,70,660,.6,'brightness(.2)')+sil(CASO4.pessoas.marta.fig,330,660,.6,'brightness(.2)')+VIN,
-vaziac:()=>fundoC()+xadrez(520)+luzTeto(195)+P('M165 93L30 600H360L225 93Z','url(#cone)','opacity=".5"')+vitrine(195,360,1.5,false)+VIN,
-chavec:()=>madeira(W0,H0)+C(195,330,260,'url(#amb)')+G(195,330,1,C(-70,0,44,'none','stroke="#c79a4b" stroke-width="18"')+R(-28,-9,160,18,'#c79a4b',`stroke="${INK}" stroke-width="2"`)+R(96,9,14,34,'#c79a4b')+R(118,9,14,24,'#c79a4b'),-20)+VIN,
-trofeuc:()=>fundoC()+C(195,330,230,'url(#amb)')+vitrine(195,330,1.25,true)+VIN});
-const rec=()=>R(0,0,280,200,'#e7d9b6')+TX(140,40,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,16,'Juros altos','elite')+TX(24,152,18,'Vence: AMANHÃ','elite','#a3222f')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3);
+salaoc:()=>fundoC()+papelParede('#1e2633','#263142',560)+rodape(560)+ladrilho(573)+persiana(0,90,W0,460,12,'#eaa73c',.09,-14)+C(195,310,230,'url(#amb)')+vitrine(195,400,1.12,false)+sil(CASO4.pessoas.lucio.fig,62,668,.6,'brightness(.22)')+sil(CASO4.pessoas.marta.fig,330,668,.6,'brightness(.22)')+VIN,
+vaziac:()=>fundoC()+ladrilho(560)+L('M195 0V66','#0b0d10',5)+P('M159 96L175 66H215L231 96Z','#171b21',K3())+P('M163 99L20 640H370L227 99Z','url(#cone)','opacity=".45"')+vitrine(195,400,1.35,false)+VIN,
+chavec:()=>madeira(W0,H0)+C(195,300,250,'url(#amb)')+sombra(206,372,120,12)+G(120,330,6,chave(0,0,1),-80)+VIN,
+trofeuc:()=>fundoC()+papelParede('#1e2633','#263142',600)+rodape(600)+ladrilho(613)+C(195,300,240,'url(#amb)')+vitrine(195,430,1.45,true)+VIN});
+
 Object.assign(CAPA,{
-registro:['#2f3a4a',_fol(80,54,90,76,'#e7d9b6',-4,TX(0,-8,13,'CHAVE','elite',_t,'middle')+TX(0,18,18,'L.P.','elite',_v,'middle'))],
-recibo:['#3a2a2a',_fol(80,54,100,74,'#e7d9b6',5,TX(0,-6,13,'CRÉDITO','elite',_t,'middle')+TX(0,18,13,'amanhã','elite',_v,'middle'))],
-lembranca:['#33262d',_fol(80,54,80,78,'#fdfaf0',-3,TX(0,10,30,'20h10','cav','#27344f','middle'))]});
+registro:['#2f3a4a',_fol(80,54,90,76,'#e3d5b4',-4,TX(0,-8,13,'CHAVE','elite',_t,'middle')+TX(0,18,18,'L.P.','elite',_v,'middle'))],
+recibo:['#3a2a2a',_fol(80,54,100,74,'#e3d5b4',5,TX(0,-6,13,'CRÉDITO','elite',_t,'middle')+TX(0,18,13,'amanhã','elite',_v,'middle'))],
+lembranca:['#33262d',_fol(80,54,80,78,'#f1e8d2',-3,TX(0,10,30,'20h10','cav','#27344f','middle'))]});
 
 const CASOS={4:CASO4};let K=CASO4;const app=$('#app');
 const guarda={get(k,d){try{const v=localStorage.getItem('sispp_'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('sispp_'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('sispp_'+k)}catch{}}};
@@ -601,8 +687,8 @@ const Som={ac:null,m:null,voz:null,
    if(i%8===5&&(i>>3)%2)this.nota(hz(ac[4]+12),this.prox,1.8,.035,'sine',1100);
    this.prox+=.62}},
  fx(t){if(!cfg.sons||!this.ac)return;const a=this.ac,x=a.currentTime,o=a.createOscillator(),g=a.createGain();const[f1,f2,d,v]={toque:[190,150,.09,.14],prova:[196,294,.4,.16],erro:[150,95,.35,.18],certo:[220,330,.6,.18],fone:[330,320,.5,.12],papel:[260,180,.12,.08]}[t]||[200,150,.1,.1];o.type='sine';o.frequency.setValueAtTime(f1,x);o.frequency.exponentialRampToValueAtTime(f2,x+d*.7);g.gain.setValueAtTime(v,x);g.gain.exponentialRampToValueAtTime(.001,x+d);o.connect(g).connect(a.destination);o.start(x);o.stop(x+d)},
- fala(k,fim){this.cala();if(!cfg.vozes||k!=='marta/q/lembrou')return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
-  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=FEM()?'c0_r_m_a.mp3':'c0_r_m.mp3';u.play().catch(f);return v},
+ fala(k,fim){this.cala();const arq={'marta/q/lembrou':'fala','lig/marta':'lig'}[k];if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
+  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq+(FEM()?'_a':'')+'.mp3';u.play().catch(f);return v},
  volta(){if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.5:0,this.ac.currentTime,.5)},
  cala(){if(this.voz){this.voz=null;this.el.onended=this.el.onerror=null;this.el.pause();this.volta()}}};
 addEventListener('pointerdown',()=>Som.ini());
@@ -866,7 +952,7 @@ linha:{z:'linha',tit:'A noite do jantar',sub:'Coloque tudo em ordem',ev:null,fim
 });
 /* ---------- confronto final na escada ---------- */
 V.fuga={sala:()=>'fuga',ini(){Som.fx('fone');this.fl=-1},sig:()=>JSON.stringify([p('fug/n',0),p('fug/r',''),p('fug/e',0)]),
- html(){const n=Math.min(p('fug/n',0),K.confronto.length-1),r=p('fug/r',''),e=p('fug/e',0),c=K.confronto[n],k=[1.05,1.12,1.2,1.3][Math.min(e,3)];return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMin slice">${parede('#2a3040','#1b1f27',500)}${xadrez(500)}${C(195,200,170,'url(#amb)')}${sil(K.pessoas.lucio.fig,195,112+520*k,k,'brightness(.92)')}${VIN}</svg><div class="topo"><div class="tt"><b>O confronto</b><span>Derrube cada desculpa com uma prova.</span></div></div><div style="position:absolute;left:12px;right:12px;top:calc(74px + env(safe-area-inset-top));height:9px;background:#0b1215;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${n/K.confronto.length*100}%;background:#e6b659"></i></div><div class="corpo cheio" style="top:48%;background:linear-gradient(#06090c00,#06090c 40px);padding-top:26px;padding-bottom:calc(20px + env(safe-area-inset-bottom))">${r?`<div class="aviso ouro"><b>Você mostra a prova.</b><br>“${c[3]}”</div><button class="bt p" id="sg4">${n===K.confronto.length-1?'Ouvir a confissão':'Ele responde...'}</button>`:`<div class="fala" aria-live="polite">“${c[0]}”</div><p style="color:#a9b3b5;margin:0 0 10px">${e?['','Ele ficou mais confiante.','Ele já está olhando para a porta.','Mais um erro e ele vai embora.'][e]:'Qual prova mostra que é mentira?'}</p><div class="grade">${c[1].map(x=>`<button class="prova" data-k5="${x}"><div class="im">${capaProva(x,K.provas[x])}</div><b>${K.provas[x].t}</b></button>`).join('')}</div>`}</div>`},
+ html(){const n=Math.min(p('fug/n',0),K.confronto.length-1),r=p('fug/r',''),e=p('fug/e',0),c=K.confronto[n],k=[1.05,1.12,1.2,1.3][Math.min(e,3)];return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMin slice">${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil(K.pessoas.lucio.fig,195,112+520*k,k,'brightness(.92)')}${VIN}</svg><div class="topo"><div class="tt"><b>O confronto</b><span>Derrube cada desculpa com uma prova.</span></div></div><div style="position:absolute;left:12px;right:12px;top:calc(74px + env(safe-area-inset-top));height:9px;background:#0b1215;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${n/K.confronto.length*100}%;background:#e6b659"></i></div><div class="corpo cheio" style="top:48%;background:linear-gradient(#06090c00,#06090c 40px);padding-top:26px;padding-bottom:calc(20px + env(safe-area-inset-bottom))">${r?`<div class="aviso ouro"><b>Você mostra a prova.</b><br>“${c[3]}”</div><button class="bt p" id="sg4">${n===K.confronto.length-1?'Ouvir a confissão':'Ele responde...'}</button>`:`<div class="fala" aria-live="polite">“${c[0]}”</div><p style="color:#a9b3b5;margin:0 0 10px">${e?['','Ele ficou mais confiante.','Ele já está olhando para a porta.','Mais um erro e ele vai embora.'][e]:'Qual prova mostra que é mentira?'}</p><div class="grade">${c[1].map(x=>`<button class="prova" data-k5="${x}"><div class="im">${capaProva(x,K.provas[x])}</div><b>${K.provas[x].t}</b></button>`).join('')}</div>`}</div>`},
  on(e){const n=p('fug/n',0);if(this.fl!==n&&!p('fug/r','')){this.fl=n;Som.fala('conf/'+n)}$$('[data-k5]',e).forEach(b=>b.onclick=()=>{if(b.dataset.k5===K.confronto[n][2]){Som.fx('certo');return poe('fug/r',b.dataset.k5)}const q=p('fug/e',0)+1;if(q>3){ref('p/fug').set({n:Math.max(0,n-1),e:0});modal('<h2>Quase!</h2><p>Ele pegou o casaco para ir embora. Marta parou na porta. Você ganhou mais uma chance.</p>');Som.fx('erro')}else{poe('fug/e',q);erroPz('Isso não prova que é mentira. Ele se anima.')}});
   const s=$('#sg4',e);if(s)s.onclick=()=>{if(n>=K.confronto.length-1)ref().update({fase:'fim','p/fug/n':K.confronto.length});else ref('p/fug').update({n:n+1,r:null})}}};
 V.enigma={ini(){this.pz=PZ[this.a];this.feito=has('z_'+this.pz.z)},sala:a=>'e_'+a,sig(){return JSON.stringify([has('z_'+this.pz.z),S.jog,parOn()])},
@@ -875,6 +961,13 @@ V.enigma={ini(){this.pz=PZ[this.a];this.feito=has('z_'+this.pz.z)},sala:a=>'e_'+
   return q.html.call(q)+t+(q.legenda?`<div class="leg" id="leg">${q.legenda}</div>`:'')+barra(v)},
  on(e){ligaTopo(e);const z=has('z_'+this.pz.z);if(z){const o=$('#ouv',e),v=K.provas[this.pz.ev];if(o)o.onclick=()=>v.seq?tocaSeq(v.seq):Som.fala('ev/'+this.pz.ev);if(!this.feito){this.feito=true;Som.fx('certo');if(this.a==='fitam')Som.fala('confissao')}return}this.pz.on.call(this.pz,e)},
  muda(){if(!has('z_'+this.pz.z)&&this.pz.muda)this.pz.muda.call(this.pz)},sai(){if(this.pz.sai&&S)this.pz.sai.call(this.pz)}};
+/* a Marta liga, pede para falar e conta pessoalmente */
+setInterval(()=>{if(!S||S.fase!=='jogo'||S.cap!==2||!has('z_registro')||has('t_marta')||has('q_marta_lembrou')||!vista||!['locais','lugar','conversa','pessoas','provas'].includes(vista.n)||document.querySelector('.modal,.cine'))return;
+ Som.fx('fone');const f=K.pessoas.marta.fig;
+ modal(`<div style="display:flex;justify-content:center">${rosto(f,120,120)}</div><h2 style="text-align:center">Marta Veiga</h2><p style="text-align:center;color:#a9b3b5" id="lgt">Ligando para a delegacia…</p><button class="bt p" id="at">Atender</button>`,d=>$('#at',d).onclick=()=>{
+  Som.fala('lig/marta');$('#lgt',d).innerHTML=`“Deleg${FEM()?'ada':'ado'}, lembrei, uai.”<br><br>Ela quer falar com você pessoalmente.`;
+  const b=$('#at',d);b.textContent='Ir falar com a Marta';b.onclick=()=>{Som.cala();marca('t_marta');fechaModal();abre('conversa','marta');setTimeout(()=>{const q=document.querySelector('[data-q="q/lembrou"]');q&&q.click()},500)}},{semFechar:1})},900);
+
 /* ---------- partida ---------- */
 document.body.insertAdjacentHTML('afterbegin',DEFS);
 abre('inicio');

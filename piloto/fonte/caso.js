@@ -14,7 +14,7 @@ marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',pele:9,cab:'
  oi:'Marta Veiga, zeladora aqui do clube desde menina, sô. Limpo o salão, sirvo o jantar e cuido do que precisar. Sei de nada de roubo, não, mas pergunte aí.',boi:76,soi:'Enxuga as mãos no avental.',nada:'Disso eu não sei, não, sô.',
  q:[
  {id:'jantar',q:'O que a senhora fez durante o jantar?',a:'Limpei o salão antes e depois fiquei na cozinha servindo, sô. Passei o pano no troféu às 19h.',b:78,s:'Fala sem pressa, olhando nos olhos.'},
- {id:'lembrou',q:'Lembrou de mais alguma coisa sobre aquela noite?',a:'Delegado, lembrei, uai: às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',req:['z_registro'],da:'e_lembranca'}],
+ {id:'lembrou',q:'Pode falar. O que a senhora lembrou?',a:'Às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',req:['t_marta'],da:'e_lembranca'}],
  c:{pano:{a:'É meu, uai, do polimento das 19h. Só isso.',b:80,s:'Calma.'},
   fechadura:{a:'Eu não tenho a chave reserva, não, sô. Só o tesoureiro tem, e ela fica guardada na secretaria.',b:86,s:'Firme. Não desviou o olhar.'},
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
@@ -52,7 +52,7 @@ const caps=[null,
  ['c_marta_fechadura','Sem arrombamento. Quem tem chave?','Mostre a fechadura para a Marta.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.'],
  ['z_registro','A chave reserva tem um registro.','Na Secretaria, use o espelho no mata-borrão.','Está escrito: L.P., retirada às 20h10.'],
  ['q_lucio_chave','L.P. Quem será?','Volte a falar com o tesoureiro.','Pergunte ao Lúcio sobre o registro da chave.'],
- ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Converse de novo com a Marta.','Pergunte à Marta se ela lembrou de mais alguma coisa.']]},
+ ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Atenda o telefone e vá falar com quem ligou.','Converse com a Marta e peça para ela contar o que lembrou.']]},
 {n:'Por que hoje?',m:[
  ['z_recibo','Ter a chave não explica o motivo.','Abra a gaveta da Secretaria e monte o papel.','Troque os pedaços de lugar até o recibo aparecer inteiro.'],
  ['q_lucio_recibo','Há uma dívida com data marcada.','Pergunte a quem assinou.','Pergunte ao Lúcio sobre o recibo.'],
