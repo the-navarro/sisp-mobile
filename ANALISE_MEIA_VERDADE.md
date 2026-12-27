@@ -2,6 +2,16 @@
 
 Proposta para você aprovar. Nada no jogo foi alterado.
 
+## Atualização: os casos solo
+
+Depois de ver "O Quarto Nove", "A Ilha do Esquecimento" e "A Última Chapa" (este sem detalhes), três pontos mudam. **Onde este bloco discordar do resto, vale este bloco.**
+
+- **O modo solo já está resolvido.** O próprio jogador pergunta e vê os batimentos e os sinais do suspeito (visto no Quarto Nove e na Ilha). A ressalva da seção 2 deixa de valer.
+- **Não é preciso construir as 5 peças do zero.** Esses casos já têm interrogatório, mostrar prova, cenas, lanterna e enigmas. Se o código é seu, o caminho é levar esse motor para o SISP, com o visual, o mapa, as trilhas e os modos do SISP, em vez de só imitar as técnicas.
+- **O formato de referência passa a ser o solo:** 5 capítulos, cerca de 10 enigmas ou mais, voz num arquivo só e nenhum arquivo de vídeo. A sugestão de 3 capítulos para os casos comuns (seções 6 e 7) precisa ser revista.
+
+**Decisão nova:** os personagens dos casos ficam com o desenho dos casos solo ou com os retratos do SISP?
+
 ## 1. Resposta curta
 
 **Dá para fazer, mantendo o visual, o mapa do Brasil, as trilhas e os modos.** Mas trocar só o texto dos casos não basta. Boa parte da imersão do Meia Verdade vem de como o jogo **mostra** o caso. O SISP precisa de algumas telas novas, desenhadas no estilo dele.
