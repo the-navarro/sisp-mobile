@@ -21,16 +21,16 @@ entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq=arqVoz
   const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq;u.play().catch(f);return v},
 """)
 entre('const FEM=', 'const SOM_ARQ=' if 'const SOM_ARQ=' in s else '/* banco de mentirinha', """const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
-/* de qual arquivo sai cada fala; _a é a versão para detetive mulher */
-const COM_A=['lig','lucio_oi','lucio_q_recibo','conf_4'];
-const arqVoz=k=>{let n=k==='lig/marta'?'lig':k==='marta/q/lembrou'?'fala':/^conf\\/\\d$/.test(k)?'conf_'+(+k.slice(5)+1):/^(marta|lucio)\\/(oi|nada|[qc]\\/\\w+)$/.test(k)?k.replace(/\\//g,'_'):null;return n&&'voz/'+n+(FEM()&&COM_A.includes(n)?'_a':'')+'.mp3'};
+/* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
+const VOZES='VOZES_AQUI'.split(' ');
+const arqVoz=k=>{let n=k==='lig/marta'?'lig':k==='marta/q/lembrou'?'fala':/^conf\\/\\d$/.test(k)?'conf_'+(+k.slice(5)+1):/^(marta|lucio|cena)\\/\\w+(\\/\\w+)?$/.test(k)?k.replace(/\\//g,'_'):null;return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 """)
 s = s.replace('mvs_', 'sispp_')
 
 # o caso, a arte e os enigmas
 entre('const CASO4=(()=>{', 'const CASO1=CASO4', le('caso.js'))
 entre('Object.assign(PZ,{', '/* ---------- confronto final', le('enigmas.js'))
-troca('const CASOS={4:CASO4};', le('arte.js') + '\nconst CASOS={4:CASO4};')
+troca('const CASOS={4:CASO4};', le('arte.js') + '\n' + le('cenas.js') + '\nconst CASOS={4:CASO4};')
 
 # número de capítulos, perguntas e confrontos deixa de ser fixo
 troca('if(f.length||S.cap>5)', 'if(f.length||S.cap>=K.caps.length)')
@@ -61,7 +61,6 @@ assert n1 == n2 == 1
 # fundo da sala com a cor do retrato do SISP; "delegada" quando a jogadora é mulher
 troca("R(0,0,390,480,'#0c171c')", "R(0,0,390,480,f.fundo||'#0c171c')")
 troca("const x=K.pessoas[this.a],i=p('int/'+this.a,{k:'oi'}),r=resp(this.a,i.k),", "const x=K.pessoas[this.a],i=p('int/'+this.a,{k:'oi'}),r={...resp(this.a,i.k)},")
-troca("let h=salaI(x.fig)", "let h=(FEM()&&(r.t=r.t.replace(/elegado/g,'elegada'),r.q&&(r.q=r.q.replace(/elegado/g,'elegada'))),'')+salaI(x.fig)")
 
 # capa e tela inicial
 troca('limpaFig(K.pessoas.alice.fig)', 'K.pessoas.lucio.fig')
@@ -79,7 +78,11 @@ troca("195,88+520*k,k,'brightness(.55)')", "195,112+520*k,k,'brightness(.92)')")
 
 s=s.replace("/* ---------- partida ---------- */", le('ligacao.js')+"\n/* ---------- partida ---------- */")
 
-troca('c=K.confronto[n],', 'c=K.confronto[n].map((x,i)=>FEM()&&i===0?x.replace(/elegado/g,\'elegada\'):x),')
+
+# nota: perfeito vale 100
+troca('84+x-d*2-erradas()*12', '100-d*2-erradas()*12-(K.extra.length-x)*2')
+troca('<button class="bt p" id="rv"', '<p style="color:#a9b3b5;font-size:14.5px;margin:12px 0 0">A nota começa em 100. Cada dica tira 2, cada acusação errada tira 12 e cada descoberta extra que ficou para trás tira 2. O tempo não conta.</p>\\n <button class="bt p" id="rv"')
+s=s.replace('VOZES_AQUI',' '.join(sorted(f.stem for f in (P/'voz').glob('*.mp3'))))
 
 assert 'alice.fig' not in s.split('const CASOS=')[1]
 (P/'jogo.js').write_text(s)

@@ -2,11 +2,11 @@
 const CASO4=(()=>{
 const pessoas={
 lucio:{n:'Lúcio Prado',p:'Tesoureiro do clube',id:56,cap:1,fig:{g:'m',pele:8,cab:'sispLucio',pent:'lateral',oculos:'quadrado',roupa:'colete',cor:'sispColete',calca:'carvao',gcor:'#4a3d2e',fundo:'#242c42'},
- oi:'Lúcio Prado, tesoureiro do clube há dez anos, uai. Fui eu quem avisou o presidente quando vimos a vitrine vazia. Pode perguntar o que quiser, delegado.',boi:88,soi:'Ajeita os óculos antes mesmo de ouvir a pergunta.',nada:'Não sei o que isso tem a ver comigo, uai.',
+ oi:'Lúcio Prado, tesoureiro do clube há dez anos, uai. Fui eu quem avisou o presidente quando vimos a vitrine vazia. Pode perguntar o que quiser, detetive.',boi:88,soi:'Ajeita os óculos antes mesmo de ouvir a pergunta.',nada:'Não sei o que isso tem a ver comigo, uai.',
  q:[
  {id:'onde',q:'Onde o senhor estava às 20h?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
  {id:'chave',q:'O registro mostra a chave reserva retirada às 20h10 por “L.P.”.',a:'Ah... peguei só pra conferir a fechadura da vitrine, que andava emperrando, uai. Devolvi depois, quando acabei.',b:119,s:'Os óculos, outra vez. Uma gota de suor na testa.',req:['z_registro']},
- {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, delegado, uai.',b:122,s:'Desviou os olhos para o chão.',req:['z_recibo']}],
+ {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, detetive, uai.',b:122,s:'Desviou os olhos para o chão.',req:['z_recibo']}],
  c:{fechadura:{a:'Sem arranhão? Então quem abriu tinha a chave, uai. Muita gente passa por aqui.',b:108,s:'Ajeitou os óculos.'},
   pano:{a:'Esse pano é da Marta. Pergunte a ela, uai.',b:82,s:'Ficou aliviado de falar de outra pessoa.'},
   lembranca:{a:'A Marta disse isso? Ela deve ter se confundido, uai. Passa o dia correndo pra lá e pra cá.',b:127,s:'Tirou os óculos e limpou, sem precisar.'}}},
@@ -63,13 +63,7 @@ const resumo=[null,
  ['Não houve arrombamento. O pano de Marta é do polimento das <b>19h</b>.','Sua missão: seguir a <b>chave reserva</b>.'],
  ['A chave reserva saiu às <b>20h10</b> e voltou às <b>21h30</b>.','Marta viu <b>Lúcio</b> com ela na mão.','Sua missão: descobrir o motivo.'],
  ['Você já tem tudo. Quem foi, como e por quê?']];
-const cenas={
-intro:[['salaoc','Sábado, 22h. Jantar de premiação do Clube de Xadrez Alvorada.'],['vaziac','Na hora da entrega, a vitrine está fechada e vazia. O troféu de ouro sumiu.'],['salaoc','Ninguém quebrou nada. Ninguém ouviu nada. E ninguém saiu do clube dizendo adeus.']],
-f1:[['chavec','Uma fechadura sem arranhão é uma fechadura que conhece a chave.']],
-f2:[['chavec','A chave saiu às oito e dez. Voltou às nove e meia. Em uma hora e vinte, cabe muita coisa.']],
-f3:[['vaziac','Falta um nome na acusação. Só um.']],
-certo:[['salaoc','Lúcio Prado tirou os óculos e, pela primeira vez na noite, não os colocou de volta.'],['chavec','Usou a chave reserva para pegar o troféu e penhorá-lo, pagando parte da dívida.'],['trofeuc','O troféu foi achado numa casa de penhores. Na segunda, voltou para a vitrine.']],
-errado:[['vaziac','A sua acusação não explica como a vitrine foi aberta sem arrombamento. O juiz devolveu a folha.']]};
+const cenas={};
 const fim=[
 {id:'quem',q:'Quem levou o troféu?',o:[['lucio','Lúcio Prado'],['marta','Marta Veiga']],r:'lucio'},
 {id:'como',q:'Como a vitrine foi aberta?',o:[['key','Com a chave reserva da vitrine'],['break','Arrombada'],['hole','Por uma passagem secreta']],r:'key'},
@@ -80,7 +74,7 @@ const confronto=[
  ['Alguém arrombou aquela vitrine, uai. Não foi ninguém daqui.',['vaso','fechadura','recibo','pano'],'fechadura','Não tem um arranhão. Quem abriu tinha a chave.'],
  ['Eu não saí do salão o jantar inteiro.',['pano','vaso','lembranca','fechadura'],'lembranca','Às 20h10 a Marta viu o senhor saindo da secretaria com a chave.'],
  ['Peguei a chave só pra ver a fechadura, e devolvi.',['registro','pano','recibo','vaso'],'registro','Devolveu às 21h30. Uma hora e vinte para olhar uma fechadura?'],
- ['E por que eu ia querer um troféu, delegado?',['lembranca','fechadura','registro','recibo'],'recibo','O seu empréstimo vence amanhã.']];
+ ['E por que eu ia querer um troféu, detetive?',['lembranca','fechadura','registro','recibo'],'recibo','O seu empréstimo vence amanhã.']];
 const der={e_registro:'z_registro',e_recibo:'z_recibo'};
 const nec={};
 const extra=['c_lucio_fechadura','c_lucio_pano','c_lucio_lembranca','c_marta_registro','e_vaso'];
