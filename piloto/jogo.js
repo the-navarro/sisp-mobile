@@ -2,7 +2,7 @@
 /* todas as vozes ficam em um arquivo só; SONS diz onde cada uma começa e o tamanho */
 const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
-const VOZES='conf_1 conf_2 conf_3 fala lucio_c_fechadura lucio_c_lembranca lucio_c_pano lucio_nada lucio_q_chave lucio_q_onde marta_c_fechadura marta_c_pano marta_c_registro marta_nada marta_oi marta_q_jantar'.split(' ');
+const VOZES='cena_certo_0 cena_certo_1 cena_certo_2 cena_certo_3 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_f2_2 cena_f3_0 cena_f3_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4 cena_intro_5 cena_intro_6 conf_1 conf_2 conf_3 conf_4 fala lig lucio_c_fechadura lucio_c_lembranca lucio_c_pano lucio_nada lucio_oi lucio_q_chave lucio_q_onde lucio_q_recibo marta_c_fechadura marta_c_pano marta_c_registro marta_nada marta_oi marta_q_jantar'.split(' ');
 const arqVoz=k=>{let n=k==='lig/marta'?'lig':k==='marta/q/lembrou'?'fala':/^conf\/\d$/.test(k)?'conf_'+(+k.slice(5)+1):/^(marta|lucio|cena)\/\w+(\/\w+)?$/.test(k)?k.replace(/\//g,'_'):null;return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 /* banco de mentirinha: guarda a partida no próprio navegador, com a mesma forma do Firebase */
 const firebase=(()=>{const CH='sispp_partida';let raiz={};try{raiz=JSON.parse(localStorage.getItem(CH))||{}}catch{}
