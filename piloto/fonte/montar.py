@@ -17,8 +17,13 @@ def troca(a, b, n=1):
 # vozes: arquivos do SISP em vez do arquivo único
 entre('const SONS=', 'const SOM_ARQ=', "const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};\n")
 entre('const SOM_ARQ=', '/* banco de mentirinha', '')
-entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq={'marta/q/lembrou':'fala','lig/marta':'lig'}[k];if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
-  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq+(FEM()?'_a':'')+'.mp3';u.play().catch(f);return v},
+entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq=arqVoz(k);if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
+  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq;u.play().catch(f);return v},
+""")
+entre('const FEM=', 'const SOM_ARQ=' if 'const SOM_ARQ=' in s else '/* banco de mentirinha', """const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
+/* de qual arquivo sai cada fala; _a é a versão para detetive mulher */
+const COM_A=['lig','lucio_oi','lucio_q_recibo','conf_4'];
+const arqVoz=k=>{let n=k==='lig/marta'?'lig':k==='marta/q/lembrou'?'fala':/^conf\\/\\d$/.test(k)?'conf_'+(+k.slice(5)+1):/^(marta|lucio)\\/(oi|nada|[qc]\\/\\w+)$/.test(k)?k.replace(/\\//g,'_'):null;return n&&'voz/'+n+(FEM()&&COM_A.includes(n)?'_a':'')+'.mp3'};
 """)
 s = s.replace('mvs_', 'sispp_')
 
@@ -73,6 +78,8 @@ troca('k=[.5,.58,.67,.78][Math.min(e,3)]', 'k=[1.05,1.12,1.2,1.3][Math.min(e,3)]
 troca("195,88+520*k,k,'brightness(.55)')", "195,112+520*k,k,'brightness(.92)')")
 
 s=s.replace("/* ---------- partida ---------- */", le('ligacao.js')+"\n/* ---------- partida ---------- */")
+
+troca('c=K.confronto[n],', 'c=K.confronto[n].map((x,i)=>FEM()&&i===0?x.replace(/elegado/g,\'elegada\'):x),')
 
 assert 'alice.fig' not in s.split('const CASOS=')[1]
 (P/'jogo.js').write_text(s)
