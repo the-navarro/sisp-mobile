@@ -82,7 +82,7 @@ salao:()=>papelParede('#232c3b','#2c384a',420)+lambri(390,112)+rodape(502)+ladri
  +caixa(282,170,78,96,'url(#mad)')+R(290,178,62,80,'#d9ccac',K3(2))+TX(321,235,46,'♞','Georgia','#2a2119','middle')
  +L('M196 0V66','#0b0d10',5)+P('M160 96L176 66H216L232 96Z','#171b21',K3())+`<ellipse cx="196" cy="97" rx="34" ry="6" fill="#f3e2b2"/>`
  +P('M164 99L52 560H340L228 99Z','url(#cone)','opacity=".4"')
- +vitrine(196,410,1,false)+G(336,566,.92,samambaia()),
+ +vitrine(196,410,1,false)+G(318,572,.66,samambaia()),
 deposito:()=>R(0,0,390,540,'#2b3234')+[...Array(12)].map((_,j)=>L(`M0 ${j*46+20}H390`,'#222829',2.5)+[...Array(6)].map((_,i)=>L(`M${i*78+(j%2)*39} ${j*46-26}v46`,'#222829',2.5)).join('')).join('')+rodape(540)+taboas(553)
  +L('M70 0V60','#0b0d10',3)+C(70,72,13,'#f3e2b2')+R(62,52,16,12,'#2a2d31')+C(70,72,80,'url(#amb)')
  +[52,374].map(x=>caixa(x-8,130,16,420,'url(#mad)')).join('')
@@ -90,7 +90,7 @@ deposito:()=>R(0,0,390,540,'#2b3234')+[...Array(12)].map((_,j)=>L(`M0 ${j*46+20}
  +frasco(86,304,30,64,'#6b6f74',0)+[0,1,2].map(i=>R(140+i*4,348-i*16,64,15,['#7a8a8e','#b9ab90','#5a6a78'][i],K3(2)+' rx="5"')).join('')+frasco(236,312,30,56,'#35564c')+frasco(280,296,36,72,'#3f5f7c')+tabua(46,368,338,15)
  +frasco(76,414,38,60,'#7a2c33')+G(240,452,.82,pano())+G(336,452,1,`<ellipse cx="0" cy="0" rx="26" ry="10" fill="#8a8f93" ${K3(2)}/>`+R(-26,0,52,20,'#6b7074',K3(2))+TX(0,14,9,'LUSTRA','Arial','#efe6d0','middle',700))+tabua(46,474,338,15)
  +sombra(96,664,60,11)+P('M52 570H140L128 662H64Z','#59666c',K3())+P('M108 572H138L127 660H104Z','#000','opacity=".25"')+`<ellipse cx="96" cy="570" rx="44" ry="11" fill="#2c3a40" ${K3()}/><ellipse cx="90" cy="570" rx="28" ry="6" fill="#7f9aa4" opacity=".7"/>`+L('M54 572C60 522 132 522 138 572','#9aa4aa',3.5)+[[78,564],[90,561],[104,566]].map(([x,y])=>C(x,y,5,'#dfe9ea','opacity=".85"')).join('')
- +L('M322 150L346 640',INK,13)+L('M322 150L346 640','#8a5a30',8)+P('M330 628H364L386 708H312Z','#a8894e',K3())+R(326,620,42,16,'#7a2c33',K3(2))+[...Array(7)].map((_,i)=>L(`M${336+i*4} 640L${320+i*10} 704`,'#6b5326',2)).join(''),
+ +G(30,0,1,L('M322 150L346 640',INK,13)+L('M322 150L346 640','#8a5a30',8)+P('M330 628H364L386 708H312Z','#a8894e',K3())+R(326,620,42,16,'#7a2c33',K3(2))+[...Array(7)].map((_,i)=>L(`M${336+i*4} 640L${320+i*10} 704`,'#6b5326',2)).join('')),
 secretaria:()=>papelParede('#3a2f33','#46383c',520)+rodape(520)+taboas(533)
  +sombra(100,318,66,9)+caixa(36,178,128,132,'url(#mad)')+R(46,188,108,112,'#8a6b48',K3(2))+papel(98,228,66,58,-4,TX(0,-12,11,'JANTAR','elite','#2a2119','middle')+[0,1,2].map(i=>R(-24,-4+i*9,48-i*8,2.5,'#8b7f68')).join(''))+papel(126,276,44,34,6,TX(0,4,10,'22h','elite','#8f1f2b','middle'))+papel(72,276,38,32,-9)+[[98,200],[126,262],[72,262]].map(([x,y])=>C(x,y,3.5,'#a3222f',K3(1.2))).join('')
  +sombra(302,314,62,9)+caixa(242,170,120,138,'url(#mad)')+R(252,180,100,118,'#201712',K3(2))+TX(302,196,11,'CHAVES','elite','#d9b365','middle')+[...Array(8)].map((_,i)=>{const x=272+(i%3)*30,y=212+((i/3)|0)*34;return C(x,y-4,3,'#b8913f',K3(1))+chave(x,y+3,.55)+R(x+4,y+14,9,12,'#d9ccac',K3(1))}).join('')
@@ -102,7 +102,7 @@ secretaria:()=>papelParede('#3a2f33','#46383c',520)+rodape(520)+taboas(533)
 const fundoC=()=>R(0,0,W0,H0,'#0e1116');
 Object.assign(CEN,{
 salaoc:()=>fundoC()+papelParede('#1e2633','#263142',560)+rodape(560)+ladrilho(573)+persiana(0,90,W0,460,12,'#eaa73c',.09,-14)+C(195,310,230,'url(#amb)')+vitrine(195,400,1.12,false)+sil(CASO4.pessoas.lucio.fig,62,668,.6,'brightness(.22)')+sil(CASO4.pessoas.marta.fig,330,668,.6,'brightness(.22)')+VIN,
-vaziac:()=>fundoC()+ladrilho(560)+L('M195 0V66','#0b0d10',5)+P('M159 96L175 66H215L231 96Z','#171b21',K3())+P('M163 99L20 640H370L227 99Z','url(#cone)','opacity=".45"')+vitrine(195,400,1.35,false)+VIN,
+vaziac:()=>fundoC()+ladrilho(560)+L('M195 0V66','#0b0d10',5)+P('M159 96L175 66H215L231 96Z','#171b21',K3())+P('M163 99L20 640H370L227 99Z','url(#cone)','opacity=".45"')+vitrine(195,470,1.15,false)+VIN,
 chavec:()=>madeira(W0,H0)+C(195,300,250,'url(#amb)')+sombra(206,372,120,12)+G(120,330,6,chave(0,0,1),-80)+VIN,
 trofeuc:()=>fundoC()+papelParede('#1e2633','#263142',600)+rodape(600)+ladrilho(613)+C(195,300,240,'url(#amb)')+vitrine(195,430,1.45,true)+VIN});
 
