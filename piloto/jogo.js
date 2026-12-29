@@ -665,7 +665,9 @@ lembranca:['#33262d',_fol(80,54,80,78,'#f1e8d2',-3,TX(0,10,30,'20h10','cav','#27
 
 /* cenas narradas do caso */
 const noite=()=>R(0,0,W0,H0,'url(#ceu)');
-const gente=(id,x,y,k,f='brightness(.8)')=>sil(CASO4.pessoas[id].fig,x,y,k,f);
+/* alturas: a Marta é mais baixa que o Lúcio. Só vale no corpo inteiro (nos retratos de perto, k>1, não muda). */
+const ALTURA={lucio:1,marta:.91};
+const gente=(id,x,y,k,f='brightness(.8)')=>{const h=k<1?ALTURA[id]:1;return sil(CASO4.pessoas[id].fig,x,y+11*k*(1-h),k*h,f)};
 const sombraGente=(x,y,k)=>gente('lucio',x,y,k,'brightness(0)');
 const escuro=(c='#0e1116')=>R(0,0,W0,H0,c);
 const relogio=(x,y,k,h,m)=>G(x,y,k,C(0,0,62,'url(#ouro)',K3(3))+C(0,0,52,'#e3d5b4',K3(2))+[...Array(12)].map((_,i)=>L('M0 -46V-40','#2a2119',2.5,`transform="rotate(${i*30})"`)).join('')+L('M0 0V-28','#1b1512',6,`transform="rotate(${h*30+m/2})"`)+L('M0 0V-44','#1b1512',3.5,`transform="rotate(${m*6})"`)+C(0,0,4,'#8f1f2b'));
@@ -694,33 +696,22 @@ oculosc:()=>madeira(W0,H0)+foco(195,520)+oculos(195,450,1.5)+VIN,
 noitec:()=>salaNoite()+vitrine(138,430,1,true)+sombraGente(286,680,.92)+chave(250,455,1.3,70)+R(0,0,390,760,'#05080d','opacity=".35"')+VIN,
 semveu:()=>CEN.vaziac()+P('M262 486Q300 478 322 494C330 540 318 566 340 610C352 634 334 650 312 640C296 660 276 646 280 626C266 590 282 540 262 486Z','#7a1f2b',K3(3))+L('M286 500C300 544 290 584 300 628M308 500C312 540 308 566 326 608','#4d0f18',3,'opacity=".8"'),
 /* tamanho padrão do troféu: uns 70 cm (40% da altura de uma pessoa), como aparece na vitrine.
-   Na vitrine ele tem 0.95 da escala dela; aqui, um sedã de 1,45 m ocupa 350 unidades, então 0.9. */
-portamalas:()=>noite()+R(0,0,390,760,'#0d1014')+sombra(195,585,200,18)
- /* pneus e carroceria */
- +[[6,120],[360,120],[6,440],[360,440]].map(([x,y])=>R(x,y,24,86,'#07090c',K3(2)+' rx="9"')).join('')
- +P('M62 24H328Q356 44 362 130L374 520Q376 580 330 584H60Q14 580 16 520L28 130Q34 44 62 24Z','#34425a',K3(4))
- +L('M46 130L36 512M344 130L354 512','#4d5d7c',4)+L('M58 208L52 500M332 208L338 500','#232d40',3)
- /* janelas laterais */
- +P('M34 40L56 34L50 176L30 186Z','#14232a',K3(2.5))+P('M356 40L334 34L340 176L360 186Z','#14232a',K3(2.5))
- /* vidro traseiro, com o banco de trás e os encostos */
- +P('M70 36H320L340 186H50Z','#1b2c35',K3(3.5))
- +P('M76 96Q84 84 104 84H286Q306 84 314 96L326 176H64Z','#6a4a3c',K3(3))
- +L('M195 88V176M76 140Q134 132 190 140M200 140Q258 132 314 140','#3f2b22',3)
- +[[102,58],[249,58],[180,64]].map(([x,y],i)=>R(x,y,i<2?40:30,i<2?32:24,'#7a5646',K3(2.5)+' rx="9"')+L(`M${x+11} ${y+(i<2?32:24)}v8M${x+(i<2?29:19)} ${y+(i<2?32:24)}v8`,'#2a1c16',3)).join('')
- +P('M50 186H340L338 176H52Z','#2a2320',K3(2))+L('M82 50L150 46M74 70L104 68','#bfe0e6',3,'opacity=".35"')+L('M250 182L312 112','#0b0d10',3)
- /* luz de freio e dobradiças */
- +R(160,194,70,10,'#a3222f',K3(2)+' rx="4"')+[86,276].map(x=>R(x,208,28,14,'#1b222f',K3(2)+' rx="3"')).join('')
- /* porta-malas aberto */
- +R(40,214,310,270,'#2b3750',K3(4)+' rx="30"')+R(56,230,278,238,'#12161d',K3(3)+' rx="20"')
- +P('M76 262Q196 244 316 270Q330 350 306 438Q200 458 82 436Q66 350 76 262Z','#5b4a3a',K3(2.5))
- +[0,1,2,3,4,5].map(i=>L(`M${92+i*42} 262q-6 90 2 176`,'#4a3b2e',2)).join('')
- +L('M64 250V300M326 250V300','#6b7074',5)+R(84,446,54,16,'#8f1f2b',K3(2)+' rx="4"')+TX(111,458,10,'SOCORRO','Arial','#efe6d0','middle',700)+R(176,470,38,12,'#8a8f93',K3(2)+' rx="4"')
- +C(195,345,150,'url(#amb)')+sombra(196,388,104,24,.5)
- +G(195,348,1,`<g transform="rotate(-70)">${G(0,86,.9,trofeu())}</g>`)
+   Na vitrine ele tem 0.95 da escala dela; aqui, um sedã ocupa a tela toda (1,6 m), então 0.86. */
+portamalas:()=>noite()+C(322,70,100,'url(#lua)')+C(322,70,20,'#dfe6e0')+R(0,600,390,160,'#0d1014')+sombra(195,606,205,18)
+ /* tampa levantada, vista por dentro */
+ +P('M70 96Q195 74 320 96L352 250H38Z','#34425a',K3(4))+P('M88 116Q195 100 302 116L324 232H66Z','#222c40',K3(2.5))
+ +L('M96 150H294M84 196H306','#1a2233',4)+R(176,206,38,18,'#8a8f93',K3(2)+' rx="4"')+L('M52 250L34 318M338 250L356 318','#8a8f93',5)
+ /* boca do porta-malas, em perspectiva: encosto do banco traseiro, laterais e forro */
+ +P('M36 300H354L386 512H4Z','#34425a',K3(4))+P('M58 314H332L360 500H30Z','#0f1319',K3(3))
+ +P('M78 322H312L318 392H72Z','#3a2f2a',K3(2.5))+L('M195 324V390M76 356H314','#241c19',3)
+ +P('M58 314L72 392L44 498L30 500Z','#1b2029')+P('M332 314L318 392L346 498L360 500Z','#1b2029')
+ +P('M72 392H318L346 498H44Z','#5b4a3a',K3(2.5))+[1,2,3,4].map(i=>L(`M${72+i*49} 394L${44+i*60} 496`,'#4a3b2e',2)).join('')
+ +C(195,410,150,'url(#amb)')+sombra(196,464,70,13,.55)
+ +G(195,462,.86,trofeu())
  /* para-choque, lanternas e placa */
- +L('M24 496H366','#232d40',4)+[40,306].map(x=>R(x,506,44,34,'#a3222f',K3(3)+' rx="8"')+R(x+8,514,12,18,'#e3a13a','rx="3"')+L(`M${x+26} 514h10`,'#fff',3,'opacity=".5"')).join('')
- +R(143,508,104,34,'#d9ccac',K3(2.5)+' rx="4"')+TX(195,532,20,'ALV 4B27','elite','#22262e','middle')
- +P('M52 556H338L330 576H60Z','#232d40',K3(2.5))+R(92,564,30,10,'#8a8f93',K3(2)+' rx="5"')
+ +P('M4 512H386L378 592Q376 602 362 602H28Q14 602 12 592Z','#3c4a63',K3(4))+R(150,500,90,14,'#8a8f93',K3(2)+' rx="4"')
+ +[[18,0],[314,1]].map(([x,d])=>R(x,522,58,30,'#a3222f',K3(3)+' rx="9"')+R(d?x+8:x+36,529,14,16,'#e3a13a','rx="3"')).join('')
+ +R(140,526,110,36,'#d9ccac',K3(2.5)+' rx="4"')+TX(195,551,21,'ALV 4B27','elite','#22262e','middle')+L('M26 574H364','#2a354a',5)
  +chuva(390,760,70,3,.3,610)+VIN});
 
 Object.assign(CASO4.cenas,{
