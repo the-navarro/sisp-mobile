@@ -76,6 +76,8 @@ troca("n===5?'A polícia chegou'", "n===K.confronto.length-1?'Ouvir a confissão
 troca('k=[.5,.58,.67,.78][Math.min(e,3)]', 'k=[1.05,1.12,1.2,1.3][Math.min(e,3)]')
 troca("195,88+520*k,k,'brightness(.55)')", "195,112+520*k,k,'brightness(.92)')")
 
+# no confronto, só aparecem provas que o jogador já pegou
+troca("${c[1].map(x=>`<button class=\"prova\" data-k5", "${c[1].filter(x=>has('e_'+x)).map(x=>`<button class=\"prova\" data-k5")
 s=s.replace("/* ---------- partida ---------- */", le('ligacao.js')+"\n/* ---------- partida ---------- */")
 
 
