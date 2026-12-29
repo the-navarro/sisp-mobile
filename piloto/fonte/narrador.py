@@ -3,9 +3,9 @@
 import subprocess,tempfile,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 # Falas que soaram corridas: a voz gera cada parte à parte, com uma pausa entre elas
-# e ritmo mais lento. O texto na tela não muda.
+# curta, no ritmo normal. O texto na tela não muda.
 PARTES={'cena_f3_1':['Você já tem tudo.','Quem foi.','Como.','E por quê.']}
-PAUSA=0.45
+PAUSA=0.15
 
 def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voices-v1.0.bin'):
     k=Kokoro(modelo,vozes)
@@ -14,7 +14,7 @@ def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voice
     for nome,txt in itens:
         partes=PARTES.get(nome,[txt]); trechos=[]
         for p in partes:
-            x,sr=k.create(p,voice=voz,speed=0.82 if nome in PARTES else 0.9,lang='pt-br')
+            x,sr=k.create(p,voice=voz,speed=0.9,lang='pt-br')
             trechos+=[x,np.zeros(int(PAUSA*sr),x.dtype)]
         x=np.concatenate(trechos[:-1])
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
