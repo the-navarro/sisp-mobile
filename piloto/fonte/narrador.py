@@ -6,8 +6,8 @@ from kokoro_onnx import Kokoro
 # "foi" (aos 2,38 s do áudio) e a pergunta um pouco mais devagar.
 def respiro(arq,ini=1.70,corte=2.38,pausa=0.28,ritmo=0.9):
     fc=(f'[0]atrim=0:{ini},asetpts=N/SR/TB[a];'
-        f'[0]atrim={ini}:{corte},asetpts=N/SR/TB,atempo={ritmo},afade=t=out:st={(corte-ini)/ritmo-.015:.3f}:d=.015,apad=pad_dur={pausa}[b];'
-        f'[0]atrim={corte},asetpts=N/SR/TB,afade=t=in:d=.015,atempo={ritmo}[c];[a][b][c]concat=n=3:v=0:a=1')
+        f'[0]atrim={ini}:{corte},asetpts=N/SR/TB,atempo={ritmo},afade=t=out:st={(corte-ini)/ritmo-.015:.3f}:d=0.015,apad=pad_dur={pausa}[b];'
+        f'[0]atrim={corte},asetpts=N/SR/TB,afade=t=in:d=0.015,atempo={ritmo}[c];[a][b][c]concat=n=3:v=0:a=1')
     with tempfile.NamedTemporaryFile(suffix='.mp3') as t:
         subprocess.run(['ffmpeg','-y','-v','error','-i',arq,'-filter_complex',fc,'-ac','1','-b:a','128k',t.name],check=True)
         open(arq,'wb').write(open(t.name,'rb').read())
