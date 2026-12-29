@@ -78,7 +78,7 @@ const caps=[null,
  ['z_linha','Falta pôr a noite em ordem.','Na Secretaria, toque no Mural do jantar.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
 locais.secretaria.p.push({id:'noi',x:100,y:250,n:'Mural do jantar',pz:'linha',req:['q_lucio_recibo'],t:'O programa da noite, com horários. Dá para montar o que aconteceu.'});
 const resumo=[null,
- ['Jantar de premiação do Clube Alvorada. Na hora da entrega, a vitrine está <b>fechada e vazia</b>.','Sua missão: descobrir como o troféu saiu de lá.'],
+ ['Jantar de premiação do Clube Alvorada. Na hora da entrega, tiram o veludo e a vitrine está <b>fechada e vazia</b>.','Sua missão: descobrir como o troféu saiu de lá.'],
  ['Não houve arrombamento. O pano de Marta é do polimento das <b>19h</b>.','Sua missão: seguir a <b>chave reserva</b>.'],
  ['A chave reserva saiu às <b>20h10</b> e voltou às <b>21h30</b>.','Marta viu <b>Lúcio</b> com ela na mão.','Sua missão: descobrir o motivo.'],
  ['Você já tem tudo. Quem foi, como e por quê?']];
@@ -88,7 +88,7 @@ const fim=[
 {id:'como',q:'Como a vitrine foi aberta?',o:[['key','Com a chave reserva da vitrine'],['break','Arrombada'],['hole','Por uma passagem secreta']],r:'key'},
 {id:'porque',q:'Por quê?',o:[['money','Dívida'],['revenge','Vingança'],['joke','Brincadeira']],r:'money'}];
 const crono=[['c_marta_pano','19h00','Marta poliu o troféu. Ele estava na vitrine.'],['z_registro','20h10','A chave reserva é retirada por “L.P.”.'],['q_marta_lembrou','20h10','Marta vê Lúcio com a chave na mão.'],['z_registro','21h30','A chave é devolvida.'],['q_lucio_onde','20h00','Lúcio diz que não saiu do salão.','q_marta_lembrou']];
-const solucao=['<b>A chave.</b> Só o tesoureiro tinha a reserva. Ela saiu às 20h10 com as iniciais L.P. e voltou às 21h30.','<b>A testemunha.</b> Marta viu Lúcio sair da secretaria com a chave na mão.','<b>O motivo.</b> Um empréstimo com juros altos vencia no dia seguinte.','<b>O troféu.</b> Foi penhorado e achado numa casa de penhores.'];
+const solucao=['<b>A chave.</b> Só o tesoureiro tinha a reserva. Ela saiu às 20h10 com as iniciais L.P. e voltou às 21h30.','<b>A testemunha.</b> Marta viu Lúcio sair da secretaria com a chave na mão.','<b>O motivo.</b> Um empréstimo com juros altos vencia no dia seguinte.','<b>O troféu.</b> Estava escondido no porta-malas do carro do Lúcio, para ser penhorado depois.'];
 const confronto=[
  ['Alguém arrombou aquela vitrine, uai. Não foi ninguém daqui.',['vaso','fechadura','recibo','pano'],'fechadura','Não tem um arranhão. Quem abriu tinha a chave.'],
  ['Eu não saí do salão o jantar inteiro.',['pano','vaso','lembranca','fechadura'],'lembranca','Às 20h10 a Marta viu o senhor saindo da secretaria com a chave.'],
@@ -692,14 +692,21 @@ divida:()=>madeira(W0,H0)+C(195,320,250,'url(#amb)')+sombra(200,450,150,12)+G(19
 perguntas:()=>madeira(W0,H0,'#5a3d28','#4b3220')+C(195,300,280,'url(#amb)')+[['QUEM?',120,210,-7],['COMO?',270,340,6],['POR QUÊ?',140,480,-4]].map(([t,x,y,r])=>papel(x,y,160,92,r,TX(0,10,28,t,'elite','#2a2119','middle'))+C(x,y-34,7,'#a3222f',K3(2))).join('')+L('M120 176L270 306L140 446','#a3222f',2.5)+VIN,
 oculosc:()=>madeira(W0,H0)+foco(195,520)+oculos(195,450,1.5)+VIN,
 noitec:()=>salaNoite()+vitrine(138,430,1,true)+sombraGente(286,680,.92)+chave(250,455,1.3,70)+R(0,0,390,760,'#05080d','opacity=".35"')+VIN,
-penhores:()=>noite()+R(40,150,310,450,'#2b2f35',K3(4))+R(62,176,266,54,'#3a1014',K3(3))+TX(195,213,30,'PENHORES','lime','#f0c766','middle')+R(62,252,266,310,'#14232a',K3(4))+C(195,400,130,'url(#amb)')+R(62,526,266,16,'url(#mad)',K3(2))+G(195,526,1.05,trofeu())+taca(96,518,1.3)+relogio(292,496,.42,3,40)+L('M76 274L140 264M76 292L112 287','#fff',3,'opacity=".25"')+R(0,600,390,160,'#0d1014')+chuva(390,760,70,3,.3,610)+VIN});
+semveu:()=>CEN.vaziac()+P('M262 486Q300 478 322 494C330 540 318 566 340 610C352 634 334 650 312 640C296 660 276 646 280 626C266 590 282 540 262 486Z','#7a1f2b',K3(3))+L('M286 500C300 544 290 584 300 628M308 500C312 540 308 566 326 608','#4d0f18',3,'opacity=".8"'),
+portamalas:()=>noite()+C(316,90,110,'url(#lua)')+C(316,90,22,'#dfe6e0')+R(0,560,390,200,'#0d1014')+sombra(195,612,190,16)
+ +P('M64 150H326L346 292H44Z','#3c4a63',K3(4))+P('M80 166H310L324 272H66Z','#2a354a',K3(2))+L('M70 292L58 352M320 292L332 352','#111821',6)
+ +[52,296].map(x=>R(x,556,42,54,'#0b0d10',K3(3)+' rx="10"')).join('')
+ +P('M30 352H360L372 566H18Z','#34425a',K3(4))+P('M56 362H334L326 500H64Z','#12161d',K3(3))+C(195,440,130,'url(#amb)')
+ +G(195,494,.78,trofeu())+R(18,500,354,66,'#2b3750',K3(3))
+ +[34,318].map(x=>R(x,512,38,30,'#a3222f',K3(3)+' rx="6"')).join('')+R(143,516,104,34,'#d9ccac',K3(2.5)+' rx="4"')+TX(195,540,20,'ALV 4B27','elite','#22262e','middle')
+ +chuva(390,760,70,3,.3,610)+VIN});
 
 Object.assign(CASO4.cenas,{
-intro:[['clube','Sábado, dez da noite. No Clube de Xadrez Alvorada, chove lá fora.'],['jantar','O jantar de premiação chega à última hora. Falta só entregar o troféu.'],['vaziac','Mas a vitrine está fechada. E vazia.'],['alarme','Uma peça de ouro, de uns trinta mil reais, sumiu sem que ninguém ouvisse nada.'],['tesoureiro','Quem avisa o presidente é Lúcio Prado, o tesoureiro.'],['zeladora','Marta Veiga, a zeladora, passou a noite entre o salão e a cozinha.'],['delegacia','Agora o caso é seu, detetive.']],
+intro:[['clube','Sábado, dez da noite. No Clube de Xadrez Alvorada, chove lá fora.'],['jantar','O jantar de premiação chega à última hora. Falta só entregar o troféu, que espera na vitrine, coberto por um veludo.'],['semveu','Mas, quando tiram o veludo, a vitrine está vazia.'],['alarme','Uma peça de ouro, de uns trinta mil reais, sumiu sem que ninguém ouvisse nada.'],['tesoureiro','Quem avisa o presidente é Lúcio Prado, o tesoureiro.'],['zeladora','Marta Veiga, a zeladora, passou a noite entre o salão e a cozinha.'],['delegacia','Agora o caso é seu, detetive.']],
 f1:[['lacrada','Nem um arranhão na fechadura. Ninguém arrombou aquela vitrine.'],['secretariac','Se não foi à força, foi com chave. É hora de abrir a porta da secretaria.']],
 f2:[['horas','A chave reserva saiu às oito e dez. Voltou às nove e meia.'],['saida','E Marta viu quem saiu da secretaria com ela na mão.'],['tesoureiro','Falta entender o que levaria um homem de confiança a fazer isso.']],
 f3:[['divida','Um empréstimo de juros altos. E o prazo acaba amanhã.'],['perguntas','Você já tem tudo. Quem foi, como e por quê.']],
-certo:[['oculosc','Lúcio Prado tirou os óculos e, pela primeira vez na noite, não os colocou de volta.'],['noitec','Enquanto o clube jantava, ele usou a chave reserva e levou o troféu.'],['penhores','Penhorou a peça para pagar parte da dívida. Foi lá que ela foi encontrada.'],['trofeuc','Na segunda-feira, o troféu voltou para a vitrine.']],
+certo:[['oculosc','Lúcio Prado tirou os óculos e, pela primeira vez na noite, não os colocou de volta.'],['noitec','Enquanto o clube jantava, ele usou a chave reserva e levou o troféu.'],['portamalas','Escondeu a peça no porta-malas do carro, para penhorar depois e pagar a dívida. Ela foi achada antes disso.'],['trofeuc','Na segunda-feira, o troféu voltou para a vitrine.']],
 errado:[['delegacia','O juiz devolveu a folha.'],['vaziac','A acusação não explica como a vitrine foi aberta sem arrombamento.']]});
 
 const CASOS={4:CASO4};let K=CASO4;const app=$('#app');

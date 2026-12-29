@@ -59,7 +59,7 @@ const caps=[null,
  ['z_linha','Falta pôr a noite em ordem.','Na Secretaria, toque no Mural do jantar.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
 locais.secretaria.p.push({id:'noi',x:100,y:250,n:'Mural do jantar',pz:'linha',req:['q_lucio_recibo'],t:'O programa da noite, com horários. Dá para montar o que aconteceu.'});
 const resumo=[null,
- ['Jantar de premiação do Clube Alvorada. Na hora da entrega, a vitrine está <b>fechada e vazia</b>.','Sua missão: descobrir como o troféu saiu de lá.'],
+ ['Jantar de premiação do Clube Alvorada. Na hora da entrega, tiram o veludo e a vitrine está <b>fechada e vazia</b>.','Sua missão: descobrir como o troféu saiu de lá.'],
  ['Não houve arrombamento. O pano de Marta é do polimento das <b>19h</b>.','Sua missão: seguir a <b>chave reserva</b>.'],
  ['A chave reserva saiu às <b>20h10</b> e voltou às <b>21h30</b>.','Marta viu <b>Lúcio</b> com ela na mão.','Sua missão: descobrir o motivo.'],
  ['Você já tem tudo. Quem foi, como e por quê?']];
@@ -69,7 +69,7 @@ const fim=[
 {id:'como',q:'Como a vitrine foi aberta?',o:[['key','Com a chave reserva da vitrine'],['break','Arrombada'],['hole','Por uma passagem secreta']],r:'key'},
 {id:'porque',q:'Por quê?',o:[['money','Dívida'],['revenge','Vingança'],['joke','Brincadeira']],r:'money'}];
 const crono=[['c_marta_pano','19h00','Marta poliu o troféu. Ele estava na vitrine.'],['z_registro','20h10','A chave reserva é retirada por “L.P.”.'],['q_marta_lembrou','20h10','Marta vê Lúcio com a chave na mão.'],['z_registro','21h30','A chave é devolvida.'],['q_lucio_onde','20h00','Lúcio diz que não saiu do salão.','q_marta_lembrou']];
-const solucao=['<b>A chave.</b> Só o tesoureiro tinha a reserva. Ela saiu às 20h10 com as iniciais L.P. e voltou às 21h30.','<b>A testemunha.</b> Marta viu Lúcio sair da secretaria com a chave na mão.','<b>O motivo.</b> Um empréstimo com juros altos vencia no dia seguinte.','<b>O troféu.</b> Foi penhorado e achado numa casa de penhores.'];
+const solucao=['<b>A chave.</b> Só o tesoureiro tinha a reserva. Ela saiu às 20h10 com as iniciais L.P. e voltou às 21h30.','<b>A testemunha.</b> Marta viu Lúcio sair da secretaria com a chave na mão.','<b>O motivo.</b> Um empréstimo com juros altos vencia no dia seguinte.','<b>O troféu.</b> Estava escondido no porta-malas do carro do Lúcio, para ser penhorado depois.'];
 const confronto=[
  ['Alguém arrombou aquela vitrine, uai. Não foi ninguém daqui.',['vaso','fechadura','recibo','pano'],'fechadura','Não tem um arranhão. Quem abriu tinha a chave.'],
  ['Eu não saí do salão o jantar inteiro.',['pano','vaso','lembranca','fechadura'],'lembranca','Às 20h10 a Marta viu o senhor saindo da secretaria com a chave.'],
