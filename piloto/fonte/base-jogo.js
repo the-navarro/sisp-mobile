@@ -179,7 +179,7 @@ const arcos=(v,r)=>'M'+v[0]+v.slice(1).map(([x,y])=>` A${r} ${r} 0 0 1 ${x} ${y}
 /* parte de baixo: baixo = '' | social | jeans | cargo | jogger | legging | pantalona | flare | bermuda | short | shortjeans | shortesportivo | shortalfaiataria | shortsaia | saialapis | saiamidi | saialonga */
 function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.max(0,hw-34)*.35,esc=mix(cal,'#05060c',.35),pl=mix(pele,'#05060c',.3);let s='';
  const esp=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${262-x} ${y}`).replace(/H(-?[\d.]+)/g,(m,x)=>`H${262-x}`),par=(d,o1={},c=cal)=>part(d,c,{sh:'M118 250H140V540H118Z',x0:a-24,x1:134,...o1})+part(esp(d),mix(c,'#05060c',.35),{sh:'M148 250H200V540H150Z',x0:110,x1:z+24});
- const pe=o.pe==='salto'?'C124 528 127 531 125 534 L116.500 542 L108 534 C106 531 109 528 110 522':o.pe==='sandalia'||o.pe==='chinelo'?'C124 529 129.500 530 129.500 536 C129.500 542 124 544.500 116.500 544.500 C109 544.500 103.500 542 103.500 536 C103.500 530 109 529 110 522':'L110 522';
+ const pe=o.pe==='salto'?'C124 528 126 530 124 533 L116.500 540 L109 533 C107 530 109 528 110 522':o.pe==='sandalia'||o.pe==='chinelo'?curvaPe(116.500,1):'L110 522';
  const nua=y=>par(`M106 ${y} L128 ${y} C127 430 125 480 123 522 ${pe} C104 470 103 ${y+40} 106 ${y}Z`,{},pele);
  if(t.startsWith('saia')){const [y,w]=t==='saialapis'?[424,hw-6]:t==='saialonga'?[506,hw+20]:[450,hw+12];
   s+=nua(y-24)+part(`M${a} 262 H${z} C${z+(t==='saialapis'?4:8)} 300 ${131+w+3} ${y-70} ${131+w} ${y} C150 ${y+6} 112 ${y+6} ${131-w} ${y} C${131-w-3} ${y-70} ${a-(t==='saialapis'?4:8)} 300 ${a} 262Z`,cal,{sh:`M134 250H210V${y+20}H142Z`,x0:a-30,x1:z+30,in:t==='saialapis'?ln(`M131 ${y-40}V${y+4}`,INK,1.8,.6):[-.55,0,.55].map(k=>ln(`M${131+k*hw} 300L${131+k*w} ${y+4}`,INK,1.6,.35)).join('')});return s}
@@ -200,6 +200,9 @@ function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.
  if(t==='cargo')s+=[[Math.min(b+2,a+6),1],[z-26,0]].map(([x,l])=>part(`M${x} 372 H${x+20} L${x+19} 412 H${x+1}Z`,l?cal:esc,{rim:0,ink:2})+ln(`M${x} 383H${x+20}`,INK,1.6,.7)).join('');
  return s}
 /* sapatos vistos de frente: pe = '' | bota | coturno | tenis | sandalia | salto | mocassim | chinelo */
+/* do tornozelo de dentro ao de fora, passando pelos cinco dedos; m = 1 no pé esquerdo, -1 no direito */
+function curvaPe(cx,m){const x=v=>cx+m*v,p=(...a)=>a.map((v,i)=>i%2?v:x(v)).join(' ');
+ return `C${p(7.5,529,12.5,530,12.5,535)} Q${p(12.5,542.5,4.5,539)} Q${p(2,542.5,0,539)} Q${p(-2.5,542,-4.5,538.500)} Q${p(-6.5,541,-8.500,538)} Q${p(-12.500,540,-12.500,534)} C${p(-12.500,530,-7.5,529,-6.500,522)}`}
 /* meio do tornozelo esquerdo, conforme o que cobre a perna; o direito é o espelho */
 function centroPe(o,f){const t=o.baixo||'';if(o.roupa==='vestido'||o.baixo==='saia'&&!o.roupa)return 117;
  if(!o.roupa)return 112;if(/^(short|bermuda|saia)|^(legging|jogger)$/.test(t))return 116;
@@ -209,13 +212,18 @@ function sapatos(o,f,pele){const t=o.pe||'',c=o.sap||(t==='tenis'?'#ded8ca':t===
   const forma=(y=510,w=13.500)=>`M${cx-9} ${y} H${cx+9} C${cx+10} 522 ${cx+w} 527 ${cx+w} 535 C${cx+w} 542 ${cx+9} 544 ${cx} 544 C${cx-9} 544 ${cx-w} 542 ${cx-w} 535 C${cx-w} 527 ${cx-10} 522 ${cx-9} ${y}Z`,corpo=(cl,w)=>part(forma(510,w),cl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
   const sola=(cl,h)=>`<path d="M${cx-15} ${544-h} Q${cx} ${548-h} ${cx+15} ${544-h} C${cx+14} 544 ${cx+8} 546 ${cx} 546 C${cx-8} 546 ${cx-14} 544 ${cx-15} ${544-h}Z" fill="${sombra(cl)}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
   const cano=y=>part(`M${cx-11} ${y} H${cx+11} L${cx+10} 522 H${cx-10}Z`,cor,{sh:`M${cx+2} ${y-6}H${cx+20}V530H${cx+2}Z`,x0:cx-14,x1:cx+14,rw:2.500});
-  if(t==='sandalia'||t==='chinelo'){const tira=sombra(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527'));
-   s+=(o.peNaPerna?sola(tira,5):t==='chinelo'?part(`M${cx-12} 522 H${cx+12} L${cx+16} 540 Q${cx+16} 546 ${cx} 546 Q${cx-16} 546 ${cx-16} 540Z`,tira,{rim:0,ink:2}):sola(tira,5))+(o.peNaPerna?'':part(forma(510,13),pl,{sh:`M${cx+3} 505H${cx+24}V550H${cx+5}Z`,x0:cx-18,x1:cx+18,rw:2}))+ln([-6.500,-1,4,8.500].map((v,k)=>`M${cx+(d?-v:v)} ${543}v-${k?4.500:6}`).join(''),INK,1.300,.75);
-   s+=t==='chinelo'?ln(`M${cx-12} 527L${cx+(d?3:-3)} 538L${cx+12} 527`,tira,4,1):ln(`M${cx-10} 515Q${cx} 519 ${cx+10} 515M${cx-13} 531Q${cx} 525 ${cx+13} 531M${cx} 518V528`,tira,4,1);continue}
-  if(t==='salto'){if(!o.peNaPerna)s+=part(`M${cx-8} 510 H${cx+8} C${cx+9} 522 ${cx+11} 528 ${cx+9} 534 L${cx} 544 L${cx-9} 534 C${cx-11} 528 ${cx-9} 522 ${cx-8} 510Z`,pl,{x0:cx-14,x1:cx+14,rw:1.500,ink:2});
-   s+=part(`M${cx-12} 527 Q${cx} 540 ${cx+12} 527 C${cx+12} 536 ${cx+5} 547 ${cx} 547 C${cx-5} 547 ${cx-12} 536 ${cx-12} 527Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+luz;continue}
+  if(t==='sandalia'||t==='chinelo'){const m=d?-1:1,x=v=>cx+m*v,tira=sombra(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527'));
+   const sol=`<path d="M${cx-14} 540 Q${cx} 545.500 ${cx+14} 540 L${cx+14} 543 Q${cx+14} 548 ${cx} 548 Q${cx-14} 548 ${cx-14} 543Z" fill="${tira}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
+   if(o.peNaPerna)s+=sol;else s+=sol+part(`M${cx-6.5} 510 H${cx+6.5} L${x(6.5)} 522 ${curvaPe(cx,m)} L${x(-6.5)} 510Z`,pl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+3}Z`,x0:cx-18,x1:cx+18,rw:1.500,ink:2});
+   s+=ln([[4.5,539,4.5],[0,539,3.500],[-4.500,538.500,3],[-8.500,538,2.500]].map(([v,y,h])=>`M${x(v)} ${y}v-${h}`).join(''),INK,1.200,.8);
+   s+=t==='chinelo'?ln(`M${x(-12)} 529Q${x(-2)} 530 ${x(4.5)} 537.500Q${x(7)} 531 ${x(12)} 529`,tira,3.600,1):ln(`M${cx-8} 517Q${cx} 520 ${cx+8} 517M${cx-12} 532Q${cx} 527 ${cx+12} 532M${cx} 519V529`,tira,3.600,1);continue}
+  if(t==='salto'){if(!o.peNaPerna)s+=part(`M${cx-8} 510 H${cx+8} C${cx+8} 522 ${cx+11} 527 ${cx+9} 532 L${cx} 540 L${cx-9} 532 C${cx-11} 527 ${cx-8} 522 ${cx-8} 510Z`,pl,{x0:cx-14,x1:cx+14,rw:1.500,ink:2});
+   s+=part(`M${cx-12} 526 Q${cx} 537 ${cx+12} 526 C${cx+12} 534 ${cx+5} 545 ${cx} 545 C${cx-5} 545 ${cx-12} 534 ${cx-12} 526Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+luz;continue}
   if(t==='bota')s+=cano(448)+ln(`M${cx-11} 456H${cx+11}`,INK,1.800,.6)+ln(`M${cx+(d?-6:6)} 460V508`,'#d9ac5e',1.400,.85);
-  if(t==='coturno')s+=cano(466)+[476,486,496,506].map(y=>ln(`M${cx-6} ${y}l12 6M${cx+6} ${y}l-12 6`,'#b9bcc7',1.400,.9)).join('');
+  if(t==='coturno'){s+=part(`M${cx-11} 470 H${cx+11} L${cx+9.500} 508 C${cx+10} 518 ${cx+13.500} 524 ${cx+13.500} 534 C${cx+13.500} 541 ${cx+8} 542 ${cx} 542 C${cx-8} 542 ${cx-13.500} 541 ${cx-13.500} 534 C${cx-13.500} 524 ${cx-10} 518 ${cx-9.500} 508Z`,cor,{sh:`M${cx+2} 464H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
+   s+=part(`M${cx-11.500} 466 H${cx+11.500} V473 H${cx-11.500}Z`,sombra(mix(c,'#ffffff',.1)),{rim:0,ink:2})+ln(`M${cx-5} 473V524M${cx+5} 473V524`,INK,1.300,.55);
+   s+=ln([478,487,496,505,514].map(y=>`M${cx-5} ${y}L${cx+5} ${y+6}M${cx+5} ${y}L${cx-5} ${y+6}`).join(''),'#9a9da8',1.300,.95)+[478,487,496,505,514,520].map(y=>`<circle cx="${cx-5.500}" cy="${y}" r="1.300" fill="#c9c9d6"/><circle cx="${cx+5.500}" cy="${y}" r="1.300" fill="#c9c9d6"/>`).join('');
+   s+=ln(`M${cx-12.500} 532Q${cx} 524 ${cx+12.500} 532`,INK,1.600,.7)+luz+`<path d="M${cx-15} 537 Q${cx} 540 ${cx+15} 537 V542 Q${cx+15} 546 ${cx+10} 546 H${cx-10} Q${cx-15} 546 ${cx-15} 542Z" fill="#15151b" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`+ln([-9,-3,3,9].map(v=>`M${cx+v} 543v3`).join(''),'#5a5d66',1.800,1);continue}
   s+=corpo(cor)+luz;
   if(t==='tenis')s+=part(`M${cx-12} 537 Q${cx} 527 ${cx+12} 537 Q${cx+10} 541 ${cx} 541 Q${cx-10} 541 ${cx-12} 537Z`,sombra('#f4f0e6'),{rim:0,ink:1.400})+sola('#f4f0e6',7)+ln(`M${cx-5} 520l10 5M${cx+5} 520l-10 5M${cx-5} 525l10 5M${cx+5} 525l-10 5`,'#23232c',1.600,.95)+ln(`M${cx-13} 532l5 -7M${cx+13} 532l-5 -7`,o.fita||'#8f1f2b',2.600,1);
   else if(t==='mocassim')s+=ln(`M${cx-7} 516C${cx-9} 530 ${cx-8} 537 ${cx} 537C${cx+8} 537 ${cx+9} 530 ${cx+7} 516`,INK,1.800,.85)+part(`M${cx-10} 521 H${cx+10} V526 H${cx-10}Z`,sombra(mix(c,'#05060c',.25)),{rim:0,ink:1.400})+ln(`M${cx-3} 523.500H${cx+3}`,'#d9ac5e',2.600,1)+sola('#1c130f',3);
