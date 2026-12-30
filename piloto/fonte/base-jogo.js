@@ -30,7 +30,7 @@ const ln=(d,c=INK,w=1.6,op=.8)=>`<path d="${d}" fill="none" stroke="${c}" stroke
 
 /* ---------- VARIAÇÕES (campos opcionais de fig) ----------
    corpo: magro | forte | gordo | quadril | violao | atletico | maca | reto | curvilineo | plus | miudo        altura: baixa | alta | muito-alta
-   formato: redondo | quadrado | comprido | coracao | triangular
+   formato: quadrado | comprido | coracao | triangular
    nariz: fino | largo | adunco | arrebitado     boca: fina | carnuda | sorriso | torta
    sobrancelha: grossa | fina | arqueada | franzida    idade: maduro | idoso
    roupa (nova): camiseta | camisa | moletom | jaleco | cardigan | macacao | dolma | blazer | xale | flanela | jaqueta | policial
@@ -41,19 +41,24 @@ const ln=(d,c=INK,w=1.6,op=.8)=>`<path d="${d}" fill="none" stroke="${c}" stroke
 const CORPO={magro:[-3,-4,-3],forte:[7,2,-3],gordo:[0,17,11],quadril:[-4,0,14],violao:[2,-8,12],atletico:[8,-4,-7],maca:[1,15,-2],reto:[-2,8,-9],curvilineo:[4,3,15],plus:[5,15,17],miudo:[-7,-4,-8]},LARG={magro:.84,forte:1.14,gordo:1.3,quadril:1.07,violao:1,atletico:1.04,maca:1.1,reto:.95,curvilineo:1.1,plus:1.24,miudo:.85};
 const larga=(k,h)=>k===1?h:`<g transform="translate(${130-130*k} 0) scale(${k} 1)">${h}</g>`;
 const ALT={baixa:.91,alta:1.06,'muito-alta':1.11};
-const FORMA={redondo:'M99 52 C95 74 99 91 111 98 C118 102 124 103 130 103 C136 103 142 102 149 98 C161 91 165 74 161 52 C153 28 107 28 99 52Z',
- quadrado:'M101 48 C100 68 100 84 102 96 L113 106 H147 L158 96 C160 84 160 68 159 48 C150 30 110 30 101 48Z',
+const FORMA={quadrado:'M101 48 C100 68 100 84 102 96 L113 106 H147 L158 96 C160 84 160 68 159 48 C150 30 110 30 101 48Z',
  comprido:'M106 48 C104 72 106 90 112 101 C118 110 124 113 130 113 C136 113 142 110 148 101 C154 90 156 72 154 48 C148 28 112 28 106 48Z',
  coracao:'M102 48 C101 64 106 80 115 91 C121 99 126 106 130 106 C134 106 139 99 145 91 C154 80 159 64 158 48 C150 28 110 28 102 48Z',
  triangular:'M107 46 C104 62 100 80 104 92 C110 103 120 105 130 105 C140 105 150 103 156 92 C160 80 156 62 153 46 C146 30 114 30 107 46Z'};
 const OLHOS={redondo:[.95,1.35,0],puxado:[1.12,.66,6],caido:[1,.95,-11],levantado:[1.08,.92,11],grande:[1.18,1.2,0],cansado:[1,.7,-5]};
 const NARIZ={batata:'M131 70 C131 74 133 77 135.500 79 C139 85 134 88 130.500 86 C127 88 121 86 124 80.500',botao:'M131.500 76 C136 79 136 85 130.500 85 C127 85 125 83.500 125 81.500',fino:'M130.500 68 C130.500 75 131.500 80 132 83.500 L128.500 84.500',largo:'M131 68 C131.500 74 135 79 137 83 C136 87 132 86 130 85 C127 87 123 86 122.500 82.500',adunco:'M130 66 C136 72 138 78 134 84 C132 87 129 86.500 127 85',arrebitado:'M131 70 C131 75 132 78 134 80.500 C134 83 130 83.500 126.500 81.500'};
 const SOBR={grossa:['M107 60 C112 56.500 119 56.500 126 61',5.4],fina:['M109 60 C113 57 119 57 124 59.500',1.5],arqueada:['M108 61 C111 54 120 54 125 60',2.6],franzida:['M108 56.500 C113 58 119 60 126 63.500',3.4]};
-const boca=(t,batom,pele)=>{const c=batom||mix(pele,'#7a2430',.55);
- if(t==='sorriso')return ln('M119 90.500 C124 97 136 97 141 90.500',batom||INK,batom?3:2.2,1)+ln('M117.500 89l3 3M142.500 89l-3 3',INK,1.1,.6);
- if(t==='torta')return ln('M121 94 C127 93 134 92 140 88.500',batom||INK,batom?3:2,1);
- if(t==='fina')return ln('M122 93 H138',batom||INK,batom?2.4:1.4,.9);
- return `<path d="M119 92 C124 87.500 128 88.500 130 90 C132 88.500 136 87.500 141 92 C137 101 123 101 119 92Z" fill="${c}" opacity="${batom?1:.85}"/>`+ln('M119 92 C126 93.500 134 93.500 141 92',INK,1.1,.9)};
+/* cor do lábio: batom escolhido ou, na pele escura, um tom da própria pele (vermelho vivo ali vira caricatura) */
+const peleEscura=p=>{const n=parseInt(String(p).slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<115};
+const labio=(o,pele)=>o.batom||(peleEscura(pele)?mix(pele,'#7a2a38',.45):'#8f1f2b');
+/* batom só vem no rosto feminino: com ele os lábios são preenchidos; sem ele, só o traço */
+const boca=(t,batom,pele)=>{const c=batom||mix(pele,'#7a2430',.55),lab=d=>`<path d="${d}" fill="${c}"/>`;
+ if(t==='sorriso')return batom?lab('M120.500 91.300 C125 89.400 128 90 130 91 C132 90 135 89.400 139.500 91.300 C136.500 97 123.500 97 120.500 91.300Z')+ln('M120 91 C125 93.800 135 93.800 140 91',INK,1,.85)
+   :ln('M120.500 91.500 C125 95 135 95 139.500 91.500',INK,1.800,.9)+ln('M126 98 C129 98.800 132 98.800 134 98',INK,1.200,.4);
+ if(t==='torta')return batom?lab('M121 93.200 C125 90.600 128 90.800 130 91.600 C132 90.600 135.500 89.200 139 90.200 C136.500 96 125 97.400 121 93.200Z')+ln('M121 93.200 C127 94 133 93 139 90.200',INK,1,.85)
+   :ln('M121.500 93.600 C127 93.800 133 93.200 138.500 91',INK,1.800,.9)+ln('M126 97.500 C129 98.300 132 98.300 134 97.200',INK,1.200,.4);
+ if(t==='fina')return batom?lab('M122 92.800 C126 91.200 128.500 91.600 130 92.200 C131.500 91.600 134 91.200 138 92.800 C135 95 125 95 122 92.800Z')+ln('M122 92.800 H138',INK,.9,.8):ln('M122 93 H138',INK,1.400,.9);
+ return lab('M120.500 92.200 C124.500 88.200 128 88.800 130 90.300 C132 88.800 135.500 88.200 139.500 92.200 C136 99.500 124 99.500 120.500 92.200Z')+ln('M120.500 92.200 C126 93.600 134 93.600 139.500 92.200',INK,1,.85)};
 const rugas=(t,pele)=>{const c=mix(pele,'#3a1a10',.55);return ln('M118 81 C115 85 115 90 117 94M142 81 C145 85 145 90 143 94',c,1.2,t==='idoso'?.85:.55)+(t==='idoso'?ln('M115 49 C124 46.500 136 46.500 145 49M118 54 C125 52.500 135 52.500 142 54M106 73 C109 75 112 75.500 115 75M145 75.500 C148 75.500 151 75 154 73M108 67l-4 -2M108 71l-4.500 1M152 67l4 -2M152 71l4.500 1',c,1.1,.75):'')};
 
 /* ---------- ESTILO B: adulto, HQ noir (SISP) ---------- centro x=130, coroa 30, queixo 102 */
@@ -320,13 +325,13 @@ const EXPR={
  triste:{sob:'M108 61.800 C112 59.500 119 58 125 58',palp:.3,olhar:[0,.8],boca:'caida'},
  surpreso:{sob:'M108 58.500 C112 54.500 119 54.500 125 58.500',olho:1.14,boca:'o'}};
 const humorBpm=b=>b>=120?'panico':b>105?'nervoso':b>92?'tenso':'calmo';
-function bocaExpr(t,o,f,pele){const c=f?o.batom||'#8f1f2b':INK,w=f?2.200:1.800,l=(d,k=w)=>ln(d,c,k,.9),sombra=ln('M126 97.800 C129 98.600 132 98.600 134 97.800',INK,1.200,f?0:.4);
+function bocaExpr(t,o,f,pele){const c=f?labio(o,pele):INK,w=f?2.200:1.800,l=(d,k=w)=>ln(d,c,k,.9),sombra=ln('M126 97.800 C129 98.600 132 98.600 134 97.800',INK,1.200,f?0:.4);
  // mulher mantém os lábios de sempre; só a linha do meio muda
- const labios=f&&!['aberta','o'].includes(t)?`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${o.batom||'#8f1f2b'}" opacity=".9"/>`:'';
+ const labios=f&&!['aberta','o'].includes(t)?`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${labio(o,pele)}" opacity=".9"/>`:'';
  const d={riso:'M122.500 92.600 C126.500 94 133.500 94 137.500 92.600',presa:'M121.500 93.200 C126 92.600 134 92.600 138.500 93.200',caida:'M121.500 94 C126 92 134 92 138.500 94',torta:'M122 93.800 C128 93.600 133 93 138.500 91.500'}[t];
  if(d)return labios+(f?ln(d,INK,1.100,.9):l(d))+sombra;
  if(f){const[lab,rx,ry]=t==='o'?['M125 93.800 C125.500 91 128.200 90.600 130 91.700 C131.800 90.600 134.500 91 135 93.800 C135.200 96.600 133 98.200 130 98.200 C127 98.200 124.800 96.600 125 93.800Z',3.400,2.500]:['M122 93 C124.500 91.200 128 90.600 130 91.600 C132 90.600 135.500 91.200 138 93 C136 95.800 133.500 97 130 97 C126.500 97 124 95.800 122 93Z',5.400,1.400];
-  return `<path d="${lab}" fill="${o.batom||'#8f1f2b'}" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="130" cy="94.200" rx="${rx}" ry="${ry}" fill="#2a0d10"/>`}
+  return `<path d="${lab}" fill="${labio(o,pele)}" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="130" cy="94.200" rx="${rx}" ry="${ry}" fill="#2a0d10"/>`}
  if(t==='o')return `<ellipse cx="130" cy="93.800" rx="3.400" ry="3" fill="#2a0d10" stroke="${c}" stroke-width="${w}"/>`;
  return `<path d="M122 92.500 C126 90.800 134 90.800 138 92.500 C135 96.200 125 96.200 122 92.500Z" fill="#2a0d10" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+sombra;}
 function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
@@ -355,15 +360,15 @@ function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  const e1=(x,dk)=>{if(!oh)return e0(x,dk);const[sx,sy,g]=oh;return `<g transform="translate(${x} 69) rotate(${x<130?g:-g}) scale(${sx} ${sy}) translate(${-x} -69)">${e0(x,dk)}</g>`+(o.olhos==='cansado'?ln(`M${x-6} 75q6 3 12 0`,mix(pele,'#3a1a10',.55),1.3,.8):'')};
  const e=(x,dk)=>X.olho?`<g transform="translate(0 69) scale(1 ${X.olho}) translate(0 -69)">${e1(x,dk)}</g>`:e1(x,dk);
  s+=e(117,0)+(tapa?`<path d="M133 62H153C154 72 150 78 143 78C136 78 132 72 133 62Z" fill="#14151b" stroke="${INK}" stroke-width="1.500"/>`+ln('M102 52L134 63M152 63L159 58','#14151b',2.400,1):e(143,1));
- const sb=SOBR[o.sobrancelha],cs=mix(cab,'#05060c',.55);
+ const sb=SOBR[o.sobrancelha],cs=mix(cab,'#05060c',peleEscura(pele)?.75:.55);
  if(X){const w=sb?sb[1]:f?2.4:3.4;s+=ln(X.sob,cs,w,1)+(X.sob2?ln(X.sob2,cs,w,1):`<g transform="translate(260 0) scale(-1 1)">${ln(X.sob,cs,w,1)}</g>`)}
  else if(sb)s+=ln(sb[0],cs,sb[1],1)+`<g transform="translate(260 0) scale(-1 1)">${ln(sb[0],cs,sb[1],1)}</g>`;
  else s+=ln('M108 60.500 C112 57.500 119 57.500 125 61',mix(cab,'#05060c',.5),f?2.4:3.4,1)+ln('M152 60.500 C148 57.500 141 57.500 135 61',mix(cab,'#05060c',.6),f?2.4:3.4,1);
  s+=ln(NARIZ[o.nariz]||'M131 68 C131.500 75 133.500 80 134.500 83 C133 85.500 129 86 126.500 84.500',INK,1.6,.75);
  // a boca de cada um continua sendo dela: carnuda segue cheia, torta segue torta
- if(X){const tr={carnuda:'translate(130 94) scale(1.250 1.450) translate(-130 -94)',torta:'rotate(-7 130 94)'}[o.boca],m=bocaExpr(X.boca,o,f,pele);s+=tr?`<g transform="${tr}">${m}</g>`:m}
- else if(o.boca)s+=boca(o.boca,f?o.batom||'#8f1f2b':o.batom,pele);
- else if(f)s+=`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${o.batom||'#8f1f2b'}"/>`+ln('M121 92.500 C126 93.400 134 93.400 139 92.500',INK,1,.9);
+ if(X){const tr={carnuda:'translate(130 94) scale(1.250 1.450) translate(-130 -94)',torta:'rotate(-4 130 94)'}[o.boca],m=bocaExpr(X.boca,o,f,pele);s+=tr?`<g transform="${tr}">${m}</g>`:m}
+ else if(o.boca)s+=boca(o.boca,f?labio(o,pele):o.batom,pele);
+ else if(f)s+=`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${labio(o,pele)}"/>`+ln('M121 92.500 C126 93.400 134 93.400 139 92.500',INK,1,.9);
  else s+=ln('M121 93 C126 91.800 134 92.500 139 91.800',INK,1.9,.9)+ln('M126 97.500 C129 98.300 132 98.300 134 97.500',INK,1.2,.45);
  if(o.idade)s+=rugas(o.idade,pele);
  // cabelo da frente
