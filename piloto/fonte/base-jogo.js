@@ -73,7 +73,7 @@ function figB(o){const f=o.g==='f',pele=PELE[o.pele],cab=CABELO[o.cab],cas=COR[o
  const bola=(l,r,c=cab)=>l.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="2"/>`).join(''),fundo=d=>part(d,cab,{sh:'M130 20H200V200H134Z',x0:84,x1:176,rw:3});
  if(o.pent==='franjalonga'||o.pent==='meiopreso')s+=fundo('M101 52 C92 80 96 120 86 158 C104 170 118 168 130 164 C142 168 158 170 174 158 C164 120 168 80 159 52Z');
  if(o.pent==='medio')s+=fundo('M101 48 C90 76 90 112 94 132 C110 142 150 142 166 132 C170 112 170 76 159 48Z');
- if(o.pent==='tranca')s+=fundo('M101 48 C91 66 90 88 97 102 C105 112 120 110 130 104 C142 112 154 106 158 94 C165 80 167 64 159 48Z');
+ if(o.pent==='tranca')s+=fundo('M101 48 C91 66 90 92 96 108 C108 118 130 108 144 98 C156 88 163 66 159 48Z');
  if(o.pent==='cacheadolongo'){const v=[[130,20],[149,23],[163,33],[171,48],[169,63],[178,78],[173,94],[182,110],[175,126],[180,142],[168,154],[153,150],[140,158],[120,158],[107,150],[92,154],[80,142],[85,126],[78,110],[87,94],[82,78],[91,63],[89,48],[97,33],[111,23]];
   s+=part('M'+v[0]+v.slice(1).concat([v[0]]).map(([x,y])=>` A11 11 0 0 1 ${x} ${y}`).join('')+'Z',cab,{sh:'M136 20H200V170H140Z',x0:80,x1:182,rw:3,in:[[96,70],[92,104],[96,136],[110,146],[164,70],[169,104],[162,136],[148,146],[102,88],[158,90]].map(([x,y],n)=>ln(`M${x-5} ${y}q5 -8 10 -1q2 7 -5 6`,INK,1.5,.45)).join('')});}
  if(o.pent==='raboalto')s+=fundo('M136 18 C172 4 196 40 186 82 C182 108 190 128 178 146 C166 128 170 108 166 88 C162 62 158 44 138 34Z');
@@ -81,13 +81,15 @@ function figB(o){const f=o.g==='f',pele=PELE[o.pele],cab=CABELO[o.cab],cas=COR[o
  // pernas
  s+=`<g transform="translate(${130-130*(1+(lg-1)*.75)} 0) scale(${1+(lg-1)*.75} 1)">`;
  const lh=o.baixo==='saia'||o.roupa==='vestido'?0:1,curta=o.casaco==='curto'||(o.roupa&&o.roupa!=='vestido'),cu=o.casaco==='curto'||(o.roupa&&o.roupa!=='vestido');
+/* calça comprida cobre o alto do sapato; com bermuda, short ou saia o sapato vai por cima */
+ const comprida=lh&&!/^(short|bermuda|saia)/.test(o.baixo||'');if(comprida)s+=sapatos(o,f,pele);
  if(o.roupa&&o.roupa!=='vestido'&&o.roupa!=='pele'){const hw=(H*.74*lg-1)/(1+(lg-1)*.75);s+=baixoCivil(o,hw,cal,pele);}
  else if(lh){s+=part(`M${cu?'99 262 C94 330 97 440':'98 372 C96 420 100 470'} ${f?103:99} 522 L${f?121:124} 522 C126 470 129 420 131 ${cu?300:380} L${cu?'131 250':'131 380'}Z`,cal,{sh:'M112 240H140V530H115Z',x0:96,x1:134});
   s+=part(`M131 ${cu?250:380} C131 ${cu?330:400} 138 470 ${f?142:138} 522 L${f?160:163} 522 C165 470 168 420 ${cu?'162 262':'163 372'}Z`,mix(cal,'#05060c',.35),{sh:'M144 240H180V530H150Z',x0:110,x1:168});}
  else{s+=part(`M106 380 C104 430 108 470 111 524 L122 524 C125 470 128 430 127 380Z`,mix(pele,'#1a1420',.55),{sh:'M116 370H140V530H117Z',x0:100,x1:130,rw:3});s+=part(`M134 380 C134 430 138 470 141 524 L152 524 C155 470 157 430 155 380Z`,mix(pele,'#1a1420',.7),{sh:'M144 370H170V530H146Z',x0:128,x1:158,rw:3});}
  if(!lh&&curta)s+=part('M99 250 H162 C166 300 172 340 174 380 C150 390 110 390 87 380 C90 340 95 300 99 250Z',cal,{sh:'M134 250H190V400H142Z',x0:84,x1:176,in:ln('M112 280C108 320 104 350 103 378M150 280C154 320 158 350 159 378',INK,1.6,.4)});
  // sapatos
- s+=sapatos(o,f,pele);
+ if(!comprida)s+=sapatos(o,f,pele);
  s+='</g>';
  // pescoço
  s+=part(`M117 92 C118 106 116 114 108 122 L130 150 L152 122 C144 114 142 106 143 92Z`,pele,{sh:'M112 98 C124 110 138 108 146 98 L160 130 L132 152 L130 116Z',rim:0,sho:.7});
@@ -170,14 +172,19 @@ function itemB(t,x,y,pele,f){let s='';const k=f?.92:1.02,un=mix(pele,'#ffffff',.
 /* borda ondulada dos cachos: arcos entre os pontos */
 const arcos=(v,r)=>'M'+v[0]+v.slice(1).map(([x,y])=>` A${r} ${r} 0 0 1 ${x} ${y}`).join('');
 /* mecha trançada: curva de três pontos, afinando na ponta, com riscos em V */
-/* parte de baixo: baixo = '' | social | jeans | cargo | jogger | legging | pantalona | flare | bermuda | short | saialapis | saiamidi | saialonga */
+/* parte de baixo: baixo = '' | social | jeans | cargo | jogger | legging | pantalona | flare | bermuda | short | shortjeans | shortesportivo | shortalfaiataria | shortsaia | saialapis | saiamidi | saialonga */
 function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.max(0,hw-34)*.35,esc=mix(cal,'#05060c',.35),pl=mix(pele,'#05060c',.3);let s='';
- const esp=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${262-x} ${y}`),par=(d,o1={},c=cal)=>part(d,c,{sh:'M118 250H140V540H118Z',x0:a-24,x1:134,...o1})+part(esp(d),mix(c,'#05060c',.35),{sh:'M148 250H200V540H150Z',x0:110,x1:z+24});
+ const esp=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${262-x} ${y}`).replace(/H(-?[\d.]+)/g,(m,x)=>`H${262-x}`),par=(d,o1={},c=cal)=>part(d,c,{sh:'M118 250H140V540H118Z',x0:a-24,x1:134,...o1})+part(esp(d),mix(c,'#05060c',.35),{sh:'M148 250H200V540H150Z',x0:110,x1:z+24});
  const nua=y=>par(`M106 ${y} L128 ${y} C127 430 125 480 123 522 L110 522 C104 470 103 ${y+40} 106 ${y}Z`,{},pele);
  if(t.startsWith('saia')){const [y,w]=t==='saialapis'?[424,hw-6]:t==='saialonga'?[506,hw+20]:[450,hw+12];
   s+=nua(y-24)+part(`M${a} 262 H${z} C${z+(t==='saialapis'?4:8)} 300 ${131+w+3} ${y-70} ${131+w} ${y} C150 ${y+6} 112 ${y+6} ${131-w} ${y} C${131-w-3} ${y-70} ${a-(t==='saialapis'?4:8)} 300 ${a} 262Z`,cal,{sh:`M134 250H210V${y+20}H142Z`,x0:a-30,x1:z+30,in:t==='saialapis'?ln(`M131 ${y-40}V${y+4}`,INK,1.8,.6):[-.55,0,.55].map(k=>ln(`M${131+k*hw} 300L${131+k*w} ${y+4}`,INK,1.6,.35)).join('')});return s}
  const b=101-e;
- if(t==='bermuda'||t==='short'){const y=t==='short'?366:428;return nua(y-10)+par(`M${a} 262 H132 L131 345 L129 ${y} L${b+1} ${y} L${a} 318Z`)+ln(`M${b+1} ${y-9}H129M133 ${y-9}H${261-b}`,INK,1.6,.45)}
+ if(t==='shortsaia'){return nua(356)+part(`M${a} 262 H${z} L${z+12} 372 Q150 380 134 366 L131 340 L128 366 Q112 380 ${a-12} 372Z`,cal,{sh:`M134 250H210V390H142Z`,x0:a-24,x1:z+24,in:ln(`M${a+10} 290L${a-1} 372M${z-10} 290L${z+1} 372M131 268V340`,INK,1.6,.4)})}
+ if(t==='bermuda'||t.startsWith('short')){const y=t==='bermuda'?428:t==='shortalfaiataria'?392:t==='shortesportivo'?374:362,w=t==='shortesportivo'?5:0;s+=nua(y-10)+par(`M${a} 262 H132 L131 345 L129 ${y} L${b+1-w} ${y} L${a} 318Z`);
+  if(t==='shortjeans')s+=ln(Array.from({length:8},(_,i)=>`M${b+3+i*(126-b)/8} ${y-1}v${4+i%3*2}M${136+i*(z-140)/8} ${y-1}v${4+(i+1)%3*2}`).join(''),mix(cal,'#ffffff',.35),1.6,.9)+ln(`M${a+3} 278Q${a+8} 294 122 288M${z-3} 278Q${z-8} 294 140 288M131 264V326`,'#d9a45a',1.4,.85);
+  else if(t==='shortesportivo')s+=ln(`M${a+4} 268L${b-1} ${y-3}M${z-4} 268L${263-b} ${y-3}`,'#ded8ca',4,.95)+ln('M126 268l-4 24M136 268l4 24','#ded8ca',2.4,.9);
+  else s+=ln(`M${b+1} ${y-9}H129M133 ${y-9}H${261-b}`,INK,1.6,.45)+(t==='shortalfaiataria'?ln(`M112 290L113 ${y-10}M150 290L149 ${y-10}`,INK,1.6,.5)+ln(`M${a+1} 270H${z-1}`,INK,4,.7):'');
+  return s}
  if(t==='legging')return par(`M${a+2} 262 H132 L131 345 C128 420 124 470 121 522 L109 522 C105 450 ${a+3} 370 ${a+2} 262Z`);
  if(t==='pantalona')return par(`M${a} 262 H132 L131 345 L128 524 L${b-16} 524 L${a} 318Z`)+ln(`M112 300L${b+2} 520M150 300L${260-b} 520`,INK,1.6,.3);
  if(t==='flare')return par(`M${a} 262 H132 L131 345 C128 400 123 420 124 440 C124 470 128 500 130 524 L${b-10} 524 C${b} 490 108 460 108 440 C106 400 ${a} 340 ${a} 262Z`);
@@ -187,22 +194,25 @@ function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.
  if(t==='jeans'){const c='#d9a45a';s+=ln(`M${a+3} 280Q${a+8} 296 122 290M${z-3} 280Q${z-8} 296 140 290`,c,1.4,.85)+ln(`M131 264V330M126 300q4 14 4 30`,c,1.2,.7)+ln(`M${b+2} 512H122M140 512H${260-b}`,c,1.6,.8)+ln('M114 400q6 4 12 1M136 402q7 3 13-1','#fff',1.4,.18)}
  if(t==='cargo')s+=[[Math.min(b+2,a+6),1],[z-26,0]].map(([x,l])=>part(`M${x} 372 H${x+20} L${x+19} 412 H${x+1}Z`,l?cal:esc,{rim:0,ink:2})+ln(`M${x} 383H${x+20}`,INK,1.6,.7)).join('');
  return s}
-/* sapatos: pe = '' | bota | coturno | tenis | sandalia | salto | mocassim | chinelo */
-function sapatos(o,f,pele){const t=o.pe||'',c=o.sap||(t==='tenis'?'#ded8ca':'#2b1a16'),pl=mix(pele,'#05060c',.3);let s='';
- const L=`M${f?104:99} 514 C96 522 82 530 78 537 C77 542 80 543 86 543 L122 543 C125 536 125 522 124 514Z`,R=`M${f?140:138} 514 C138 524 138 536 140 543 L180 543 C187 543 188 541 186 536 C182 530 168 524 163 514Z`;
- const pe=(cl,cr,extra={})=>part(L,cl,{sh:'M106 510H130V545H100Z',x0:76,x1:130,rw:3,...extra.l})+part(R,cr,{sh:'M150 510H200V545H146Z',x0:130,x1:190,rw:3,...extra.r});
- const cano=(y,c)=>part(`M${f?104:99} ${y} H${f?122:123} L${f?122:123} 526 H${f?103:98}Z`,c,{sh:`M113 ${y-6}H140V530H114Z`,x0:94,x1:130,rw:3})+part(`M${f?140:139} ${y} H${f?159:164} L${f?160:164} 526 H${f?140:138}Z`,c,{sh:`M150 ${y-6}H180V530H148Z`,x0:130,x1:170,rw:3});
- const sola=(c,h)=>`<path d="M79 ${543-h} H123 V543 H86 C79 543 78 540 79 ${543-h}Z M140 ${543-h} H186 C187 541 186 543 180 543 H140Z" fill="${c}" stroke="${INK}" stroke-width="1.800"/>`;
- if(t==='sandalia'||t==='chinelo'){s+=pe(pele,pl)+sola(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527'),7);const cc=o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527');
-  return s+(t==='chinelo'?ln('M90 536L104 524L116 536M148 536L160 524L174 536',cc,4,1):ln('M84 532Q104 524 123 531M139 531Q158 524 181 532M103 515H123M139 515H161',cc,4.500,1))}
- if(t==='salto'){const sc=o.sap||'#8f1f2b';return part('M106 512 H123 L122 528 C121 538 117 544 111 544 C104 544 100 538 100 532Z',sc,{sh:'M113 505H130V548H113Z',x0:96,x1:128,rw:2.5})+part('M139 512 H156 L162 532 C162 538 158 544 151 544 C145 544 141 538 140 528Z',mix(sc,'#05060c',.3),{x0:130,x1:166,rw:2.5})+ln('M110 514q2 10 8 12M152 514q-2 10-8 12',pele,4,.9)}
- if(t==='bota')s+=cano(446,c);
- if(t==='coturno')s+=cano(468,c)+[478,488,498,508].map(y=>ln(`M106 ${y}l12 4M118 ${y}l-12 4M143 ${y}l12 4M155 ${y}l-12 4`,'#b9bcc7',1.3,.8)).join('');
- s+=pe(c,c,{l:{top:ln('M78 540H124',INK,2,.9)},r:{top:ln('M140 540H187',INK,2,.9)}});
- if(t==='tenis')s+=sola('#f4f0e6',8)+ln('M106 520l13 5M104 526l13 5M143 525l13-5M145 531l13-5','#3a3d49',1.8,.9)+ln('M86 531Q96 534 104 532M160 532Q170 534 179 531',o.fita||'#8f1f2b',2.600,1);
- if(t==='coturno')s+=sola('#15151b',8);
- if(t==='mocassim')s+=ln('M94 530Q107 522 122 527M141 527Q156 522 170 530',INK,2,.9)+ln('M100 527q10-6 22-3M141 524q12-3 22 3','#d9ac5e',2.400,1);
- return s}
+/* sapatos vistos de frente: pe = '' | bota | coturno | tenis | sandalia | salto | mocassim | chinelo */
+function sapatos(o,f,pele){const t=o.pe||'',c=o.sap||(t==='tenis'?'#ded8ca':t==='mocassim'?'#6b4527':t==='salto'?'#8f1f2b':'#2b1a16');let s='';
+ for(const[cx,d]of[[112,0],[151,1]]){const sombra=v=>d?mix(v,'#05060c',.28):v,cor=sombra(c),pl=sombra(pele),luz=`<ellipse cx="${cx-6}" cy="534" rx="4.500" ry="2.200" fill="#fff" opacity=".35" transform="rotate(-25 ${cx-6} 534)"/>`;
+  const forma=(y=510,w=15)=>`M${cx-9} ${y} H${cx+9} C${cx+10} 522 ${cx+w} 527 ${cx+w} 535 C${cx+w} 542 ${cx+9} 544 ${cx} 544 C${cx-9} 544 ${cx-w} 542 ${cx-w} 535 C${cx-w} 527 ${cx-10} 522 ${cx-9} ${y}Z`,corpo=(cl,w)=>part(forma(510,w),cl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
+  const sola=(cl,h)=>`<path d="M${cx-15} ${544-h} Q${cx} ${548-h} ${cx+15} ${544-h} C${cx+14} 544 ${cx+8} 546 ${cx} 546 C${cx-8} 546 ${cx-14} 544 ${cx-15} ${544-h}Z" fill="${sombra(cl)}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
+  const cano=y=>part(`M${cx-11} ${y} H${cx+11} L${cx+10} 522 H${cx-10}Z`,cor,{sh:`M${cx+2} ${y-6}H${cx+20}V530H${cx+2}Z`,x0:cx-14,x1:cx+14,rw:2.500});
+  if(t==='sandalia'||t==='chinelo'){const tira=sombra(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527'));
+   s+=(t==='chinelo'?part(`M${cx-12} 522 H${cx+12} L${cx+16} 540 Q${cx+16} 546 ${cx} 546 Q${cx-16} 546 ${cx-16} 540Z`,tira,{rim:0,ink:2}):sola(tira,5))+part(forma(510,13),pl,{sh:`M${cx+3} 505H${cx+24}V550H${cx+5}Z`,x0:cx-18,x1:cx+18,rw:2})+ln([-6.500,-1,4,8.500].map((v,k)=>`M${cx+(d?-v:v)} ${543}v-${k?4.500:6}`).join(''),INK,1.300,.75);
+   s+=t==='chinelo'?ln(`M${cx-12} 527L${cx+(d?3:-3)} 538L${cx+12} 527`,tira,4,1):ln(`M${cx-10} 515Q${cx} 519 ${cx+10} 515M${cx-13} 531Q${cx} 525 ${cx+13} 531M${cx} 518V528`,tira,4,1);continue}
+  if(t==='salto'){s+=ln(`M${cx-9} 534V546M${cx+9} 534V546`,sombra(cor),3,1)+part(`M${cx-8} 510 H${cx+8} C${cx+9} 522 ${cx+11} 528 ${cx+9} 534 L${cx} 544 L${cx-9} 534 C${cx-11} 528 ${cx-9} 522 ${cx-8} 510Z`,pl,{x0:cx-14,x1:cx+14,rw:1.500,ink:2})
+    +part(`M${cx-12} 527 Q${cx} 540 ${cx+12} 527 C${cx+12} 536 ${cx+5} 547 ${cx} 547 C${cx-5} 547 ${cx-12} 536 ${cx-12} 527Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+luz;continue}
+  if(t==='bota')s+=cano(448)+ln(`M${cx-11} 456H${cx+11}`,INK,1.800,.6)+ln(`M${cx+(d?-6:6)} 460V508`,'#d9ac5e',1.400,.85);
+  if(t==='coturno')s+=cano(466)+[476,486,496,506].map(y=>ln(`M${cx-6} ${y}l12 6M${cx+6} ${y}l-12 6`,'#b9bcc7',1.400,.9)).join('');
+  s+=corpo(cor)+luz;
+  if(t==='tenis')s+=part(`M${cx-12} 537 Q${cx} 527 ${cx+12} 537 Q${cx+10} 541 ${cx} 541 Q${cx-10} 541 ${cx-12} 537Z`,sombra('#f4f0e6'),{rim:0,ink:1.400})+sola('#f4f0e6',7)+ln(`M${cx-5} 520l10 5M${cx+5} 520l-10 5M${cx-5} 525l10 5M${cx+5} 525l-10 5`,'#23232c',1.600,.95)+ln(`M${cx-13} 532l5 -7M${cx+13} 532l-5 -7`,o.fita||'#8f1f2b',2.600,1);
+  else if(t==='mocassim')s+=ln(`M${cx-7} 516C${cx-9} 530 ${cx-8} 537 ${cx} 537C${cx+8} 537 ${cx+9} 530 ${cx+7} 516`,INK,1.800,.85)+part(`M${cx-10} 521 H${cx+10} V526 H${cx-10}Z`,sombra(mix(c,'#05060c',.25)),{rim:0,ink:1.400})+ln(`M${cx-3} 523.500H${cx+3}`,'#d9ac5e',2.600,1)+sola('#1c130f',3);
+  else{if(t!=='bota')s+=ln([521,526,531].map(y=>`M${cx-5} ${y}H${cx+5}`).join(''),t==='coturno'?'#b9bcc7':'#8d8c94',1.500,.95)+ln(`M${cx-6} 518L${cx-5} 533M${cx+6} 518L${cx+5} 533`,INK,1.400,.6);
+   s+=ln(`M${cx-13} 537Q${cx} 529 ${cx+13} 537`,INK,1.700,.75)+sola('#15151b',t==='coturno'?7:3);if(t==='coturno')s+=ln([-10,-5,0,5,10].map(v=>`M${cx+v} 541v4`).join(''),'#6b6e79',1.600,.9);}
+ }return s}
 /* barbas e bigodes novos: barba = longa | curta | lenhador | colar | ancora | costeleta | grosso | fino | guidao | ferradura */
 function barbaNova(t,cab){const c=mix(cab,'#05060c',.12),sm={x0:98,x1:166,rw:2.5,ink:2},P=(d,o={})=>part(d,c,{...sm,sh:'M133 40H190V220H131Z',...o}),m=(d)=>`<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="1.200" stroke-linejoin="round"/>`,big=m('M117 91 C119 85 126 84 130 87 C134 84 141 85 143 91 C138 90 134 89 130 89.500 C126 89 122 90 117 91Z');
  const boca='M119 92 C125 89.500 135 89.500 141 92 C137 98.500 123 98.500 119 92Z';
@@ -212,7 +222,7 @@ function barbaNova(t,cab){const c=mix(cab,'#05060c',.12),sm={x0:98,x1:166,rw:2.5
  case 'curta':return `<path d="M104 70 C108 80 114 84 120 85 C126 82 134 82 140 85 C146 84 152 80 156 70 C157 86 152 98 142 105 C136 109 124 109 118 105 C108 98 103 86 104 70Z ${boca}" fill="${c}" fill-rule="evenodd" opacity=".92"/>`+big;
  case 'colar':return P('M103 66 C105 84 114 100 130 101 C146 100 155 84 157 66 C161 90 148 110 130 111 C112 110 99 90 103 66Z');
  case 'ancora':return big+m('M127 98 H133 V103 C139 102 143 98 146 96 C144 106 138 110 130 110 C122 110 116 106 114 96 C117 98 121 102 127 103Z');
- case 'costeleta':return m('M103 58 C103 72 104 82 112 92 L116 86 C110 80 109 70 110 60Z')+m('M157 58 C157 72 156 82 148 92 L144 86 C150 80 151 70 150 60Z');
+ case 'costeleta':return `<path d="M103.500 58 L108 60 C107.500 68 108 74 109.500 81 C107 82.500 105.500 81 105 78 C104 72 103.500 66 103.500 58Z M156.500 58 L152 60 C152.500 68 152 74 150.500 81 C153 82.500 154.500 81 155 78 C156 72 156.500 66 156.500 58Z" fill="${c}" stroke="${c}" stroke-width=".8" stroke-linejoin="round"/>`;
  case 'grosso':return m('M112 93 C114 83 124 83 130 86.500 C136 83 146 83 148 93 C142 90 136 90.500 130 90 C124 90.500 118 90 112 93Z');
  case 'fino':return ln('M119 89.500 C123 87 127 87.500 129 88.500M131 88.500 C133 87.500 137 87 141 89.500',c,2.200,1);
  case 'guidao':return m('M130 87 C126 84 119 85 115 89 C111 92 107 90 108 85 C104 92 110 97 118 93 C122 90 127 90.500 130 90 C133 90.500 138 90 142 93 C150 97 156 92 152 85 C153 90 149 92 145 89 C141 85 134 84 130 87Z');
@@ -233,8 +243,8 @@ function brincoNovo(t,x){const c='#e8c06a',i=`stroke="#08090f" stroke-width=".7"
  if(t==='estrela')return `<path d="M${x} 78l1.700 4h4.200l-3.400 2.700 1.300 4.300-3.800-2.500-3.800 2.500 1.300-4.300-3.400-2.700h4.200z" fill="${c}" ${i}/>`;
  return `<circle cx="${x}" cy="82" r="2.400" fill="${c}" ${i}/><circle cx="${x}" cy="89" r="3.200" fill="none" stroke="${c}" stroke-width="1.500"/>`}
 function acessorios(o,pele){const l=[].concat(o.acess||[]),ou='#d9ac5e',cc=o.accor&&(COR[o.accor]||o.accor)||'#8f1f2b';return l.map(a=>{
- if(a==='colar')return ln('M113 112 C116 128 124 134 130 134 C136 134 144 128 147 112','#f3eee2',0,0)+[0,1,2,3,4,5,6,7,8,9,10].map(i=>{const t=i/10,x=114+32*t,y=113+88*t*(1-t);return `<circle cx="${x}" cy="${y}" r="2.300" fill="#f3eee2" stroke="${INK}" stroke-width=".7"/>`}).join('');
- if(a==='corrente')return ln('M113 112 C118 134 124 142 130 143 C136 142 142 134 147 112',ou,2.400,1)+`<circle cx="130" cy="147" r="5" fill="${ou}" stroke="${INK}" stroke-width="1.200"/>`;
+ if(a==='colar')return Array.from({length:13},(_,i)=>{const g=(10+i*160/12)*Math.PI/180;return `<circle cx="${(130+18*Math.cos(g)).toFixed(1)}" cy="${(110+18*Math.sin(g)).toFixed(1)}" r="2.400" fill="#f3eee2" stroke="${INK}" stroke-width=".7"/>`}).join('');
+ if(a==='corrente')return ln('M112.500 112 C112.500 122 120 134 130 134 C140 134 147.500 122 147.500 112',ou,2.400,1)+`<circle cx="130" cy="138" r="5" fill="${ou}" stroke="${INK}" stroke-width="1.200"/>`;
  if(a==='borboleta')return part('M130 118 L115 111 V127Z M130 118 L145 111 V127Z',cc,{rim:0,ink:2})+part('M126 114h8v8h-8z',cc,{rim:0,ink:1.600});
  if(a==='cachecol')return part('M107 100 C116 110 144 110 153 100 L157 120 C142 134 118 134 103 120Z',cc,{sh:'M132 96H165V140H132Z',x0:100,x1:162,rw:3})+part('M112 124 L130 130 L128 196 L111 194Z',cc,{sh:'M121 120H140V200H121Z',x0:106,x1:134,rw:2.500})+ln('M113 194v9M118 195v9M123 195v9M127 196v9',cc,2,1)+ln('M108 112C122 122 138 122 152 112',INK,1.600,.5);
  if(a==='lencopescoco')return part('M111 108 C120 116 140 116 149 108 L134 136 L130 140 L126 136Z',cc,{sh:'M131 100H155V145H131Z',rim:0,ink:2});
@@ -257,7 +267,8 @@ function cabeloNovo(t,cab,pele,hx){const P=(d,o)=>part(d,cab,{...hx,...o}),L=(d,
  switch(t){
  case 'coques':return bola([[103,28],[157,28]],15)+L('M97 24q7-6 13 2M151 26q6-9 13-3');
  case 'meiopreso':return bola([[130,17]],13)+P('M100 74 C92 42 106 22 130 23 C154 22 168 42 160 74 C156 56 146 42 130 34 C114 42 104 56 100 74Z');
- case 'tranca':return mecha([127,29],[66,66],[100,176],7,cab,-.9)+'<path d="M95 173l11 1l-1 7l-11 -1z" fill="#8f1f2b" stroke="#08090f" stroke-width="1.600"/>'+mecha([101,181],[104,187],[107,195],7,cab);
+ case 'tranca':return mecha([101,104],[96,142],[106,178],18,cab,.4)+'<path d="M95 173l13 -1l0 8l-12 1z" fill="#8f1f2b" stroke="#08090f" stroke-width="1.600"/>'+mecha([101,180],[104,188],[107,196],10,cab)
+  +'<path d="M104 46 C97 62 94 84 92.300 105 L92.300 111 Q101 114 110 111 L110 105 C106 92 106 68 115 47Z" fill="'+cab+'"/>'+ln('M104 46C97 62 94 84 92.300 106',INK,2.2,1)+ln('M115 47C106 68 106 92 110 106',INK,2,1)+ln('M108 52Q99 80 97 108M111 50Q102 78 105 106',INK,1.3,.45);
  case 'trancas':{let t='';for(const[y0,x1,y1,x2,y2]of[[22,100,58,93,150],[29,101,62,100,184],[37,102,68,95,164]])for(const l of[0,1]){const X=v=>l?260-v:v,c=l?mix(cab,'#05060c',.28):cab;
   t+=mecha([X(x1),y1-3],[X(x1-6),y1+44],[X(x2),y2-(l?8:0)],6.5,c,.35)+mecha([X(129),y0],[X(x1+2),y0+3],[X(x1),y1],6.5,c,0);}
   return t+ln('M130 19V40',mix(pele,'#05060c',.25),1.8,1);}
@@ -268,7 +279,7 @@ function cabeloNovo(t,cab,pele,hx){const P=(d,o)=>part(d,cab,{...hx,...o}),L=(d,
  case 'moicano':return '<path d="M104 64 C99 32 114 22 130 22 C146 22 161 32 156 64 C152 46 144 38 130 38 C116 38 108 46 104 64Z" fill="'+cab+'" opacity=".3"/>'+P('M121 48 L119 36 L111 31 L119 27 L111 17 L122 19 L117 7 L126 13 L130 0 L134 12 L143 5 L139 18 L150 16 L141 27 L149 31 L141 36 L139 48 C135 43 125 43 121 48Z',{in:L('M125 43Q122 28 119 15M130 42Q130 24 130 8M135 43Q138 28 141 14',1.6,.55)});
  case 'degrade':return [['M104.500 74 C103 66 102.500 58 104 50 L110 50 L109 70Z M155.500 74 C157 66 157.500 58 156 50 L150 50 L151 70Z',.4],['M104 62 C102 50 104 42 108 38 L113 43 L109 60Z M156 62 C158 50 156 42 152 38 L147 43 L151 60Z',.7],['M104 50 C103 34 117 28 130 28 C143 28 157 34 156 50 L152 47 C149 40 141 37 130 37 C119 37 111 40 108 47Z',.92]].map(([d,op])=>`<path d="${d}" fill="${cab}" opacity="${op}"/>`).join('')+P('M109 40 C106 28 115 22 132 21 C150 20 159 28 152 40 C145 36 117 36 109 40Z',{in:L('M116 31C123 26 134 25 145 27',1.4,.45)});
  case 'cacheadocurto':return lados(.5)+P(arcos([[102,62],[99,49],[103,37],[111,27],[122,21],[135,20],[147,24],[156,33],[161,45],[158,62]],8)+' C154 50 150 46 144 47 C138 40 130 46 124 43 C118 48 110 44 108 52 C105 54 103 58 102 62Z',{in:[[108,38],[120,31],[133,30],[146,36],[115,45],[152,48]].map(([x,y])=>ln(`M${x-5} ${y}q5 -8 10 -1q2 7 -5 6`,INK,1.5,.45)).join('')});
- case 'samurai':return bola([[130,14]],11)+lados(.35)+P('M103 58 C100 34 112 22 130 22 C148 22 160 34 157 58 C152 42 144 36 130 35 C116 36 108 42 103 58Z',{in:L('M112 40L126 24M148 40L134 24')});
+ case 'samurai':return bola([[130,23]],10.500)+lados(.35)+P('M103 58 C100 34 112 22 130 22 C148 22 160 34 157 58 C152 42 144 36 130 35 C116 36 108 42 103 58Z',{in:L('M112 40L126 24M148 40L134 24')});
  case 'surfista':return P('M101 72 C95 56 98 42 103 34 L99 32 C106 26 110 24 114 24 L112 18 C120 18 124 19 128 21 C134 15 146 14 154 20 L151 22 C160 26 165 34 164 42 L168 44 C164 46 164 50 163 54 C162 62 161 68 159 72 C158 62 156 56 152 52 C150 46 148 42 146 38 C140 46 130 50 120 50 L123 46 C116 50 110 54 107 58 C104 62 102 66 101 72Z',{in:L('M112 40C122 40 134 34 146 24M118 30C126 30 134 27 140 21M150 30C156 36 158 44 158 52M108 46C110 42 112 39 116 37',1.5,.5)});
  case 'repartido':return P('M102 68 C98 42 108 26 130 30 C152 26 162 42 158 68 C155 52 144 43 133 38 L130 34 L127 38 C116 43 105 52 102 68Z',{in:L('M130 34V41')});
  }return''}
@@ -321,7 +332,7 @@ function headB(o,pele,cab,f){let s='';const j=f?0:3;
  if(o.oculos&&!tapa&&!novos.includes(o.oculos)){const es=o.oculos==='escuro'||o.oculos==='gatinho',ar=es?INK:o.oculos==='quadrado'?'#17181d':'#c79a4b',l=x=>o.oculos==='gatinho'?`<path d="M${x-10} 64 Q${x} 61 ${x+10} 64 Q${x+9} 77 ${x} 77 Q${x-9} 77 ${x-10} 64Z"/>`:o.oculos==='quadrado'?`<rect x="${x-10.500}" y="61.500" width="21" height="15" rx="3"/>`:`<circle cx="${x}" cy="69" r="10.500"/>`;
   s+=`<g fill="${es?'#0b0c14':'#cfe0ff'}" fill-opacity="${es?.93:.16}" stroke="${ar}" stroke-width="2.200" stroke-linejoin="round">${l(117)}${l(143)}</g>`+(o.oculos==='gatinho'?ln('M107 64L103 59M153 64L157 59',ar,3,1):'')+ln('M127.500 67.500 C129 66 131 66 132.500 67.500',ar,2,1)+ln('M111 65.500 L115.500 63','#fff',1.800,.8)}
  if(['argolao','gota','longo','estrela','duplo'].includes(o.brinco))s+=[101,159].map(x=>brincoNovo(o.brinco,x)).join('');
- else if(o.brinco)s+=o.brinco==='argola'?'<circle cx="100" cy="87" r="5" fill="none" stroke="#e8c06a" stroke-width="1.800"/>':`<circle cx="101" cy="83" r="2.800" fill="${o.brinco==='perola'?'#f3eee2':'#e8c06a'}" stroke="${INK}" stroke-width=".7"/>`;
+ else if(o.brinco)s+=[100.500,159.500].map(x=>o.brinco==='argola'?`<circle cx="${x}" cy="87" r="5" fill="none" stroke="#e8c06a" stroke-width="1.800"/>`:`<circle cx="${x}" cy="83" r="2.800" fill="${o.brinco==='perola'?'#f3eee2':'#e8c06a'}" stroke="${INK}" stroke-width=".7"/>`).join('');
  // chapéus
  const hc=COR[o.chcor||'preto'];
  if(o.chapeu==='fedora'){s+=part(`M98 50 C96 26 104 8 118 7 C124 4 128 12 132 11 C137 4 146 5 150 9 C160 16 164 32 162 50 C142 57 118 57 98 50Z`,hc,{x0:94,x1:168,rw:3.5,sh:'M136 0H180V60H138 C132 40 142 26 136 0Z',in:`<path d="M90 36 C116 46 144 46 170 36 V50 C146 60 114 60 90 50Z" fill="${o.fita||'#8f1f2b'}"/>`+ln('M126 12 C128 20 131 24 136 26',INK,2,.6)});
