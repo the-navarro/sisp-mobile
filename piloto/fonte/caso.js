@@ -10,7 +10,7 @@ lucio:{n:'Lúcio Prado',p:'Tesoureiro do clube',id:56,cap:1,fig:{g:'m',pele:8,ca
  c:{fechadura:{a:'Sem arranhão? Então quem abriu tinha a chave, uai. Muita gente passa por aqui.',b:108,s:'Ajeitou os óculos.'},
   pano:{a:'Esse pano é da Marta. Pergunte a ela, uai.',b:82,s:'Ficou aliviado de falar de outra pessoa.'},
   lembranca:{a:'A Marta disse isso? Ela deve ter se confundido, uai. Passa o dia correndo pra lá e pra cá.',b:127,s:'Tirou os óculos e limpou, sem precisar.'}}},
-marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',pele:9,cab:'sispMarta',pent:'coque',roupa:'avental',cor:'sispAvental',calca:'preto',fundo:'#33262d'},
+marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',altura:'baixa',pele:9,cab:'sispMarta',pent:'coque',roupa:'avental',cor:'sispAvental',calca:'preto',fundo:'#33262d'},
  oi:'Marta Veiga, zeladora aqui do clube desde menina, sô. Limpo o salão, sirvo o jantar e cuido do que precisar. Sei de nada de roubo, não, mas pergunte aí.',boi:76,soi:'Enxuga as mãos no avental.',nada:'Disso eu não sei, não, sô.',
  q:[
  {id:'jantar',q:'O que a senhora fez durante o jantar?',a:'Limpei o salão antes e depois fiquei na cozinha servindo, sô. Passei o pano no troféu às 19h.',b:78,s:'Fala sem pressa, olhando nos olhos.'},

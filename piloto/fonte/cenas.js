@@ -1,8 +1,6 @@
 /* cenas narradas do caso */
 const noite=()=>R(0,0,W0,H0,'url(#ceu)');
-/* alturas: a Marta é mais baixa que o Lúcio. Só vale no corpo inteiro (nos retratos de perto, k>1, não muda). */
-const ALTURA={lucio:1,marta:.91};
-const gente=(id,x,y,k,f='brightness(.8)')=>{const h=k<1?ALTURA[id]:1;return sil(CASO4.pessoas[id].fig,x,y+11*k*(1-h),k*h,f)};
+const gente=(id,x,y,k,f='brightness(.8)')=>sil(CASO4.pessoas[id].fig,x,y,k,f);
 const sombraGente=(x,y,k)=>gente('lucio',x,y,k,'brightness(0)');
 const escuro=(c='#0e1116')=>R(0,0,W0,H0,c);
 const relogio=(x,y,k,h,m)=>G(x,y,k,C(0,0,62,'url(#ouro)',K3(3))+C(0,0,52,'#e3d5b4',K3(2))+[...Array(12)].map((_,i)=>L('M0 -46V-40','#2a2119',2.5,`transform="rotate(${i*30})"`)).join('')+L('M0 0V-28','#1b1512',6,`transform="rotate(${h*30+m/2})"`)+L('M0 0V-44','#1b1512',3.5,`transform="rotate(${m*6})"`)+C(0,0,4,'#8f1f2b'));
@@ -34,8 +32,8 @@ semveu:()=>CEN.vaziac()+P('M262 486Q300 478 322 494C330 540 318 566 340 610C352 
    Na vitrine ele tem 0.95 da escala dela; aqui, um sedã ocupa a tela toda (1,6 m), então 0.86. */
 portamalas:()=>noite()+C(322,70,100,'url(#lua)')+C(322,70,20,'#dfe6e0')+R(0,600,390,160,'#0d1014')+sombra(195,606,205,18)
  /* tampa levantada, vista por dentro */
- +P('M70 96Q195 74 320 96L352 250H38Z','#34425a',K3(4))+P('M88 116Q195 100 302 116L324 232H66Z','#222c40',K3(2.5))
- +L('M96 150H294M84 196H306','#1a2233',4)+R(176,206,38,18,'#8a8f93',K3(2)+' rx="4"')+L('M52 250L34 318M338 250L356 318','#8a8f93',5)
+ +`<g transform="translate(0 44)">`+P('M70 96Q195 74 320 96L352 250H38Z','#34425a',K3(4))+P('M88 116Q195 100 302 116L324 232H66Z','#222c40',K3(2.5))
+ +L('M96 150H294M84 196H306','#1a2233',4)+R(176,206,38,18,'#8a8f93',K3(2)+' rx="4"')+'</g>'+L('M50 290L40 312M340 290L350 312','#8a8f93',5)
  /* boca do porta-malas, em perspectiva: encosto do banco traseiro, laterais e forro */
  +P('M36 300H354L386 512H4Z','#34425a',K3(4))+P('M58 314H332L360 500H30Z','#0f1319',K3(3))
  +P('M78 322H312L318 392H72Z','#3a2f2a',K3(2.5))+L('M195 324V390M76 356H314','#241c19',3)
