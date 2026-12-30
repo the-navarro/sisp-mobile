@@ -6,15 +6,15 @@ lucio:{n:'Lúcio Prado',p:'Tesoureiro do clube',id:56,cap:1,fig:{g:'m',pele:8,ca
  q:[
  {id:'onde',q:'Onde o senhor estava às 20h?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
  {id:'chave',q:'O registro mostra a chave reserva retirada às 20h10 por “L.P.”.',a:'Ah... peguei só pra conferir a fechadura da vitrine, que andava emperrando, uai. Devolvi depois, quando acabei.',b:119,s:'Os óculos, outra vez. Uma gota de suor na testa.',req:['z_registro']},
- {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, detetive, uai.',b:122,s:'Desviou os olhos para o chão.',req:['z_recibo']}],
+ {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, detetive, uai.',b:122,s:'Desviou os olhos para o chão.',h:'desvio',req:['z_recibo']}],
  c:{fechadura:{a:'Sem arranhão? Então quem abriu tinha a chave, uai. Muita gente passa por aqui.',b:108,s:'Ajeitou os óculos.'},
-  pano:{a:'Esse pano é da Marta. Pergunte a ela, uai.',b:82,s:'Ficou aliviado de falar de outra pessoa.'},
+  pano:{a:'Esse pano é da Marta. Pergunte a ela, uai.',b:82,s:'Ficou aliviado de falar de outra pessoa.',h:'aliviado'},
   lembranca:{a:'A Marta disse isso? Ela deve ter se confundido, uai. Passa o dia correndo pra lá e pra cá.',b:127,s:'Tirou os óculos e limpou, sem precisar.'}}},
 marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',altura:'baixa',pele:9,cab:'sispMarta',pent:'coque',roupa:'avental',cor:'sispAvental',calca:'preto',fundo:'#33262d'},
  oi:'Marta Veiga, zeladora aqui do clube desde menina, sô. Limpo o salão, sirvo o jantar e cuido do que precisar. Sei de nada de roubo, não, mas pergunte aí.',boi:76,soi:'Enxuga as mãos no avental.',nada:'Disso eu não sei, não, sô.',
  q:[
  {id:'jantar',q:'O que a senhora fez durante o jantar?',a:'Limpei o salão antes e depois fiquei na cozinha servindo, sô. Passei o pano no troféu às 19h.',b:78,s:'Fala sem pressa, olhando nos olhos.'},
- {id:'lembrou',q:'Pode falar. O que a senhora lembrou?',a:'Às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',req:['t_marta'],da:'e_lembranca'}],
+ {id:'lembrou',q:'Pode falar. O que a senhora lembrou?',a:'Às 20h10 vi o Lúcio saindo da secretaria com a chave reserva na mão. Achei estranho, mas não quis falar, sô.',b:94,s:'Baixou a voz e olhou para o salão.',h:'receio',req:['t_marta'],da:'e_lembranca'}],
  c:{pano:{a:'É meu, uai, do polimento das 19h. Só isso.',b:80,s:'Calma.'},
   fechadura:{a:'Eu não tenho a chave reserva, não, sô. Só o tesoureiro tem, e ela fica guardada na secretaria.',b:86,s:'Firme. Não desviou o olhar.'},
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
