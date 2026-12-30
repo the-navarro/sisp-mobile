@@ -391,7 +391,7 @@ function cabeloNovo(t,cab,pele,hx){const P=(d,o)=>part(d,cab,{...hx,...o}),L=(d,
 /* expressões do rosto. sob: sobrancelha esquerda (a direita espelha; sob2 troca só a direita); olho: abre ou fecha;
    iris: tamanho; olhar: para onde olha; palp: pálpebra caída; boca; suor: número de gotas */
 const EXPR={
- aliviado:{sob:'M108 59.500 C112 56.800 119 56.800 125 60.500',palp:.25,boca:'riso'},
+ aliviado:{sob:'M108 60.500 C112 57.500 119 56.500 125 58',boca:'riso'},
  tenso:{sob:'M108 60.200 C112 58 119 59 125.500 62',olho:.9,boca:'presa'},
  nervoso:{sob:'M108 61 C112 58.500 119 57.500 125 59',olho:1.05,boca:'caida',suor:1},
  panico:{sob:'M108 60 C112 57 119 55.500 125 56.500',olho:1.14,iris:.9,boca:'aberta',suor:1},
@@ -405,8 +405,10 @@ const humorBpm=b=>b>=120?'panico':b>105?'nervoso':b>92?'tenso':'calmo';
 function bocaExpr(t,o,f,pele){const c=f?o.batom||'#8f1f2b':INK,w=f?2.200:1.800,l=(d,k=w)=>ln(d,c,k,.9),sombra=ln('M126 97.800 C129 98.600 132 98.600 134 97.800',INK,1.200,f?0:.4);
  // mulher mantém os lábios de sempre; só a linha do meio muda
  const labios=f&&!['aberta','o'].includes(t)?`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${o.batom||'#8f1f2b'}" opacity=".9"/>`:'';
- const d={riso:'M121 92.200 C126 94.600 134 94.600 139 92.200',presa:'M121.500 93.200 C126 92.600 134 92.600 138.500 93.200',caida:'M121.500 94 C126 92 134 92 138.500 94',torta:'M122 93.800 C128 93.600 133 93 138.500 91.500'}[t];
+ const d={riso:'M122.500 92.600 C126.500 94 133.500 94 137.500 92.600',presa:'M121.500 93.200 C126 92.600 134 92.600 138.500 93.200',caida:'M121.500 94 C126 92 134 92 138.500 94',torta:'M122 93.800 C128 93.600 133 93 138.500 91.500'}[t];
  if(d)return labios+(f?ln(d,INK,1.100,.9):l(d))+sombra;
+ if(f){const[lab,rx,ry]=t==='o'?['M124.500 93.500 C125 89.800 128.200 89.400 130 91 C131.800 89.400 135 89.800 135.500 93.500 C135.800 97.200 133.200 99.600 130 99.600 C126.800 99.600 124.200 97.200 124.500 93.500Z',2.600,2.500]:['M121.500 92.800 C124 90 128 89.200 130 90.600 C132 89.200 136 90 138.500 92.800 C136.500 97 133.500 98.400 130 98.400 C126.500 98.400 123.500 97 121.500 92.800Z',5,1.500];
+  return `<path d="${lab}" fill="${o.batom||'#8f1f2b'}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><ellipse cx="130" cy="94" rx="${rx}" ry="${ry}" fill="#2a0d10"/><ellipse cx="127.500" cy="97" rx="1.800" ry=".8" fill="#fff" opacity=".35"/>`}
  if(t==='o')return `<ellipse cx="130" cy="93.800" rx="3.400" ry="3" fill="#2a0d10" stroke="${c}" stroke-width="${w}"/>`;
  return `<path d="M122 92.500 C126 90.800 134 90.800 138 92.500 C135 96.200 125 96.200 122 92.500Z" fill="#2a0d10" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+sombra;}
 function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
