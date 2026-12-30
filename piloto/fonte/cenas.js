@@ -1,6 +1,6 @@
 /* cenas narradas do caso */
 const noite=()=>R(0,0,W0,H0,'url(#ceu)');
-const gente=(id,x,y,k,f='brightness(.8)')=>sil(CASO4.pessoas[id].fig,x,y,k,f);
+const gente=(id,x,y,k,f='brightness(.8)',expr)=>sil({...CASO4.pessoas[id].fig,expr},x,y,k,f);
 const sombraGente=(x,y,k)=>gente('lucio',x,y,k,'brightness(0)');
 const escuro=(c='#0e1116')=>R(0,0,W0,H0,c);
 const relogio=(x,y,k,h,m)=>G(x,y,k,C(0,0,62,'url(#ouro)',K3(3))+C(0,0,52,'#e3d5b4',K3(2))+[...Array(12)].map((_,i)=>L('M0 -46V-40','#2a2119',2.5,`transform="rotate(${i*30})"`)).join('')+L('M0 0V-28','#1b1512',6,`transform="rotate(${h*30+m/2})"`)+L('M0 0V-44','#1b1512',3.5,`transform="rotate(${m*6})"`)+C(0,0,4,'#8f1f2b'));
@@ -13,10 +13,11 @@ const salaNoite=()=>papelParede('#1e2633','#263142',540)+rodape(540)+ladrilho(55
 const foco=(x=195,y=560)=>L(`M${x} 0V66`,'#0b0d10',5)+P(`M${x-36} 96L${x-20} 66H${x+20}L${x+36} 96Z`,'#171b21',K3())+`<ellipse cx="${x}" cy="97" rx="34" ry="6" fill="#f3e2b2"/>`+P(`M${x-32} 99L20 ${y}H370L${x+32} 99Z`,'url(#cone)','opacity=".45"');
 
 Object.assign(CEN,{
+tesoureirot:()=>CEN.tesoureiro('tenso'),
 clube:()=>noite()+C(316,96,120,'url(#lua)')+C(316,96,24,'#dfe6e0')+R(52,190,286,400,'#2a2530',K3(4))+P('M40 190L195 112L350 190Z','#3a2430',K3(4))+[0,1,2].map(i=>[0,1].map(j=>R(75+i*87,232+j*96,66,68,j?'#f0c766':'#c99a45',K3(3))+L(`M${108+i*87} ${232+j*96}v68M${75+i*87} ${266+j*96}h66`,INK,3)).join('')).join('')+R(84,420,222,40,'#0f1a16',K3(3))+TX(195,447,19,'CLUBE ALVORADA','lime','#e6b659','middle')+porta(160,478,70,112,true)+R(0,590,390,170,'#0d1014')+P('M164 590L90 760H300L226 590Z','#c99a45','opacity=".16"')+TX(196,215,30,'♞','Georgia','#e7d9b6','middle')+chuva(390,760,90,5,.34,600)+VIN,
 jantar:()=>salaNoite()+foco()+[70,195,320].map((x,i)=>quadroP(x-36,190+(i===1?-20:0),72,88,'#22262e')+TX(x,246+(i===1?-20:0),38,['♜','♛','♝'][i],'Georgia','#d9b365','middle')).join('')+P('M6 470H384L420 560H-30Z','#d9ccac',K3(3))+P('M-30 560H420V640H-30Z','#b9ab90',K3(3))+[40,110,180,250,320].map(x=>L(`M${x} 564q10 36 0 74`,'#8f8268',2.5)).join('')+vela(70,488)+vela(322,488)+tabuleiro(195,506,1.15)+taca(96,538)+taca(130,500,.8)+taca(288,536)+taca(262,498,.8)+VIN,
-alarme:()=>salaNoite()+persiana(0,90,390,440,12,'#eaa73c',.08,-14)+vitrine(195,430,.82,false)+gente('lucio',82,690,.72)+gente('marta',308,690,.72)+VIN,
-tesoureiro:()=>escuro('#242c42')+persiana(0,60,390,620,14,'#ffd996',.1,-14)+foco(195,620)+gente('lucio',195,1070,1.75,'none')+VIN,
+alarme:()=>salaNoite()+persiana(0,90,390,440,12,'#eaa73c',.08,-14)+vitrine(195,430,.82,false)+gente('lucio',82,690,.72,undefined,'surpreso')+gente('marta',308,690,.72,undefined,'surpreso')+VIN,
+tesoureiro:expr=>escuro('#242c42')+persiana(0,60,390,620,14,'#ffd996',.1,-14)+foco(195,620)+gente('lucio',195,1070,1.75,'none',typeof expr==='string'?expr:undefined)+VIN,
 zeladora:()=>escuro('#33262d')+persiana(0,60,390,620,14,'#ffd996',.1,14)+foco(195,620)+gente('marta',195,1070,1.75,'none')+VIN,
 lacrada:()=>madeira(W0,H0)+C(195,330,260,'url(#amb)')+G(195,360,2.3,fechaduraG())+G(244,440,.82,C(0,0,66,'#bfe0e6',K3(9)+' fill-opacity=".14"')+C(0,0,66,'none','stroke="url(#ouro)" stroke-width="6"')+L('M48 48L112 112',INK,24)+L('M48 48L112 112','#7b4c2a',16)+L('M-40 -30A52 52 0 0 1 -6 -52','#fff',6,'opacity=".6"'))+VIN,
 delegacia:()=>escuro('#20262e')+R(40,90,310,250,'#101a26',K3(6))+[...Array(26)].map((_,i)=>L(`M${58+(i*73)%268} ${104+(i*47)%200}l-6 24`,'#9fc0cc',1.5,'opacity=".45"')).join('')+persiana(46,96,298,238,9,'#c9d8dd',.16,0)+L('M195 90V340',INK,5)+R(0,520,390,240,'url(#mad)',K3(3))+abajur(76,520,1.6)+G(270,500,1.5,tel())+papel(150,556,120,88,-8,TX(0,-14,13,'OCORRÊNCIA','elite','#2a2119','middle')+[0,1,2].map(i=>R(-44,2+i*11,88-i*14,3,'#8b7f68')).join(''))+VIN,
@@ -50,7 +51,7 @@ portamalas:()=>noite()+C(322,70,100,'url(#lua)')+C(322,70,20,'#dfe6e0')+R(0,600,
 Object.assign(CASO4.cenas,{
 intro:[['clube','Sábado, dez da noite. No Clube de Xadrez Alvorada, chove lá fora.'],['jantar','O jantar de premiação chega à última hora. Falta só entregar o troféu, que espera na vitrine, coberto por um veludo.'],['semveu','Mas, quando tiram o veludo, a vitrine está vazia.'],['alarme','Uma peça de ouro, de uns trinta mil reais, sumiu sem que ninguém ouvisse nada.'],['tesoureiro','Quem avisa o presidente é Lúcio Prado, o tesoureiro.'],['zeladora','Marta Veiga, a zeladora, passou a noite entre o salão e a cozinha.'],['delegacia','Agora o caso é seu, detetive.']],
 f1:[['lacrada','Nem um arranhão na fechadura. Ninguém arrombou aquela vitrine.'],['secretariac','Se não foi à força, foi com chave. É hora de abrir a porta da secretaria.']],
-f2:[['horas','A chave reserva saiu às oito e dez. Voltou às nove e meia.'],['saida','E Marta viu quem saiu da secretaria com ela na mão.'],['tesoureiro','Falta entender o que levaria um homem de confiança a fazer isso.']],
+f2:[['horas','A chave reserva saiu às oito e dez. Voltou às nove e meia.'],['saida','E Marta viu quem saiu da secretaria com ela na mão.'],['tesoureirot','Falta entender o que levaria um homem de confiança a fazer isso.']],
 f3:[['divida','Um empréstimo de juros altos. E o prazo acaba amanhã.'],['perguntas','Você já tem tudo. Quem foi, como e por quê.']],
 certo:[['oculosc','Lúcio Prado tirou os óculos e, pela primeira vez na noite, não os colocou de volta.'],['noitec','Enquanto o clube jantava, ele usou a chave reserva e levou o troféu.'],['portamalas','Escondeu a peça no porta-malas do carro, para penhorar depois e pagar a dívida. Ela foi achada antes disso.'],['trofeuc','Na segunda-feira, o troféu voltou para a vitrine.']],
 errado:[['delegacia','O juiz devolveu a folha.'],['vaziac','A acusação não explica como a vitrine foi aberta sem arrombamento.']]});

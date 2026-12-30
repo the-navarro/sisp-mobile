@@ -48,10 +48,11 @@ troca('if(n>=5)', 'if(n>=K.confronto.length-1)')
 s = s.replace("'p/fug/n':6", "'p/fug/n':K.confronto.length")
 
 # confronto no salão, não na escada
-troca('${esc4()}${C(195,130,150,\'url(#amb)\')}${sil(K.pessoas.alice.fig', "${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil(K.pessoas.lucio.fig")
+troca('${esc4()}${C(195,130,150,\'url(#amb)\')}${sil(K.pessoas.alice.fig', "${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil({...K.pessoas.lucio.fig,expr:r?(n>=K.confronto.length-1?`panico`:`nervoso`):e?`aliviado`:n?`tenso`:`calmo`}")
 troca('<b>Ela está subindo a escada</b><span>A polícia está a caminho. Ganhe tempo.</span>', '<b>O confronto</b><span>Derrube cada desculpa com uma prova.</span>')
 s = s.replace('Isso não prova que é mentira. Ela sobe mais um degrau.', 'Isso não prova que é mentira. Ele se anima.')
 s = re.sub(r"modal\('<h2>Quase!</h2><p>.*?</p>'\)", "modal('<h2>Quase!</h2><p>Ele pegou o casaco para ir embora. Marta parou na porta. Você ganhou mais uma chance.</p>')", s, count=1)
+
 
 # Telefone e Arquivo somem quando o caso não usa
 s, n1 = re.subn(r'<button class="card" data-v="fone">(?:(?!</button>).)*</button>', lambda m: "${Object.keys(K.fones).length?`"+m[0]+"`:''}", s, count=1)
