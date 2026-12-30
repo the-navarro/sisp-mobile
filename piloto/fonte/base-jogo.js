@@ -93,7 +93,8 @@ function figB(o){const f=o.g==='f',pele=PELE[o.pele],cab=CABELO[o.cab],cas=COR[o
  else{s+=part(`M106 380 C104 430 108 470 111 524 L122 524 C125 470 128 430 127 380Z`,mix(pele,'#1a1420',.55),{sh:'M116 370H140V530H117Z',x0:100,x1:130,rw:3});s+=part(`M134 380 C134 430 138 470 141 524 L152 524 C155 470 157 430 155 380Z`,mix(pele,'#1a1420',.7),{sh:'M144 370H170V530H146Z',x0:128,x1:158,rw:3});}
  if(!lh&&curta)s+=part('M99 250 H162 C166 300 172 340 174 380 C150 390 110 390 87 380 C90 340 95 300 99 250Z',cal,{sh:'M134 250H190V400H142Z',x0:84,x1:176,in:ln('M112 280C108 320 104 350 103 378M150 280C154 320 158 350 159 378',INK,1.6,.4)});
  // sapatos
- if(!comprida)s+=sapatos(o,f,pele);
+ if(!comprida){// sob a saia, só aparece o que passa da barra (cano de bota fica por baixo)
+  const h={saialapis:428,saiamidi:455,saialonga:511}[o.baixo],p=sapatos(o,f,pele);s+=h?`<svg x="40" y="${h}" width="190" height="${560-h}" viewBox="40 ${h} 190 ${560-h}">${p}</svg>`:p}
  s+='</g>';
  // pescoço
  s+=part(`M117 92 C118 106 116 114 108 122 L130 150 L152 122 C144 114 142 106 143 92Z`,pele,{sh:'M112 98 C124 110 138 108 146 98 L160 130 L132 152 L130 116Z',rim:0,sho:.7});
@@ -179,7 +180,7 @@ const arcos=(v,r)=>'M'+v[0]+v.slice(1).map(([x,y])=>` A${r} ${r} 0 0 1 ${x} ${y}
 /* parte de baixo: baixo = '' | social | jeans | cargo | jogger | legging | pantalona | flare | bermuda | short | shortjeans | shortesportivo | shortalfaiataria | shortsaia | saialapis | saiamidi | saialonga */
 function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.max(0,hw-34)*.35,esc=mix(cal,'#05060c',.35),pl=mix(pele,'#05060c',.3);let s='';
  const esp=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${262-x} ${y}`).replace(/H(-?[\d.]+)/g,(m,x)=>`H${262-x}`),par=(d,o1={},c=cal)=>part(d,c,{sh:'M118 250H140V540H118Z',x0:a-24,x1:134,...o1})+part(esp(d),mix(c,'#05060c',.35),{sh:'M148 250H200V540H150Z',x0:110,x1:z+24});
- const pe=o.pe==='salto'?'C124 528 126 530 124 533 L116.500 540 L109 533 C107 530 109 528 110 522':o.pe==='sandalia'||o.pe==='chinelo'?curvaPe(116.500,1):'L110 522';
+ const pe=o.pe==='salto'?'C123.500 527 125 529 125 531 L116.500 541 L108 531 C108 529 109.500 527 110 522':o.pe==='sandalia'||o.pe==='chinelo'?curvaPe(116.500,1):'L110 522';
  const nua=y=>par(`M106 ${y} L128 ${y} C127 430 125 480 123 522 ${pe} C104 470 103 ${y+40} 106 ${y}Z`,{},pele);
  if(t.startsWith('saia')){const [y,w]=t==='saialapis'?[424,hw-6]:t==='saialonga'?[506,hw+20]:[450,hw+12];
   s+=nua(y-24)+part(`M${a} 262 H${z} C${z+(t==='saialapis'?4:8)} 300 ${131+w+3} ${y-70} ${131+w} ${y} C150 ${y+6} 112 ${y+6} ${131-w} ${y} C${131-w-3} ${y-70} ${a-(t==='saialapis'?4:8)} 300 ${a} 262Z`,cal,{sh:`M134 250H210V${y+20}H142Z`,x0:a-30,x1:z+30,in:t==='saialapis'?ln(`M131 ${y-40}V${y+4}`,INK,1.8,.6):[-.55,0,.55].map(k=>ln(`M${131+k*hw} 300L${131+k*w} ${y+4}`,INK,1.6,.35)).join('')});return s}
@@ -217,9 +218,11 @@ function sapatos(o,f,pele){const t=o.pe||'',c=o.sap||(t==='tenis'?'#ded8ca':t===
    if(o.peNaPerna)s+=sol;else s+=sol+part(`M${cx-6.5} 510 H${cx+6.5} L${x(6.5)} 522 ${curvaPe(cx,m)} L${x(-6.5)} 510Z`,pl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+3}Z`,x0:cx-18,x1:cx+18,rw:1.500,ink:2});
    s+=ln([[4.5,539,4.5],[0,539,3.500],[-4.500,538.500,3],[-8.500,538,2.500]].map(([v,y,h])=>`M${x(v)} ${y}v-${h}`).join(''),INK,1.200,.8);
    s+=t==='chinelo'?ln(`M${x(-12)} 529Q${x(-2)} 530 ${x(4.5)} 537.500Q${x(7)} 531 ${x(12)} 529`,tira,3.600,1):ln(`M${cx-8} 517Q${cx} 520 ${cx+8} 517M${cx-12} 532Q${cx} 527 ${cx+12} 532M${cx} 519V529`,tira,3.600,1);continue}
-  if(t==='salto'){if(!o.peNaPerna)s+=part(`M${cx-8} 510 H${cx+8} C${cx+8} 522 ${cx+11} 527 ${cx+9} 532 L${cx} 540 L${cx-9} 532 C${cx-11} 527 ${cx-8} 522 ${cx-8} 510Z`,pl,{x0:cx-14,x1:cx+14,rw:1.500,ink:2});
-   s+=part(`M${cx-12} 526 Q${cx} 537 ${cx+12} 526 C${cx+12} 534 ${cx+5} 545 ${cx} 545 C${cx-5} 545 ${cx-12} 534 ${cx-12} 526Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+luz;continue}
-  if(t==='bota')s+=cano(448)+ln(`M${cx-11} 456H${cx+11}`,INK,1.800,.6)+ln(`M${cx+(d?-6:6)} 460V508`,'#d9ac5e',1.400,.85);
+  if(t==='salto'){if(!o.peNaPerna)s+=part(`M${cx-6.500} 510 H${cx+6.500} L${cx+6.500} 522 C${cx+7} 527 ${cx+8.500} 529 ${cx+8.500} 531 L${cx} 541 L${cx-8.500} 531 C${cx-8.500} 529 ${cx-7} 527 ${cx-6.500} 522Z`,pl,{x0:cx-16,x1:cx+16,rw:1.500,ink:2});
+   s+=part(`M${cx-10} 527 Q${cx} 541 ${cx+10} 527 C${cx+11} 535 ${cx+6} 542 ${cx} 547 C${cx-6} 542 ${cx-11} 535 ${cx-10} 527Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+`<ellipse cx="${cx-6}" cy="535" rx="3.200" ry="1.400" fill="#fff" opacity=".4" transform="rotate(40 ${cx-6} 535)"/>`;continue}
+  if(t==='bota'){s+=part(`M${cx-11} 450 H${cx+11} C${cx+11.500} 470 ${cx+9} 494 ${cx+9.500} 508 C${cx+10} 518 ${cx+13.500} 524 ${cx+13.500} 534 C${cx+13.500} 542 ${cx+8} 543 ${cx} 543 C${cx-8} 543 ${cx-13.500} 542 ${cx-13.500} 534 C${cx-13.500} 524 ${cx-10} 518 ${cx-9.500} 508 C${cx-9} 494 ${cx-11.500} 470 ${cx-11} 450Z`,cor,{sh:`M${cx+2} 444H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
+   s+=part(`M${cx-12} 446 H${cx+12} V455 H${cx-12}Z`,sombra(mix(c,'#ffffff',.1)),{rim:0,ink:2})+ln(`M${cx+(d?-5:5)} 458C${cx+(d?-4:4)} 480 ${cx+(d?-4:4)} 500 ${cx+(d?-5:5)} 516`,'#d9ac5e',1.400,.85)+ln(`M${cx-9} 510Q${cx} 515 ${cx+9} 510M${cx-12.500} 532Q${cx} 524 ${cx+12.500} 532`,INK,1.600,.65)+luz
+    +`<path d="M${cx-14} 539 Q${cx} 542 ${cx+14} 539 V542 Q${cx+14} 546 ${cx+9} 546 H${cx-9} Q${cx-14} 546 ${cx-14} 542Z" fill="#15151b" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;continue}
   if(t==='coturno'){s+=part(`M${cx-11} 470 H${cx+11} L${cx+9.500} 508 C${cx+10} 518 ${cx+13.500} 524 ${cx+13.500} 534 C${cx+13.500} 541 ${cx+8} 542 ${cx} 542 C${cx-8} 542 ${cx-13.500} 541 ${cx-13.500} 534 C${cx-13.500} 524 ${cx-10} 518 ${cx-9.500} 508Z`,cor,{sh:`M${cx+2} 464H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
    s+=part(`M${cx-11.500} 466 H${cx+11.500} V473 H${cx-11.500}Z`,sombra(mix(c,'#ffffff',.1)),{rim:0,ink:2})+ln(`M${cx-5} 473V524M${cx+5} 473V524`,INK,1.300,.55);
    s+=ln([478,487,496,505,514].map(y=>`M${cx-5} ${y}L${cx+5} ${y+6}M${cx+5} ${y}L${cx-5} ${y+6}`).join(''),'#9a9da8',1.300,.95)+[478,487,496,505,514,520].map(y=>`<circle cx="${cx-5.500}" cy="${y}" r="1.300" fill="#c9c9d6"/><circle cx="${cx+5.500}" cy="${y}" r="1.300" fill="#c9c9d6"/>`).join('');
