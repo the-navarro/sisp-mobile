@@ -309,26 +309,24 @@ function cabeloNovo(t,cab,pele,hx){const P=(d,o)=>part(d,cab,{...hx,...o}),L=(d,
 /* expressões do rosto. sob: sobrancelha esquerda (a direita espelha; sob2 troca só a direita); olho: abre ou fecha;
    iris: tamanho; olhar: para onde olha; palp: pálpebra caída; boca; suor: número de gotas */
 const EXPR={
- aliviado:{sob:'M108 59 C112 55.500 119 55.500 125 59',palp:.4,boca:'riso'},
- tenso:{sob:'M108 58.500 C113 58 119 60 126 63',olho:.8,boca:'presa'},
- nervoso:{sob:'M108 62 C113 61 119 57 125 55.500',olho:1.18,iris:.8,boca:'tremida',suor:1},
- panico:{sob:'M108 59 C113 57 119 52.500 125 51.500',olho:1.4,iris:.62,boca:'aberta',suor:2},
- desvio:{sob:'M108 62.500 C113 61 119 58.500 125 57.500',olhar:[-2.200,1.500],palp:.55,boca:'presa',suor:1},
- receio:{sob:'M108 61.500 C113 60.500 119 57.500 125 57',olhar:[2.600,0],boca:'torta'},
- desconfiado:{sob:'M108 62 C113 61.500 119 61.500 126 63',sob2:'M135 57 C141 52.500 148 53 152 57.500',palp:.5,olhar:[2,0],boca:'torta'},
- bravo:{sob:'M108 56 C113 58 119 61.500 126 64.500',olho:.85,boca:'brava'},
- triste:{sob:'M108 63 C113 62 119 58.500 125 56.500',palp:.45,olhar:[0,1.200],boca:'triste'},
- surpreso:{sob:'M108 56 C112 51.500 119 51.500 125 55',olho:1.35,boca:'o'}};
+ aliviado:{sob:'M108 59.500 C112 56.800 119 56.800 125 60.500',palp:.25,boca:'riso'},
+ tenso:{sob:'M108 60.200 C112 58 119 59 125.500 62',olho:.9,boca:'presa'},
+ nervoso:{sob:'M108 61 C112 58.500 119 57.500 125 59',olho:1.05,boca:'caida',suor:1},
+ panico:{sob:'M108 60 C112 57 119 55.500 125 56.500',olho:1.14,iris:.9,boca:'aberta',suor:1},
+ desvio:{sob:'M108 61 C112 58.500 119 58 125 59.500',olhar:[-1.600,1.100],palp:.4,boca:'presa'},
+ receio:{sob:'M108 60.800 C112 58.500 119 57.800 125 59.500',olhar:[2,0],boca:'presa'},
+ desconfiado:{sob:'M108 61 C112 59 119 59.500 125 61.500',sob2:'M135 59.500 C141 55.500 148 56 152 59.500',palp:.3,olhar:[1.500,0],boca:'torta'},
+ bravo:{sob:'M108 58.500 C113 58.500 119 60.500 125.500 63.500',olho:.9,boca:'caida'},
+ triste:{sob:'M108 61.800 C112 59.500 119 58 125 58',palp:.3,olhar:[0,.8],boca:'caida'},
+ surpreso:{sob:'M108 58.500 C112 54.500 119 54.500 125 58.500',olho:1.14,boca:'o'}};
 const humorBpm=b=>b>=120?'panico':b>105?'nervoso':b>92?'tenso':'calmo';
-function bocaExpr(t,o,f,pele){const c=f?o.batom||'#8f1f2b':INK,w=f?2.600:2,l=(d,k=w)=>ln(d,c,k,.95);
- if(t==='riso')return l('M120 91.500 C124 97.500 136 97.500 140 91.500')+ln('M118.500 90.500l2.500 2M141.500 90.500l-2.500 2',INK,1.100,.5);
- if(t==='presa')return l('M121 93.800 C126 92.600 134 92.600 139 93.800',w+.4)+ln('M119.500 92l1.500 3.500M140.500 92l-1.500 3.500',INK,1.100,.55);
- if(t==='tremida')return l('M120 94.500 Q123 91.500 126 94 T132 94 T140 93');
- if(t==='torta')return l('M122 94.500 C128 94.500 134 93.500 139.500 90.500');
- if(t==='brava')return l('M121 96 C126 90.500 134 90.500 139 96',w+.3);
- if(t==='triste')return l('M122 96.500 C126 91.500 134 91.500 138 96.500');
- if(t==='o')return `<ellipse cx="130" cy="95" rx="4.800" ry="5.600" fill="#2a0d10" stroke="${c}" stroke-width="${w}"/>`;
- return `<path d="M120.500 91.500 C125 89 135 89 139.500 91.500 C139 101 121 101 120.500 91.500Z" fill="#2a0d10" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><path d="M123 91.500 C127 90.300 133 90.300 137 91.500 L136 93.800 H124Z" fill="#f4ead8"/>`;}
+function bocaExpr(t,o,f,pele){const c=f?o.batom||'#8f1f2b':INK,w=f?2.200:1.800,l=(d,k=w)=>ln(d,c,k,.9),sombra=ln('M126 97.800 C129 98.600 132 98.600 134 97.800',INK,1.200,f?0:.4);
+ // mulher mantém os lábios de sempre; só a linha do meio muda
+ const labios=f&&!['aberta','o'].includes(t)?`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${o.batom||'#8f1f2b'}" opacity=".9"/>`:'';
+ const d={riso:'M121 92.200 C126 94.600 134 94.600 139 92.200',presa:'M121.500 93.200 C126 92.600 134 92.600 138.500 93.200',caida:'M121.500 94 C126 92 134 92 138.500 94',torta:'M122 93.800 C128 93.600 133 93 138.500 91.500'}[t];
+ if(d)return labios+(f?ln(d,INK,1.100,.9):l(d))+sombra;
+ if(t==='o')return `<ellipse cx="130" cy="93.800" rx="3.400" ry="3" fill="#2a0d10" stroke="${c}" stroke-width="${w}"/>`;
+ return `<path d="M122 92.500 C126 90.800 134 90.800 138 92.500 C135 96.200 125 96.200 122 92.500Z" fill="#2a0d10" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+sombra;}
 function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  s+=part('M102 62 C96 60 96 72 100 78 C102 82 105 80 106 78Z',pele,{x0:94,x1:200,rw:2,ink:2.4})+part('M158 62 C164 60 164 72 160 78 C158 82 155 80 154 78Z',mix(pele,'#0a0b18',.5),{rim:0,ink:2.4});
  const face=f?`M104 48 C102 66 104 80 110 90 C117 99 124 103 130 103 C136 103 143 99 150 90 C156 80 158 66 156 48 C150 30 110 30 104 48Z`:`M103 48 C101 66 103 80 107 90 C113 99 121 104 130 104 C139 104 147 99 153 90 C157 80 159 66 157 48 C150 30 110 30 103 48Z`;
@@ -356,7 +354,7 @@ function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  const e=(x,dk)=>X.olho?`<g transform="translate(0 69) scale(1 ${X.olho}) translate(0 -69)">${e1(x,dk)}</g>`:e1(x,dk);
  s+=e(117,0)+(tapa?`<path d="M133 62H153C154 72 150 78 143 78C136 78 132 72 133 62Z" fill="#14151b" stroke="${INK}" stroke-width="1.500"/>`+ln('M102 52L134 63M152 63L159 58','#14151b',2.400,1):e(143,1));
  const sb=SOBR[o.sobrancelha],cs=mix(cab,'#05060c',.55);
- if(X){const w=sb?sb[1]:f?2.8:3.4,cs=mix(cab,'#05060c',.75);s+=ln(X.sob,cs,w,1)+(X.sob2?ln(X.sob2,cs,w,1):`<g transform="translate(260 0) scale(-1 1)">${ln(X.sob,cs,w,1)}</g>`)}
+ if(X){const w=sb?sb[1]:f?2.4:3.4;s+=ln(X.sob,cs,w,1)+(X.sob2?ln(X.sob2,cs,w,1):`<g transform="translate(260 0) scale(-1 1)">${ln(X.sob,cs,w,1)}</g>`)}
  else if(sb)s+=ln(sb[0],cs,sb[1],1)+`<g transform="translate(260 0) scale(-1 1)">${ln(sb[0],cs,sb[1],1)}</g>`;
  else s+=ln('M108 60.500 C112 57.500 119 57.500 125 61',mix(cab,'#05060c',.5),f?2.4:3.4,1)+ln('M152 60.500 C148 57.500 141 57.500 135 61',mix(cab,'#05060c',.6),f?2.4:3.4,1);
  s+=ln(NARIZ[o.nariz]||'M131 68 C131.500 75 133.500 80 134.500 83 C133 85.500 129 86 126.500 84.500',INK,1.6,.75);
@@ -394,7 +392,7 @@ function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  if(o.chapeu==='boina')s+=part(`M94 48 C84 30 108 8 142 12 C172 14 182 32 168 44 C150 46 118 44 94 48Z`,hc,{x0:88,x1:178,rw:3.5,sh:'M140 0H190V60H136 C146 40 146 24 140 0Z',in:ln('M104 40 C116 24 134 18 150 20',INK,1.8,.4)})+part('M98 46 C116 40 146 40 162 44 L161 51 C146 47 116 47 99 53Z',mix(hc,'#05060c',.3),{x0:90,x1:170,rw:2,ink:2});
  if(o.chapeu==='quepe')s+=part('M94 40 C90 22 104 8 130 8 C156 8 170 22 166 40 C150 50 110 50 94 40Z',COR[o.cor]||hc,{x0:88,x1:172,rw:3.5,sh:'M136 0H190V60H134C142 40 144 24 136 0Z'})+part('M97 40 C112 48 148 48 163 40 L161 53 C146 59 114 59 99 53Z',mix(COR[o.cor]||hc,'#05060c',.35),{x0:90,x1:172,rw:2,ink:2.2,in:'<path d="M90 48C112 57 148 57 170 48V52C148 61 112 61 90 52Z" fill="#c79a4b"/>'})+part('M99 53 C114 60 146 60 161 53 C166 58 160 64 130 64 C100 64 94 58 99 53Z','#17181d',{x0:90,x1:172,rw:2.5})+'<circle cx="130" cy="28" r="7" fill="#c79a4b" stroke="#08090f" stroke-width="1.600"/>';
  if(o.chapeu==='cloche')s+=part(`M97 62 C92 30 106 10 130 10 C156 10 168 30 163 60 C170 64 170 68 166 69 C146 56 114 56 93 70 C88 68 90 64 97 62Z`,hc,{x0:90,x1:170,rw:3.5,sh:'M136 0H190V80H138 C134 50 144 30 136 0Z',in:`<path d="M88 48 C112 36 148 36 172 48 V60 C148 48 112 48 88 60Z" fill="${o.fita||'#8f1f2b'}"/>`});
- if(o.acess)s+=acessorios(o,pele);if(X.suor)s+=[[150,50],[109,54]].slice(0,X.suor).map(([x,y])=>`<path d="M${x} ${y-5} C${x+1} ${y-1} ${x+4} ${y+1} ${x+4} ${y+4} C${x+4} ${y+9.500} ${x-4} ${y+9.500} ${x-4} ${y+4} C${x-4} ${y+1} ${x-1} ${y-1} ${x} ${y-5}Z" fill="#c4e8f6" stroke="${INK}" stroke-width="1.100"/><circle cx="${x-1.400}" cy="${y+4}" r="1.200" fill="#fff"/>`).join('');
+ if(o.acess)s+=acessorios(o,pele);if(X.suor)s+='<path d="M150 50 C150.500 52 152.300 53.500 152.300 55.300 C152.300 58.400 147.700 58.400 147.700 55.300 C147.700 53.500 149.500 52 150 50Z" fill="#c4e8f6" opacity=".85" stroke="#0a0b12" stroke-width=".6"/>';
  return s}
 
 const DUO=[{g:'m',pele:1,cab:'preto',pent:'curto',barba:'rala',chapeu:'fedora',chcor:'preto',casaco:'trench',cor:'caqui',calca:'preto',gola:'gravata',item:'lanterna'},
