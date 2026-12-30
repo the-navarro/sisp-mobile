@@ -86,7 +86,7 @@ function figB(o){const f=o.g==='f',pele=PELE[o.pele],cab=CABELO[o.cab],cas=COR[o
 /* calça comprida cobre o alto do sapato; com bermuda, short ou saia o sapato vai por cima */
  const abre=Math.max(0,(H*.74*lg-1)/(1+(lg-1)*.75)-34)*.35;o={...o,abre};
  o={...o,peNaPerna:!!(o.roupa&&o.roupa!=='vestido'&&o.roupa!=='pele'&&/^(short|bermuda|saia)/.test(o.baixo||''))};
- const comprida=lh&&!/^(short|bermuda|saia)/.test(o.baixo||'');if(comprida)s+=sapatos(o,f,pele);
+ const comprida=lh&&!/^(short|bermuda|saia|legging)/.test(o.baixo||'');if(comprida)s+=sapatos(o,f,pele);
  if(o.roupa&&o.roupa!=='vestido'&&o.roupa!=='pele'){const hw=(H*.74*lg-1)/(1+(lg-1)*.75);s+=baixoCivil(o,hw,cal,pele);}
  else if(lh){s+=part(`M${cu?'99 262 C94 330 97 440':'98 372 C96 420 100 470'} ${f?103:99} 522 L${f?121:124} 522 C126 470 129 420 131 ${cu?300:380} L${cu?'131 250':'131 380'}Z`,cal,{sh:'M112 240H140V530H115Z',x0:96,x1:134});
   s+=part(`M131 ${cu?250:380} C131 ${cu?330:400} 138 470 ${f?142:138} 522 L${f?160:163} 522 C165 470 168 420 ${cu?'162 262':'163 372'}Z`,mix(cal,'#05060c',.35),{sh:'M144 240H180V530H150Z',x0:110,x1:168});}
@@ -180,8 +180,8 @@ const arcos=(v,r)=>'M'+v[0]+v.slice(1).map(([x,y])=>` A${r} ${r} 0 0 1 ${x} ${y}
 /* parte de baixo: baixo = '' | social | jeans | cargo | jogger | legging | pantalona | flare | bermuda | short | shortjeans | shortesportivo | shortalfaiataria | shortsaia | saialapis | saiamidi | saialonga */
 function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.max(0,hw-34)*.35,esc=mix(cal,'#05060c',.35),pl=mix(pele,'#05060c',.3);let s='';
  const esp=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${262-x} ${y}`).replace(/H(-?[\d.]+)/g,(m,x)=>`H${262-x}`),par=(d,o1={},c=cal)=>part(d,c,{sh:'M118 250H140V540H118Z',x0:a-24,x1:134,...o1})+part(esp(d),mix(c,'#05060c',.35),{sh:'M148 250H200V540H150Z',x0:110,x1:z+24});
- const pe=o.pe==='salto'?'C123.500 527 125 529 125 531 L116.500 541 L108 531 C108 529 109.500 527 110 522':o.pe==='sandalia'||o.pe==='chinelo'?curvaPe(116.500,1):'L110 522';
- const nua=y=>par(`M106 ${y} L128 ${y} C127 430 125 480 123 522 ${pe} C104 470 103 ${y+40} 106 ${y}Z`,{},pele);
+ const pe=o.pe==='salto'?'L123 516 C122.500 521 125 524 124.500 528 L112 541 L105.500 539 C105.500 531 110.500 524 110 516':o.pe==='sandalia'||o.pe==='chinelo'?'C123.500 527 128.500 529 128.500 535 L105 534.500 C105 529 108.500 527 110 522':'L110 522';
+ const nua=y=>par(`M106 ${y} L128 ${y} C127 430 125 480 123 ${o.pe==='salto'?516:522} ${pe} C104 470 103 ${y+40} 106 ${y}Z`,{},pele);
  if(t.startsWith('saia')){const [y,w]=t==='saialapis'?[424,hw-6]:t==='saialonga'?[506,hw+20]:[450,hw+12];
   s+=nua(y-24)+part(`M${a} 262 H${z} C${z+(t==='saialapis'?4:8)} 300 ${131+w+3} ${y-70} ${131+w} ${y} C150 ${y+6} 112 ${y+6} ${131-w} ${y} C${131-w-3} ${y-70} ${a-(t==='saialapis'?4:8)} 300 ${a} 262Z`,cal,{sh:`M134 250H210V${y+20}H142Z`,x0:a-30,x1:z+30,in:t==='saialapis'?ln(`M131 ${y-40}V${y+4}`,INK,1.8,.6):[-.55,0,.55].map(k=>ln(`M${131+k*hw} 300L${131+k*w} ${y+4}`,INK,1.6,.35)).join('')});return s}
  const b=101-e;
@@ -201,9 +201,6 @@ function baixoCivil(o,hw,cal,pele){const t=o.baixo||'',a=131-hw,z=131+hw,e=Math.
  if(t==='cargo')s+=[[Math.min(b+2,a+6),1],[z-26,0]].map(([x,l])=>part(`M${x} 372 H${x+20} L${x+19} 412 H${x+1}Z`,l?cal:esc,{rim:0,ink:2})+ln(`M${x} 383H${x+20}`,INK,1.6,.7)).join('');
  return s}
 /* sapatos vistos de frente: pe = '' | bota | coturno | tenis | sandalia | salto | mocassim | chinelo */
-/* do tornozelo de dentro ao de fora, passando pelos cinco dedos; m = 1 no pé esquerdo, -1 no direito */
-function curvaPe(cx,m){const x=v=>cx+m*v,p=(...a)=>a.map((v,i)=>i%2?v:x(v)).join(' ');
- return `C${p(7.5,529,12.5,530,12.5,535)} Q${p(12.5,542.5,4.5,539)} Q${p(2,542.5,0,539)} Q${p(-2.5,542,-4.5,538.500)} Q${p(-6.5,541,-8.500,538)} Q${p(-12.500,540,-12.500,534)} C${p(-12.500,530,-7.5,529,-6.500,522)}`}
 /* meio do tornozelo esquerdo, conforme o que cobre a perna; o direito é o espelho */
 function centroPe(o,f){const t=o.baixo||'';if(o.roupa==='vestido'||o.baixo==='saia'&&!o.roupa)return 117;
  if(!o.roupa)return 112;if(/^(short|bermuda|saia)|^(legging|jogger)$/.test(t))return 116;
@@ -213,13 +210,20 @@ function sapatos(o,f,pele){const t=o.pe||'',c=o.sap||(t==='tenis'?'#ded8ca':t===
   const forma=(y=510,w=13.500)=>`M${cx-9} ${y} H${cx+9} C${cx+10} 522 ${cx+w} 527 ${cx+w} 535 C${cx+w} 542 ${cx+9} 544 ${cx} 544 C${cx-9} 544 ${cx-w} 542 ${cx-w} 535 C${cx-w} 527 ${cx-10} 522 ${cx-9} ${y}Z`,corpo=(cl,w)=>part(forma(510,w),cl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
   const sola=(cl,h)=>`<path d="M${cx-15} ${544-h} Q${cx} ${548-h} ${cx+15} ${544-h} C${cx+14} 544 ${cx+8} 546 ${cx} 546 C${cx-8} 546 ${cx-14} 544 ${cx-15} ${544-h}Z" fill="${sombra(cl)}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
   const cano=y=>part(`M${cx-11} ${y} H${cx+11} L${cx+10} 522 H${cx-10}Z`,cor,{sh:`M${cx+2} ${y-6}H${cx+20}V530H${cx+2}Z`,x0:cx-14,x1:cx+14,rw:2.500});
-  if(t==='sandalia'||t==='chinelo'){const m=d?-1:1,x=v=>cx+m*v,tira=sombra(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527'));
-   const sol=`<path d="M${cx-14} 540 Q${cx} 545.500 ${cx+14} 540 L${cx+14} 543 Q${cx+14} 548 ${cx} 548 Q${cx-14} 548 ${cx-14} 543Z" fill="${tira}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
-   if(o.peNaPerna)s+=sol;else s+=sol+part(`M${cx-6.5} 510 H${cx+6.5} L${x(6.5)} 522 ${curvaPe(cx,m)} L${x(-6.5)} 510Z`,pl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+3}Z`,x0:cx-18,x1:cx+18,rw:1.500,ink:2});
-   s+=ln([[4.5,539,4.5],[0,539,3.500],[-4.500,538.500,3],[-8.500,538,2.500]].map(([v,y,h])=>`M${x(v)} ${y}v-${h}`).join(''),INK,1.200,.8);
-   s+=t==='chinelo'?ln(`M${x(-12)} 529Q${x(-2)} 530 ${x(4.5)} 537.500Q${x(7)} 531 ${x(12)} 529`,tira,3.600,1):ln(`M${cx-8} 517Q${cx} 520 ${cx+8} 517M${cx-12} 532Q${cx} 527 ${cx+12} 532M${cx} 519V529`,tira,3.600,1);continue}
-  if(t==='salto'){if(!o.peNaPerna)s+=part(`M${cx-6.500} 510 H${cx+6.500} L${cx+6.500} 522 C${cx+7} 527 ${cx+8.500} 529 ${cx+8.500} 531 L${cx} 541 L${cx-8.500} 531 C${cx-8.500} 529 ${cx-7} 527 ${cx-6.500} 522Z`,pl,{x0:cx-16,x1:cx+16,rw:1.500,ink:2});
-   s+=part(`M${cx-10} 527 Q${cx} 541 ${cx+10} 527 C${cx+11} 535 ${cx+6} 542 ${cx} 547 C${cx-6} 542 ${cx-11} 535 ${cx-10} 527Z`,cor,{sh:`M${cx+2} 520H${cx+20}V550H${cx+2}Z`,x0:cx-16,x1:cx+16,rw:2.500})+`<ellipse cx="${cx-6}" cy="535" rx="3.200" ry="1.400" fill="#fff" opacity=".4" transform="rotate(40 ${cx-6} 535)"/>`;continue}
+  if(t==='sandalia'||t==='chinelo'){const m=d?-1:1,x=v=>cx+m*v,tira=sombra(o.sap||(t==='chinelo'?'#2f5d8c':'#6b4527')),pe2=d?sombra(pele):pele;
+   s+=`<path d="M${x(14)} 537 C${x(15)} 545 ${x(10)} 548 ${x(2)} 548 C${x(-9)} 548 ${x(-14)} 542 ${x(-13.500)} 535Z" fill="${tira}" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;
+   if(!o.peNaPerna)s+=part(`M${x(-6.500)} ${o.baixo==='legging'?521:510} H${x(6.500)} L${x(6.500)} 522 C${x(8)} 527 ${x(12)} 529 ${x(12)} 535 L${x(-11.500)} 534 C${x(-11.500)} 529 ${x(-8)} 527 ${x(-6.500)} 522Z`,pl,{sh:`M${cx+2} 505H${cx+24}V550H${cx+3}Z`,x0:cx-18,x1:cx+18,rw:1.500,ink:2});
+   // [lado de dentro, lado de fora, ponta]
+   for(const[a,b,y]of[[-7.500,-11.500,538.500],[-3.400,-7.500,540.500],[1,-3.400,542],[5.400,1,543.200],[12,5.400,544]]){const r=Math.abs(a-b)/2,c=(a+b)/2;
+    s+=`<path d="M${x(a)} 533.500 V${y-r} C${x(a)} ${y+r*.3} ${x(b)} ${y+r*.3} ${x(b)} ${y-r} V533.500" fill="${pe2}" stroke="${INK}" stroke-width="1.200" stroke-linejoin="round"/><ellipse cx="${x(c)}" cy="${y-r*.75}" rx="${r*.55}" ry="${r*.45}" fill="#fff" opacity=".28"/>`}
+   s+=t==='chinelo'?ln(`M${x(-12.500)} 530Q${x(-2)} 530 ${x(5.400)} 539.500Q${x(7)} 532 ${x(12.500)} 529`,tira,3.200,1)+`<circle cx="${x(5.400)}" cy="539.500" r="1.800" fill="${tira}" stroke="${INK}" stroke-width=".8"/>`
+    :ln(`M${x(-7.500)} 517Q${cx} 520 ${x(7.500)} 517M${x(-12)} 534Q${cx} 529.500 ${x(12.500)} 534.500M${x(1)} 519Q${x(4)} 525 ${x(3)} 531.500`,tira,3.400,1);continue}
+  if(t==='salto'){const m=d?-1:1,x=v=>cx+m*v,y0=o.baixo==='legging'?521:508;
+   if(!o.peNaPerna)s+=part(`M${x(-6.500)} ${y0} H${x(6.500)} V${Math.max(y0,516)} C${x(6)} 522 ${x(8.500)} 524 ${x(8)} 528 L${x(-4.500)} 541 L${x(-11)} 539 C${x(-11)} 531 ${x(-6)} 524 ${x(-6.500)} ${Math.max(y0,516)}Z`,pl,{x0:cx-16,x1:cx+16,rw:1.500,ink:2});
+   // salto agulha, atrás, do lado de dentro
+   s+=`<path d="M${x(4.500)} 535 L${x(10)} 531 C${x(9)} 536 ${x(8.500)} 541 ${x(8.800)} 547 L${x(6.600)} 547 C${x(7)} 541 ${x(6.500)} 538 ${x(4.500)} 535Z" fill="${sombra(cor)}" stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"/>`;
+   // sapato: contraforte, decote e bico fino apontado para fora
+   s+=part(`M${x(9)} 525 C${x(5)} 532 ${x(0)} 538 ${x(-4)} 538.500 C${x(-7)} 538 ${x(-9)} 536 ${x(-11)} 534 C${x(-12)} 539 ${x(-15)} 543 ${x(-19)} 546.500 C${x(-13)} 548.500 ${x(-6)} 548 ${x(-2)} 544.500 C${x(2)} 540 ${x(5)} 537 ${x(10)} 535 C${x(11)} 531 ${x(10.500)} 527 ${x(9)} 525Z`,cor,{sh:`M${cx-2} 520H${cx+22}V552H${cx-2}Z`,x0:cx-22,x1:cx+22,rw:1.800,ink:2})+ln(`M${x(-10)} 540Q${x(-12)} 544 ${x(-15.500)} 545.500`,'#ffffff',1.400,.55);continue}
   if(t==='bota'){s+=part(`M${cx-11} 450 H${cx+11} C${cx+11.500} 470 ${cx+9} 494 ${cx+9.500} 508 C${cx+10} 518 ${cx+13.500} 524 ${cx+13.500} 534 C${cx+13.500} 542 ${cx+8} 543 ${cx} 543 C${cx-8} 543 ${cx-13.500} 542 ${cx-13.500} 534 C${cx-13.500} 524 ${cx-10} 518 ${cx-9.500} 508 C${cx-9} 494 ${cx-11.500} 470 ${cx-11} 450Z`,cor,{sh:`M${cx+2} 444H${cx+24}V550H${cx+4}Z`,x0:cx-18,x1:cx+18,rw:2.500});
    s+=part(`M${cx-12} 446 H${cx+12} V455 H${cx-12}Z`,sombra(mix(c,'#ffffff',.1)),{rim:0,ink:2})+ln(`M${cx+(d?-5:5)} 458C${cx+(d?-4:4)} 480 ${cx+(d?-4:4)} 500 ${cx+(d?-5:5)} 516`,'#d9ac5e',1.400,.85)+ln(`M${cx-9} 510Q${cx} 515 ${cx+9} 510M${cx-12.500} 532Q${cx} 524 ${cx+12.500} 532`,INK,1.600,.65)+luz
     +`<path d="M${cx-14} 539 Q${cx} 542 ${cx+14} 539 V542 Q${cx+14} 546 ${cx+9} 546 H${cx-9} Q${cx-14} 546 ${cx-14} 542Z" fill="#15151b" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/>`;continue}
