@@ -442,7 +442,8 @@ function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  else if(sb)s+=ln(sb[0],cs,sb[1],1)+`<g transform="translate(260 0) scale(-1 1)">${ln(sb[0],cs,sb[1],1)}</g>`;
  else s+=ln('M108 60.500 C112 57.500 119 57.500 125 61',mix(cab,'#05060c',.5),f?2.4:3.4,1)+ln('M152 60.500 C148 57.500 141 57.500 135 61',mix(cab,'#05060c',.6),f?2.4:3.4,1);
  s+=ln(NARIZ[o.nariz]||'M131 68 C131.500 75 133.500 80 134.500 83 C133 85.500 129 86 126.500 84.500',INK,1.6,.75);
- if(X)s+=bocaExpr(X.boca,o,f,pele);
+ // a boca de cada um continua sendo dela: carnuda segue cheia, torta segue torta
+ if(X){const tr={carnuda:'translate(130 94) scale(1.250 1.450) translate(-130 -94)',torta:'rotate(-7 130 94)'}[o.boca],m=bocaExpr(X.boca,o,f,pele);s+=tr?`<g transform="${tr}">${m}</g>`:m}
  else if(o.boca)s+=boca(o.boca,f?o.batom||'#8f1f2b':o.batom,pele);
  else if(f)s+=`<path d="M121 92.500 C125 90 128 90.500 130 91.300 C132 90.500 135 90 139 92.500 C136 97 124 97 121 92.500Z" fill="${o.batom||'#8f1f2b'}"/>`+ln('M121 92.500 C126 93.400 134 93.400 139 92.500',INK,1,.9);
  else s+=ln('M121 93 C126 91.800 134 92.500 139 91.800',INK,1.9,.9)+ln('M126 97.500 C129 98.300 132 98.300 134 97.500',INK,1.2,.45);
