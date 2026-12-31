@@ -62,6 +62,7 @@ capar:()=>cozinhaC(4)+R(0,430,390,30,'url(#mad)',K3(4))+R(0,460,390,300,'#3a2417
 
 Object.assign(CAPA,{
 almoco:['#24383a',_fol(80,54,92,80,'#e3d5b4',-4,TX(0,-18,12,'LANCHONETE','elite',_t,'middle')+TX(0,10,22,'15h40','elite',_v,'middle')+_lin(-34,20,68,2))],
+ficha:['#24383a',_fol(80,54,96,78,'#e3d5b4',2,TX(0,-18,12,'REGISTRO','elite',_t,'middle')+TX(0,4,15,'SILVEIRA','elite',_v,'middle')+_lin(-36,16,72,2))],
 caderneta:['#2c3a26',R(40,12,82,86,'#33502f','rx="5"')+R(49,18,68,74,_pp)+TX(83,42,17,'15h10','elite',_t,'middle')+TX(83,66,17,'15h30','elite',_v,'middle')+_lin(58,74,50,2)],
 recibo:['#2b3440',_fol(80,54,92,80,'#fdfaf0',4,TX(0,-18,12,'COPIADORA','elite',_t,'middle')+TX(0,10,22,'15h22','elite',_v,'middle')+TX(0,29,12,'5 cópias','elite',_t,'middle'))],
 panfleto:['#4a1420',_fol(80,54,84,88,'#f1e8d2',-3,TX(0,-22,14,'CANTINA','lime',_v,'middle',700)+TX(0,-7,14,'SILVEIRA','lime',_v,'middle',700)+mancha(2,18,.8,'#a3222f',.9))]});

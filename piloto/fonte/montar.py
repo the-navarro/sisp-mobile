@@ -1,6 +1,7 @@
 # Monta um caso (jogo.js e estilo.css) a partir do motor comum e da pasta do caso.
 # Uso: python3 piloto/fonte/montar.py [caso]     (sem nome, monta todos os casos de fonte/casos/)
-# Comum a todos: base-jogo.js, base-arte.js, base-cenas.js, base-ligacao.js, base-estilo.css.
+# Comum a todos: base-jogo.js, base-arte.js, base-cenas.js, base-ligacao.js, base-delegacia.js (telefone e arquivo),
+# base-mexer.js (provas para examinar), base-tipos.js, base-estilo.css.
 # De cada caso, em fonte/casos/<caso>/: caso.json (textos de tela), caso.js, enigmas.js, arte.js, cenas.js.
 import re, json, sys, pathlib, subprocess
 F = pathlib.Path(__file__).resolve().parent
@@ -26,12 +27,16 @@ def troca(a, b, n=1):
 entre('const SONS=', 'const SOM_ARQ=', "const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};\n")
 entre('const SOM_ARQ=', '/* banco de mentirinha', '')
 entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq=arqVoz(k);if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
-  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;u.onerror=f;u.src=arq;u.play().catch(f);return v},
+  const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;
+  const toca=s=>{let foi=0;const ruim=()=>{if(foi++||this.voz!==v)return;s===arq?f():toca(arq)};u.onerror=ruim;u.src=s;u.play().catch(ruim)};toca(PRONTAS[arq]||arq);return v},
 """)
 entre('const FEM=', 'const SOM_ARQ=' if 'const SOM_ARQ=' in s else '/* banco de mentirinha', """const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
 const VOZES='VOZES_AQUI'.split(' ');
 const APELIDO=APELIDOS_AQUI;
+/* as falas são baixadas logo que o jogo abre, com as cenas na frente, para começarem na hora certa */
+const PRONTAS={};setTimeout(async()=>{const l=VOZES.filter(Boolean).sort((a,b)=>(b.startsWith('cena_intro')-a.startsWith('cena_intro'))||(b.startsWith('cena')-a.startsWith('cena')));
+ const um=async()=>{for(let n;n=l.shift();){try{const r=await fetch('voz/'+n+'.mp3');if(r.ok)PRONTAS['voz/'+n+'.mp3']=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch{}}};um();um();um();um()},0);
 const arqVoz=k=>{const n=APELIDO[k]||(/^conf\\/\\d$/.test(k)?'conf_'+(+k.slice(5)+1):k.replace(/\\//g,'_'));return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 """)
 s = s.replace('mvs_', 'sispp_')
@@ -63,10 +68,18 @@ troca('Isso não prova que é mentira. Ela sobe mais um degrau.', C['erro_prova'
 s = re.sub(r"modal\('<h2>Quase!</h2><p>.*?</p>'\)", lambda _: "modal('<h2>Quase!</h2><p>"+C['quase']+"</p>')", s, count=1)
 
 
-# Telefone e Arquivo somem quando o caso não usa
-s, n1 = re.subn(r'<button class="card" data-v="fone">(?:(?!</button>).)*</button>', lambda m: "${Object.keys(K.fones).length?`"+m[0]+"`:''}", s, count=1)
-s, n2 = re.subn(r'<button class="card" data-v="arquivo">(?:(?!</button>).)*</button>', lambda m: "${Object.keys(K.arquivo).length?`"+m[0]+"`:''}", s, count=1)
-assert n1 == n2 == 1
+# Telefone e Arquivo ficam na barra, no lugar do quadro, nos casos que têm números e fichas
+s, n1 = re.subn(r'<h2 style="margin-top:20px">\$\{K\.base\}</h2><button class="card" data-v="fone">.*?</button><button class="card" data-v="arquivo">.*?</button>', '', s, count=1); assert n1 == 1
+troca("['quadro','Quadro'],", "...(Object.keys(K.fones).length?[['fone','Telefone'],['arquivo','Arquivo']]:[['quadro','Quadro']]),")
+troca("const IC={", "const IC={arquivo:'M4 7h16v13H4zM4 7l2-3h12l2 3M9 12h6',")
+a = s.index('V.fone={'); b = s.index('/* ---------- quadro', a)
+s = s[:a] + base('base-delegacia.js') + s[b:]
+# provas para examinar
+troca('function modalProva(k){', base('base-mexer.js')+'function modalProva(k){')
+troca("else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;", "else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;\n else if(v.mexe)h+=mexeH(k);")
+troca("modal(h,d=>{const o=$('#ouvir',d);", "modal(h,d=>{if(v.mexe)mexeOn(k,d);const o=$('#ouvir',d);")
+troca("<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')", "<b>${K.provas[k].t}</b>${examinar(k)?`<span class=\"exa\">${quantos(k)?`${quantos(k)} de ${K.provas[k].acha.length} detalhes`:'Examinar'}</span>`:''}</button>`).join('')}</div></div>`+barra('provas')")
+troca("i++;mostra()}},1100)", "i++;mostra()}},600)")
 
 # fundo da sala com a cor do retrato do SISP; "delegada" quando a jogadora é mulher
 troca("R(0,0,390,480,'#0c171c')", "R(0,0,390,480,f.fundo||'#0c171c')")
@@ -79,7 +92,6 @@ troca('Um caso do Meia Verdade para jogar só', C['subtitulo'])
 
 # textos e enquadramento do confronto
 troca('Entrar no hotel', C['entrar'])
-troca('<h2 style="margin-top:20px">${K.base}</h2>', "${Object.keys(K.fones).length+Object.keys(K.arquivo).length?`<h2 style=\"margin-top:20px\">${K.base}</h2>`:''}")
 troca("'Ela responde...'", js(C['reage']))
 troca("['','Ela subiu um degrau.','Ela está cada vez mais perto.','Mais um erro e ela passa por você.']", js(['']+C['avisos']))
 troca("n===5?'A polícia chegou'", "n===K.confronto.length-1?'Ouvir a confissão'")
@@ -124,6 +136,18 @@ css += """
 @font-face{font-family:lime;src:url(cormorant.woff2);font-display:swap}@font-face{font-family:pf;src:url(cormorant.woff2);font-display:swap}
 .bt.p{background:#d04a35}
 h3{color:#8b95a5}
+.barra button{font-size:12px;padding:0;min-width:0}
+/* provas para examinar */
+.exa{display:block;margin:-6px 10px 10px;color:#3fd0c0;font-size:13px}
+.lup{position:relative;overflow:hidden;border-radius:14px;touch-action:none;cursor:none;user-select:none}.lup>svg{display:block;width:100%}
+.lente{position:absolute;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #c79a4b;box-shadow:0 0 0 2px #17100c,0 8px 20px #000c;pointer-events:none;background:#23160e}.lente svg{position:absolute;max-width:none;border-radius:0}
+.gr{font:inherit;color:inherit;background:none;border:0;padding:5px 3px;margin:-5px 0;border-radius:6px;text-decoration:underline dotted #8a6f35 2px;text-underline-offset:4px;cursor:pointer;text-align:inherit;position:relative}
+.gr.on{text-decoration:none}.gr.on:after{content:"";position:absolute;inset:1px -6px;border:2.5px solid #b8323f;border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.falta{color:#a9b3b5;margin:12px 0 8px;font-size:15px}.falta b{color:#3fd0c0}
+.achado{border-left:3px solid #3fd0c0;background:#10191d;border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0;line-height:1.4}.achado.vazio{border-left-color:#26343a;background:#0d1417;color:transparent;user-select:none}.achado.novo{animation:chega .35s ease-out}@keyframes chega{from{opacity:0;transform:translateY(8px)}}
+.folha{display:grid;perspective:900px}.folha .papel{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}.folha .vs{transform:rotateY(180deg)}.folha.virada .papel{transform:rotateY(-180deg)}.folha.virada .vs{transform:none}.folha:not(.virada) .vs,.folha.virada .papel:not(.vs){pointer-events:none}
+.ficha h4{margin:0 0 6px;font:700 18px elite,monospace}
+.visor.liga{animation:tocando .5s ease-in-out infinite alternate}@keyframes tocando{from{opacity:.45}}
 #app,html,body{background:#0e1116}
 """
 (P/'estilo.css').write_text(css)

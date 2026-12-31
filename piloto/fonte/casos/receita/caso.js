@@ -21,14 +21,15 @@ duarte:{n:'Seu Duarte',p:'Entregador de verduras',id:58,cap:1,versao:'hora',fig:
  {id:'rua',q:'Alguém saiu daqui com papéis?',a:'Papéis? Olha, quando eu fui ligar a caminhonete, passou uma pessoa de avental bordô, com um envelope. Atravessou e entrou na copiadora. O rosto eu não vi.',b:90,s:'Fecha os olhos para lembrar melhor.',req:['z_copia','q_duarte_hora']}],c:{}}
 };
 const provas={
-caderno:{t:'Caderno de receitas',tipo:'objeto',arte:'caderno',txt:'A lombada foi forçada. Na página do molho há uma mancha antiga, bem no canto.'},
-gaveta:{t:'Gaveta da cozinha',tipo:'objeto',arte:'gaveta',txt:'Aberta com chave. Nenhum arranhão, nenhuma lasca.'},
-almoco:{t:'Recibo da lanchonete',tipo:'recibo',h:'<p class="c"><b>LANCHONETE DA ESQUINA</b></p><p>1 prato feito · 1 suco</p><p>Mesa aberta: <b>15h02</b></p><p>Conta paga: <b>15h40</b></p><p>Cliente: Caio</p>'},
-caderneta:{t:'Caderneta de entregas',tipo:'papel',h:'<p><b>Sábado</b></p><p><b>15h10 às 15h20</b><br>Sabor da Vovó: verduras</p><p><b>15h30</b><br>Padaria do outro lado da cidade: verduras<br>Recebido e assinado</p>'},
-copia:{t:'Cópia torta',tipo:'objeto',arte:'copia',txt:'Cópia amassada da receita do molho. A mancha é a mesma do caderno, e a borda preta é de copiadora.'},
-recibo:{t:'Recibo da copiadora',tipo:'recibo',h:'<p class="c"><b>COPIADORA EXPRESSA</b></p><p>Sábado, <b>15h22</b></p><p><b>5 cópias</b></p><p>Pago em dinheiro</p>'},
-camera:{t:'Câmera da rua',tipo:'objeto',arte:'camera',txt:'15h21: alguém de avental bordô atravessa a rua com um envelope. 15h31: a mesma pessoa volta. O rosto não aparece.'},
-panfleto:{t:'Panfleto da cantina',tipo:'papel',h:'<p style="text-align:center;font-size:1.25em"><b>CANTINA SILVEIRA</b></p><p style="text-align:center">Inauguração<br><b>segunda-feira</b></p><p style="text-align:center">Molho da casa</p>'}
+caderno:{t:'Caderno de receitas',tipo:'objeto',arte:'caderno',mexe:'lupa',acha:[[140,96,'A lombada foi forçada. Alguém abriu demais o caderno.'],[108,123,'Uma mancha antiga de molho, bem no canto da página.']],txt:''},
+gaveta:{t:'Gaveta da cozinha',tipo:'objeto',arte:'gaveta',mexe:'lupa',acha:[[140,86,'A fechadura não tem nenhum arranhão. Foi aberta com chave.'],[32,104,'A madeira está inteira. Nenhuma lasca: ninguém forçou.']],txt:''},
+almoco:{t:'Recibo da lanchonete',tipo:'recibo',mexe:'marca',acha:['Ele sentou às 15h02.','E só pagou às 15h40.','Um telefone. Dá para ligar e conferir.'],h:'<p class="c"><b>LANCHONETE DA ESQUINA</b></p><p>1 prato feito · 1 suco</p><p>Mesa aberta: <u>15h02</u></p><p>Conta paga: <u>15h40</u></p><p>Cliente: Caio</p><p class="c">Telefone <u>31-2040</u></p>'},
+caderneta:{t:'Caderneta de entregas',tipo:'papel',mexe:'marca',acha:['Dez minutos no Sabor da Vovó.','Às 15h30 ele já estava do outro lado da cidade.','Um telefone. A padaria pode confirmar.'],h:'<p><b>Sábado</b></p><p><u>15h10 às 15h20</u><br>Sabor da Vovó: verduras</p><p><u>15h30</u><br>Padaria do outro lado da cidade: verduras<br>Recebido e assinado</p><p>Telefone da padaria: <u>31-5572</u></p>'},
+copia:{t:'Cópia torta',tipo:'objeto',arte:'copia',mexe:'lupa',acha:[[188,160,'A mancha é a mesma do caderno. Esta folha é uma cópia da receita do molho.'],[76,84,'Uma borda preta. É de máquina copiadora com a tampa aberta.']],txt:''},
+recibo:{t:'Recibo da copiadora',tipo:'recibo',mexe:'marca',acha:['15h22. É a hora de procurar na câmera.','Cinco cópias. Uma delas foi para a lixeira do Salão.','Em dinheiro, sem nome.'],h:'<p class="c"><b>COPIADORA EXPRESSA</b></p><p>Sábado, <u>15h22</u></p><p><u>5 cópias</u></p><p>Pago <u>em dinheiro</u></p>'},
+camera:{t:'Câmera da rua',tipo:'objeto',arte:'camera',mexe:'video',quadro:t=>rua(t,PZ.camera.quem(t)),de:915,ate:940,acha:[[921,921.9,'15h21: alguém de avental bordô atravessa a rua com um envelope.'],[931,931.9,'15h31: a mesma pessoa volta. O rosto não aparece.']],txt:''},
+panfleto:{t:'Panfleto da cantina',tipo:'papel',mexe:'marca',acha:['Um sobrenome. O Arquivo pode ter uma ficha.','Abre na segunda-feira, daqui a dois dias.','Um molho da casa, em uma casa que ainda nem abriu.','Um telefone, no verso.'],h:'<p class="c" style="font-size:1.25em"><u>CANTINA SILVEIRA</u></p><p class="c">Inauguração<br><u>segunda-feira</u></p><p class="c"><u>Molho da casa</u></p>',verso:'<p class="c">Reserve a sua mesa</p><p class="c" style="font-size:1.4em"><u>31-4418</u></p><p class="c">Cantina Silveira</p>'},
+ficha:{t:'Ficha da cantina',tipo:'recibo',mexe:'marca',acha:['Uma casa nova, da família Silveira.','A cantina anuncia um molho que ainda não tem.'],h:'<p class="c"><b>REGISTRO DE RESTAURANTES</b></p><p>Cantina Silveira<br>Aberta por: <u>família Silveira</u></p><p>Massas: 4 receitas</p><p>Molho da casa: <u>“a definir”</u></p>'}
 };
 const locais={
 salao:{n:'Salão',d:'Mesas, balcão e o caderno aberto.',cap:1,p:[
@@ -45,12 +46,25 @@ copiadora:{n:'Copiadora Expressa',d:'Do outro lado da rua. O movimento é pequen
  {id:'mur',x:86,y:230,n:'Mural de panfletos',da:['panfleto'],t:'A copiadora imprime panfletos do bairro inteiro.'},
  {id:'maq',x:282,y:470,n:'Máquina de copiar',t:'Quem copia um caderno grosso não consegue fechar a tampa. A folha sai com a borda preta.'}]}
 };
-const fones={},arquivo={};
+const fones={
+'31-2040':{n:'Lanchonete da Esquina',f:'t_lanchonete',cap:1,a:'Lanchonete da Esquina. O Caio? Comeu aqui, sim. Sentou às três e dois e só levantou pra pagar, às três e quarenta.'},
+'31-5572':{n:'Padaria',f:'t_padaria',cap:1,a:'Padaria, boa tarde. Seu Duarte? Às três e meia ele estava aqui, descarregando alface. Eu mesmo assinei a caderneta.'},
+'31-4418':{n:'Cantina Silveira',f:'t_cantina',cap:2,a:'Cantina Silveira, boa tarde! A gente abre na segunda. O molho da casa? A receita chega hoje, então ainda não posso contar. É surpresa!'}};
+const arquivo={
+caio:{n:'Caio Dantas',t:'34 anos, cozinheiro do Sabor da Vovó. Nada contra ele.',cap:1,k:['caio','caio dantas','dantas']},
+marisa:{n:'Marisa Silveira',t:'29 anos, garçonete do Sabor da Vovó. Nada contra ela.',cap:1,k:['marisa','marisa silveira','silveira']},
+duarte:{n:'Seu Duarte',t:'58 anos, entregador de verduras há trinta anos. Nada contra ele.',cap:1,k:['duarte','seu duarte']},
+nair:{n:'Dona Nair',t:'Dona do Sabor da Vovó. Nunca vendeu a receita do molho da casa.',cap:1,k:['nair','dona nair']},
+vovo:{n:'Sabor da Vovó',t:'Restaurante em Piracicaba. O prato mais pedido é a massa com o molho da casa.',cap:1,k:['sabor da vovo','vovo','restaurante','molho','molho da casa','receita','caderno']},
+lanchonete:{n:'Lanchonete da Esquina',t:'Aberta de segunda a sábado. Telefone: 31-2040.',cap:1,k:['lanchonete','lanchonete da esquina']},
+copiadora:{n:'Copiadora Expressa',t:'Cópias e panfletos do bairro inteiro. Tem uma câmera na porta, virada para a rua.',cap:1,k:['copiadora','copiadora expressa']},
+cantina:{n:'Cantina Silveira',f:'e_ficha',cap:2,req:['e_panfleto'],k:['cantina','cantina silveira','silveira']}};
 const caps=[null,
 {n:'Três versões',m:[
  ['q_caio_onde','Cada um tem a sua versão. Ouça todas.','Em Pessoas, converse com o Caio.','Pergunte ao Caio onde ele estava.'],
  ['q_marisa_onde','Cada um tem a sua versão. Ouça todas.','Em Pessoas, converse com a Marisa.','Pergunte à Marisa onde ela estava.'],
  ['q_duarte_hora','Quem entrega verduras anota os horários.','Em Pessoas, converse com Seu Duarte.','Pergunte a Seu Duarte a que horas ele entregou.'],
+ ['t_lanchonete','O Caio tem um recibo. Será que alguém confirma?','Abra a prova dele e procure um telefone.','No Telefone, disque 31-2040.'],
  ['e_gaveta','Como o caderno saiu da gaveta?','Procure na Cozinha.','Toque na gaveta, embaixo da bancada.'],
  ['q_caio_chave','A gaveta foi aberta com chave.','Alguém da cozinha sabe onde ela fica.','Pergunte ao Caio quem tem a chave.'],
  ['q_duarte_gancho','A chave fica num gancho. Quem olhou para o quadro?','Alguém entrou na cozinha às 15h10.','Pergunte a Seu Duarte sobre o quadro de chaves.'],
@@ -61,6 +75,8 @@ const caps=[null,
  ['e_recibo','Copiar custa dinheiro, e dinheiro deixa recibo.','Procure na Copiadora.','Toque no caixa.'],
  ['z_camera','Já dá para saber a hora. Falta ver a rua.','Olhe a câmera da porta da Copiadora.','A ida é às 15h21 e a volta, às 15h31.'],
  ['e_panfleto','Quem ganha com esta receita?','Procure na Copiadora.','Toque no mural de panfletos.'],
+ ['e_ficha','Quem abre um restaurante deixa registro.','Abra o Arquivo e pesquise o nome que está no panfleto.','Pesquise “Silveira”.'],
+ ['t_cantina','A cantina anuncia um molho da casa.','O panfleto tem outro lado.','No Telefone, disque 31-4418.'],
  ['q_caio_avental','De quem é o avental bordô?','Pergunte a quem trabalha na cozinha.','Pergunte ao Caio sobre o avental.'],
  ['q_marisa_camera','O avental bordô é do salão.','Fale com quem trabalha no salão.','Pergunte à Marisa sobre a câmera.'],
  ['q_marisa_silveira','Você já ouviu esse sobrenome.','Veja o nome completo de cada pessoa.','Pergunte à Marisa sobre a Cantina Silveira.']]}];
@@ -81,5 +97,5 @@ const confronto=[
  ['Tá, eu saí. Mas só fui copiar o cardápio!',['almoco','camera','recibo','copia'],'copia','Esta cópia é da receita. A mancha é a mesma do caderno.']];
 const der={e_copia:'z_copia',e_camera:'z_camera'};
 const nec={},ligacoes=[];
-const extra=['v_salao_mes','v_cozinha_qua','v_cozinha_pan','v_copiadora_maq'];
+const extra=['v_salao_mes','v_cozinha_qua','v_cozinha_pan','v_copiadora_maq','t_padaria'];
 return{num:4,tipo:'rapido',parte:'Etapa',fuga:1,confronto,nome:'A Receita Roubada',sub:'Um caderno sai de uma gaveta trancada.',arteCapa:'capar',tempo:'Uns dez minutos',base:'Na delegacia',crTxt:'O que se sabe, ou o que disseram, sobre a tarde de sábado.',pessoas,provas,locais,fones,arquivo,caps,resumo,cenas,fim,crono,solucao,der,nec,extra,ligacoes}})();

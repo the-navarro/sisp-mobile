@@ -26,7 +26,7 @@ def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voice
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name,x,sr)
             af=(f'asetrate={int(sr*r)},aresample={sr},atempo={1/r:.5f},'
-                'loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100,adelay=250:all=1,apad=pad_dur=0.25')
+                'loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,apad=pad_dur=0.25')
             subprocess.run(['ffmpeg','-y','-v','error','-i',w.name,'-af',af,'-ar','44100','-ac','1','-b:a','128k',f'{saida}/{nome}.mp3'],check=True)
         if nome=='cena_f3_1': respiro(f'{saida}/{nome}.mp3')
 

@@ -16,6 +16,12 @@ Tipos aprovados em 31/12, com o pedido de serem "um pouquinho maiores" e de aber
 
 O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já aprovado.
 
+## Telefone, arquivo e provas (pedido de 31/12)
+
+- **Telefone** e **Arquivo público** ficam na barra, no lugar do quadro de ligações, como no Meia Verdade.
+- O número sempre está escrito em alguma prova. O Arquivo só pede nomes que o jogador já conhece.
+- Toda prova tem algo para fazer com a mão: lupa, caneta, virar o papel ou rever a gravação (`fonte/base-mexer.js`).
+
 ## Regras de abertura (valem para todos)
 
 1. **Local novo só abre por um motivo:** alguém citou o lugar ou uma prova levou até ele.

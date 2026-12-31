@@ -87,6 +87,20 @@ Restaurante Sabor da Vovó, Piracicaba, sábado depois do almoço. O caderno com
 
 **Fechamento (narrador):** "Um avental, qualquer um veste." / "Resta saber quem estava perto o bastante para vesti-lo."
 
+## Telefone, arquivo e provas para examinar (acrescentados depois dos testes; para aprovar)
+
+Telefone e Arquivo entram na barra, no lugar do quadro de ligações.
+
+| Número | Onde aparece | Quem atende | Quando |
+|---|---|---|---|
+| 31-2040 | Recibo da lanchonete | "Lanchonete da Esquina. O Caio? Comeu aqui, sim. Sentou às três e dois e só levantou pra pagar, às três e quarenta." | Etapa 1, essencial |
+| 31-5572 | Caderneta de entregas | "Padaria, boa tarde. Seu Duarte? Às três e meia ele estava aqui, descarregando alface. Eu mesmo assinei a caderneta." | Etapa 1, extra |
+| 31-4418 | Verso do panfleto | "Cantina Silveira, boa tarde! A gente abre na segunda. O molho da casa? A receita chega hoje, então ainda não posso contar. É surpresa!" | Etapa 2, essencial |
+
+**Arquivo:** ficha curta de cada pessoa e lugar citado. Com o panfleto em mãos, pesquisar "Silveira" mostra a ficha da Marisa e a da cantina juntas. A ficha da cantina vira prova: *Molho da casa: "a definir"*.
+
+**Provas:** lupa no caderno, na gaveta e na cópia; caneta vermelha nos recibos, na caderneta e na ficha; verso no panfleto; gravação da câmera para rever.
+
 ## 5. Acusação e confronto
 
 **Quem?** Caio, **Marisa** ou Seu Duarte. **Como a gaveta foi aberta?** **Com a chave do gancho**, à força ou com uma chave falsa. **Por quê?** **Para a cantina da prima**, por vingança ou para vender a Seu Duarte.
@@ -108,4 +122,4 @@ Restaurante Sabor da Vovó, Piracicaba, sábado depois do almoço. O caderno com
 
 ## 7. Conferência de coerência
 
-A ordem acima passou no conferidor (`fonte/conferir.py`): são 21 itens, nenhum cita o que o jogador ainda não pode saber, e 3 mil partidas em ordens sorteadas chegaram ao fim sem travar.
+A ordem acima passou no conferidor (`fonte/conferir.py`): são 25 itens, nenhum cita o que o jogador ainda não pode saber, e 3 mil partidas em ordens sorteadas chegaram ao fim sem travar.
