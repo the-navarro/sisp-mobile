@@ -4,10 +4,18 @@
    'marca'   circular o que importa no papel; no h, cada trecho é <u>...</u>, e acha:[texto,...] vem na mesma ordem
    'video'   rever a gravação;           quadro:t=>svg, de, ate, acha:[[início,fim,texto],...]
    `verso` (html) dá um outro lado ao papel. O que foi achado fica anotado na própria prova. */
-const achou=(k,i)=>!!p(`ex/${k}/${i}`),quantos=k=>(K.provas[k].acha||[]).filter((_,i)=>achou(k,i)).length;
+/* cada prova é examinada uma vez só. Fica pronta quando o jogador fecha a tela dela, quando resolve o enigma que a revela
+   ou, com `nota:1`, quando só repete o que ele acabou de ouvir. Depois disso, abrir a prova é só consultar. */
+const veioDeEnigma=k=>Object.values(PZ).some(q=>q&&q.ev===k&&has('z_'+q.z));
+const pronta=k=>!!(K.provas[k].nota||p(`ex/${k}/t`)||veioDeEnigma(k));
+const achou=(k,i)=>pronta(k)||!!p(`ex/${k}/${i}`),quantos=k=>(K.provas[k].acha||[]).filter((_,i)=>achou(k,i)).length;
 const examinar=k=>{const v=K.provas[k];return v.mexe&&quantos(k)<v.acha.length};
+const foneDe=k=>{const v=K.provas[k];return Object.keys(K.fones).find(n=>[v.h,v.verso,v.txt,...(v.acha||[]).map(textoAcha)].join(' ').includes(n))};
 const textoAcha=a=>Array.isArray(a)?a[2]:a;
 const COMO_MEXE={lupa:'Passe a lupa no objeto.',marca:'Toque no que chama a atenção.',video:'Arraste a barra e procure na gravação.'};
+/* consulta: o desenho parado, o que foi notado já marcado, nada para procurar */
+const consultaH=k=>{const v=K.provas[k],u=h=>rico(h).replace(/<u>(.*?)<\/u>/g,'<span class="gr on">$1</span>'),a=v.acha,z=a[a.length-1];
+ return (v.mexe==='lupa'?obj(v.arte):v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:`<div class="papel ${v.tipo}">${u(v.h)}${v.verso?`<hr style="border:0;border-top:2px dashed #8b7f68;margin:14px 0">${u(v.verso)}`:''}</div>`)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
 const mexeH=k=>{const v=K.provas[k];let n=0;const u=h=>rico(h).replace(/<u>(.*?)<\/u>/g,(_,t)=>`<button class="gr" data-g="${n++}">${t}</button>`);
  return (v.mexe==='lupa'?`<div class="lup" id="lup">${obj(v.arte)}<div class="lente">${obj(v.arte)}</div></div>`
   :v.mexe==='video'?`<svg id="rv0" viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c"></svg><input id="rt" type="range" min="${v.de}" max="${v.ate}" step="0.1" value="${v.de}" aria-label="Hora da gravação" style="width:100%;height:44px;accent-color:#3fd0c0">`

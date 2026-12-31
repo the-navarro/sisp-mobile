@@ -77,9 +77,14 @@ a = s.index('V.fone={'); b = s.index('/* ---------- quadro', a)
 s = s[:a] + base('base-delegacia.js') + s[b:]
 # provas para examinar
 troca('function modalProva(k){', base('base-mexer.js')+'function modalProva(k){')
-troca("else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;", "else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;\n else if(v.mexe)h+=mexeH(k);")
-troca("modal(h,d=>{const o=$('#ouvir',d);", "modal(h,d=>{if(v.mexe)mexeOn(k,d);const o=$('#ouvir',d);")
-troca("<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')", "<b>${K.provas[k].t}</b>${examinar(k)?`<span class=\"exa\">${quantos(k)?`${quantos(k)} de ${K.provas[k].acha.length} detalhes`:'Examinar'}</span>`:''}</button>`).join('')}</div></div>`+barra('provas')")
+troca("else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;", "else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;\n else if(v.mexe)h+=examinar(k)?mexeH(k):consultaH(k);")
+troca("q()}});if(vista.n==='provas')desenha();", "q()}},{sai:()=>{if(agora)poe('ex/'+k+'/t',1)}});if(vista.n==='provas')desenha();")
+# o enigma resolvido já mostra a prova inteira: ela não volta como novidade
+troca("const vistas=()=>new Set(guarda.get('vistas_'+cod,[]));", "const vistas=()=>new Set([...guarda.get('vistas_'+cod,[]),...Object.keys(K.provas).filter(k=>K.provas[k].nota||veioDeEnigma(k))]);")
+troca("</div>`:q.ev?(K.provas[q.ev].arte?", "</div>`:q.ev&&K.provas[q.ev].mexe?consultaH(q.ev):q.ev?(K.provas[q.ev].arte?")
+troca('<div class="corpo" style="display:flex;flex-direction:column;justify-content:center"><div style="background:#0b1215f2;', '<div class="corpo" style="display:flex;flex-direction:column"><div style="margin:auto 0;background:#0b1215f2;')
+troca("modal(h,d=>{const o=$('#ouvir',d);", "const agora=v.mexe&&examinar(k);modal(h,d=>{if(agora)mexeOn(k,d);const o=$('#ouvir',d);")
+troca("<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')", "<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')")
 troca("i++;mostra()}},1100)", "i++;mostra()}},600)")
 
 # fundo da sala com a cor do retrato do SISP; "delegada" quando a jogadora é mulher
