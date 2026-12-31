@@ -20,12 +20,13 @@ marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',altura:'baix
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
 };
 const provas={
-fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',txt:'Aberta com uma chave verdadeira, sem nenhum arranhão. Não houve arrombamento.'},
-vaso:{t:'Vaso de samambaia',tipo:'objeto',arte:'vaso',txt:'Vaso de barro ao lado da vitrine. Nada ali parece fora do lugar.'},
-pano:{t:'Pano de polir',tipo:'objeto',arte:'pano',txt:'Restos dourados do polimento do troféu, do trabalho das 19h. Nada o liga à vitrine depois disso.'},
-registro:{t:'Registro da chave reserva',tipo:'recibo',h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <b>20h10</b> · L.P.</p><p>Devolvida: <b>21h30</b></p>'},
-recibo:{t:'Recibo de empréstimo',tipo:'recibo',h:'<p class="c"><b>CRÉDITO FÁCIL</b></p><p>Devedor: <b>Lúcio Prado</b></p><p>Juros altos</p><p>Vencimento: <b>amanhã</b></p>'},
-lembranca:{t:'O que Marta viu',tipo:'papel',h:'<p>Às 20h10, Marta viu Lúcio sair da secretaria com a chave reserva na mão.</p>'}
+fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',mexe:'lupa',acha:[[140,92,'Nenhum arranhão. Foi aberta com uma chave verdadeira.'],[140,149,'Uma etiqueta do chaveiro: 37-1180.']],txt:''},
+vaso:{t:'Vaso de samambaia',tipo:'objeto',arte:'vaso',mexe:'lupa',acha:[[140,163,'Barro inteiro, sem marca de pancada.'],[140,78,'Só folhas. Ninguém escondeu nada aqui.']],txt:''},
+pano:{t:'Pano de polir',tipo:'objeto',arte:'pano',mexe:'lupa',acha:[[87,98,'Restos dourados. É produto de polir metal.'],[186,116,'Já secou faz horas. Não foi usado há pouco.']],txt:''},
+registro:{t:'Registro da chave reserva',tipo:'recibo',mexe:'marca',acha:['A chave saiu às 20h10, no meio do jantar.','Duas iniciais: L.P.','Só voltou às 21h30. Uma hora e vinte depois.'],h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <u>20h10</u> · <u>L.P.</u></p><p>Devolvida: <u>21h30</u></p>'},
+recibo:{t:'Recibo de empréstimo',tipo:'recibo',mexe:'marca',acha:['Uma empresa de empréstimo. O Arquivo pode ter uma ficha.','O tesoureiro do clube deve dinheiro.','O prazo acaba amanhã.','Um telefone. Dá para ligar.'],h:'<p class="c"><u>CRÉDITO FÁCIL</u></p><p>Devedor: <u>Lúcio Prado</u></p><p>Juros altos</p><p>Vencimento: <u>amanhã</u></p><p class="c">Telefone <u>37-9090</u></p>'},
+ficha:{t:'Ficha da Crédito Fácil',tipo:'recibo',mexe:'marca',acha:['Penhor: a pessoa entrega a peça e sai com o dinheiro.','Aceitam ouro. O troféu é de ouro.'],h:'<p class="c"><b>REGISTRO DE EMPRESAS</b></p><p>Crédito Fácil<br>Empréstimos e <u>penhor</u></p><p>Aceita como garantia: <u>joias e peças de ouro</u></p>'},
+lembranca:{t:'O que Marta viu',tipo:'papel',mexe:'marca',acha:['A mesma hora do registro da chave.','Ele disse que não saiu do salão.'],h:'<p>Às <u>20h10</u>, Marta viu Lúcio <u>sair da secretaria</u> com a chave reserva na mão.</p>'}
 };
 const locais={
 salao:{n:'Salão do clube',d:'A vitrine do troféu, fechada e vazia.',cap:1,arte:'salao',p:[
@@ -40,12 +41,21 @@ secretaria:{n:'Secretaria',d:'A mesa e o quadro onde as chaves ficam penduradas.
  {id:'gav',x:290,y:520,n:'Gaveta da mesa',pz:'recibo',req:['cap2'],t:'Há um papel em pedaços no fundo.'},
  {id:'qua',x:300,y:240,n:'Quadro de chaves',t:'Todas no lugar. A reserva da vitrine também.'}]}
 };
-const fones={},arquivo={};
+const fones={
+'37-1180':{n:'Chaveiro do bairro',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
+'37-9090':{n:'Crédito Fácil',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
+const arquivo={
+lucio:{n:'Lúcio Prado',t:'56 anos, tesoureiro do Clube Alvorada há dez anos. Nada contra ele.',cap:1,k:['lucio','lucio prado','prado']},
+marta:{n:'Marta Veiga',t:'62 anos, zeladora do Clube Alvorada. Trabalha lá desde menina. Nada contra ela.',cap:1,k:['marta','marta veiga','veiga']},
+clube:{n:'Clube de Xadrez Alvorada',t:'Trinta anos de campeonatos. Guarda o troféu no salão, em uma vitrine trancada.',cap:1,k:['clube','alvorada','clube alvorada','clube de xadrez','xadrez','vitrine']},
+trofeu:{n:'Troféu do Alvorada',t:'Peça de ouro, avaliada em uns trinta mil reais. Passa de campeão em campeão, mas mora no clube.',cap:1,k:['trofeu','trofeu do alvorada','ouro']},
+credito:{n:'Crédito Fácil',f:'e_ficha',cap:3,req:['e_recibo'],k:['credito facil','credito','emprestimo']}};
 const caps=[null,
 {n:'A vitrine vazia',m:[
  ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava às 20h.'],
  ['q_marta_jantar','Quem cuida do salão conhece cada canto.','Converse com a Marta.','Pergunte à Marta o que ela fez durante o jantar.'],
  ['e_fechadura','Como a vitrine foi aberta?','Procure no Salão.','Toque na fechadura da vitrine.'],
+ ['t_chaveiro','A fechadura tem um detalhe pequeno.','Passe a lupa na prova até achar um telefone.','No Telefone, disque 37-1180.'],
  ['e_pano','Alguém passou um pano no troféu.','Procure no Depósito.','Toque no pano, na prateleira do depósito.'],
  ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.']]},
 {n:'A chave reserva',m:[
@@ -56,6 +66,8 @@ const caps=[null,
 {n:'Por que hoje?',m:[
  ['z_recibo','Ter a chave não explica o motivo.','Abra a gaveta da Secretaria e monte o papel.','Troque os pedaços de lugar até o recibo aparecer inteiro.'],
  ['q_lucio_recibo','Há uma dívida com data marcada.','Pergunte a quem assinou.','Pergunte ao Lúcio sobre o recibo.'],
+ ['e_ficha','Que empresa é essa que emprestou o dinheiro?','Abra o Arquivo e pesquise o nome que está no recibo.','Pesquise “Crédito Fácil”.'],
+ ['t_credito','O recibo tem um telefone.','Ligue para quem emprestou.','No Telefone, disque 37-9090.'],
  ['z_linha','Falta pôr a noite em ordem.','Na Secretaria, toque no Mural do jantar.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
 locais.secretaria.p.push({id:'noi',x:100,y:250,n:'Mural do jantar',pz:'linha',req:['q_lucio_recibo'],t:'O programa da noite, com horários. Dá para montar o que aconteceu.'});
 const resumo=[null,

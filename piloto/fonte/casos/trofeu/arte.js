@@ -43,10 +43,10 @@ const fechaduraG=()=>sombra(6,76,66,10)
  +C(0,-10,27,'url(#ouro)',K3())+C(0,-10,19,'#8f7232',K3(1.5))+C(0,-17,6.5,INK)+P('M-3.5 -14H3.5L6 6H-6Z',INK)
  +L('M-20 -20A23 23 0 0 1 -6 -32','#fff3cf',3,'opacity=".75"')+L('M-36 -58V30','#fff3cf',2,'opacity=".35"');
 
-const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
+const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+TX(24,182,14,'Tel. 37-9090','elite')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
 
 Object.assign(OBJ,{
-fechadura:()=>G(140,104,1.12,fechaduraG()),
+fechadura:()=>G(140,104,1.12,fechaduraG())+R(108,137,64,24,'#efe4cb',K3(1.5)+' rx="2"')+TX(140,147,8,'CHAVEIRO','elite','#5a2a1a','middle',700)+TX(140,157,9.5,'37-1180','elite','#8f1f2b','middle',700),
 vaso:()=>G(140,122,1,samambaia()),
 pano:()=>G(140,104,1.55,pano())});
 
@@ -82,4 +82,5 @@ trofeuc:()=>fundoC()+papelParede('#1e2633','#263142',600)+rodape(600)+ladrilho(6
 Object.assign(CAPA,{
 registro:['#2f3a4a',_fol(80,54,90,76,'#e3d5b4',-4,TX(0,-8,13,'CHAVE','elite',_t,'middle')+TX(0,18,18,'L.P.','elite',_v,'middle'))],
 recibo:['#3a2a2a',_fol(80,54,100,74,'#e3d5b4',5,TX(0,-6,13,'CRÉDITO','elite',_t,'middle')+TX(0,18,13,'amanhã','elite',_v,'middle'))],
+ficha:['#2f3a4a',_fol(80,54,96,78,'#e3d5b4',2,TX(0,-18,12,'REGISTRO','elite',_t,'middle')+TX(0,4,14,'CRÉDITO','elite',_v,'middle')+_lin(-36,16,72,2))],
 lembranca:['#33262d',_fol(80,54,80,78,'#f1e8d2',-3,TX(0,10,30,'20h10','cav','#27344f','middle'))]});

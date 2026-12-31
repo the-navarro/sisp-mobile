@@ -43,12 +43,13 @@ marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',altura:'baix
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
 };
 const provas={
-fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',txt:'Aberta com uma chave verdadeira, sem nenhum arranhão. Não houve arrombamento.'},
-vaso:{t:'Vaso de samambaia',tipo:'objeto',arte:'vaso',txt:'Vaso de barro ao lado da vitrine. Nada ali parece fora do lugar.'},
-pano:{t:'Pano de polir',tipo:'objeto',arte:'pano',txt:'Restos dourados do polimento do troféu, do trabalho das 19h. Nada o liga à vitrine depois disso.'},
-registro:{t:'Registro da chave reserva',tipo:'recibo',h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <b>20h10</b> · L.P.</p><p>Devolvida: <b>21h30</b></p>'},
-recibo:{t:'Recibo de empréstimo',tipo:'recibo',h:'<p class="c"><b>CRÉDITO FÁCIL</b></p><p>Devedor: <b>Lúcio Prado</b></p><p>Juros altos</p><p>Vencimento: <b>amanhã</b></p>'},
-lembranca:{t:'O que Marta viu',tipo:'papel',h:'<p>Às 20h10, Marta viu Lúcio sair da secretaria com a chave reserva na mão.</p>'}
+fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',mexe:'lupa',acha:[[140,92,'Nenhum arranhão. Foi aberta com uma chave verdadeira.'],[140,149,'Uma etiqueta do chaveiro: 37-1180.']],txt:''},
+vaso:{t:'Vaso de samambaia',tipo:'objeto',arte:'vaso',mexe:'lupa',acha:[[140,163,'Barro inteiro, sem marca de pancada.'],[140,78,'Só folhas. Ninguém escondeu nada aqui.']],txt:''},
+pano:{t:'Pano de polir',tipo:'objeto',arte:'pano',mexe:'lupa',acha:[[87,98,'Restos dourados. É produto de polir metal.'],[186,116,'Já secou faz horas. Não foi usado há pouco.']],txt:''},
+registro:{t:'Registro da chave reserva',tipo:'recibo',mexe:'marca',acha:['A chave saiu às 20h10, no meio do jantar.','Duas iniciais: L.P.','Só voltou às 21h30. Uma hora e vinte depois.'],h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <u>20h10</u> · <u>L.P.</u></p><p>Devolvida: <u>21h30</u></p>'},
+recibo:{t:'Recibo de empréstimo',tipo:'recibo',mexe:'marca',acha:['Uma empresa de empréstimo. O Arquivo pode ter uma ficha.','O tesoureiro do clube deve dinheiro.','O prazo acaba amanhã.','Um telefone. Dá para ligar.'],h:'<p class="c"><u>CRÉDITO FÁCIL</u></p><p>Devedor: <u>Lúcio Prado</u></p><p>Juros altos</p><p>Vencimento: <u>amanhã</u></p><p class="c">Telefone <u>37-9090</u></p>'},
+ficha:{t:'Ficha da Crédito Fácil',tipo:'recibo',mexe:'marca',acha:['Penhor: a pessoa entrega a peça e sai com o dinheiro.','Aceitam ouro. O troféu é de ouro.'],h:'<p class="c"><b>REGISTRO DE EMPRESAS</b></p><p>Crédito Fácil<br>Empréstimos e <u>penhor</u></p><p>Aceita como garantia: <u>joias e peças de ouro</u></p>'},
+lembranca:{t:'O que Marta viu',tipo:'papel',mexe:'marca',acha:['A mesma hora do registro da chave.','Ele disse que não saiu do salão.'],h:'<p>Às <u>20h10</u>, Marta viu Lúcio <u>sair da secretaria</u> com a chave reserva na mão.</p>'}
 };
 const locais={
 salao:{n:'Salão do clube',d:'A vitrine do troféu, fechada e vazia.',cap:1,arte:'salao',p:[
@@ -63,12 +64,21 @@ secretaria:{n:'Secretaria',d:'A mesa e o quadro onde as chaves ficam penduradas.
  {id:'gav',x:290,y:520,n:'Gaveta da mesa',pz:'recibo',req:['cap2'],t:'Há um papel em pedaços no fundo.'},
  {id:'qua',x:300,y:240,n:'Quadro de chaves',t:'Todas no lugar. A reserva da vitrine também.'}]}
 };
-const fones={},arquivo={};
+const fones={
+'37-1180':{n:'Chaveiro do bairro',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
+'37-9090':{n:'Crédito Fácil',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
+const arquivo={
+lucio:{n:'Lúcio Prado',t:'56 anos, tesoureiro do Clube Alvorada há dez anos. Nada contra ele.',cap:1,k:['lucio','lucio prado','prado']},
+marta:{n:'Marta Veiga',t:'62 anos, zeladora do Clube Alvorada. Trabalha lá desde menina. Nada contra ela.',cap:1,k:['marta','marta veiga','veiga']},
+clube:{n:'Clube de Xadrez Alvorada',t:'Trinta anos de campeonatos. Guarda o troféu no salão, em uma vitrine trancada.',cap:1,k:['clube','alvorada','clube alvorada','clube de xadrez','xadrez','vitrine']},
+trofeu:{n:'Troféu do Alvorada',t:'Peça de ouro, avaliada em uns trinta mil reais. Passa de campeão em campeão, mas mora no clube.',cap:1,k:['trofeu','trofeu do alvorada','ouro']},
+credito:{n:'Crédito Fácil',f:'e_ficha',cap:3,req:['e_recibo'],k:['credito facil','credito','emprestimo']}};
 const caps=[null,
 {n:'A vitrine vazia',m:[
  ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava às 20h.'],
  ['q_marta_jantar','Quem cuida do salão conhece cada canto.','Converse com a Marta.','Pergunte à Marta o que ela fez durante o jantar.'],
  ['e_fechadura','Como a vitrine foi aberta?','Procure no Salão.','Toque na fechadura da vitrine.'],
+ ['t_chaveiro','A fechadura tem um detalhe pequeno.','Passe a lupa na prova até achar um telefone.','No Telefone, disque 37-1180.'],
  ['e_pano','Alguém passou um pano no troféu.','Procure no Depósito.','Toque no pano, na prateleira do depósito.'],
  ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.']]},
 {n:'A chave reserva',m:[
@@ -79,6 +89,8 @@ const caps=[null,
 {n:'Por que hoje?',m:[
  ['z_recibo','Ter a chave não explica o motivo.','Abra a gaveta da Secretaria e monte o papel.','Troque os pedaços de lugar até o recibo aparecer inteiro.'],
  ['q_lucio_recibo','Há uma dívida com data marcada.','Pergunte a quem assinou.','Pergunte ao Lúcio sobre o recibo.'],
+ ['e_ficha','Que empresa é essa que emprestou o dinheiro?','Abra o Arquivo e pesquise o nome que está no recibo.','Pesquise “Crédito Fácil”.'],
+ ['t_credito','O recibo tem um telefone.','Ligue para quem emprestou.','No Telefone, disque 37-9090.'],
  ['z_linha','Falta pôr a noite em ordem.','Na Secretaria, toque no Mural do jantar.','Polimento, chave retirada, chave devolvida, sumiço.']]}];
 locais.secretaria.p.push({id:'noi',x:100,y:250,n:'Mural do jantar',pz:'linha',req:['q_lucio_recibo'],t:'O programa da noite, com horários. Dá para montar o que aconteceu.'});
 const resumo=[null,
@@ -870,10 +882,10 @@ const fechaduraG=()=>sombra(6,76,66,10)
  +C(0,-10,27,'url(#ouro)',K3())+C(0,-10,19,'#8f7232',K3(1.5))+C(0,-17,6.5,INK)+P('M-3.5 -14H3.5L6 6H-6Z',INK)
  +L('M-20 -20A23 23 0 0 1 -6 -32','#fff3cf',3,'opacity=".75"')+L('M-36 -58V30','#fff3cf',2,'opacity=".35"');
 
-const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
+const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+TX(24,182,14,'Tel. 37-9090','elite')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
 
 Object.assign(OBJ,{
-fechadura:()=>G(140,104,1.12,fechaduraG()),
+fechadura:()=>G(140,104,1.12,fechaduraG())+R(108,137,64,24,'#efe4cb',K3(1.5)+' rx="2"')+TX(140,147,8,'CHAVEIRO','elite','#5a2a1a','middle',700)+TX(140,157,9.5,'37-1180','elite','#8f1f2b','middle',700),
 vaso:()=>G(140,122,1,samambaia()),
 pano:()=>G(140,104,1.55,pano())});
 
@@ -909,6 +921,7 @@ trofeuc:()=>fundoC()+papelParede('#1e2633','#263142',600)+rodape(600)+ladrilho(6
 Object.assign(CAPA,{
 registro:['#2f3a4a',_fol(80,54,90,76,'#e3d5b4',-4,TX(0,-8,13,'CHAVE','elite',_t,'middle')+TX(0,18,18,'L.P.','elite',_v,'middle'))],
 recibo:['#3a2a2a',_fol(80,54,100,74,'#e3d5b4',5,TX(0,-6,13,'CRÉDITO','elite',_t,'middle')+TX(0,18,13,'amanhã','elite',_v,'middle'))],
+ficha:['#2f3a4a',_fol(80,54,96,78,'#e3d5b4',2,TX(0,-18,12,'REGISTRO','elite',_t,'middle')+TX(0,4,14,'CRÉDITO','elite',_v,'middle')+_lin(-36,16,72,2))],
 lembranca:['#33262d',_fol(80,54,80,78,'#f1e8d2',-3,TX(0,10,30,'20h10','cav','#27344f','middle'))]});
 
 /* peças das cenas narradas, comuns a todos os casos */

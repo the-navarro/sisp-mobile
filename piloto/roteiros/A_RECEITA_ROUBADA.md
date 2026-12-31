@@ -1,6 +1,6 @@
 # A Receita Roubada: roteiro de caso rápido
 
-**Para aprovar. Contém a solução.** Tamanho novo: 2 etapas, 3 suspeitos, 3 locais, 2 enigmas, 8 a 12 minutos.
+**Aprovado em 31/12. Contém a solução.** Tamanho novo: 2 etapas, 3 suspeitos, 3 locais, 2 enigmas, 8 a 12 minutos.
 🆕 = sugestão minha, não existia no caso antigo.
 
 ## 1. A história
@@ -87,7 +87,7 @@ Restaurante Sabor da Vovó, Piracicaba, sábado depois do almoço. O caderno com
 
 **Fechamento (narrador):** "Um avental, qualquer um veste." / "Resta saber quem estava perto o bastante para vesti-lo."
 
-## Telefone, arquivo e provas para examinar (acrescentados depois dos testes; para aprovar)
+## Telefone, arquivo e provas para examinar (aprovados em 31/12)
 
 Telefone e Arquivo entram na barra, no lugar do quadro de ligações.
 
