@@ -59,6 +59,10 @@ body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-selec
 .carimbo{position:absolute;z-index:4;left:50%;top:38%;font:700 38px/1 elite,monospace;color:#e2474f;border:5px solid #e2474f;border-radius:8px;padding:10px 16px 6px;letter-spacing:3px;background:#0b0e12b0;transform:translate(-50%,-50%) rotate(-12deg);animation:carimbo .35s ease-out}
 @keyframes carimbo{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.5);opacity:0}}
 
+/* escolha do detetive por imagem */
+.mn{padding:0;border:2px solid #33424a;border-radius:14px;overflow:hidden;background:linear-gradient(#3a4d57,#22303a);flex:none}.mn img,.mn svg{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;border-radius:0}.mn.on{border-color:#e6b659;box-shadow:0 0 0 2px #e6b659;background:linear-gradient(#5a5236,#2f2c20)}
+.prontos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.prontos .mn{aspect-ratio:188/216;width:100%}
+
 /* identidade do SISP */
 @font-face{font-family:lime;src:url(cormorant.woff2);font-display:swap}@font-face{font-family:pf;src:url(cormorant.woff2);font-display:swap}
 .bt.p{background:#d04a35}
