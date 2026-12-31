@@ -20,10 +20,11 @@ O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já apr
 
 - **Telefone** e **Arquivo público** ficam na barra, no lugar do quadro de ligações, como no Meia Verdade.
 - O número sempre está escrito em alguma prova. O Arquivo só pede nomes que o jogador já conhece.
-- Toda prova tem algo para fazer com a mão: lupa, caneta, virar o papel ou rever a gravação (`fonte/base-mexer.js`).
+- Toda prova tem algo para fazer com a mão: lupa ou gravação (`fonte/base-mexer.js`) e, nos papéis, um gesto próprio (`fonte/base-papel.js`).
+- **Documento não repete gesto dentro do mesmo caso** (pedido de 31/12: tocar em palavra sublinhada em todos cansa). Há oito: desamassar, passar páginas, limpar a sujeira, tirar o que está por cima, puxar para fora, levantar a folha, correr a régua e abrir as dobras. O gesto combina com o lugar da prova: toner na copiadora, graxa no ferro-velho.
 - **Cada prova é vista uma vez só** (pedido de 31/12: ler ou examinar de novo o que já foi coletado fica repetitivo). Ela é examinada na hora em que é encontrada. Depois, a tela Provas é só consulta, com tudo já anotado.
 - Prova que vem de enigma já entra examinada. Prova que só repete o que alguém acabou de contar leva `nota:1` e também entra pronta.
-- Telefone visto em uma prova aparece anotado na tela Telefone, pronto para ligar.
+- **Telefone em prova é recortado** (pedido de 31/12): a pessoa passa a tesoura, o papel fica com o rasgo e o pedaço vai para a tela Telefone, pronto para ligar.
 
 ## Regras de abertura (valem para todos)
 

@@ -20,13 +20,13 @@ marta:{n:'Marta Veiga',p:'Zeladora do clube',id:62,cap:1,fig:{g:'f',altura:'baix
   registro:{a:'Esse caderno fica na secretaria. Eu não mexo nele, não, sô.',b:84,s:'Calma.'}}}
 };
 const provas={
-fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',mexe:'lupa',acha:[[140,92,'Nenhum arranhão. Foi aberta com uma chave verdadeira.'],[140,149,'Uma etiqueta do chaveiro: 37-1180.']],txt:''},
+fechadura:{t:'Fechadura da vitrine',tipo:'objeto',arte:'fechadura',mexe:'lupa',tel:[106,135,68,28],acha:[[140,92,'Nenhum arranhão. Foi aberta com uma chave verdadeira.'],[140,149,'Uma etiqueta do chaveiro: 37-1180.']],txt:''},
 vaso:{t:'Vaso de samambaia',tipo:'objeto',arte:'vaso',mexe:'lupa',acha:[[140,163,'Barro inteiro, sem marca de pancada.'],[140,78,'Só folhas. Ninguém escondeu nada aqui.']],txt:''},
 pano:{t:'Pano de polir',tipo:'objeto',arte:'pano',mexe:'lupa',acha:[[87,98,'Restos dourados. É produto de polir metal.'],[186,116,'Já secou faz horas. Não foi usado há pouco.']],txt:''},
-registro:{t:'Registro da chave reserva',tipo:'recibo',mexe:'marca',acha:['A chave saiu às 20h10, no meio do jantar.','Duas iniciais: L.P.','Só voltou às 21h30. Uma hora e vinte depois.'],h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <u>20h10</u> · <u>L.P.</u></p><p>Devolvida: <u>21h30</u></p>'},
-recibo:{t:'Recibo de empréstimo',tipo:'recibo',mexe:'marca',acha:['Uma empresa de empréstimo. O Arquivo pode ter uma ficha.','O tesoureiro do clube deve dinheiro.','O prazo acaba amanhã.','Um telefone. Dá para ligar.'],h:'<p class="c"><u>CRÉDITO FÁCIL</u></p><p>Devedor: <u>Lúcio Prado</u></p><p>Juros altos</p><p>Vencimento: <u>amanhã</u></p><p class="c">Telefone <u>37-9090</u></p>'},
-ficha:{t:'Ficha da Crédito Fácil',tipo:'recibo',mexe:'marca',acha:['Penhor: a pessoa entrega a peça e sai com o dinheiro.','Aceitam ouro. O troféu é de ouro.'],h:'<p class="c"><b>REGISTRO DE EMPRESAS</b></p><p>Crédito Fácil<br>Empréstimos e <u>penhor</u></p><p>Aceita como garantia: <u>joias e peças de ouro</u></p>'},
-lembranca:{t:'O que Marta viu',nota:1,tipo:'papel',mexe:'marca',acha:['A mesma hora do registro da chave.','Ele disse que não saiu do salão.'],h:'<p>Às <u>20h10</u>, Marta viu Lúcio <u>sair da secretaria</u> com a chave reserva na mão.</p>'}
+registro:{t:'Registro da chave reserva',tipo:'recibo',mexe:'regua',acha:['A chave saiu às 20h10, no meio do jantar.','Duas iniciais: L.P.','Só voltou às 21h30. Uma hora e vinte depois.'],h:'<p class="c"><b>CHAVE RESERVA · VITRINE</b></p><p>Retirada: <u>20h10</u> · <u>L.P.</u></p><p>Devolvida: <u>21h30</u></p>'},
+recibo:{t:'Recibo de empréstimo',tipo:'recibo',mexe:'dobra',acha:['Uma empresa de empréstimo. O Arquivo pode ter uma ficha.','O tesoureiro do clube deve dinheiro.','O prazo acaba amanhã.','Um telefone. Dá para ligar.'],h:'<p class="c"><u>CRÉDITO FÁCIL</u></p><p>Devedor: <u>Lúcio Prado</u></p><p>Juros altos</p><p>Vencimento: <u>amanhã</u></p><p class="c">Telefone <u>37-9090</u></p>'},
+ficha:{t:'Ficha da Crédito Fácil',tipo:'recibo',mexe:'limpa',suja:'poeira',acha:['Penhor: a pessoa entrega a peça e sai com o dinheiro.','Aceitam ouro. O troféu é de ouro.'],h:'<p class="c"><b>REGISTRO DE EMPRESAS</b></p><p>Crédito Fácil<br>Empréstimos e <u>penhor</u></p><p>Aceita como garantia: <u>joias e peças de ouro</u></p>'},
+lembranca:{t:'O que Marta viu',nota:1,tipo:'papel',mexe:'solta',risco:'texto',acha:['A mesma hora do registro da chave.','Ele disse que não saiu do salão.'],h:'<p>Às <u>20h10</u>, Marta viu Lúcio <u>sair da secretaria</u> com a chave reserva na mão.</p>'}
 };
 const locais={
 salao:{n:'Salão do clube',d:'A vitrine do troféu, fechada e vazia.',cap:1,arte:'salao',p:[

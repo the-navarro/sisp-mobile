@@ -1,7 +1,7 @@
 # Monta um caso (jogo.js e estilo.css) a partir do motor comum e da pasta do caso.
 # Uso: python3 piloto/fonte/montar.py [caso]     (sem nome, monta todos os casos de fonte/casos/)
 # Comum a todos: base-jogo.js, base-arte.js, base-cenas.js, base-ligacao.js, base-delegacia.js (telefone e arquivo),
-# base-mexer.js (provas para examinar), base-tipos.js, base-estilo.css.
+# base-mexer.js (provas para examinar), base-papel.js e base-papel.css (documentos e recorte do telefone), base-tipos.js, base-estilo.css.
 # De cada caso, em fonte/casos/<caso>/: caso.json (textos de tela), caso.js, enigmas.js, arte.js, cenas.js.
 import re, json, sys, pathlib, subprocess
 F = pathlib.Path(__file__).resolve().parent
@@ -76,14 +76,16 @@ troca("const IC={", "const IC={arquivo:'M4 7h16v13H4zM4 7l2-3h12l2 3M9 12h6',")
 a = s.index('V.fone={'); b = s.index('/* ---------- quadro', a)
 s = s[:a] + base('base-delegacia.js') + s[b:]
 # provas para examinar
-troca('function modalProva(k){', base('base-mexer.js')+'function modalProva(k){')
+troca('function modalProva(k){', base('base-papel.js')+base('base-mexer.js')+'function modalProva(k){')
+troca("function modalProva(k){const v=K.provas[k];if(!v)return;", "function modalProva(k){const v=K.provas[k];if(!v)return;cxT.textContent='';")
 troca("else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;", "else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;\n else if(v.mexe)h+=examinar(k)?mexeH(k):consultaH(k);")
 troca("q()}});if(vista.n==='provas')desenha();", "q()}},{sai:()=>{if(agora)poe('ex/'+k+'/t',1)}});if(vista.n==='provas')desenha();")
+troca("if(z){const o=$('#ouv',e),", "if(z){if(this.pz.ev&&K.provas[this.pz.ev].mexe)recorta(this.pz.ev,e);const o=$('#ouv',e),")
 # o enigma resolvido já mostra a prova inteira: ela não volta como novidade
 troca("const vistas=()=>new Set(guarda.get('vistas_'+cod,[]));", "const vistas=()=>new Set([...guarda.get('vistas_'+cod,[]),...Object.keys(K.provas).filter(k=>K.provas[k].nota||veioDeEnigma(k))]);")
 troca("</div>`:q.ev?(K.provas[q.ev].arte?", "</div>`:q.ev&&K.provas[q.ev].mexe?consultaH(q.ev):q.ev?(K.provas[q.ev].arte?")
 troca('<div class="corpo" style="display:flex;flex-direction:column;justify-content:center"><div style="background:#0b1215f2;', '<div class="corpo" style="display:flex;flex-direction:column"><div style="margin:auto 0;background:#0b1215f2;')
-troca("modal(h,d=>{const o=$('#ouvir',d);", "const agora=v.mexe&&examinar(k);modal(h,d=>{if(agora)mexeOn(k,d);const o=$('#ouvir',d);")
+troca("modal(h,d=>{const o=$('#ouvir',d);", "const agora=v.mexe&&examinar(k);modal(h,d=>{if(agora)mexeOn(k,d);else if(v.mexe)recorta(k,d);const o=$('#ouvir',d);")
 troca("<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')", "<b>${K.provas[k].t}</b></button>`).join('')}</div></div>`+barra('provas')")
 troca("i++;mostra()}},1100)", "i++;mostra()}},600)")
 
@@ -172,11 +174,9 @@ h3{color:#8b95a5}
 .exa{display:block;margin:-6px 10px 10px;color:#3fd0c0;font-size:13px}
 .lup{position:relative;overflow:hidden;border-radius:14px;touch-action:none;cursor:none;user-select:none}.lup>svg{display:block;width:100%}
 .lente{position:absolute;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #c79a4b;box-shadow:0 0 0 2px #17100c,0 8px 20px #000c;pointer-events:none;background:#23160e}.lente svg{position:absolute;max-width:none;border-radius:0}
-.gr{font:inherit;color:inherit;background:none;border:0;padding:5px 3px;margin:-5px 0;border-radius:6px;text-decoration:underline dotted #8a6f35 2px;text-underline-offset:4px;cursor:pointer;text-align:inherit;position:relative}
-.gr.on{text-decoration:none}.gr.on:after{content:"";position:absolute;inset:1px -6px;border:2.5px solid #b8323f;border-radius:50%;transform:rotate(-2deg);pointer-events:none}
 .falta{color:#a9b3b5;margin:12px 0 8px;font-size:15px}.falta b{color:#3fd0c0}
 .achado{border-left:3px solid #3fd0c0;background:#10191d;border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0;line-height:1.4}.achado.vazio{border-left-color:#26343a;background:#0d1417;color:transparent;user-select:none}.achado.novo{animation:chega .35s ease-out}@keyframes chega{from{opacity:0;transform:translateY(8px)}}
-.folha{display:grid;perspective:900px}.folha .papel{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}.folha .vs{transform:rotateY(180deg)}.folha.virada .papel{transform:rotateY(-180deg)}.folha.virada .vs{transform:none}.folha:not(.virada) .vs,.folha.virada .papel:not(.vs){pointer-events:none}
+.folha{display:grid;perspective:900px}
 .ficha h4{margin:0 0 6px;font:700 18px elite,monospace}
 /* enigmas de A Última Vitrine */
 .acs{display:flex;gap:14px;width:100%;text-align:left;color:#9fe0c4;padding:10px;border:1.5px solid transparent;border-radius:8px;font:inherit;min-height:48px;align-items:center}.acs b{min-width:58px;font-size:18px}.acs small{display:block;color:#6fa58f;font-size:14px}.acs.on{border-color:#ffcf6a;color:#ffe3a0;background:#2a210c}
@@ -185,4 +185,5 @@ h3{color:#8b95a5}
 .visor.liga{animation:tocando .5s ease-in-out infinite alternate}@keyframes tocando{from{opacity:.45}}
 #app,html,body{background:#0e1116}
 """
+css += (F/'base-papel.css').read_text()
 (P/'estilo.css').write_text(css)
