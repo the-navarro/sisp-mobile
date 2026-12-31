@@ -28,15 +28,16 @@ entre('const SONS=', 'const SOM_ARQ=', "const FEM=()=>{try{return JSON.parse(loc
 entre('const SOM_ARQ=', '/* banco de mentirinha', '')
 entre(' fala(k,fim){', ' volta(){', """ fala(k,fim){this.cala();const arq=arqVoz(k);if(!cfg.vozes||!arq)return null;const u=this.el||(this.el=new Audio()),v=this.voz={k};if(this.m)this.m.gain.setTargetAtTime(cfg.musica?.16:0,this.ac.currentTime,.3);
   const f=()=>{if(this.voz!==v)return;this.voz=null;this.volta();fim&&fim()};u.onended=f;
-  const toca=s=>{let foi=0;const ruim=()=>{if(foi++||this.voz!==v)return;s===arq?f():toca(arq)};u.onerror=ruim;u.src=s;u.play().catch(ruim)};toca(PRONTAS[arq]||arq);return v},
+  const toca=s=>{let foi=0;const ruim=()=>{if(foi++||this.voz!==v)return;s===RAIZ+arq?f():toca(RAIZ+arq)};u.onerror=ruim;u.src=s;u.play().catch(ruim)};toca(PRONTAS[arq]||RAIZ+arq);return v},
 """)
 entre('const FEM=', 'const SOM_ARQ=' if 'const SOM_ARQ=' in s else '/* banco de mentirinha', """const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
+const RAIZ=document.currentScript?new URL('.',document.currentScript.src).href:'';
 const VOZES='VOZES_AQUI'.split(' ');
 const APELIDO=APELIDOS_AQUI;
 /* as falas são baixadas logo que o jogo abre, com as cenas na frente, para começarem na hora certa */
 const PRONTAS={};setTimeout(async()=>{const l=VOZES.filter(Boolean).sort((a,b)=>(b.startsWith('cena_intro')-a.startsWith('cena_intro'))||(b.startsWith('cena')-a.startsWith('cena')));
- const um=async()=>{for(let n;n=l.shift();){try{const r=await fetch('voz/'+n+'.mp3');if(r.ok)PRONTAS['voz/'+n+'.mp3']=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch{}}};um();um();um();um()},0);
+ const um=async()=>{for(let n;n=l.shift();){try{const r=await fetch(RAIZ+'voz/'+n+'.mp3');if(r.ok)PRONTAS['voz/'+n+'.mp3']=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch{}}};um();um();um();um()},0);
 const arqVoz=k=>{const n=APELIDO[k]||(/^conf\\/\\d$/.test(k)?'conf_'+(+k.slice(5)+1):k.replace(/\\//g,'_'));return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 """)
 s = s.replace('mvs_', 'sispp_')
@@ -132,9 +133,27 @@ if 'capa_arte' in C:                       # capa própria, quando mostrar o ros
     troca('return capaSVG()+`', 'return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice">${CEN.'+C['capa_arte']+'()}</svg><svg style="position:absolute;left:0;top:0;width:390px;height:60px" viewBox="0 0 390 60">${SELO[K.tipo]||``}</svg><div style="position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(#0000,#05070aee 60%)"></div>`+`')
 troca('O promotor devolveu o caso.', 'O juiz devolveu o caso.')
 troca("t+' minutos'", "t+(t===1?' minuto':' minutos')")
+
+# todos os casos na mesma página (piloto/index.html): o detetive é criado uma vez e vale para todos
+troca("set(k,v){try{", "set(k,v){if(k==='fig')setTimeout(()=>{try{localStorage.setItem('sispp_rosto',rosto(limpaFig(guarda.get('fig',DUO[0])),56,56))}catch{}});try{")
+troca("const semBanco=", """const HUB=(()=>{try{return window.SISP_HUB||parent.SISP_HUB||null}catch{return null}})();
+const temDetetive=()=>guarda.get('nome')&&guarda.get('fig'),novoCaso=()=>temDetetive()?criaSala(perfil(),4):abre('detetive',{vai:'criar'});
+const paraCasos=()=>{Som.cala();HUB.volta()};
+const semBanco=""")
+troca("const vai=()=>abre('detetive',{vai:'criar'});", "const vai=novoCaso,cs=$('#casos',e);if(cs)cs.onclick=paraCasos;")
+troca('<button class="link" id="aj">Ajustes</button></div></div>`}', '<button class="link" id="aj">Ajustes</button>${HUB?`<button class="link" id="casos">Todos os casos</button>`:``}</div></div>`}')
+troca('id="sair">Sair para a tela inicial</button>`:', 'id="sair">Sair para a tela inicial</button>${HUB?`<button class="bt s" id="outro">Escolher outro caso</button>`:``}`:')
+troca("const s=$('#sair',d);if(s)", "const o=$('#outro',d);if(o)o.onclick=paraCasos;const s=$('#sair',d);if(s)")
+troca("guarda.set('feitos',", "guarda.set('feito"+C['guardar']+"',n);guarda.set('feitos',")
+troca('id="sa">Voltar ao início</button></div>`}', 'id="sa">${HUB?`Escolher outro caso`:`Voltar ao início`}</button></div>`}')
+troca("$('#sa',e).onclick=()=>{sai();abre('inicio')}", "$('#sa',e).onclick=()=>{sai();HUB?paraCasos():abre('inicio')}")
+# aberto pelo botão "Meu detetive" da página de casos: guarda e volta para lá
+troca("$('#ok',e).onclick=async()=>{salva();", "const vt=$('[data-v=\"inicio\"]',e);if(HUB&&HUB.abre==='detetive'&&vt)vt.onclick=paraCasos;\n  $('#ok',e).onclick=async()=>{salva();")
+troca("abre('inicio')}}}};", "HUB&&HUB.abre==='detetive'?paraCasos():abre('inicio')}}}};")
+troca("abre('inicio');\n\nif(window.MV_TESTE)", "HUB&&HUB.abre==='detetive'?abre('detetive'):abre('inicio');if(HUB){HUB.pronto();if(temDetetive())guarda.set('fig',limpaFig(guarda.get('fig')))}\n\nif(window.MV_TESTE)")
+s=s.replace('K.guardar||\'\'','0') if 0 else s
 assert 'alice.fig' not in s.split('const CASOS=')[1]
 P.mkdir(exist_ok=True); (P/'jogo.js').write_text(s)
-if P != F.parent: (P/'cormorant.woff2').write_bytes((F.parent/'cormorant.woff2').read_bytes())
 
 css = (F/'base-estilo.css').read_text()
 css = re.sub(r'@font-face\{[^}]*\}', '', css)

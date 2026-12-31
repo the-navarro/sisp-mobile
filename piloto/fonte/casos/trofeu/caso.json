@@ -4,7 +4,7 @@
   "O Sumiço",
   "do Troféu"
  ],
- "saida": "..",
+ "saida": "../trofeu",
  "guardar": "",
  "entrar": "Entrar no clube",
  "culpado": "lucio",
@@ -21,5 +21,5 @@
   "lig/marta": "lig",
   "marta/q/lembrou": "fala"
  },
- "subtitulo": "SISP · caso piloto"
+ "subtitulo": "SISP · Primeiro caso"
 }

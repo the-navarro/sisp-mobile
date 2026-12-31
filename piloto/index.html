@@ -1,1 +1,68 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>SISP · O Sumiço do Troféu</title><meta name="claude:search" content="Jogo de detetive para celular, para uma pessoa: o caso do troféu que sumiu de uma vitrine. Procure pistas com a lanterna, interrogue observando os batimentos, resolva enigmas e confronte o culpado."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06090c"><link rel="stylesheet" href="estilo.css"></head><body><div id="app"></div><noscript>Este jogo precisa de JavaScript.</noscript><script src="jogo.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>SISP · Casos</title>
+<meta name="claude:search" content="Jogo de detetive para celular, para uma pessoa, com vários casos numa página só. Crie o detetive uma vez, escolha um caso, examine provas, interrogue, ligue, pesquise no arquivo e acuse o culpado.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1116">
+<style>
+@font-face{font-family:lime;src:url(trofeu/cormorant.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0e1116;color:#f3e6ca;color-scheme:dark;font:17px/1.4 Arial,Helvetica,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #e6b659;outline-offset:3px}
+main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+h1{font:600 40px/1.05 lime,Georgia,serif;margin:20px 0 16px}
+#det{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px 14px 8px 8px;border:1px solid #33424a;border-radius:18px;background:#131a1f}
+#rosto{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#22303a;border:2px solid #e6b659}
+#rosto>*{display:block;width:100%;height:100%}
+#det b{display:block;font-size:19px;overflow-wrap:anywhere}#det small{font-size:15px;color:#a9b3b5}
+#det>span:nth-child(2){flex:1}#det u{color:#e6b659;font-size:15px;text-underline-offset:3px}
+.caso{display:block;position:relative;width:100%;height:232px;border-radius:20px;overflow:hidden;margin-bottom:16px;background:#1a232a center top/cover;border:1px solid #33424a}
+.caso:active{transform:scale(.985)}
+.caso:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#05080be8 78%)}
+.caso>*{position:absolute;z-index:1}
+.tipo{left:0;top:0;padding:8px 26px 8px 16px;font-weight:700;font-size:14px;color:#0b1a1a;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
+.est{right:12px;top:10px;padding:5px 12px;border-radius:99px;background:#05080be0;font-size:14px}
+.dt{left:18px;right:18px;bottom:15px}.dt b{display:block;font:600 34px/1.05 lime,Georgia,serif}.dt span{display:block;color:#d9d2bf;font-size:15px;margin-top:4px}
+#jogo{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0e1116}
+#abre{position:fixed;inset:0;display:grid;place-items:center;background:#0e1116;font-size:18px;color:#a9b3b5}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.caso:active{transform:none}}
+</style></head><body>
+<main id="lista"><button id="det"><span id="rosto"></span><span><b id="nome"></b><small id="sub"></small></span><u id="mud"></u></button>
+<h1>Qual caso?</h1><div id="casos"></div></main>
+<div id="abre" hidden>Abrindo...</div>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script>
+(()=>{
+const CASOS=[
+ {p:'vitrine',g:'_vitrine',n:'A Última Vitrine',t:'COMUM',c:'#e6a92f',s:'Um assalto sem porta arrombada e sem imagem. 25 a 35 minutos.'},
+ {p:'receita',g:'_receita',n:'A Receita Roubada',t:'RÁPIDO',c:'#3fd0c0',s:'Um caderno sai de uma gaveta trancada. 8 a 12 minutos.'},
+ {p:'trofeu',g:'',n:'O Sumiço do Troféu',t:'PRIMEIRO CASO',c:'#c9d3d6',s:'Um troféu some de uma vitrine sem arrombamento. Uns 15 minutos.'}
+];
+const $=i=>document.getElementById(i),le=k=>{try{return JSON.parse(localStorage.getItem('sispp_'+k))}catch{return null}},cru=k=>{try{return localStorage.getItem('sispp_'+k)}catch{return null}};
+const lembra=v=>{try{v?sessionStorage.setItem('sispp_aberto',v):sessionStorage.removeItem('sispp_aberto')}catch{}},lembrado=()=>{try{return sessionStorage.getItem('sispp_aberto')}catch{return null}};
+let quadro=null,direto=false,rel=0;
+const estado=c=>le('sala'+c.g)?'Em andamento':le('feito'+c.g)!==null?'Resolvido':'';
+function desenha(){
+ const nome=le('nome');$('nome').textContent=nome||'Criar meu detetive';$('sub').textContent=nome?'O mesmo em todos os casos':'Uma vez só, vale para todos';$('mud').textContent=nome?'Mudar':'';$('rosto').innerHTML=cru('rosto')||'';
+ $('casos').innerHTML=CASOS.map((c,i)=>`<button class="caso" data-i="${i}" style="background-image:url(capas/${c.p}.jpg)"><span class="tipo" style="background:${c.c}">${c.t}</span>${estado(c)?`<span class="est">${estado(c)}</span>`:''}<span class="dt"><b>${c.n}</b><span>${c.s}</span></span></button>`).join('');
+ document.querySelectorAll('.caso').forEach(b=>b.onclick=()=>abre(CASOS[b.dataset.i].p));
+}
+function abre(p,modo){
+ window.SISP_HUB.abre=modo||'';lembra(modo?'':p);$('lista').hidden=true;$('abre').hidden=false;
+ quadro=document.createElement('iframe');quadro.id='jogo';quadro.title='Jogo';quadro.allow='autoplay; fullscreen';quadro.style.visibility='hidden';
+ const meu=quadro;quadro.onload=()=>{rel=setTimeout(()=>meu===quadro&&!direto&&semQuadro(p),2500)};
+ quadro.src=p+'/index.html';document.body.append(quadro);
+}
+/* se o quadro não abrir, o caso roda direto nesta página */
+function semQuadro(p){
+ if(quadro)quadro.remove();quadro=null;direto=true;document.querySelectorAll('style').forEach(s=>s.remove());$('lista').remove();$('abre').remove();
+ const c=document.createElement('link');c.rel='stylesheet';c.href=p+'/estilo.css';document.head.append(c);
+ const a=document.createElement('div');a.id='app';document.body.append(a);const s=document.createElement('script');s.src=p+'/jogo.js';document.body.append(s);
+}
+window.SISP_HUB={abre:'',
+ pronto(){clearTimeout(rel);if(quadro){quadro.onload=null;quadro.style.visibility='';quadro.focus();$('abre').hidden=true}},
+ volta(){lembra('');if(direto)return location.reload();setTimeout(()=>{if(quadro)quadro.remove();quadro=null;$('abre').hidden=true;$('lista').hidden=false;desenha()},0)}};
+$('det').onclick=()=>abre('vitrine','detetive');
+desenha();const u=CASOS.find(c=>c.p===lembrado());if(u)abre(u.p);
+})();
+</script></body></html>
