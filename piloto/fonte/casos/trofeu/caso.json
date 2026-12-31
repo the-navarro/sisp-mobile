@@ -1,0 +1,24 @@
+{
+ "titulo": "O Sumiço do Troféu",
+ "capa": [
+  "O Sumiço",
+  "do Troféu"
+ ],
+ "saida": "..",
+ "guardar": "",
+ "entrar": "Entrar no clube",
+ "culpado": "lucio",
+ "fundo_confronto": "${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}",
+ "reage": "Ele responde...",
+ "erro_prova": "Isso não prova que é mentira. Ele se anima.",
+ "quase": "Ele pegou o casaco para ir embora. Marta parou na porta. Você ganhou mais uma chance.",
+ "avisos": [
+  "Ele ficou mais confiante.",
+  "Ele já está olhando para a porta.",
+  "Mais um erro e ele vai embora."
+ ],
+ "vozes": {
+  "lig/marta": "lig",
+  "marta/q/lembrou": "fala"
+ }
+}

@@ -75,7 +75,8 @@ const confronto=[
  ['Eu não saí do salão o jantar inteiro.',['pano','vaso','lembranca','fechadura'],'lembranca','Às 20h10 a Marta viu o senhor saindo da secretaria com a chave.'],
  ['Peguei a chave só pra ver a fechadura, e devolvi.',['registro','pano','recibo','vaso'],'registro','Devolveu às 21h30. Uma hora e vinte para olhar uma fechadura?'],
  ['E por que eu ia querer um troféu, detetive?',['lembranca','fechadura','registro','recibo'],'recibo','O seu empréstimo vence amanhã.']];
+const ligacoes=[{de:'marta',cap:2,req:['z_registro'],marca:'t_marta',pergunta:'lembrou',expr:'receio',fala:'Detetive, é a Marta, do clube de xadrez. Lembrei de uma coisa, uai. Preciso falar pessoalmente, por telefone não, sô.',ir:'Ir falar com a Marta'}];
 const der={e_registro:'z_registro',e_recibo:'z_recibo'};
 const nec={};
 const extra=['c_lucio_fechadura','c_lucio_pano','c_lucio_lembranca','c_marta_registro','e_vaso'];
-return{num:4,fuga:1,confronto,nome:'O Sumiço do Troféu',sub:'Um troféu some de uma vitrine sem arrombamento.',arteCapa:'salaoc',tempo:'Uns quinze minutos',base:'Na delegacia',crTxt:'O que se sabe, ou o que disseram, sobre a noite do jantar.',pessoas,provas,locais,fones,arquivo,caps,resumo,cenas,fim,crono,solucao,der,nec,extra}})();
+return{num:4,fuga:1,confronto,nome:'O Sumiço do Troféu',sub:'Um troféu some de uma vitrine sem arrombamento.',arteCapa:'salaoc',tempo:'Uns quinze minutos',base:'Na delegacia',crTxt:'O que se sabe, ou o que disseram, sobre a noite do jantar.',pessoas,provas,locais,fones,arquivo,caps,resumo,cenas,fim,crono,solucao,der,nec,extra,ligacoes}})();

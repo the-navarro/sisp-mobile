@@ -3,7 +3,8 @@
 const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
 const VOZES='cena_certo_0 cena_certo_1 cena_certo_2 cena_certo_3 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_f2_2 cena_f3_0 cena_f3_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4 cena_intro_5 cena_intro_6 conf_1 conf_2 conf_3 conf_4 fala lig lucio_c_fechadura lucio_c_lembranca lucio_c_pano lucio_nada lucio_oi lucio_q_chave lucio_q_onde lucio_q_recibo marta_c_fechadura marta_c_pano marta_c_registro marta_nada marta_oi marta_q_jantar'.split(' ');
-const arqVoz=k=>{let n=k==='lig/marta'?'lig':k==='marta/q/lembrou'?'fala':/^conf\/\d$/.test(k)?'conf_'+(+k.slice(5)+1):/^(marta|lucio|cena)\/\w+(\/\w+)?$/.test(k)?k.replace(/\//g,'_'):null;return VOZES.includes(n)?'voz/'+n+'.mp3':null};
+const APELIDO={"lig/marta": "lig", "marta/q/lembrou": "fala"};
+const arqVoz=k=>{const n=APELIDO[k]||(/^conf\/\d$/.test(k)?'conf_'+(+k.slice(5)+1):k.replace(/\//g,'_'));return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 /* banco de mentirinha: guarda a partida no próprio navegador, com a mesma forma do Firebase */
 const firebase=(()=>{const CH='sispp_partida';let raiz={};try{raiz=JSON.parse(localStorage.getItem(CH))||{}}catch{}
  const T={TIMESTAMP:{'.sv':'t'},increment:n=>({'.sv':n})},cop=v=>v===undefined?null:JSON.parse(JSON.stringify(v)),par=p=>p.split('/').filter(Boolean),ouv=[];
@@ -94,10 +95,11 @@ const confronto=[
  ['Eu não saí do salão o jantar inteiro.',['pano','vaso','lembranca','fechadura'],'lembranca','Às 20h10 a Marta viu o senhor saindo da secretaria com a chave.'],
  ['Peguei a chave só pra ver a fechadura, e devolvi.',['registro','pano','recibo','vaso'],'registro','Devolveu às 21h30. Uma hora e vinte para olhar uma fechadura?'],
  ['E por que eu ia querer um troféu, detetive?',['lembranca','fechadura','registro','recibo'],'recibo','O seu empréstimo vence amanhã.']];
+const ligacoes=[{de:'marta',cap:2,req:['z_registro'],marca:'t_marta',pergunta:'lembrou',expr:'receio',fala:'Detetive, é a Marta, do clube de xadrez. Lembrei de uma coisa, uai. Preciso falar pessoalmente, por telefone não, sô.',ir:'Ir falar com a Marta'}];
 const der={e_registro:'z_registro',e_recibo:'z_recibo'};
 const nec={};
 const extra=['c_lucio_fechadura','c_lucio_pano','c_lucio_lembranca','c_marta_registro','e_vaso'];
-return{num:4,fuga:1,confronto,nome:'O Sumiço do Troféu',sub:'Um troféu some de uma vitrine sem arrombamento.',arteCapa:'salaoc',tempo:'Uns quinze minutos',base:'Na delegacia',crTxt:'O que se sabe, ou o que disseram, sobre a noite do jantar.',pessoas,provas,locais,fones,arquivo,caps,resumo,cenas,fim,crono,solucao,der,nec,extra}})();
+return{num:4,fuga:1,confronto,nome:'O Sumiço do Troféu',sub:'Um troféu some de uma vitrine sem arrombamento.',arteCapa:'salaoc',tempo:'Uns quinze minutos',base:'Na delegacia',crTxt:'O que se sabe, ou o que disseram, sobre a noite do jantar.',pessoas,provas,locais,fones,arquivo,caps,resumo,cenas,fim,crono,solucao,der,nec,extra,ligacoes}})();
 const CASO1=CASO4,CASO2=CASO4;
 let U=0;const fid=()=>'u'+(++U);
 const PELE=['#f3d0b2','#e2ab82','#c58a5c','#9a5f3a','#6f4329','#4a2c1d','#f7dfcb','#d49a6c'];
@@ -792,12 +794,7 @@ fita:['#4a0f16',R(36,20,88,66,'#8d9499',`rx="4" stroke="${_t}" stroke-width="3"`
 linha:['#2f4a3a',L('M22 52H140','#efe6d0',5)+[0,1,2,3,4].map(i=>C(28+i*27,52,9,['#e6b659','#8fc0cc','#d8404c','#8be09b','#efc3cf'][i],`stroke="${_t}" stroke-width="3"`)+_lin(18+i*27,i%2?70:28,20,2,'#efe6d0',7)).join('')]});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* cores dos retratos do SISP (PDX.lucio e PDX.marta) no boneco do formato solo */
-PELE[8]='#d6ad8a';PELE[9]='#c49470';
-Object.assign(CABELO,{sispLucio:'#9c9c9c',sispMarta:'#a8a8ac'});
-Object.assign(COR,{sispColete:'#6b5a46',sispAvental:'#5e7a8a'});
-
-/* desenhos do caso, no traço do Meia Verdade: contorno de tinta, um lado na sombra, cores fechadas */
+/* desenhos comuns a todos os casos, no traço do Meia Verdade: contorno de tinta, um lado na sombra, cores fechadas */
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="ouro" x1="0" x2="1"><stop offset="0" stop-color="#6e5120"/><stop offset=".22" stop-color="#b8913f"/><stop offset=".34" stop-color="#ead394"/><stop offset=".5" stop-color="#b08a3a"/><stop offset=".78" stop-color="#77581f"/><stop offset=".92" stop-color="#9a7a34"/><stop offset="1" stop-color="#4d3814"/></linearGradient>
 <linearGradient id="mad" x1="0" x2="1"><stop offset="0" stop-color="#6a4126"/><stop offset=".45" stop-color="#54311c"/><stop offset="1" stop-color="#2c180d"/></linearGradient>
@@ -807,6 +804,30 @@ const K3=(w=3)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
 const sombra=(x,y,rx,ry=8,o=.45)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o}" filter="url(#b6)"/>`;
 const caixa=(x,y,w,h,f,e=K3())=>R(x,y,w,h,f,e)+R(x+w*.66,y+2,w*.34-2,h-4,'#000','opacity=".22"');
 
+const samambaia=()=>sombra(0,72,46)+[[-96,-30],[-72,-68],[-40,-92],[-6,-104],[30,-90],[64,-72],[94,-34],[-84,8],[82,6]].map(([a,b],i)=>{const q=t=>[2*(1-t)*t*a*.35+t*t*a,2*(1-t)*t*(b-46)+t*t*b];
+  return L(`M0 0Q${a*.35} ${b-46} ${a} ${b}`,'#1f3a28',3)+[.18,.3,.42,.54,.66,.78,.9].map(t=>{const[px,py]=q(t),s=15*(1-t)+5;return P(`M${px} ${py}q${-s} ${-s*.2} ${-s*1.15} ${s*.75}q${s*.9} ${s*.1} ${s*1.15} ${-s*.75}q${s} ${-s*.2} ${s*1.15} ${s*.75}q${-s*.9} ${s*.1} ${-s*1.15} ${-s*.75}Z`,i%2?'#33603f':'#44754c',K3(1))}).join('')}).join('')
+ +P('M-34 6H34L25 70H-25Z','url(#barro)',K3())+R(-40,-4,80,14,'url(#barro)',K3()+' rx="3"')+L('M-28 26H28','#4e2618',2,'opacity=".7"');
+
+/* caderno de chaves aberto */
+const caderno=()=>sombra(0,24,66,8)+P('M-66 -16L-2 -10L2 -10L66 -16L74 22L2 28L-2 28L-74 22Z','#3a1d16',K3())+P('M-62 -18C-40 -26 -16 -20 0 -10V22C-18 14 -44 12 -68 18Z','#e3d5b4',K3(2))+P('M62 -18C40 -26 16 -20 0 -10V22C18 14 44 12 68 18Z','#cbbb97',K3(2))
+ +[0,1,2,3].map(i=>L(`M${-52+i} ${-12+i*7}q20 -5 42 2M${10} ${-4+i*6}q22 -9 ${42+i} -7`,'#7d6f55',1.2)).join('')+L('M22 -16l8 8 -5 5 9 9','#5a4a34',1.6)+L('M-30 26q10 14 4 26','#a3222f',3);
+const chave=(x,y,k=1,r=0)=>G(x,y,k,C(0,0,9,'none',`stroke="${INK}" stroke-width="7"`)+C(0,0,9,'none','stroke="#b8913f" stroke-width="4"')+P('M-2.5 9H2.5V30H9V35H2.5V38H8V43H-2.5Z','#b8913f',K3(1.5)),r);
+const papel=(x,y,w,h,r,b='')=>G(x,y,1,R(-w/2+3,-h/2+4,w,h,'#000','opacity=".35"')+R(-w/2,-h/2,w,h,'#e3d5b4',K3(2))+b,r);
+const tabua=(x,y,w,s)=>sombra(x+w/2,y+s+10,w/2,7,.5)+caixa(x,y,w,s,'url(#mad)')+L(`M${x+3} ${y+3}H${x+w-4}`,'#a9754b',1.5,'opacity=".55"');
+const frasco=(x,y,w,h,c,rot=1)=>sombra(x+w/2,y+h,w*.7,4)+R(x+w*.3,y-12,w*.4,14,'#2a2d31',K3(2))+R(x,y,w,h,c,K3(2.5)+' rx="7"')+R(x+w*.62,y+3,w*.34,h-6,'#000','opacity=".28" rx="4"')+(rot?R(x+4,y+h*.42,w-8,h*.3,'#d9ccac',K3(1.2))+R(x+8,y+h*.5,w-18,2,'#5a4a34')+R(x+8,y+h*.6,w-24,2,'#5a4a34'):'')+L(`M${x+6} ${y+7}V${y+h*.34}`,'#fff',2,'opacity=".3"');
+const rodape=(y)=>R(0,y,390,13,'#1f1713')+L(`M0 ${y+2}H390`,'#6b4a2c',1.5,'opacity=".6"');
+const lambri=(y,h,c='url(#mad)')=>R(0,y,390,h,c)+[0,1,2,3,4].map(i=>R(12+i*78,y+14,60,h-28,'none','stroke="#1f1009" stroke-width="3"')+L(`M${15+i*78} ${y+17}H${69+i*78}M${15+i*78} ${y+17}V${y+h-18}`,'#8a5a36',1.2,'opacity=".6"')).join('')+R(0,y-8,390,11,'#6b4527',K3(2));
+const taboas=(y)=>R(0,y,390,760-y,'#2e1e14')+[...Array(9)].map((_,i)=>L(`M${195+(i-4)*44} ${y}L${195+(i-4)*110} 760`,'#1a100a',2.5)).join('')+[...Array(5)].map((_,i)=>L(`M${(i*131)%300+20} ${y+30+i*46}q30 5 62 0`,'#47301f',2,'opacity=".8"')).join('');
+const ladrilho=(y)=>R(0,y,390,760-y,'#1c1f26')+[...Array(6)].map((_,r)=>[...Array(12)].map((_,i)=>{const a=y+r*r*4+r*30,b=y+(r+1)*(r+1)*4+(r+1)*30,xa=c=>195+(c-6)*(34+(a-y)*.17),xb=c=>195+(c-6)*(34+(b-y)*.17);return (r+i)%2?P(`M${xa(i)} ${a}H${xa(i+1)}L${xb(i+1)} ${b}H${xb(i)}Z`,'#3b3f48'):''}).join('')).join('')+R(0,y,390,760-y,'url(#gb)','opacity=".5"');
+const papelParede=(c,l,h)=>R(0,0,390,h,c)+[...Array(14)].map((_,i)=>R(i*30+4,0,9,h,l,'opacity=".5"')+[...Array(9)].map((_,j)=>P(`M${i*30+23} ${30+j*56+(i%2)*28}l5 8l-5 8l-5 -8Z`,l)).join('')).join('');
+const fotoQ=(x,y,w,h)=>R(x,y,w,h,'url(#ouro)',K3(2.5))+R(x+5,y+5,w-10,h-10,'#22262e')+C(x+w/2,y+h*.42,w*.14,'#8d8674')+P(`M${x+w*.2} ${y+h-5}C${x+w*.24} ${y+h*.56} ${x+w*.76} ${y+h*.56} ${x+w*.8} ${y+h-5}Z`,'#565a63');
+const fundoC=()=>R(0,0,W0,H0,'#0e1116');
+/* cores dos retratos do SISP (PDX.lucio e PDX.marta) no boneco do formato solo */
+PELE[8]='#d6ad8a';PELE[9]='#c49470';
+Object.assign(CABELO,{sispLucio:'#9c9c9c',sispMarta:'#a8a8ac'});
+Object.assign(COR,{sispColete:'#6b5a46',sispAvental:'#5e7a8a'});
+
+/* desenhos só deste caso; os comuns estão em fonte/base-arte.js */
 /* troféu: taça com tampa, rei de xadrez no topo, base de madeira com placa. Origem no pé da base. */
 const trofeu=()=>sombra(0,2,52)
  +caixa(-42,-22,84,22,'url(#mad)')+caixa(-33,-40,66,19,'url(#mad)')+R(-22,-36,44,11,'url(#ouro)',K3(1.5))+[0,1].map(i=>R(-15+i*3,-33+i*4,30-i*6,1.5,'#3d2c10')).join('')
@@ -831,10 +852,6 @@ const vitrine=(x,y,k,cheia,fech=1)=>G(x,y,k,sombra(0,196,100,14,.55)
  +caixa(-78,-216,156,13,'url(#ouro)',K3(2.5))
  +(fech?C(0,10,8,'url(#ouro)',K3(2))+C(0,8,2.4,INK)+P('M-1.6 9H1.6L2.6 16H-2.6Z',INK):''));
 
-const samambaia=()=>sombra(0,72,46)+[[-96,-30],[-72,-68],[-40,-92],[-6,-104],[30,-90],[64,-72],[94,-34],[-84,8],[82,6]].map(([a,b],i)=>{const q=t=>[2*(1-t)*t*a*.35+t*t*a,2*(1-t)*t*(b-46)+t*t*b];
-  return L(`M0 0Q${a*.35} ${b-46} ${a} ${b}`,'#1f3a28',3)+[.18,.3,.42,.54,.66,.78,.9].map(t=>{const[px,py]=q(t),s=15*(1-t)+5;return P(`M${px} ${py}q${-s} ${-s*.2} ${-s*1.15} ${s*.75}q${s*.9} ${s*.1} ${s*1.15} ${-s*.75}q${s} ${-s*.2} ${s*1.15} ${s*.75}q${-s*.9} ${s*.1} ${-s*1.15} ${-s*.75}Z`,i%2?'#33603f':'#44754c',K3(1))}).join('')}).join('')
- +P('M-34 6H34L25 70H-25Z','url(#barro)',K3())+R(-40,-4,80,14,'url(#barro)',K3()+' rx="3"')+L('M-28 26H28','#4e2618',2,'opacity=".7"');
-
 /* pano de polir, dobrado, com resto de dourado */
 const pano=()=>sombra(0,32,82,10)
  +P('M-78 14C-70 -8 -52 -26 -26 -24C-6 -36 26 -34 44 -22C70 -22 82 -2 76 16C60 22 56 34 34 32C10 44 -22 26 -40 34C-56 26 -72 28 -78 14Z','#b9ab90',K3())
@@ -850,19 +867,6 @@ const fechaduraG=()=>sombra(6,76,66,10)
  +C(0,-10,27,'url(#ouro)',K3())+C(0,-10,19,'#8f7232',K3(1.5))+C(0,-17,6.5,INK)+P('M-3.5 -14H3.5L6 6H-6Z',INK)
  +L('M-20 -20A23 23 0 0 1 -6 -32','#fff3cf',3,'opacity=".75"')+L('M-36 -58V30','#fff3cf',2,'opacity=".35"');
 
-/* caderno de chaves aberto */
-const caderno=()=>sombra(0,24,66,8)+P('M-66 -16L-2 -10L2 -10L66 -16L74 22L2 28L-2 28L-74 22Z','#3a1d16',K3())+P('M-62 -18C-40 -26 -16 -20 0 -10V22C-18 14 -44 12 -68 18Z','#e3d5b4',K3(2))+P('M62 -18C40 -26 16 -20 0 -10V22C18 14 44 12 68 18Z','#cbbb97',K3(2))
- +[0,1,2,3].map(i=>L(`M${-52+i} ${-12+i*7}q20 -5 42 2M${10} ${-4+i*6}q22 -9 ${42+i} -7`,'#7d6f55',1.2)).join('')+L('M22 -16l8 8 -5 5 9 9','#5a4a34',1.6)+L('M-30 26q10 14 4 26','#a3222f',3);
-const chave=(x,y,k=1,r=0)=>G(x,y,k,C(0,0,9,'none',`stroke="${INK}" stroke-width="7"`)+C(0,0,9,'none','stroke="#b8913f" stroke-width="4"')+P('M-2.5 9H2.5V30H9V35H2.5V38H8V43H-2.5Z','#b8913f',K3(1.5)),r);
-const papel=(x,y,w,h,r,b='')=>G(x,y,1,R(-w/2+3,-h/2+4,w,h,'#000','opacity=".35"')+R(-w/2,-h/2,w,h,'#e3d5b4',K3(2))+b,r);
-const tabua=(x,y,w,s)=>sombra(x+w/2,y+s+10,w/2,7,.5)+caixa(x,y,w,s,'url(#mad)')+L(`M${x+3} ${y+3}H${x+w-4}`,'#a9754b',1.5,'opacity=".55"');
-const frasco=(x,y,w,h,c,rot=1)=>sombra(x+w/2,y+h,w*.7,4)+R(x+w*.3,y-12,w*.4,14,'#2a2d31',K3(2))+R(x,y,w,h,c,K3(2.5)+' rx="7"')+R(x+w*.62,y+3,w*.34,h-6,'#000','opacity=".28" rx="4"')+(rot?R(x+4,y+h*.42,w-8,h*.3,'#d9ccac',K3(1.2))+R(x+8,y+h*.5,w-18,2,'#5a4a34')+R(x+8,y+h*.6,w-24,2,'#5a4a34'):'')+L(`M${x+6} ${y+7}V${y+h*.34}`,'#fff',2,'opacity=".3"');
-const rodape=(y)=>R(0,y,390,13,'#1f1713')+L(`M0 ${y+2}H390`,'#6b4a2c',1.5,'opacity=".6"');
-const lambri=(y,h,c='url(#mad)')=>R(0,y,390,h,c)+[0,1,2,3,4].map(i=>R(12+i*78,y+14,60,h-28,'none','stroke="#1f1009" stroke-width="3"')+L(`M${15+i*78} ${y+17}H${69+i*78}M${15+i*78} ${y+17}V${y+h-18}`,'#8a5a36',1.2,'opacity=".6"')).join('')+R(0,y-8,390,11,'#6b4527',K3(2));
-const taboas=(y)=>R(0,y,390,760-y,'#2e1e14')+[...Array(9)].map((_,i)=>L(`M${195+(i-4)*44} ${y}L${195+(i-4)*110} 760`,'#1a100a',2.5)).join('')+[...Array(5)].map((_,i)=>L(`M${(i*131)%300+20} ${y+30+i*46}q30 5 62 0`,'#47301f',2,'opacity=".8"')).join('');
-const ladrilho=(y)=>R(0,y,390,760-y,'#1c1f26')+[...Array(6)].map((_,r)=>[...Array(12)].map((_,i)=>{const a=y+r*r*4+r*30,b=y+(r+1)*(r+1)*4+(r+1)*30,xa=c=>195+(c-6)*(34+(a-y)*.17),xb=c=>195+(c-6)*(34+(b-y)*.17);return (r+i)%2?P(`M${xa(i)} ${a}H${xa(i+1)}L${xb(i+1)} ${b}H${xb(i)}Z`,'#3b3f48'):''}).join('')).join('')+R(0,y,390,760-y,'url(#gb)','opacity=".5"');
-const papelParede=(c,l,h)=>R(0,0,390,h,c)+[...Array(14)].map((_,i)=>R(i*30+4,0,9,h,l,'opacity=".5"')+[...Array(9)].map((_,j)=>P(`M${i*30+23} ${30+j*56+(i%2)*28}l5 8l-5 8l-5 -8Z`,l)).join('')).join('');
-const fotoQ=(x,y,w,h)=>R(x,y,w,h,'url(#ouro)',K3(2.5))+R(x+5,y+5,w-10,h-10,'#22262e')+C(x+w/2,y+h*.42,w*.14,'#8d8674')+P(`M${x+w*.2} ${y+h-5}C${x+w*.24} ${y+h*.56} ${x+w*.76} ${y+h*.56} ${x+w*.8} ${y+h-5}Z`,'#565a63');
 const rec=()=>R(0,0,280,200,'#e3d5b4')+R(8,8,264,184,'none','stroke="#8b7f68" stroke-width="2"')+TX(140,42,22,'CRÉDITO FÁCIL','elite','#2a2119','middle')+L('M20 56H260','#8b7f68',2)+TX(24,90,18,'Devedor: Lúcio Prado','elite')+TX(24,122,18,'Juros altos','elite')+TX(24,154,18,'Vence: AMANHÃ','elite','#8f1f2b')+L('M150 180q20 -20 34 -4t40 -10','#27344f',3)+C(234,104,24,'none','stroke="#8f1f2b" stroke-width="3" opacity=".55"')+TX(234,108,11,'PAGAR','elite','#8f1f2b','middle');
 
 Object.assign(OBJ,{
@@ -893,7 +897,6 @@ secretaria:()=>papelParede('#3a2f33','#46383c',520)+rodape(520)+taboas(533)
  +[[238,524],[238,580]].map(([x,y],i)=>G(x+52,y,1,caixa(-44,-6,90,44,'url(#mad)',K3(2.5))+R(-14,10,28,7,'url(#ouro)',K3(1.5)))).join('')+[524,580].map(y=>R(64,y,92,44,'none','stroke="#1f1009" stroke-width="3"')+R(96,y+18,28,7,'url(#ouro)',K3(1.5))).join('')
  +G(150,452,1,caderno())+G(322,478,1,sombra(0,0,26,5)+P('M-22 0L-16 -10H16L22 0Z','#1c1f23',K3(2))+L('M0 -10V-58','#8a6a2a',4)+P('M-30 -52L-18 -82H18L30 -52Z','#2f5a47',K3()))+C(322,434,70,'url(#amb)')});
 
-const fundoC=()=>R(0,0,W0,H0,'#0e1116');
 Object.assign(CEN,{
 salaoc:()=>fundoC()+papelParede('#1e2633','#263142',560)+rodape(560)+ladrilho(573)+persiana(0,90,W0,460,12,'#eaa73c',.09,-14)+C(195,310,230,'url(#amb)')+vitrine(195,400,1.12,false)+sil(CASO4.pessoas.lucio.fig,62,668,.6,'brightness(.22)')+sil(CASO4.pessoas.marta.fig,330,668,.6,'brightness(.22)')+VIN,
 vaziac:()=>fundoC()+ladrilho(560)+L('M195 0V66','#0b0d10',5)+P('M159 96L175 66H215L231 96Z','#171b21',K3())+P('M163 99L20 640H370L227 99Z','url(#cone)','opacity=".45"')+vitrine(195,470,1.15,false)+VIN,
@@ -905,20 +908,20 @@ registro:['#2f3a4a',_fol(80,54,90,76,'#e3d5b4',-4,TX(0,-8,13,'CHAVE','elite',_t,
 recibo:['#3a2a2a',_fol(80,54,100,74,'#e3d5b4',5,TX(0,-6,13,'CRÉDITO','elite',_t,'middle')+TX(0,18,13,'amanhã','elite',_v,'middle'))],
 lembranca:['#33262d',_fol(80,54,80,78,'#f1e8d2',-3,TX(0,10,30,'20h10','cav','#27344f','middle'))]});
 
-/* cenas narradas do caso */
+/* peças das cenas narradas, comuns a todos os casos */
 const noite=()=>R(0,0,W0,H0,'url(#ceu)');
 const gente=(id,x,y,k,f='brightness(.8)',expr)=>sil({...CASO4.pessoas[id].fig,expr},x,y,k,f);
-const sombraGente=(x,y,k)=>gente('lucio',x,y,k,'brightness(0)');
+const sombraGente=(x,y,k,id=Object.keys(CASO4.pessoas)[0])=>gente(id,x,y,k,'brightness(0)');
 const escuro=(c='#0e1116')=>R(0,0,W0,H0,c);
 const relogio=(x,y,k,h,m)=>G(x,y,k,C(0,0,62,'url(#ouro)',K3(3))+C(0,0,52,'#e3d5b4',K3(2))+[...Array(12)].map((_,i)=>L('M0 -46V-40','#2a2119',2.5,`transform="rotate(${i*30})"`)).join('')+L('M0 0V-28','#1b1512',6,`transform="rotate(${h*30+m/2})"`)+L('M0 0V-44','#1b1512',3.5,`transform="rotate(${m*6})"`)+C(0,0,4,'#8f1f2b'));
-const tabuleiro=(x,y,k)=>G(x,y,k,P('M-52 -14H52L66 22H-66Z','url(#mad)',K3(2.5))+[...Array(4)].map((_,r)=>[...Array(8)].map((_,i)=>(r+i)%2?P(`M${-46+i*11.5-r*1.5*(3.5-i)/3} ${-11+r*7.5}h11.5l1 7.5h-13Z`,'#d9ccac'):'').join('')).join('')+[[-30,-10],[-6,4],[22,-6],[36,8]].map(([a,b],i)=>G(a,b,1,P('M-7 0H7L4 -5C7 -12 3 -16 2 -18C6 -20 5 -28 0 -28C-5 -28 -6 -20 -2 -18C-3 -16 -7 -12 -4 -5Z',i%2?'#e3d5b4':'#22262e',K3(1.5)))).join(''));
 const taca=(x,y,k=1)=>G(x,y,k,P('M-13 -36H13C13 -18 7 -12 0 -11C-7 -12 -13 -18 -13 -36Z','#cfe6ea',K3(2)+' opacity=".75"')+P('M-10 -26C-7 -18 7 -18 10 -26Z','#7a2c33')+L('M0 -11V6',INK,3)+P('M-10 8H10L6 4H-6Z','#cfe6ea',K3(1.5)));
 const vela=(x,y)=>R(x-4,y-30,8,30,'#e3d5b4',K3(1.5))+P(`M${x} ${y-44}c7 8 4 13 0 13s-7 -5 0 -13Z`,'#ffcf6a')+C(x,y-38,46,'url(#amb)');
-const oculos=(x,y,k)=>G(x,y,k,sombra(0,16,70,8)+[-34,34].map(a=>R(a-28,-18,56,36,'#bfe0e6',K3(5)+' rx="10" fill-opacity=".18"')+L(`M${a-18} -8l14 -6`,'#fff',3,'opacity=".5"')).join('')+L('M-6 -6Q0 -12 6 -6',INK,5)+L('M-62 -8L-86 14M62 -8L86 14',INK,5));
 const porta=(x,y,w,h,aberta)=>R(x-9,y-9,w+18,h+9,'url(#mad)',K3(3))+R(x,y,w,h,aberta?'#c9a45a':'#2b1a10',K3(2.5))+(aberta?P(`M${x} ${y}L${x+w*.32} ${y+18}V${y+h-8}L${x} ${y+h}Z`,'url(#mad)',K3(2.5)):R(x+10,y+12,w-20,h*.38,'none','stroke="#1f1009" stroke-width="3"')+C(x+w-14,y+h*.56,5,'url(#ouro)',K3(1.5)));
 const salaNoite=()=>papelParede('#1e2633','#263142',540)+rodape(540)+ladrilho(553);
 const foco=(x=195,y=560)=>L(`M${x} 0V66`,'#0b0d10',5)+P(`M${x-36} 96L${x-20} 66H${x+20}L${x+36} 96Z`,'#171b21',K3())+`<ellipse cx="${x}" cy="97" rx="34" ry="6" fill="#f3e2b2"/>`+P(`M${x-32} 99L20 ${y}H370L${x+32} 99Z`,'url(#cone)','opacity=".45"');
-
+/* cenas narradas do caso; as peças comuns estão em fonte/base-cenas.js */
+const tabuleiro=(x,y,k)=>G(x,y,k,P('M-52 -14H52L66 22H-66Z','url(#mad)',K3(2.5))+[...Array(4)].map((_,r)=>[...Array(8)].map((_,i)=>(r+i)%2?P(`M${-46+i*11.5-r*1.5*(3.5-i)/3} ${-11+r*7.5}h11.5l1 7.5h-13Z`,'#d9ccac'):'').join('')).join('')+[[-30,-10],[-6,4],[22,-6],[36,8]].map(([a,b],i)=>G(a,b,1,P('M-7 0H7L4 -5C7 -12 3 -16 2 -18C6 -20 5 -28 0 -28C-5 -28 -6 -20 -2 -18C-3 -16 -7 -12 -4 -5Z',i%2?'#e3d5b4':'#22262e',K3(1.5)))).join(''));
+const oculos=(x,y,k)=>G(x,y,k,sombra(0,16,70,8)+[-34,34].map(a=>R(a-28,-18,56,36,'#bfe0e6',K3(5)+' rx="10" fill-opacity=".18"')+L(`M${a-18} -8l14 -6`,'#fff',3,'opacity=".5"')).join('')+L('M-6 -6Q0 -12 6 -6',INK,5)+L('M-62 -8L-86 14M62 -8L86 14',INK,5));
 Object.assign(CEN,{
 tesoureirot:()=>CEN.tesoureiro('tenso'),
 clube:()=>noite()+C(316,96,120,'url(#lua)')+C(316,96,24,'#dfe6e0')+R(52,190,286,400,'#2a2530',K3(4))+P('M40 190L195 112L350 190Z','#3a2430',K3(4))+[0,1,2].map(i=>[0,1].map(j=>R(75+i*87,232+j*96,66,68,j?'#f0c766':'#c99a45',K3(3))+L(`M${108+i*87} ${232+j*96}v68M${75+i*87} ${266+j*96}h66`,INK,3)).join('')).join('')+R(84,420,222,40,'#0f1a16',K3(3))+TX(195,447,19,'CLUBE ALVORADA','lime','#e6b659','middle')+porta(160,478,70,112,true)+R(0,590,390,170,'#0d1014')+P('M164 590L90 760H300L226 590Z','#c99a45','opacity=".16"')+TX(196,215,30,'♞','Georgia','#e7d9b6','middle')+chuva(390,760,90,5,.34,600)+VIN,
@@ -1253,7 +1256,7 @@ linha:{z:'linha',tit:'A noite do jantar',sub:'Coloque tudo em ordem',ev:null,fim
 });
 /* ---------- confronto final na escada ---------- */
 V.fuga={sala:()=>'fuga',ini(){Som.fx('fone');this.fl=-1},sig:()=>JSON.stringify([p('fug/n',0),p('fug/r',''),p('fug/e',0)]),
- html(){const n=Math.min(p('fug/n',0),K.confronto.length-1),r=p('fug/r',''),e=p('fug/e',0),c=K.confronto[n],k=[1.05,1.12,1.2,1.3][Math.min(e,3)];return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMin slice">${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil({...K.pessoas.lucio.fig,expr:r?(n>=K.confronto.length-1?`panico`:`nervoso`):e?`aliviado`:n?`tenso`:`calmo`},195,112+520*k,k,'brightness(.92)')}${VIN}</svg><div class="topo"><div class="tt"><b>O confronto</b><span>Derrube cada desculpa com uma prova.</span></div></div><div style="position:absolute;left:12px;right:12px;top:calc(74px + env(safe-area-inset-top));height:9px;background:#0b1215;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${n/K.confronto.length*100}%;background:#e6b659"></i></div><div class="corpo cheio" style="top:48%;background:linear-gradient(#06090c00,#06090c 40px);padding-top:26px;padding-bottom:calc(20px + env(safe-area-inset-bottom))">${r?`<div class="aviso ouro"><b>Você mostra a prova.</b><br>“${c[3]}”</div><button class="bt p" id="sg4">${n===K.confronto.length-1?'Ouvir a confissão':'Ele responde...'}</button>`:`<div class="fala" aria-live="polite">“${c[0]}”</div><p style="color:#a9b3b5;margin:0 0 10px">${e?['','Ele ficou mais confiante.','Ele já está olhando para a porta.','Mais um erro e ele vai embora.'][e]:'Qual prova mostra que é mentira?'}</p><div class="grade">${c[1].filter(x=>has('e_'+x)).map(x=>`<button class="prova" data-k5="${x}"><div class="im">${capaProva(x,K.provas[x])}</div><b>${K.provas[x].t}</b></button>`).join('')}</div>`}</div>`},
+ html(){const n=Math.min(p('fug/n',0),K.confronto.length-1),r=p('fug/r',''),e=p('fug/e',0),c=K.confronto[n],k=[1.05,1.12,1.2,1.3][Math.min(e,3)];return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMin slice">${papelParede('#1e2633','#263142',500)}${lambri(390,112)}${ladrilho(502)}${C(195,200,170,'url(#amb)')}${sil({...K.pessoas.lucio.fig,expr:r?(n>=K.confronto.length-1?`panico`:`nervoso`):e?`aliviado`:n?`tenso`:`calmo`},195,112+520*k,k,'brightness(.92)')}${VIN}</svg><div class="topo"><div class="tt"><b>O confronto</b><span>Derrube cada desculpa com uma prova.</span></div></div><div style="position:absolute;left:12px;right:12px;top:calc(74px + env(safe-area-inset-top));height:9px;background:#0b1215;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${n/K.confronto.length*100}%;background:#e6b659"></i></div><div class="corpo cheio" style="top:48%;background:linear-gradient(#06090c00,#06090c 40px);padding-top:26px;padding-bottom:calc(20px + env(safe-area-inset-bottom))">${r?`<div class="aviso ouro"><b>Você mostra a prova.</b><br>“${c[3]}”</div><button class="bt p" id="sg4">${n===K.confronto.length-1?'Ouvir a confissão':"Ele responde..."}</button>`:`<div class="fala" aria-live="polite">“${c[0]}”</div><p style="color:#a9b3b5;margin:0 0 10px">${e?["", "Ele ficou mais confiante.", "Ele já está olhando para a porta.", "Mais um erro e ele vai embora."][e]:'Qual prova mostra que é mentira?'}</p><div class="grade">${c[1].filter(x=>has('e_'+x)).map(x=>`<button class="prova" data-k5="${x}"><div class="im">${capaProva(x,K.provas[x])}</div><b>${K.provas[x].t}</b></button>`).join('')}</div>`}</div>`},
  on(e){const n=p('fug/n',0);if(this.fl!==n&&!p('fug/r','')){this.fl=n;Som.fala('conf/'+n)}$$('[data-k5]',e).forEach(b=>b.onclick=()=>{if(b.dataset.k5===K.confronto[n][2]){Som.fx('certo');return poe('fug/r',b.dataset.k5)}const q=p('fug/e',0)+1;if(q>3){ref('p/fug').set({n:Math.max(0,n-1),e:0});modal('<h2>Quase!</h2><p>Ele pegou o casaco para ir embora. Marta parou na porta. Você ganhou mais uma chance.</p>');Som.fx('erro')}else{poe('fug/e',q);erroPz('Isso não prova que é mentira. Ele se anima.')}});
   const s=$('#sg4',e);if(s)s.onclick=()=>{if(n>=K.confronto.length-1)ref().update({fase:'fim','p/fug/n':K.confronto.length});else ref('p/fug').update({n:n+1,r:null})}}};
 V.enigma={ini(){this.pz=PZ[this.a];this.feito=has('z_'+this.pz.z)},sala:a=>'e_'+a,sig(){return JSON.stringify([has('z_'+this.pz.z),S.jog,parOn()])},
@@ -1262,12 +1265,14 @@ V.enigma={ini(){this.pz=PZ[this.a];this.feito=has('z_'+this.pz.z)},sala:a=>'e_'+
   return q.html.call(q)+t+(q.legenda?`<div class="leg" id="leg">${q.legenda}</div>`:'')+barra(v)},
  on(e){ligaTopo(e);const z=has('z_'+this.pz.z);if(z){const o=$('#ouv',e),v=K.provas[this.pz.ev];if(o)o.onclick=()=>v.seq?tocaSeq(v.seq):Som.fala('ev/'+this.pz.ev);if(!this.feito){this.feito=true;Som.fx('certo');if(this.a==='fitam')Som.fala('confissao')}return}this.pz.on.call(this.pz,e)},
  muda(){if(!has('z_'+this.pz.z)&&this.pz.muda)this.pz.muda.call(this.pz)},sai(){if(this.pz.sai&&S)this.pz.sai.call(this.pz)}};
-/* a Marta liga, pede para falar e conta pessoalmente */
-setInterval(()=>{if(!S||S.fase!=='jogo'||S.cap!==2||!has('z_registro')||has('t_marta')||has('q_marta_lembrou')||!vista||!['locais','lugar','conversa','pessoas','provas'].includes(vista.n)||document.querySelector('.modal,.cine'))return;
- Som.fx('fone');const f=K.pessoas.marta.fig;
- modal(`<div style="display:flex;justify-content:center">${rosto({...f,expr:'receio'},120,120)}</div><h2 style="text-align:center">Marta Veiga</h2><p style="text-align:center;color:#a9b3b5" id="lgt">Ligando para a delegacia…</p><button class="bt p" id="at">Atender</button>`,d=>$('#at',d).onclick=()=>{
-  Som.fala('lig/marta');$('#lgt',d).textContent='“Detetive, é a Marta, do clube de xadrez. Lembrei de uma coisa, uai. Preciso falar pessoalmente, por telefone não, sô.”';
-  const b=$('#at',d);b.textContent='Ir falar com a Marta';b.onclick=()=>{Som.cala();marca('t_marta');fechaModal();abre('conversa','marta');setTimeout(()=>{const q=document.querySelector('[data-q="q/lembrou"]');q&&q.click()},500)}},{semFechar:1})},900);
+/* ligações do caso: a pessoa liga, pede para falar pessoalmente e a conversa abre sozinha.
+   Cada item de CASO4.ligacoes: {de, cap, req:[...], marca, pergunta, expr, fala, ir}. */
+setInterval(()=>{if(!S||S.fase!=='jogo'||!vista||!['locais','lugar','conversa','pessoas','provas'].includes(vista.n)||document.querySelector('.modal,.cine'))return;
+ const g=(K.ligacoes||[]).find(g=>S.cap===g.cap&&pode(g.req)&&!has(g.marca)&&!has('q_'+g.de+'_'+g.pergunta));if(!g)return;
+ const x=K.pessoas[g.de];Som.fx('fone');
+ modal(`<div style="display:flex;justify-content:center">${rosto({...x.fig,expr:g.expr},120,120)}</div><h2 style="text-align:center">${x.n}</h2><p style="text-align:center;color:#a9b3b5" id="lgt">Ligando para a delegacia…</p><button class="bt p" id="at">Atender</button>`,d=>$('#at',d).onclick=()=>{
+  Som.fala('lig/'+g.de);$('#lgt',d).textContent='“'+g.fala+'”';
+  const b=$('#at',d);b.textContent=g.ir;b.onclick=()=>{Som.cala();marca(g.marca);fechaModal();abre('conversa',g.de);setTimeout(()=>{const q=document.querySelector(`[data-q="q/${g.pergunta}"]`);q&&q.click()},500)}},{semFechar:1})},900);
 
 /* ---------- partida ---------- */
 document.body.insertAdjacentHTML('afterbegin',DEFS);
