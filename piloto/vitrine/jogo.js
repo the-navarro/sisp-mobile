@@ -2,7 +2,7 @@
 /* todas as vozes ficam em um arquivo só; SONS diz onde cada uma começa e o tamanho */
 const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
-const VOZES='cena_certo_0 cena_certo_2 cena_certo_3 cena_certo_4 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_f3_0 cena_f3_1 cena_f4_0 cena_f4_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4'.split(' ');
+const VOZES='armando_c_camera armando_nada armando_oi armando_q_chave armando_q_como armando_q_lembra cena_certo_0 cena_certo_2 cena_certo_3 cena_certo_4 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_f3_0 cena_f3_1 cena_f4_0 cena_f4_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4 conf_1 conf_2 conf_3 conf_4 conf_5 davi_confissao davi_oi davi_q_chave davi_q_lote davi_q_luva davi_q_onde fone_34-1926 fone_34-6050 fone_34-8300 lig_lucia lig_neusa lucia_oi lucia_q_cameras lucia_q_onde lucia_q_quintela lucia_q_visita neusa_oi neusa_q_carro neusa_q_cheiro neusa_q_viu wesley_oi wesley_q_cancelou wesley_q_fuma wesley_q_onde wesley_q_senha wesley_q_van'.split(' ');
 const APELIDO={"cena/certo/1": "davi_confissao"};
 /* as falas são baixadas logo que o jogo abre, com as cenas na frente, para começarem na hora certa */
 const PRONTAS={};setTimeout(async()=>{const l=VOZES.filter(Boolean).sort((a,b)=>(b.startsWith('cena_intro')-a.startsWith('cena_intro'))||(b.startsWith('cena')-a.startsWith('cena')));
