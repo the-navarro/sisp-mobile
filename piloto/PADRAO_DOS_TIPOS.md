@@ -1,0 +1,29 @@
+# Padrão dos quatro tipos de caso (formato novo)
+
+Tipos aprovados em 31/12, com o pedido de serem "um pouquinho maiores" e de abertura coerente de cenários, provas e falas.
+
+| | Rápido | Linha do tempo | Comum | Premium |
+|---|---|---|---|---|
+| **A graça** | Achar a mentira | Montar a noite | Investigar de verdade | Viver uma regra única |
+| **Duração** | 8 a 12 min | 12 a 18 min | 25 a 35 min | 60 min ou mais |
+| **Divisão** | 2 etapas | 2 etapas | 4 capítulos | 6 capítulos |
+| **Suspeitos** | 3 | 3 | 3 a 5 | 5 ou mais |
+| **Locais** | 3 (1 abre depois) | 3 (1 abre depois) | 4 ou 5 | 6 ou mais |
+| **Enigmas** | 2 | A linha do tempo e mais 1 | 4 ou 5 | 6 ou mais, feitos para o caso |
+| **Ligação** | Não | Não | 1 ou 2 | Várias |
+| **Confronto** | 3 provas | O filme trava no relato falso, e 1 prova confirma | 4 ou 5 provas | Longo, com cena final própria |
+| **Abertura** | Selo turquesa | Rolo de filme lilás | Capítulos em âmbar | Moldura dourada e lacre |
+
+O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já aprovado.
+
+## Regras de abertura (valem para todos)
+
+1. **Local novo só abre por um motivo:** alguém citou o lugar ou uma prova levou até ele.
+2. **Prova só aparece onde faria sentido estar,** e a pessoa que a entrega tem razão para tê-la.
+3. **Pergunta só aparece** quando já se conhece tudo o que ela cita: prova, pessoa, hora e lugar.
+4. **Resposta não entrega** o que o jogador ainda vai descobrir, a não ser que a descoberta seja a própria resposta.
+5. **Narrador e resumo** só falam do que já foi visto ou do que estão contando naquela hora.
+6. **No confronto,** cada prova derruba exatamente o que foi dito, e só aparecem provas que o jogador já tem.
+7. **Sempre há um próximo passo aberto.** Nenhuma ordem de jogo pode travar o caso.
+
+`fonte/conferir.py` confere as regras 1, 3, 5, 6 e 7 a partir do arquivo de ordem de cada caso (`roteiros/*.ordem.json`). As regras 2 e 4 são de leitura.
