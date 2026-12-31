@@ -2,12 +2,17 @@
 # velocidade 0.9 e tom 2 semitons abaixo (asetrate + atempo). Frase inteira, sem cortes.
 import subprocess,tempfile,soundfile as sf
 from kokoro_onnx import Kokoro
-# "Quem foi, como e por quê" mais pausado, sem gerar outra voz: um respiro depois de
-# "foi" (aos 2,38 s do áudio) e a pergunta um pouco mais devagar.
-def respiro(arq,ini=1.70,corte=2.38,pausa=0.28,ritmo=0.9):
-    fc=(f'[0]atrim=0:{ini},asetpts=N/SR/TB[a];'
-        f'[0]atrim={ini}:{corte},asetpts=N/SR/TB,atempo={ritmo},afade=t=out:st={(corte-ini)/ritmo-.015:.3f}:d=0.015,apad=pad_dur={pausa}[b];'
-        f'[0]atrim={corte},asetpts=N/SR/TB,afade=t=in:d=0.015,atempo={ritmo}[c];[a][b][c]concat=n=3:v=0:a=1')
+# "Quem foi, como e por quê" (versão aprovada em 31/12/2026): a voz lê com reticências, que dão a
+# entonação, e depois as pausas são ajustadas nos silêncios do próprio áudio. A tela não muda.
+FALADO={'cena_f3_1':'Você já tem tudo. Quem foi... como... e por quê.'}
+# (início, fim, ritmo, pausa depois), em segundos; valem só para o texto acima
+TRECHOS=((0,1.565,1,.25),(1.565,2.19,.87,.19),(2.19,2.72,.96,0),(2.72,None,.98,0))
+def respiro(arq):
+    fc=''
+    for i,(x,y,r,p) in enumerate(TRECHOS):
+        corte=f'start={x}'+(f':end={y}' if y else '')
+        fc+=f'[0]atrim={corte},asetpts=N/SR/TB,atempo={r},afade=t=in:d=0.008'+(f',apad=pad_dur={p}' if p else '')+f'[s{i}];'
+    fc+=''.join(f'[s{i}]' for i in range(len(TRECHOS)))+f'concat=n={len(TRECHOS)}:v=0:a=1'
     with tempfile.NamedTemporaryFile(suffix='.mp3') as t:
         subprocess.run(['ffmpeg','-y','-v','error','-i',arq,'-filter_complex',fc,'-ac','1','-b:a','128k',t.name],check=True)
         open(arq,'wb').write(open(t.name,'rb').read())
@@ -17,7 +22,7 @@ def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voice
     voz=k.get_voice_style('pm_santa')*santa+k.get_voice_style('am_michael')*(1-santa)
     r=2**(-semitons/12)
     for nome,txt in itens:
-        x,sr=k.create(txt,voice=voz,speed=0.9,lang='pt-br')
+        x,sr=k.create(FALADO.get(nome,txt),voice=voz,speed=0.9,lang='pt-br')
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name,x,sr)
             af=(f'asetrate={int(sr*r)},aresample={sr},atempo={1/r:.5f},'
