@@ -75,7 +75,7 @@ troca("const x=K.pessoas[this.a],i=p('int/'+this.a,{k:'oi'}),r=resp(this.a,i.k),
 # capa e tela inicial
 troca('limpaFig(K.pessoas.alice.fig)', 'K.pessoas.'+C['culpado']+'.fig')
 troca('O Quarto<br><span>Nove</span>', C['capa'][0]+'<br><span>'+C['capa'][1]+'</span>')
-troca('Um caso do Meia Verdade para jogar só', 'SISP · caso piloto')
+troca('Um caso do Meia Verdade para jogar só', C['subtitulo'])
 
 # textos e enquadramento do confronto
 troca('Entrar no hotel', C['entrar'])
@@ -99,8 +99,23 @@ s=s.replace('APELIDOS_AQUI',js(C['vozes'])).replace('VOZES_AQUI',' '.join(sorted
 # cada caso guarda a própria partida; o avatar e as configurações são os mesmos em todos
 s = s.replace('sispp_partida', 'sispp_partida'+C['guardar'])
 s, n = re.subn(r"(guarda\.(?:get|set|del)\('sala)'", lambda x: x[1]+C['guardar']+"'", s); assert n
+
+# o que muda em cada tipo de caso
+troca('Capítulo ${S.cap}:', "${K.parte||'Capítulo'} ${S.cap}:")
+troca('Você já tem o essencial deste capítulo.', "Você já tem o essencial ${K.parte==='Etapa'?'desta etapa':'deste capítulo'}.")
+troca("const pergs=(id,", base('base-tipos.js')+"const pergs=(id,")
+troca("V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){", "V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){if(K.tipo==='rapido')return pessoasRapido();")
+troca('<div class="topo"><div class="tt"><b>O confronto</b>', '${r&&K.tipo===`rapido`?`<div class="carimbo">MENTIRA</div>`:``}<div class="topo"><div class="tt"><b>O confronto</b>')
+# quem não reage a provas não mostra o botão de mostrar
+troca('if(perg){h+=`<button class="op r', 'if(perg){h+=(Object.keys(x.c).length?`<button class="op r')
+troca("Você tem algo que interessa a esta pessoa</small>':''}</button>`+pergs", "Você tem algo que interessa a esta pessoa</small>':''}</button>`:'')+pergs")
+if 'capa_arte' in C:                       # capa própria, quando mostrar o rosto do culpado entregaria o caso
+    troca('return capaSVG()+`', 'return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice">${CEN.'+C['capa_arte']+'()}</svg><svg style="position:absolute;left:0;top:0;width:390px;height:60px" viewBox="0 0 390 60">${SELO[K.tipo]||``}</svg><div style="position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(#0000,#05070aee 60%)"></div>`+`')
+troca('O promotor devolveu o caso.', 'O juiz devolveu o caso.')
+troca("t+' minutos'", "t+(t===1?' minuto':' minutos')")
 assert 'alice.fig' not in s.split('const CASOS=')[1]
-(P/'jogo.js').write_text(s)
+P.mkdir(exist_ok=True); (P/'jogo.js').write_text(s)
+if P != F.parent: (P/'cormorant.woff2').write_bytes((F.parent/'cormorant.woff2').read_bytes())
 
 css = (F/'base-estilo.css').read_text()
 css = re.sub(r'@font-face\{[^}]*\}', '', css)

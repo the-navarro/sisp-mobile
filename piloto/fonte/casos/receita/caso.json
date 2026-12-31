@@ -1,0 +1,25 @@
+{
+ "titulo": "A Receita Roubada",
+ "subtitulo": "SISP · Caso rápido · 8 a 12 minutos",
+ "capa": [
+  "A Receita",
+  "Roubada"
+ ],
+ "capa_arte": "capar",
+ "saida": "../receita",
+ "guardar": "_receita",
+ "entrar": "Entrar no restaurante",
+ "culpado": "marisa",
+ "fundo_confronto": "${papelParede('#3a2422','#472c28',500)}${lambri(390,112)}${ladrilho(502)}",
+ "reage": "Ela responde...",
+ "erro_prova": "Isso não prova que é mentira. Ela sorri de novo.",
+ "quase": "Ela foi até a porta. Dona Nair já estava lá, de braços cruzados. Você ganhou mais uma chance.",
+ "avisos": [
+  "Ela ficou mais confiante.",
+  "Ela já está tirando o avental.",
+  "Mais um erro e ela vai embora."
+ ],
+ "vozes": {
+  "cena/certo/1": "marisa_confissao"
+ }
+}

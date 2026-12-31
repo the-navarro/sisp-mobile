@@ -55,3 +55,6 @@ body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-selec
 .prova .im svg.cp{width:100%;height:104px;display:block}.prova .im div.cp{width:156px}.modal .prova .im,.modal .prova .im svg{height:92px}.pino .im svg.cp{width:100%;height:64px}
 
 @keyframes nada{from{transform:translateX(-7%)}to{transform:translateX(7%)}}.patos{display:flex;justify-content:space-around;animation:nada 2.6s ease-in-out infinite alternate;border-bottom:7px solid #6b4a2c;margin-bottom:12px}.patos.v{animation-direction:alternate-reverse;margin-bottom:0}.calmo .patos{animation:none}
+.versao{position:relative}.versao.on{border-color:#3fd0c077}.versao .dito{color:#f3e6ca;margin-top:4px}.versao em{position:absolute;right:13px;top:11px;font-style:normal;font-size:14px;color:#e6b659}
+.carimbo{position:absolute;z-index:4;left:50%;top:38%;font:700 38px/1 elite,monospace;color:#e2474f;border:5px solid #e2474f;border-radius:8px;padding:10px 16px 6px;letter-spacing:3px;background:#0b0e12b0;transform:translate(-50%,-50%) rotate(-12deg);animation:carimbo .35s ease-out}
+@keyframes carimbo{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.5);opacity:0}}

@@ -30,15 +30,18 @@ def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voice
             subprocess.run(['ffmpeg','-y','-v','error','-i',w.name,'-af',af,'-ar','44100','-ac','1','-b:a','128k',f'{saida}/{nome}.mp3'],check=True)
         if nome=='cena_f3_1': respiro(f'{saida}/{nome}.mp3')
 
-# Uso: python3 narrador.py <pasta com kokoro-v1.0.onnx e voices-v1.0.bin>
+# Uso: python3 narrador.py <pasta com kokoro-v1.0.onnx e voices-v1.0.bin> <caso> [refazer]
 # (pip install kokoro-onnx soundfile; modelos nas releases de github.com/thewh1teagle/kokoro-onnx)
-# Os textos saem de cenas.js, ao lado deste arquivo.
+# Os textos saem de casos/<caso>/cenas.js. Só gera o que falta; "refazer" gera tudo de novo.
+# Frase que começa com aspas é fala de personagem e fica de fora.
 if __name__=='__main__':
-    import sys,re,pathlib
-    aqui=pathlib.Path(__file__).parent;m=pathlib.Path(sys.argv[1])
-    bloco=(aqui/'cenas.js').read_text().split('Object.assign(CASO4.cenas,')[1]
+    import sys,re,json,pathlib
+    aqui=pathlib.Path(__file__).resolve().parent;m=pathlib.Path(sys.argv[1]);d=aqui/'casos'/sys.argv[2]
+    voz=(aqui/json.loads((d/'caso.json').read_text())['saida']).resolve()/'voz'
+    bloco=(d/'cenas.js').read_text().split('Object.assign(CASO4.cenas,')[1]
     itens=[]
     for nome,lista in re.findall(r"(\w+):\[((?:\['\w+','[^']*'\],?)+)\]",bloco):
-        itens+=[(f'cena_{nome}_{i}',t) for i,(_,t) in enumerate(re.findall(r"\['(\w+)','([^']*)'\]",lista))]
-    gerar(itens,str(aqui.parent/'voz'),modelo=str(m/'kokoro-v1.0.onnx'),vozes=str(m/'voices-v1.0.bin'))
+        itens+=[(f'cena_{nome}_{i}',t) for i,(_,t) in enumerate(re.findall(r"\['(\w+)','([^']*)'\]",lista)) if t[0]!='“']
+    itens=[x for x in itens if 'refazer' in sys.argv or not (voz/(x[0]+'.mp3')).exists()]
+    if itens: gerar(itens,str(voz),modelo=str(m/'kokoro-v1.0.onnx'),vozes=str(m/'voices-v1.0.bin'))
     print(len(itens),'cenas')
