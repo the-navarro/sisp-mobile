@@ -34,10 +34,11 @@
 | 15h20 | Seu Duarte vai embora | Caderneta |
 | 15h21 | Marisa atravessa a rua com um envelope | Câmera e depoimento |
 | 15h22 | Cinco cópias na Copiadora Expressa | Recibo da copiadora |
+| 15h30 | 🆕 Seu Duarte entrega numa padaria, do outro lado da cidade | Caderneta |
 | 15h31 | Ela volta | Câmera |
 | 15h50 | Caio volta. Dona Nair desce e acha o caderno no balcão | Folha de ponto e cena |
 
-**A lógica final:** quando a chave sumiu, entre 15h e 15h10, Caio já estava na lanchonete e Duarte ainda não tinha chegado. Só Marisa estava ali.
+**A lógica final:** quando a chave sumiu, entre 15h e 15h10, Caio já estava na lanchonete e Duarte ainda não tinha chegado. Só Marisa estava ali. E, quando o avental bordô voltou, às 15h31, os outros dois tinham prova de estar longe.
 
 ## 4. Cena de abertura (narrador)
 
@@ -72,7 +73,7 @@
 - *Onde você estava?* "No salão, o tempo todo. Mesa 4, mesa 6, café, conta. Não saí nem um minutinho desde as duas." *(sorri; o coração acelera pouco)*
 - Mostrar o caderno: "Eu nunca nem abri. Só sei que o molho tem cheiro de tomate e de saudade."
 
-**Virada (narrador):** "Caio tem hora de saída, hora de volta e a conta paga. Não foi ele." / "Mas a folha de entregas diz que, às três e dez, havia outra pessoa naquela cozinha. Sozinha."
+**Virada (narrador):** "Caio tem hora de saída, hora de volta e a conta paga. Não foi ele." / "Mas alguém entregou as verduras enquanto ele estava fora. E ficou sozinho naquela cozinha."
 
 ## 6. Capítulo 2: Sozinho na cozinha
 
@@ -82,7 +83,7 @@
 
 **Seu Duarte** (falante, pontual; confere a caderneta quando fica nervoso)
 - Entrada: "Duarte, das verduras. Trinta anos de entrega e nunca atrasei um dia. O que foi que aconteceu, detetive?"
-- *A que horas o senhor entregou?* "Três e dez, certinho. Conferi as caixas, assinei e saí às três e vinte. Está tudo aqui na caderneta." → **caderneta de entregas**
+- *A que horas o senhor entregou?* "Três e dez, certinho. Conferi as caixas, assinei e saí às três e vinte. Está tudo aqui na caderneta." → **caderneta de entregas** (🆕 mostra também a entrega seguinte: 15h30, numa padaria do outro lado da cidade, com assinatura)
 - *O senhor ficou dez minutos sozinho ali?* "Fiquei, sim. A cozinha estava vazia, nem o Caio estava. Mas eu não pus a mão em nada!" *(coração dispara: parece culpado)*
 - Mostrar a chave no gancho errado: "Agora que falou... quando eu cheguei, já tinha um gancho vazio nesse quadro. Achei até esquisito."
 
@@ -120,7 +121,7 @@
 |---|---|---|
 | "Eu não saí do salão, já falei." | Câmera da rua | "Às 15h21 você atravessou a rua. Às 15h31, voltou." |
 | "Fui copiar o cardápio, só isso." | Cópia torta | "Esta cópia saiu do caderno da Dona Nair. A mancha é a mesma." |
-| "Aquele avental qualquer um veste. Pode ter sido o Duarte!" | Caderneta de entregas | "Ele chegou às 15h10, e a chave já não estava no quadro." |
+| "Aquele avental qualquer um veste. Pode ter sido o Duarte!" | Caderneta de entregas | "Às 15h30 ele estava numa padaria do outro lado da cidade, com assinatura. Quem voltou às 15h31 não foi ele." |
 | "E pra que eu ia querer uma receita?" | Panfleto da cantina | "Para o molho especial da sua prima. Segunda-feira." |
 
 **Confissão de Marisa:** "Ela ia abrir na segunda sem ter nada de especial. Me pediu só isso... Eu achei que, devolvendo o caderno, ninguém ia sair perdendo."
