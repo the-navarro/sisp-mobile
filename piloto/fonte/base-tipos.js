@@ -1,9 +1,15 @@
 /* ---------- o que muda em cada tipo de caso (K.tipo) ---------- */
 /* selo da capa */
-const SELO={rapido:P('M0 0H150L96 52H0Z','#3fd0c0')+C(25,24,11,'none','stroke="#0b1a1a" stroke-width="3"')+L('M25 24V17M25 24L30 27M21 9H29','#0b1a1a',2.6)+TX(44,30,14,'RÁPIDO','Arial','#0b1a1a','start',700)};
+const SELO={rapido:P('M0 0H150L96 52H0Z','#3fd0c0')+C(25,24,11,'none','stroke="#0b1a1a" stroke-width="3"')+L('M25 24V17M25 24L30 27M21 9H29','#0b1a1a',2.6)+TX(44,30,14,'RÁPIDO','Arial','#0b1a1a','start',700),
+comum:P('M0 0H138L126 26L138 52H0Z','#e6a93a')+G(25,25,1,R(-9,-12,18,23,'none','stroke="#1d1408" stroke-width="2.600" rx="2"')+L('M-4 -5H4M-4 0H4M-4 5H1','#1d1408',2.2))+TX(46,30,14,'COMUM','Arial','#1d1408','start',700)};
 /* caso rápido: as versões lado a lado, com luz só em quem já falou */
 const fita3=(ids,luz,h=300,k=1.12,ex={})=>{const n=ids.length,w=390/n;return ids.map((id,i)=>`<svg x="${i*w}" y="0" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g style="filter:brightness(${luz(id)?1:.34})">${R(0,0,w,h,K.pessoas[id].fig.fundo||'#20262e')}${persiana(0,20,w,h,10,'#ffd996',.1,-14)}${L(`M${w/2} 0V34`,'#0b0d10',4)}${P(`M${w/2-24} 54L${w/2-13} 34H${w/2+13}L${w/2+24} 54Z`,'#171b21',K3(2.5))}<ellipse cx="${w/2}" cy="55" rx="23" ry="4" fill="#f3e2b2"/>${P(`M${w/2-22} 56L-20 ${h}H${w+20}L${w/2+22} 56Z`,'url(#cone)','opacity=".4"')}${sil({...K.pessoas[id].fig,expr:ex[id]},w/2,66+541*k,k,'none')}</g></svg>`+(i?L(`M${i*w} 0V${h}`,'#3fd0c0',2.5):'')).join('')};
 const versaoDe=id=>{const x=K.pessoas[id];return x.versao&&has(`q_${id}_${x.versao}`)?x.q.find(q=>q.id===x.versao):null};
 const pessoasRapido=()=>{const l=Object.entries(K.pessoas).filter(([,x])=>x.cap<=S.cap&&pode(x.req)),ids=l.map(([id])=>id);
  return `<svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" style="position:absolute;left:0;top:0;width:100%;height:42%">${fita3(ids,id=>!!versaoDe(id))}${R(0,296,390,4,'#3fd0c0')}</svg>`+topo('Três versões','Ouça todos. Um deles mente.')
  +`<div class="corpo" style="top:43%">${l.map(([id,x])=>{const v=versaoDe(id),n=pergs(id).filter(q=>!has(`q_${id}_${q.id}`)).length;return `<button class="card versao ${v?'on':''}" data-v="conversa" data-a="${id}"><div><b>${x.n}</b><span>${x.p}</span>${v?`<span class="dito">“${v.a}”</span>`:'<span>Ainda não deu a sua versão.</span>'}${n?`<span class="mst">${n>1?n+' perguntas novas':'1 pergunta nova'}</span>`:''}</div>${v?`<em>♥ ${v.b}</em>`:''}</button>`}).join('')}</div>`+barra('pessoas')};
+/* confronto com dois ao mesmo tempo (K.dupla): quem fala vem para a frente e para a luz.
+   Em cada item de K.confronto, o quinto valor diz quem está falando. */
+const falaDe=c=>K.dupla&&c[4]?`<b style="color:#e6b659;font-size:14.5px;display:block;margin-bottom:5px">${K.pessoas[c[4]].n}</b>`:'';
+const duplaF=(n,r,e)=>{const c=K.confronto[n],q=K.dupla.map((id,i)=>[id,i,c[4]===id]).sort((a,b)=>a[2]-b[2]),k=[1.05,1.1,1.15,1.2][Math.min(e,3)];
+ return q.map(([id,i,f])=>{const z=f?k:.9;return sil({...K.pessoas[id].fig,expr:f?(r?(n>=K.confronto.length-1?'panico':'nervoso'):e?'aliviado':'tenso'):(r?'receio':'desvio')},i?282:112,(f?132:140)+541*z*(K.pessoas[id].fig.altura==='alta'?1.05:1),z,f?'brightness(.98)':'brightness(.42)')}).join('')};

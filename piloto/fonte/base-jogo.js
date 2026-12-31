@@ -353,6 +353,7 @@ function headB(o,pele,cab,f){const X=EXPR[o.expr]||0;let s='';const j=f?0:3;
  const tapa=o.oculos==='tapa';
  if(o.marca==='sardas')s+=[[110,78],[114,81],[118,78.500],[112,84],[121,82],[138,81],[143,79],[148,82],[145,85],[151,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1" fill="${mix(pele,'#5a2a14',.6)}"/>`).join('');
  if(o.marca==='pinta')s+='<circle cx="117" cy="89" r="1.500" fill="#1d1210"/>';
+ if(o.marca==='curativo')s+=`<g transform="rotate(-14 146 48)"><rect x="133" y="42" width="24" height="11" rx="4" fill="#efe4cb" stroke="${INK}" stroke-width="1.600"/><rect x="140" y="42.800" width="10" height="9.400" fill="#d8c7a4"/><path d="M143 46h.1M147 49h.1" stroke="#a3222f" stroke-width="1.800" stroke-linecap="round"/></g>`;
  if(o.marca==='cicatriz')s+=ln('M109 73L115 87',mix(pele,'#8f2f2f',.45),2.200,1)+ln('M108.500 79l5 -2M111 84l4.500 -2',mix(pele,'#8f2f2f',.45),1.400,1);
  const oh=OLHOS[o.olhos];
  const [gx,gy]=X.olhar||[0,0],ir=X.iris||1;

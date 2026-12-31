@@ -114,7 +114,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 | Passo | O que abre | Por que abre |
 |---|---|---|
-| **Beco:** câmera da floricultura (enigma 3) | Uma andorinha tatuada no punho e a placa com final 4D | Ao chegar |
+| **Beco:** câmera da floricultura (enigma 3) | Uma andorinha tatuada no punho e a placa com final 47 | Ao chegar |
 | **Beco:** lixeira | Luva fina, com óleo de relógio | Ao chegar |
 | **Beco:** porta de serviço | Bituca de cigarro de menta | Ao chegar |
 | **Neusa:** A senhora sentiu cheiro de cigarro? | De menta, no homem de voz rouca | Depois da bituca |
@@ -147,8 +147,8 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 | Passo | O que abre | Por que abre |
 |---|---|---|
-| 🆕 **Mapa da fuga** (enigma 4, no Ferro-velho) | O trajeto do beco ao ferro-velho em 16 minutos | Ao chegar |
-| **Ferro-velho:** caderno do portão, com telefone | 19h08 carro cinza, lote 14, D. Moura. 19h12 van da Sentinela | Ao chegar |
+| 🆕 **Mapa da fuga** (enigma 4, no Ferro-velho) | O trajeto do beco ao ferro-velho em 16 minutos | Depois do caderno, que dá a hora da chegada |
+| **Ferro-velho:** caderno do portão, com telefone | 18h05 entra a van da Sentinela. 18h10 sai o carro cinza. 19h08 ele volta, lote 14, D. Moura. 19h12 sai a van | Ao chegar |
 | **Ferro-velho:** porta-luvas do carro | Recibo do chaveiro: cópia da chave, há três semanas | Depois do caderno |
 | **Ferro-velho:** embaixo do banco (enigma 5) | Celular descartável, com as mensagens de W e D | Depois do caderno |
 | ☎ **Otávio** | Alugou o lote 14 para um rapaz | O número está no caderno |
@@ -165,10 +165,10 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 - **Wesley, van:** "Fui deixar um equipamento velho lá. Eu ganho pouco, detetive. Bico a gente não recusa." *(enxuga o suor)*
 - **Davi, lote:** "Eu guardo umas coisas lá. Ferramenta, roupa. Desde quando isso é crime?" *(coração dispara)*
 
-**Enigma 4, o mapa da fuga:** traçar o caminho no mapa do Centro, seguindo o que Neusa contou e desviando das ruas fechadas.
+**Enigma 4, o mapa da fuga:** traçar no mapa do Centro o caminho que leva exatamente 16 minutos, desviando das ruas fechadas.
 
 **Enigma 5, as mensagens:** decidir quem mandou cada uma, W ou D, e pôr em ordem.
-> 18h30 "na esquina" (W) · 18h31 "câmeras caídas" (W) · 18h44 "vou entrar" (D) · 19h05 "lote 14, troca de carro" (D)
+> 18h28 "depois, lote 14, troca de carro" (D) · 18h30 "na esquina" (W) · 18h31 "câmeras caídas" (W) · 18h44 "vou entrar" (D)
 
 **Fechamento (narrador):** "Uma chave copiada, uma senha e um carro trocado. Isso não se resolve em uma noite." / "Você já tem os dois nomes. Falta dizer quem fez o quê."
 

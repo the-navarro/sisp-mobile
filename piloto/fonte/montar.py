@@ -85,6 +85,13 @@ troca("i++;mostra()}},1100)", "i++;mostra()}},600)")
 troca("R(0,0,390,480,'#0c171c')", "R(0,0,390,480,f.fundo||'#0c171c')")
 troca("const x=K.pessoas[this.a],i=p('int/'+this.a,{k:'oi'}),r=resp(this.a,i.k),", "const x=K.pessoas[this.a],i=p('int/'+this.a,{k:'oi'}),r={...resp(this.a,i.k)},")
 
+# confronto com dois ao mesmo tempo
+s, n1 = re.subn(r"\$\{sil\(\{\.\.\.K\.pessoas\.\w+\.fig,expr:r\?.*?'brightness\(\.55\)'\)\}", lambda m: "${K.dupla?duplaF(n,r,e):"+m[0][2:-1]+"}", s, count=1); assert n1 == 1
+troca('aria-live="polite">“${c[0]}”</div>', 'aria-live="polite">${falaDe(c)}“${c[0]}”</div>')
+troca("${e?['','Ela subiu", "${e?['','Ela subiu")
+# opção de acusação sem retrato (quem só apareceu pelo telefone)
+troca("q.id==='quem'?rosto(K.pessoas[k].fig,44,44):''", "q.id==='quem'?(K.pessoas[k]?rosto(K.pessoas[k].fig,44,44):`<svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" style=\"flex:none;border-radius:12px;background:#22282c\"><path d=\"M6 5c0 7 6 13 13 13l1-4-4-1-2 1c-2-1-3-2-4-4l1-2-1-4z\" fill=\"none\" stroke=\"#a9b3b5\" stroke-width=\"1.6\"/></svg>`):''")
+
 # capa e tela inicial
 troca('limpaFig(K.pessoas.alice.fig)', 'K.pessoas.'+C['culpado']+'.fig')
 troca('O Quarto<br><span>Nove</span>', C['capa'][0]+'<br><span>'+C['capa'][1]+'</span>')
@@ -147,6 +154,10 @@ h3{color:#8b95a5}
 .achado{border-left:3px solid #3fd0c0;background:#10191d;border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0;line-height:1.4}.achado.vazio{border-left-color:#26343a;background:#0d1417;color:transparent;user-select:none}.achado.novo{animation:chega .35s ease-out}@keyframes chega{from{opacity:0;transform:translateY(8px)}}
 .folha{display:grid;perspective:900px}.folha .papel{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}.folha .vs{transform:rotateY(180deg)}.folha.virada .papel{transform:rotateY(-180deg)}.folha.virada .vs{transform:none}.folha:not(.virada) .vs,.folha.virada .papel:not(.vs){pointer-events:none}
 .ficha h4{margin:0 0 6px;font:700 18px elite,monospace}
+/* enigmas de A Última Vitrine */
+.acs{display:flex;gap:14px;width:100%;text-align:left;color:#9fe0c4;padding:10px;border:1.5px solid transparent;border-radius:8px;font:inherit;min-height:48px;align-items:center}.acs b{min-width:58px;font-size:18px}.acs small{display:block;color:#6fa58f;font-size:14px}.acs.on{border-color:#ffcf6a;color:#ffe3a0;background:#2a210c}
+.ajuste{display:grid;grid-template-columns:58px 1fr;align-items:center;position:relative;color:#d9d2bf;font-size:15px}.ajuste input{width:100%;height:42px;grid-column:2;grid-row:1;accent-color:#3fd0c0;margin:0;position:relative;z-index:1}.ajuste .trilho{grid-column:2;grid-row:1;position:relative;height:16px;margin:0 8px}.ajuste .trilho u{position:absolute;top:0;bottom:0;background:#3fd0c0;opacity:.28;border-radius:8px}
+.msg{display:flex;gap:8px;align-items:center;margin:0 0 10px}.msg>button{flex:1;display:flex;gap:10px;align-items:center;text-align:left;background:#24343b;color:#f3e6ca;border-radius:14px;padding:10px 12px;min-height:52px;font:inherit;font-size:16px;line-height:1.3;border:2px solid transparent}.msg>button.on{border-color:#e6b659}.msg i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#0d1417;display:grid;place-items:center;font-size:14px}.msg span{display:flex;gap:4px}.msg span button{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;border-radius:12px;background:#171e22;color:#a9b3b5;font:700 17px elite,monospace}.msg span button.on{background:#e6b659;color:#14201c}
 .visor.liga{animation:tocando .5s ease-in-out infinite alternate}@keyframes tocando{from{opacity:.45}}
 #app,html,body{background:#0e1116}
 """

@@ -1,0 +1,16 @@
+{
+ "titulo": "A Última Vitrine",
+ "subtitulo": "SISP · Caso comum · 25 a 35 minutos",
+ "capa": ["A Última", "Vitrine"],
+ "capa_arte": "capav",
+ "saida": "../vitrine",
+ "guardar": "_vitrine",
+ "entrar": "Entrar na joalheria",
+ "culpado": "davi",
+ "fundo_confronto": "${papelParede('#1b2f36','#223a42',500)}${lambri(390,112)}${ladrilho(502)}",
+ "reage": "Eles se olham...",
+ "erro_prova": "Isso não prova que é mentira. Eles se animam.",
+ "quase": "Os dois se levantaram para ir embora. Neusa parou na porta, com um vaso na mão. Você ganhou mais uma chance.",
+ "avisos": ["Eles trocaram um olhar.", "Eles já estão de pé.", "Mais um erro e eles vão embora."],
+ "vozes": {"cena/certo/1": "davi_confissao"}
+}

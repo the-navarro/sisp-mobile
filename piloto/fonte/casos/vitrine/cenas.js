@@ -1,0 +1,37 @@
+/* cenas narradas do caso; as peças comuns estão em fonte/base-cenas.js */
+const chaoNoite=()=>R(0,590,390,170,'#0d1014')+R(0,590,390,12,'#2a3034',K3(2));
+const loja=(id,x=195,ex,f='none')=>papelParede('#1b2f36','#223a42',760)+persiana(0,60,390,600,14,'#ffd996',.09,-14)+foco(195,620)+gente(id,x,1070,1.75,f,ex)+VIN;
+const saco=()=>P('M-92 -120H92L98 132H-98Z','#cfe6ea',K3(3)+' fill-opacity=".22"')+R(-92,-126,184,24,'#a3222f',K3(3))+TX(0,-108,15,'PROVA','elite','#fff','middle')+L('M-76 -84L-58 100','#fff',5,'opacity=".25"');
+const celG=()=>R(-42,-74,84,148,'#15181b',K3(4)+' rx="13"')+R(-33,-58,66,102,'#0a1013',K3(2))+R(-28,-50,44,17,'#3a4a50','rx="6"')+R(-14,-26,44,17,'#1f5a4a','rx="6"')+R(-28,-2,34,17,'#3a4a50','rx="6"')+C(0,58,7,'#4a555b',K3(1.5))+L('M30 -56L4 -26L16 -8L-22 40M4 -26L-20 -34M16 -8L32 6','#e4eef0',2);
+Object.assign(CEN,{
+capav:()=>noite()+fachada('JOALHERIA AURORA','#23323a','#1f4a5a','#1a262c')+R(76,404,116,110,'#4a1420',K3(4))+[...Array(14)].map((_,i)=>`<ellipse cx="${92+(i%7)*14}" cy="${470+(i/7|0)*18}" rx="5" ry="3" fill="#23080f"/>`).join('')+R(76,404,116,110,'url(#vidro)')+relJ(134,440,1)+C(134,448,120,'url(#amb)')+chaoNoite()+P('M76 590L20 760H250L192 590Z','#c99a45','opacity=".13"')+chuva(390,760,40,5,.25,600)+VIN,
+fachadav:()=>noite()+C(320,90,110,'url(#lua)')+C(320,90,20,'#dfe6e0')+fachada('JOALHERIA AURORA','#2a3a42','#1f4a5a','#c99a45')+chaoNoite()+P('M222 590L160 760H350L308 590Z','#c99a45','opacity=".18"')+VIN,
+achou:()=>papelParede('#1b2f36','#223a42',540)+rodape(540)+ladrilho(553)+porta(36,210,120,330,true)+P('M36 540L-20 760H240L156 540Z','#c9a45a','opacity=".14"')+gente('lucia',98,660,.74,'brightness(.75)','surpreso')+cofreG(300,420,1)+C(300,430,120,'url(#amb)')
+ +G(286,640,1,sombra(0,20,96,12,.6)+P('M-96 18C-92 -4 -70 -12 -44 -12L20 -18C44 -20 56 -8 56 8L52 20Z',COR.auArmando,K3(3.5))+P('M-96 18L-150 16C-158 12 -156 2 -148 2L-92 -4Z','#3a3d49',K3(3))+C(76,0,20,PELE[10],K3(3))+P('M60 -12C66 -28 92 -26 96 -8C98 4 92 14 90 18C94 4 86 -8 60 -12Z','#d9d5cc',K3(2))+P('M8 -4C-6 8 -14 20 -34 24L-28 32C-4 30 14 20 26 6Z',COR.auArmando,K3(3)))+VIN,
+ninjas:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+taboas(613)+porta(118,150,154,450,true)+P('M122 600L30 760H360L268 600Z','#c9a45a','opacity=".14"')+ninja(122,716,.98,'brightness(.8)',{altura:'alta',corpo:'magro'})+ninja(276,724,.94,'brightness(.8)')+VIN,
+semimagem:()=>escuro('#14191d')+[[30,150],[205,150],[30,330],[205,330]].map(([x,y],i)=>R(x,y,155,150,'#1a2226',K3(5)+' rx="6"')+[...Array(26)].map((_,j)=>R(x+8+(j*37+i*13)%132,y+10+(j*23)%128,9,2,'#4a5a60','opacity=".6"')).join('')+TX(x+78,y+80,17,'SEM IMAGEM','elite','#8fa3aa','middle')).join('')+C(195,320,240,'url(#lua)','opacity=".35"')+R(0,560,390,200,'url(#mad)',K3(4))+VIN,
+armandoc:()=>loja('armando',195,'triste'),
+capitulo1:()=>cartaoCap(1,'Sem arrombar'),capitulo2:()=>cartaoCap(2,'Trinta e cinco','minutos'),capitulo3:()=>cartaoCap(3,'O homem','calado'),capitulo4:()=>cartaoCap(4,'Lote 14'),
+luciac:()=>loja('lucia',195,'desvio'),
+chavecam:()=>madeira(W0,H0)+C(195,320,260,'url(#amb)')+sombra(150,300,110,12)+G(70,250,3.6,chave(0,0,1),-62)+sombra(240,520,90,12)+cameraP(230,480,2.1)+L('M250 470L300 560C310 590 280 610 250 600','#0b0d10',6)+VIN,
+telasc:()=>CEN.semimagem()+gente('wesley',195,1010,1.35,'brightness(.28)')+VIN,
+caladoc:()=>escuro('#14181c')+persiana(0,60,390,620,14,'#ffd996',.09,-14)+foco(195,620)+ninja(195,1120,1.7,'brightness(.85)',{altura:'alta',corpo:'magro'})+VIN,
+davic:()=>escuro('#241a1b')+persiana(0,60,390,620,14,'#ffd996',.1,-14)+foco(195,620)+gente('davi',195,1090,1.7,'none','desconfiado')+VIN,
+carroc:()=>noite()+C(300,96,110,'url(#lua)')+C(300,96,20,'#dfe6e0')+predios(390,470,6,'#0d171c',90,220,1)+P('M150 470H240L390 760H0Z','#23292d',K3(3))+L('M195 490V520M195 548V594M195 630V700','#6b6e62',5)+carroT(195,640,1.15,true)+poste(48,560,260,1)+VIN,
+pecas:()=>madeira(W0,H0)+C(195,330,280,'url(#amb)')+sombra(116,250,74,10)+G(70,190,2.3,chave(0,0,1),-50)+papel(276,250,150,96,6,TX(0,4,30,'tec_02','elite','#8f1f2b','middle',700)+TX(0,30,16,'18h31','elite','#2a2119','middle'))+papel(195,480,280,170,-3,R(-128,-73,256,146,'#33424a')+`<g transform="translate(0 52)">${carroL(0,0,.8)}</g>`)+C(195,392,6,'#a3222f',K3(2))+VIN,
+doisc:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+ladrilho(613)+foco(195,640)+gente('davi',116,730,1.05,'brightness(.78)')+gente('wesley',282,730,1.05,'brightness(.78)')+VIN,
+david:()=>madeira(W0,H0)+C(170,320,280,'url(#amb)')+sombra(200,432,150,18,.45)+G(-22,170,1.12,bracoP(1,1))+VIN,
+davif:()=>escuro('#241a1b')+persiana(0,60,390,620,14,'#ffd996',.07,-14)+foco(195,620)+gente('davi',195,1090,1.7,'none','triste')+VIN,
+entrada:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+taboas(613)+R(110,150,170,450,'#0b1013',K3(4))+P('M110 150L64 176V640L110 600Z','#4a3220',K3(4))+G(86,410,.5,tetraG('chave'))+gente('davi',168,712,.98,'brightness(.6)')+gente('wesley',300,730,.95,'brightness(.55)')+chave(140,470,1.6,24)+C(148,500,60,'url(#amb)')+VIN,
+reabre:()=>tarde()+fachada('JOALHERIA AURORA','#2a3a42','#1f4a5a','#c99a45')+calcada()+gente('armando',128,716,.62,'none','aliviado')+gente('lucia',250,712,.6,'none','aliviado')+VIN,
+celularc:()=>madeira(W0,H0)+C(195,340,280,'url(#amb)')+sombra(204,520,130,14)+G(195,380,1.5,G(0,14,.95,celG(),9)+saco(),-4)+VIN,
+perguntasv:()=>madeira(W0,H0,'#5a3d28','#4b3220')+C(195,300,280,'url(#amb)')+L('M112 156L276 266L130 386','#a3222f',2.5)+[['QUEM?',112,190,-7],['COMO?',276,300,6],['POR QUÊ?',130,420,-4]].map(([t,x,y,r])=>papel(x,y,160,92,r,TX(0,10,28,t,'elite','#2a2119','middle'))+C(x,y-34,7,'#a3222f',K3(2))).join('')+VIN});
+
+Object.assign(CASO4.cenas,{
+intro:[['fachadav','Sexta-feira, sete e vinte e cinco da noite. No Centro de Piracicaba, a Joalheria Aurora já devia estar fechada.'],['achou','Lúcia Teixeira empurra a porta e encontra o pai caído, ao lado do cofre aberto.'],['ninjas','Dois homens de touca ninja entraram pelos fundos. Em sete minutos, levaram catorze relógios e uma bandeja de anéis.'],['semimagem','Nenhuma porta foi arrombada. Nenhuma câmera gravou.'],['armandoc','Armando Teixeira está ferido, mas quer falar. Comece por ele, detetive.'],['capitulo1','']],
+f1:[['luciac','Lúcia mentiu, mas não roubou.'],['chavecam','Quem entrou tinha uma chave. E alguém desligou as câmeras.'],['capitulo2','']],
+f2:[['telasc','Trinta e cinco minutos sem imagem. A senha era do Wesley, e o plantão também.'],['caladoc','Mas eram dois homens. Falta o que não disse uma palavra.'],['capitulo3','']],
+f3:[['davic','O homem calado tem nome. Davi Moura, ex-aprendiz da Aurora.'],['carroc','Um carro cinza correu para o ferro-velho. É para lá que você vai.'],['capitulo4','']],
+f4:[['pecas','Uma chave copiada, uma senha e um carro trocado. Isso não se resolve em uma noite.'],['doisc','Você já tem os dois nomes. Falta dizer quem fez o quê.']],
+certo:[['david','Davi Moura olhou para a andorinha no punho e parou de negar.'],['davif','“Oito meses sem trabalho, por causa de uma pedra que eu não peguei. Eu só queria que ele perdesse alguma coisa também.”'],['entrada','Ele copiou a chave. Wesley apagou as câmeras. Os dois entraram juntos.'],['reabre','Armando e Lúcia reabriram a loja. A venda foi desfeita.'],['celularc','Os catorze relógios não apareceram. O celular foi para a perícia.']],
+errado:[['devolvidoc','O juiz devolveu a folha.'],['perguntasv','A acusação não explica a chave, nem as câmeras desligadas às 18h31.']]});

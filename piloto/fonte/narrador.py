@@ -41,7 +41,7 @@ if __name__=='__main__':
     bloco=(d/'cenas.js').read_text().split('Object.assign(CASO4.cenas,')[1]
     itens=[]
     for nome,lista in re.findall(r"(\w+):\[((?:\['\w+','[^']*'\],?)+)\]",bloco):
-        itens+=[(f'cena_{nome}_{i}',t) for i,(_,t) in enumerate(re.findall(r"\['(\w+)','([^']*)'\]",lista)) if t[0]!='“']
+        itens+=[(f'cena_{nome}_{i}',t) for i,(_,t) in enumerate(re.findall(r"\['(\w+)','([^']*)'\]",lista)) if t and t[0]!='“']
     itens=[x for x in itens if 'refazer' in sys.argv or not (voz/(x[0]+'.mp3')).exists()]
     if itens: gerar(itens,str(voz),modelo=str(m/'kokoro-v1.0.onnx'),vozes=str(m/'voices-v1.0.bin'))
     print(len(itens),'cenas')
