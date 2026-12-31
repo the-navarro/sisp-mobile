@@ -2,7 +2,7 @@
 /* todas as vozes ficam em um arquivo só; SONS diz onde cada uma começa e o tamanho */
 const FEM=()=>{try{return JSON.parse(localStorage.getItem('sispp_fig')||'{}').g==='f'}catch{return false}};
 /* de qual arquivo sai cada fala; a lista vem da pasta voz/ */
-const VOZES='cena_certo_0 cena_certo_2 cena_certo_3 cena_certo_4 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4'.split(' ');
+const VOZES='caio_oi caio_q_avental caio_q_chave caio_q_onde cena_certo_0 cena_certo_2 cena_certo_3 cena_certo_4 cena_errado_0 cena_errado_1 cena_f1_0 cena_f1_1 cena_f2_0 cena_f2_1 cena_intro_0 cena_intro_1 cena_intro_2 cena_intro_3 cena_intro_4 conf_1 conf_2 conf_3 duarte_oi duarte_q_gancho duarte_q_hora duarte_q_rua marisa_confissao marisa_oi marisa_q_camera marisa_q_onde marisa_q_silveira'.split(' ');
 const APELIDO={"cena/certo/1": "marisa_confissao"};
 const arqVoz=k=>{const n=APELIDO[k]||(/^conf\/\d$/.test(k)?'conf_'+(+k.slice(5)+1):k.replace(/\//g,'_'));return VOZES.includes(n)?'voz/'+n+'.mp3':null};
 /* banco de mentirinha: guarda a partida no próprio navegador, com a mesma forma do Firebase */
@@ -1010,7 +1010,7 @@ function mudou(ant,prim){
  if(ant&&!prim){for(const k of temProvas()){if(!has('e_'+k,ant)){Som.fx('prova');if(meus.has(k)||(vista&&vista.n==='enigma'&&vista.pz.ev===k))continue;toast('Prova nova: '+K.provas[k].t,'Ver',()=>modalProva(k))}}}
  if(S.fase==='jogo'){const visto=guarda.get('cena_'+cod,0);
   if(visto<S.cap){guarda.set('cena_'+cod,S.cap);fechaModal();abre(S.cap===K.caps.length?'acusar':'locais');const c=S.cap;cinema(c===1?'intro':'f'+(c-1),()=>{if(K.resumo&&S&&S.cap===c&&!mAtual)modal(resumoH(c))});return}}
- if(ant&&ant.res&&S.res&&S.res.n>ant.res.n&&!S.res.certo){fechaModal();cinema('errado');abre('acusar')}
+ if(ant&&!prim&&S.res&&S.res.n>((ant.res||{}).n||0)&&!S.res.certo){fechaModal();cinema('errado');abre('acusar')}
  if(S.fase==='jogo'&&S.res&&S.res.certo){if(!vista||vista.n!=='fuga'){fechaModal();$$('.cine',app).forEach(x=>x.remove());abre('fuga')}else atualiza();return}
  if(S.fase==='fim'){if(!vista||vista.n!=='fim'){fechaModal();abre('fim');if(guarda.get('cena_'+cod,0)<9){guarda.set('cena_'+cod,9);cinema('certo')}}else atualiza();return}
  if(prim||!vista||(vista.n==='lobby'&&S.fase==='jogo'))return abre(S.fase==='jogo'?(S.cap===K.caps.length?'acusar':'locais'):'lobby');

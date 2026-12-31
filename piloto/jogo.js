@@ -1040,7 +1040,7 @@ function mudou(ant,prim){
  if(ant&&!prim){for(const k of temProvas()){if(!has('e_'+k,ant)){Som.fx('prova');if(meus.has(k)||(vista&&vista.n==='enigma'&&vista.pz.ev===k))continue;toast('Prova nova: '+K.provas[k].t,'Ver',()=>modalProva(k))}}}
  if(S.fase==='jogo'){const visto=guarda.get('cena_'+cod,0);
   if(visto<S.cap){guarda.set('cena_'+cod,S.cap);fechaModal();abre(S.cap===K.caps.length?'acusar':'locais');const c=S.cap;cinema(c===1?'intro':'f'+(c-1),()=>{if(K.resumo&&S&&S.cap===c&&!mAtual)modal(resumoH(c))});return}}
- if(ant&&ant.res&&S.res&&S.res.n>ant.res.n&&!S.res.certo){fechaModal();cinema('errado');abre('acusar')}
+ if(ant&&!prim&&S.res&&S.res.n>((ant.res||{}).n||0)&&!S.res.certo){fechaModal();cinema('errado');abre('acusar')}
  if(S.fase==='jogo'&&S.res&&S.res.certo){if(!vista||vista.n!=='fuga'){fechaModal();$$('.cine',app).forEach(x=>x.remove());abre('fuga')}else atualiza();return}
  if(S.fase==='fim'){if(!vista||vista.n!=='fim'){fechaModal();abre('fim');if(guarda.get('cena_'+cod,0)<9){guarda.set('cena_'+cod,9);cinema('certo')}}else atualiza();return}
  if(prim||!vista||(vista.n==='lobby'&&S.fase==='jogo'))return abre(S.fase==='jogo'?(S.cap===K.caps.length?'acusar':'locais'):'lobby');
