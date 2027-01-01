@@ -34,7 +34,7 @@ O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já apr
 4. **Resposta não entrega** o que o jogador ainda vai descobrir, a não ser que a descoberta seja a própria resposta.
 5. **Narrador e resumo** só falam do que já foi visto ou do que estão contando naquela hora.
 - **Ninguém cita o que o jogador ainda não ouviu** (erro achado em 01/01 em A Última Vitrine). Antes de entregar, rodar `node piloto/fonte/vazamento.js`: ele lê os textos reais do jogo e aponta hora, nome ou fato citado cedo demais. Ler também as anotações das provas uma a uma, porque o programa não entende sentido.
-- **Ninguém liga no meio de uma conversa** (pedido de 01/01). A ligação só toca em Locais ou Pessoas, com a tela parada. Quem ainda não é conhecido aparece como “Número desconhecido” e precisa de um sinal antes, em algum local. Ao chegar na conversa, a pessoa se apresenta primeiro.
+- **Ninguém liga no meio de uma conversa** (pedido de 01/01). A ligação só toca em Locais ou Pessoas, com a tela parada. Quem ainda não é conhecido aparece como “Número desconhecido” e precisa de um sinal antes, em algum local. Ao chegar na conversa, a pessoa se apresenta primeiro. A tela é um celular no centro (opção B, escolhida em 01/01): a pessoa arrasta o botão verde para atender.
 - **Telefonema tem pergunta.** Em `fones`, `n` é quem atende, `d` é o lugar e `p` é o que o detetive perguntou.
 6. **No confronto,** cada prova derruba exatamente o que foi dito, e só aparecem provas que o jogador já tem.
 7. **Sempre há um próximo passo aberto.** Nenhuma ordem de jogo pode travar o caso.
