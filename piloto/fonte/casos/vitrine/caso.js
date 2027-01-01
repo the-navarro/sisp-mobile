@@ -57,7 +57,7 @@ recibo:{t:'Recibo do chaveiro',tipo:'recibo',mexe:'amassa',acha:['O mesmo tipo d
 celular:{t:'Celular descartável',tipo:'papel',mexe:'regua',risco:'canto',acha:['O lote alugado pelo Davi. Os dois já tinham plano de fuga.','Ele estava ao lado da joalheria, e não na Zona Sul.','Bate com o registro do gravador.','Bate com a entrada pelos fundos.'],h:'<p class="c"><b>MENSAGENS DE SEXTA</b></p><p><b>D</b> 18h28 · Depois, <u>lote 14</u>. A gente troca de carro.</p><p><b>W</b> 18h30 · <u>Na esquina.</u></p><p><b>W</b> 18h31 · <u>Câmeras caídas.</u></p><p><b>D</b> 18h44 · <u>Vou entrar.</u> Vem.</p>'}
 };
 const locais={
-joalheria:{n:'Joalheria Aurora',d:'Vitrines vazias e o cofre ainda aberto.',cap:1,arte:'joalheria',p:[
+joalheria:{n:'Joalheria Aurora',d:'Vitrines vazias e o cofre ainda aberto. Na floricultura ao lado, a luz continua acesa.',cap:1,arte:'joalheria',p:[
  {id:'cof',x:312,y:285,n:'Painel do cofre',da:['cofre'],t:'O painel guarda a hora de cada abertura.'},
  {id:'por',x:92,y:372,n:'Porta dos fundos',pz:'porta',t:'Fechada, inteira, sem um pedaço de madeira no chão.'},
  {id:'gav',x:290,y:628,n:'Gaveta do balcão',da:['oferta'],t:'Uma carta dobrada, embaixo das notas fiscais.'},

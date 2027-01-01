@@ -1335,13 +1335,13 @@ const nota=t=>ref('notas').push({de:lado,t:String(t).slice(0,300),ts:Date.now()}
 /* ---------- telefone e arquivo público ----------
    K.fones: 'NN-NNNN':{n, f:marca, cap, a:fala}. O número sempre aparece escrito em alguma prova.
    K.arquivo: ficha:{n, t:texto ou f:'e_prova', cap, req, k:[como se pesquisa]}. Um sobrenome pode achar mais de uma ficha. */
-V.fone={ini(){this.num='';this.r=null},html(){const l=Object.entries(K.fones).filter(([n,x])=>has(x.f)&&!p('tel/'+n));const vt=vistas(),nt=temProvas().filter(k=>vt.has(k)).map(k=>[foneDe(k),k]).filter(([n])=>n),tem=nt.filter(([n])=>p('tel/'+n)),falta=nt.filter(([n])=>!p('tel/'+n)&&!has(K.fones[n].f));return topo('Telefone','Toque em um número recortado ou disque')+`<div class="corpo"><div class="visor" id="vs"></div><div id="rs" aria-live="polite" style="margin-bottom:12px"></div>${tem.length?`<div class="rasgos">${tem.map(([n,k])=>`<button class="rasgo ${has(K.fones[n].f)?'ja':''}" data-l="${n}"><b>${n}</b><small>${has(K.fones[n].f)?K.fones[n].n:K.provas[k].t}</small></button>`).join('')}</div>`:''}${falta.map(([n,k])=>`<button class="card" data-rc="${k}"><div><b>${K.provas[k].t}</b><span>Tem um telefone. Toque para recortar.</span></div></button>`).join('')}<div class="tecla">${[1,2,3,4,5,6,7,8,9,'Apagar',0,'Ligar'].map(t=>`<button data-t="${t}" style="${t==='Ligar'?'background:#a3222f;font-size:18px;font-weight:700':t==='Apagar'?'font-size:16px':''}">${t}</button>`).join('')}</div>${l.length?`<h3 style="margin-top:18px">Já atenderam</h3>${l.map(([n,x])=>`<button class="card" data-l="${n}"><div><b>${x.n}</b><span>${n}. Toque para ouvir de novo.</span></div></button>`).join('')}`:''}</div>`+barra('fone')},
+V.fone={ini(){this.num='';this.r=null},html(){const l=Object.entries(K.fones).filter(([n,x])=>has(x.f)&&!p('tel/'+n));const vt=vistas(),nt=temProvas().filter(k=>vt.has(k)).map(k=>[foneDe(k),k]).filter(([n])=>n),tem=nt.filter(([n])=>p('tel/'+n)),falta=nt.filter(([n])=>!p('tel/'+n)&&!has(K.fones[n].f));return topo('Telefone','Toque em um número recortado ou disque')+`<div class="corpo"><div class="visor" id="vs"></div>${tem.length?`<div class="rasgos">${tem.map(([n,k])=>`<button class="rasgo ${has(K.fones[n].f)?'ja':''}" data-l="${n}"><b>${n}</b><small>${has(K.fones[n].f)?K.fones[n].n:K.provas[k].t}</small></button>`).join('')}</div>`:''}${falta.map(([n,k])=>`<button class="card" data-rc="${k}"><div><b>${K.provas[k].t}</b><span>Tem um telefone. Toque para recortar.</span></div></button>`).join('')}<div class="tecla">${[1,2,3,4,5,6,7,8,9,'Apagar',0,'Ligar'].map(t=>`<button data-t="${t}" style="${t==='Ligar'?'background:#a3222f;font-size:18px;font-weight:700':t==='Apagar'?'font-size:16px':''}">${t}</button>`).join('')}</div>${l.length?`<h3 style="margin-top:18px">Já atenderam</h3>${l.map(([n,x])=>`<button class="card" data-l="${n}"><div><b>${x.n}</b><span>${n}. Toque para ouvir de novo.</span></div></button>`).join('')}`:''}</div>`+barra('fone')},
  vs(){const e=$('#vs',telaEl);if(e)e.textContent=this.num?this.num.slice(0,2)+(this.num.length>2?'-':'')+this.num.slice(2):'··-····'},
- on(e){ligaTopo(e);this.vs();$$('[data-rc]',e).forEach(b=>b.onclick=()=>{modalProva(b.dataset.rc);mAtual.sai=(f=>()=>{f&&f();desenha()})(mAtual.sai)});const mostra=()=>{const r=$('#rs',telaEl);if(r&&this.r)r.innerHTML=this.r};mostra();
-  const lig=n=>{const x=K.fones[n],vs=$('#vs',e);if(this.lg)return;this.lg=1;Som.cala();vs.textContent=n;vs.classList.add('liga');$('#rs',e).innerHTML='<p style="text-align:center;color:#a9b3b5;margin:0">Chamando…</p>';e.scrollTop=0;Som.fx('fone');
-   setTimeout(()=>{this.lg=0;this.num='';if(vista!==this)return;const ok=x&&x.cap<=S.cap;if(!ok)Som.fx('erro');
-    this.r=ok?`<div class="fala"><b style="color:#e6b659;display:block;margin-bottom:5px">${x.n}</b>${x.d?`<span style="display:block;color:#a9b3b5;font-size:14px;margin:-3px 0 6px">${x.d}</span>`:''}${x.p?`<span style="display:block;color:#a9b3b5;margin-bottom:8px">Você: ${x.p}</span>`:''}“${x.a}”</div>`:`<div class="aviso">${x?'Ninguém atende. Talvez mais tarde.':'Este número não existe. Confira os algarismos.'}</div>`;
-    if(ok){Som.fala('fone/'+n);marca(x.f)}desenha()},900)};
+ on(e){ligaTopo(e);this.vs();$$('[data-rc]',e).forEach(b=>b.onclick=()=>{modalProva(b.dataset.rc);mAtual.sai=(f=>()=>{f&&f();desenha()})(mAtual.sai)});
+  const lig=n=>{const x=K.fones[n];if(this.lg)return;this.lg=1;Som.cala();const sai=()=>{fechaModal();if(vista===this)desenha()};
+   telaLiga({etq:'Chamando…',img:LG_FONE,nome:n,sub:x&&has(x.f)?x.n:''},L=>{L.botoes([['Desligar',()=>{this.lg=0;this.num='';sai()},'s']]);setTimeout(()=>{if(!L.d.isConnected)return;this.num='';const ok=x&&x.cap<=S.cap;
+    if(ok){marca(x.f);L.atende({nome:x.n,sub:x.d||n,perg:x.p,fala:x.a,voz:'fone/'+n})}else{Som.fx('erro');L.atende({nome:n,erro:1,fala:x?'Ninguém atende. Talvez mais tarde.':'Este número não existe. Confira os algarismos.'})}},1500)});
+   const f=mAtual.sai;mAtual.sai=()=>{f&&f();this.lg=0}};
   $$('[data-t]',e).forEach(b=>b.onclick=()=>{if(this.lg)return;const t=b.dataset.t;if(t==='Apagar')this.num=this.num.slice(0,-1);else if(t==='Ligar'){if(this.num.length<6)return toast('Faltam algarismos.');lig(this.num.slice(0,2)+'-'+this.num.slice(2));return}else if(this.num.length<6){this.num+=t;Som.fx('toque')}this.vs()});$$('[data-l]',e).forEach(b=>b.onclick=()=>lig(b.dataset.l))}};
 V.arquivo={ini(){this.r='';this.q=''},html(){const l=Object.entries(K.arquivo).filter(([k])=>has('a_'+k));return topo('Arquivo público','Pesquise nomes e lugares do caso')+`<div class="corpo"><label class="lab" for="bq">Nome, sobrenome ou lugar</label><input class="in" id="bq" autocomplete="off" value="${esc(this.q)}"><div style="height:10px"></div><button class="bt p" id="bb">Procurar</button><div style="margin-top:16px" aria-live="polite">${this.r}</div>${l.length?`<h3 style="margin-top:18px">Fichas já abertas</h3><div class="chips">${l.map(([k,a])=>`<button class="chip" data-f="${k}">${a.n}</button>`).join('')}</div>`:''}</div>`+barra('arquivo')},
  ficha(k){const a=K.arquivo[k];marca('a_'+k);if(a.f){meus.add(a.f.slice(2));marca(a.f);const v=K.provas[a.f.slice(2)];return `<button class="card" data-pv="${a.f.slice(2)}"><div><b>${v.t}</b><span>Está guardada nas suas provas. Toque para rever.</span></div></button>`}return `<div class="papel ficha" style="margin-bottom:12px"><h4>${a.n}</h4>${a.t}</div>`},
@@ -1434,14 +1434,31 @@ V.enigma={ini(){this.pz=PZ[this.a];this.feito=has('z_'+this.pz.z)},sala:a=>'e_'+
   return q.html.call(q)+t+(q.legenda?`<div class="leg" id="leg">${q.legenda}</div>`:'')+barra(v)},
  on(e){ligaTopo(e);const z=has('z_'+this.pz.z);if(z){if(this.pz.ev&&K.provas[this.pz.ev].mexe)recorta(this.pz.ev,e);const o=$('#ouv',e),v=K.provas[this.pz.ev];if(o)o.onclick=()=>v.seq?tocaSeq(v.seq):Som.fala('ev/'+this.pz.ev);if(!this.feito){this.feito=true;Som.fx('certo');if(this.a==='fitam')Som.fala('confissao')}return}this.pz.on.call(this.pz,e)},
  muda(){if(!has('z_'+this.pz.z)&&this.pz.muda)this.pz.muda.call(this.pz)},sai(){if(this.pz.sai&&S)this.pz.sai.call(this.pz)}};
-/* ligações do caso: a pessoa liga, pede para falar pessoalmente e a conversa abre sozinha.
-   Cada item de CASO4.ligacoes: {de, cap, req:[...], marca, pergunta, expr, fala, ir}. */
-setInterval(()=>{if(!S||S.fase!=='jogo'||!vista||!['locais','lugar','conversa','pessoas','provas'].includes(vista.n)||document.querySelector('.modal,.cine'))return;
+/* ---------- ligações ----------
+   Uma tela só, no centro, para quem liga para o detetive e para quem o detetive chama. */
+const LG_VULTO='<svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#1a262c"/><circle cx="54" cy="42" r="20" fill="#3d4f57"/><path d="M14 108c2-28 18-40 40-40s38 12 40 40z" fill="#3d4f57"/></svg>';
+const LG_FONE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#1a262c"/><path d="M8 6c.2 5.400 4.600 9.800 10 10l.5-3-3-1.200-1.400 1.400c-1.600-.8-2.500-1.700-3.300-3.300L12.200 8.500 11 5.500z" fill="#e6b659"/></svg>';
+const telaLiga=(ini,pronto)=>modal(`<div class="lgc"><small class="lge" id="lge">${ini.etq}</small><div class="lgq toca" id="lgq">${ini.img}</div><h2 id="lgn">${ini.nome}</h2><p class="lgp" id="lgp">${ini.sub||''}</p><div id="lgd" aria-live="polite"></div><div class="lgb" id="lgb"></div></div>`,d=>{d.classList.add('chamada');const t0=Date.now(),toca=()=>{if(!d.isConnected||!$('#lgq',d).classList.contains('toca'))return;Som.fx('fone');setTimeout(toca,1500)};toca();
+ pronto({d,atende(x){const q=$('#lgq',d),t1=Date.now();q.classList.remove('toca');if(x.img)q.innerHTML=x.img;$('#lgn',d).textContent=x.nome;$('#lgp',d).textContent=x.sub||'';
+   $('#lgd',d).innerHTML=`${x.perg?`<p class="lgv"><b>Você</b>${x.perg}</p>`:''}<div class="lgf ${x.erro?'erro':''}">${x.erro?x.fala:`“${x.fala}”`}</div>`;
+   const e=$('#lge',d);if(x.erro){e.textContent='Sem resposta';return}
+   const rel=()=>{if(!e.isConnected)return;const s=(Date.now()-t1)/1000|0;e.textContent=`Na linha · ${s/60|0}:${String(s%60).padStart(2,'0')}`;setTimeout(rel,1000)};rel();
+   if(Som.fala(x.voz,()=>q.classList.remove("vz")))q.classList.add("vz")},
+  botoes(l){const c=$('#lgb',d);c.innerHTML=l.map(([t,,k])=>`<button class="bt ${k}"${k==='p'||k==='at'?' id="at"':''}>${t}</button>`).join('');$$('button',c).forEach((b,i)=>b.onclick=l[i][1])}})},{semFechar:1});
+/* a pessoa liga. Cada item de CASO4.ligacoes: {de, cap, req:[...], marca, pergunta, expr, fala, ir}.
+   Só toca em Locais ou Pessoas, com a tela parada e ninguém falando: nunca no meio de uma conversa ou de uma busca.
+   Quem o jogador ainda não conhece aparece como número desconhecido e se apresenta ao telefone. */
+let calmaT=0,calmaV=null;
+setInterval(()=>{if(!S||S.fase!=='jogo'||!vista||!['locais','pessoas'].includes(vista.n)||Som.voz||document.hidden||document.querySelector('.modal,.cine')){calmaV=null;return}
+ if(calmaV!==vista){calmaV=vista;calmaT=Date.now();return}if(Date.now()-calmaT<1600)return;
  const g=(K.ligacoes||[]).find(g=>S.cap===g.cap&&pode(g.req)&&!has(g.marca)&&!has('q_'+g.de+'_'+g.pergunta));if(!g)return;
- const x=K.pessoas[g.de];Som.fx('fone');
- modal(`<div style="display:flex;justify-content:center">${rosto({...x.fig,expr:g.expr},120,120)}</div><h2 style="text-align:center">${x.n}</h2><p style="text-align:center;color:#a9b3b5" id="lgt">Ligando para a delegacia…</p><button class="bt p" id="at">Atender</button>`,d=>$('#at',d).onclick=()=>{
-  Som.fala('lig/'+g.de);$('#lgt',d).textContent='“'+g.fala+'”';
-  const b=$('#at',d);b.textContent=g.ir;b.onclick=()=>{Som.cala();marca(g.marca);fechaModal();abre('conversa',g.de);setTimeout(()=>{const q=document.querySelector(`[data-q="q/${g.pergunta}"]`);q&&q.click()},500)}},{semFechar:1})},900);
+ const x=K.pessoas[g.de],novo=!pode(x.req),cara=rosto({...x.fig,expr:g.expr},150,150);
+ telaLiga({etq:'Ligação recebida',img:novo?LG_VULTO:cara,nome:novo?'Número desconhecido':x.n,sub:novo?'Alguém liga para a delegacia':x.p},L=>L.botoes([['Atender',()=>{
+  L.atende({img:cara,nome:x.n,sub:x.p,fala:g.fala,voz:'lig/'+g.de});
+  L.botoes([[g.ir,()=>{const prim=!p('int/'+g.de);marca(g.marca);fechaModal();abre('conversa',g.de);
+    /* quem fala pela primeira vez se apresenta; quem já é conhecido conta direto o que lembrou */
+    if(!prim)setTimeout(()=>{const q=document.querySelector(`[data-q="q/${g.pergunta}"]`);q&&q.click()},500)},'p'],
+   ['Ir mais tarde',()=>{marca(g.marca);fechaModal();toast(x.n+' espera por você em Pessoas.')},'s']])},'at']]))},400);
 
 /* ---------- partida ---------- */
 document.body.insertAdjacentHTML('afterbegin',DEFS);
