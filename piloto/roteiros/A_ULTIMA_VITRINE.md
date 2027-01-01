@@ -34,6 +34,9 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 4. **O DNA ficava pronto na mesma noite.** 🆕 Agora a luva tem óleo de relógio e pó de polimento.
 5. **Lúcia saiu da loja do Quintela às 18h55 e só achou o pai às 19h25.** 🆕 Ela explica a meia hora.
 
+6. **Armando não reconhecia a voz do Wesley, que instalou as câmeras.** Só a Lúcia tratava com a Sentinela (aprovado em 01/01).
+7. **A ordem da Zona Sul estava na joalheria sem explicação.** Wesley passou de manhã, para uma revisão, e esqueceu a prancheta (aprovado em 01/01).
+
 **Elenco menor:** Sérgio Quintela e Otávio, do ferro-velho, viram vozes do telefone.
 
 ## 2. Abertura (narrador)

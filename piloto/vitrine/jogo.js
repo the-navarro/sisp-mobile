@@ -36,7 +36,7 @@ lucia:{n:'Lúcia Teixeira',p:'Filha do Armando, gerente',id:34,cap:1,fig:{g:'f',
  oi:'Lúcia Teixeira. Eu cuido das contas da loja. Fui eu que achei meu pai no chão. Pergunte logo, por favor.',boi:94,soi:'Aperta a alça da bolsa.',hoi:'triste',nada:'Não sei nada sobre isso.',
  q:[
  {id:'onde',q:'Onde você estava às 18h45?',a:'Na academia. Saí daqui às seis e quinze e fui direto pra lá.',b:117,s:'O coração acelerou nessa resposta.',req:['q_armando_lembra']},
- {id:'cameras',q:'Por que as câmeras não gravaram?',a:'O gravador fica na sala de segurança, ali nos fundos. Quem cuida é a Sentinela, uma empresa de alarmes. Era pra ter gravado tudo.',b:90,s:'Parece não entender também. Atrás dela, a câmera do teto está ligada de novo.'},
+ {id:'cameras',q:'Por que as câmeras não gravaram?',a:'O gravador fica na sala de segurança, ali nos fundos. Quem cuida é a Sentinela, uma empresa de alarmes. Era pra ter gravado tudo.',b:90,s:'Foi ela quem contratou a empresa. O pai nunca falou com o técnico. Atrás dela, a câmera do teto está ligada de novo.'},
  {id:'quintela',q:'Liguei para o Sérgio Quintela. Ele disse que você estava com ele.',a:'Está bem. Eu fui assinar a venda da loja, escondida do meu pai. Saí de lá quase sete e fiquei rodando de carro, sem coragem de contar. Enquanto isso, ele estava no chão.',b:108,s:'Desviou o olhar para a porta onde o pai está.',h:'desvio',req:['t_quintela','q_lucia_onde']},
  {id:'visita',q:'O que você lembrou?',a:'Faz três semanas, o Davi veio pedir emprego de volta. Naquela tarde, a chave dos fundos sumiu. No outro dia, estava em cima do balcão. Achei que fosse distração minha.',b:97,s:'Fala devagar, juntando as partes.',h:'receio',req:['t_lucia']}],
  c:{}},
@@ -88,7 +88,7 @@ joalheria:{n:'Joalheria Aurora',d:'Vitrines vazias e o cofre ainda aberto. Na fl
  {id:'vit',x:112,y:556,n:'Vitrine do balcão',t:'Catorze marcas redondas no veludo. Aqui ficavam os relógios.'}]},
 seguranca:{n:'Sala de segurança',d:'O gravador das câmeras, nos fundos da loja.',cap:2,arte:'seguranca',p:[
  {id:'gra',x:98,y:470,n:'Gravador',pz:'gravador',t:'A lista de acessos de hoje ainda está na tela.'},
- {id:'mes',x:284,y:520,n:'Mesa do técnico',da:['ordem'],t:'Uma prancheta da Sentinela, esquecida na mesa.'},
+ {id:'mes',x:284,y:520,n:'Mesa do técnico',da:['ordem'],t:'Uma prancheta da Sentinela. O técnico passou aqui de manhã, para uma revisão, e esqueceu as ordens do dia.'},
  {id:'tel',x:196,y:250,n:'Telas',t:'Quatro câmeras, todas funcionando agora.'}]},
 beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'beco',p:[
  {id:'cam',x:316,y:206,n:'Câmera da floricultura',pz:'camera',t:'Pequena e velha, mas aponta direto para o beco.'},
@@ -171,7 +171,7 @@ const fim=[
 {id:'como',q:'Como eles entraram?',o:[['forca','Arrombando a porta'],['copia','Com uma cópia da chave'],['dentro','Alguém abriu por dentro']],r:'copia'},
 {id:'porque',q:'Por que planejar isso?',o:[['venda','Para forçar a venda da loja'],['seguro','Para receber o seguro'],['demissao','Para se vingar da demissão']],r:'demissao'}];
 const crono=[['t_cliente','17h50','O cliente cancela o chamado do Wesley.'],['e_portao','18h05','A van da Sentinela entra no ferro-velho.'],['q_lucia_onde','18h15','Lúcia sai da loja.'],['t_quintela','18h20','Lúcia está na Joalheria Quintela, até quase 19h.'],['q_wesley_onde','18h30','Wesley diz que está em um chamado, na Zona Sul.','t_cliente'],['z_gravador','18h31','As câmeras são desligadas com a senha tec_02.'],['q_armando_lembra','18h45','Dois homens entram pelos fundos.'],['q_lucia_onde','18h45','Lúcia diz que está na academia.','t_quintela'],['q_davi_onde','18h45','Davi diz que está na pensão, vendo o jogo.','z_celular'],['e_cofre','18h47','O cofre é aberto.'],['z_camera','18h52','Os dois fogem pelo beco, em um carro cinza.'],['z_gravador','19h06','As câmeras voltam.'],['e_portao','19h08','O carro cinza entra no lote 14.'],['e_portao','19h12','A van da Sentinela sai do ferro-velho.']];
-const solucao=['<b>A chave.</b> Três semanas antes, Davi pegou a chave dos fundos, fez uma cópia e deixou a original no balcão.','<b>As câmeras.</b> Às 18h31, Wesley desligou tudo com a própria senha. Naquela sexta, só ele estava de plantão.','<b>O homem calado.</b> Davi não falou durante o assalto porque Armando conhecia a voz dele. A andorinha no punho o entregou.','<b>A fuga.</b> A van do Wesley ficou esperando no lote 14. Eles trocaram de carro ali.','<b>O motivo.</b> Davi quis se vingar da demissão. Wesley entrou por dinheiro.'];
+const solucao=['<b>A chave.</b> Três semanas antes, Davi pegou a chave dos fundos, fez uma cópia e deixou a original no balcão.','<b>As câmeras.</b> Às 18h31, Wesley desligou tudo com a própria senha. Naquela sexta, só ele estava de plantão.','<b>O homem calado.</b> Davi não falou durante o assalto porque Armando conhecia a voz dele. A do Wesley, não: só a Lúcia tratava com a Sentinela. A andorinha no punho o entregou.','<b>A fuga.</b> A van do Wesley ficou esperando no lote 14. Eles trocaram de carro ali.','<b>O motivo.</b> Davi quis se vingar da demissão. Wesley entrou por dinheiro.'];
 const dupla=['davi','wesley'];
 const confronto=[
  ['Eu estava na Zona Sul, trabalhando.',['oferta','ordem','luva','recibo'],'ordem','Liguei para o cliente deste chamado. Ele cancelou às 17h50.','wesley'],
