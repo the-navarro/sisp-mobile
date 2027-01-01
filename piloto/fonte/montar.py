@@ -75,6 +75,8 @@ troca("['quadro','Quadro'],", "...(Object.keys(K.fones).length?[['fone','Telefon
 troca("const IC={", "const IC={arquivo:'M4 7h16v13H4zM4 7l2-3h12l2 3M9 12h6',")
 a = s.index('V.fone={'); b = s.index('/* ---------- quadro', a)
 s = s[:a] + base('base-delegacia.js') + s[b:]
+# conversa em que ainda não há o que perguntar
+troca("${q.q}</button>`).join('')}\n  return h+'</div>'}", "${q.q}</button>`).join('')+(pergs(this.a).length||Object.keys(x.c).length?'':'<div class=\"aviso\">Você ainda não tem o que perguntar. Investigue os locais e volte.</div>')}\n  return h+'</div>'}")
 # provas para examinar
 troca('function modalProva(k){', base('base-papel.js')+base('base-mexer.js')+'function modalProva(k){')
 troca("function modalProva(k){const v=K.provas[k];if(!v)return;", "function modalProva(k){const v=K.provas[k];if(!v)return;cxT.textContent='';")

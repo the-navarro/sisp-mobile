@@ -52,13 +52,13 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 |---|---|---|
 | **Armando:** O que o senhor lembra? | Dois homens, 18h45, pelos fundos | Desde o começo |
 | **Armando:** Como eles eram? | Um de voz rouca. O outro não falou nada | Desde o começo |
-| **Lúcia:** Onde você estava às 18h45? | "Na academia" | Desde o começo |
+| **Lúcia:** Onde você estava às 18h45? | "Na academia" | Depois que Armando diz a hora |
 | **Joalheria:** painel do cofre | Aberto às 18h47, com a senha certa | Desde o começo |
 | **Joalheria:** porta dos fundos (enigma 1) | Aberta com chave | Desde o começo |
 | **Joalheria:** gaveta do balcão | Oferta de compra, com telefone | Desde o começo |
 | **Armando:** A porta foi aberta com chave. Quem tem uma? | Só ele e Lúcia | Depois da porta |
 | ☎ **Quintela** | Lúcia estava lá das 18h20 às 18h55 | O número está na oferta |
-| **Lúcia:** O Quintela disse que você estava com ele. | A verdade dela | Depois da ligação |
+| **Lúcia:** Liguei para o Sérgio Quintela. Ele disse que você estava com ele. | A verdade dela | Depois da ligação |
 | **Lúcia:** Por que as câmeras não gravaram? | A Sentinela cuida delas, na sala de segurança | Desde o começo |
 
 **Falas**
@@ -85,7 +85,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 |---|---|---|
 | **Sala:** gravador (enigma 2) | Acesso de fora às 18h31, com a senha tec_02. Volta às 19h06 | Ao chegar |
 | **Sala:** mesa do técnico | Ordem de serviço 7781, com o telefone do cliente | Ao chegar |
-| **Wesley:** Onde você estava às 18h30? | "Num chamado, na Zona Sul" | Ao abrir o capítulo |
+| **Wesley:** Onde você estava às 18h31, quando as câmeras caíram? | "Num chamado, na Zona Sul" | Depois do gravador |
 | ☎ **Cliente do 7781** | Cancelou às 17h50 | O número está na ordem |
 | **Wesley:** O cliente cancelou o chamado. | "Fiquei esperando na rua" | Depois da ligação |
 | **Wesley:** De quem é a senha tec_02? | "É minha, mas todo o plantão usa" | Depois do gravador |

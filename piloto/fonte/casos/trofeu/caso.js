@@ -4,7 +4,7 @@ const pessoas={
 lucio:{n:'Lúcio Prado',p:'Tesoureiro do clube',id:56,cap:1,fig:{g:'m',pele:8,cab:'sispLucio',pent:'lateral',oculos:'quadrado',roupa:'colete',cor:'sispColete',calca:'carvao',gcor:'#4a3d2e',fundo:'#242c42'},
  oi:'Lúcio Prado, tesoureiro do clube há dez anos, uai. Fui eu quem avisou o presidente quando vimos a vitrine vazia. Pode perguntar o que quiser, detetive.',boi:88,soi:'Ajeita os óculos antes mesmo de ouvir a pergunta.',nada:'Não sei o que isso tem a ver comigo, uai.',
  q:[
- {id:'onde',q:'Onde o senhor estava às 20h?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
+ {id:'onde',q:'Onde o senhor estava durante o jantar?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
  {id:'chave',q:'O registro mostra a chave reserva retirada às 20h10 por “L.P.”.',a:'Ah... peguei só pra conferir a fechadura da vitrine, que andava emperrando, uai. Devolvi depois, quando acabei.',b:119,s:'Os óculos, outra vez. Uma gota de suor na testa.',req:['z_registro']},
  {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, detetive, uai.',b:122,s:'Desviou os olhos para o chão.',h:'desvio',req:['z_recibo']}],
  c:{fechadura:{a:'Sem arranhão? Então quem abriu tinha a chave, uai. Muita gente passa por aqui.',b:108,s:'Ajeitou os óculos.'},
@@ -42,8 +42,8 @@ secretaria:{n:'Secretaria',d:'A mesa e o quadro onde as chaves ficam penduradas.
  {id:'qua',x:300,y:240,n:'Quadro de chaves',t:'Todas no lugar. A reserva da vitrine também.'}]}
 };
 const fones={
-'37-1180':{n:'Chaveiro do bairro',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
-'37-9090':{n:'Crédito Fácil',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
+'37-1180':{n:'Chaveiro do bairro',p:'É da polícia. A fechadura da vitrine do Clube Alvorada tem algum defeito?',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
+'37-9090':{n:'Crédito Fácil',p:'Um contrato de vocês vence amanhã. Dá para adiar?',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
 const arquivo={
 lucio:{n:'Lúcio Prado',t:'56 anos, tesoureiro do Clube Alvorada há dez anos. Nada contra ele.',cap:1,k:['lucio','lucio prado','prado']},
 marta:{n:'Marta Veiga',t:'62 anos, zeladora do Clube Alvorada. Trabalha lá desde menina. Nada contra ela.',cap:1,k:['marta','marta veiga','veiga']},
@@ -52,14 +52,14 @@ trofeu:{n:'Troféu do Alvorada',t:'Peça de ouro, avaliada em uns trinta mil rea
 credito:{n:'Crédito Fácil',f:'e_ficha',cap:3,req:['e_recibo'],k:['credito facil','credito','emprestimo']}};
 const caps=[null,
 {n:'A vitrine vazia',m:[
- ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava às 20h.'],
+ ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava durante o jantar.'],
  ['q_marta_jantar','Quem cuida do salão conhece cada canto.','Converse com a Marta.','Pergunte à Marta o que ela fez durante o jantar.'],
  ['e_fechadura','Como a vitrine foi aberta?','Procure no Salão.','Toque na fechadura da vitrine.'],
  ['t_chaveiro','A fechadura tem um detalhe pequeno.','O telefone do chaveiro está na etiqueta da fechadura.','No Telefone, disque 37-1180.'],
  ['e_pano','Alguém passou um pano no troféu.','Procure no Depósito.','Toque no pano, na prateleira do depósito.'],
- ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.']]},
+ ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.'],
+ ['c_marta_fechadura','Quem tem a chave da vitrine?','Mostre a fechadura para quem conhece o clube.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.']]},
 {n:'A chave reserva',m:[
- ['c_marta_fechadura','Sem arrombamento. Quem tem chave?','Mostre a fechadura para a Marta.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.'],
  ['z_registro','A chave reserva tem um registro.','Na Secretaria, use o espelho no mata-borrão.','Está escrito: L.P., retirada às 20h10.'],
  ['q_lucio_chave','L.P. Quem será?','Volte a falar com o tesoureiro.','Pergunte ao Lúcio sobre o registro da chave.'],
  ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Atenda o telefone e vá falar com quem ligou.','Converse com a Marta e peça para ela contar o que lembrou.']]},

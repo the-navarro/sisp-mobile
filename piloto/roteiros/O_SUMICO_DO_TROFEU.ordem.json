@@ -1,5 +1,4 @@
-{"caso":"O Sumiço do Troféu",
-"inicio":["vitrine vazia","lúcio","marta","salão","depósito"],
+{"caso": "O Sumiço do Troféu", "inicio": ["vitrine vazia", "lúcio", "marta", "salão", "depósito"],
 "itens":[
 {"id": "lucio_onde", "tipo": "fala", "etapa": 1, "req": [], "cita": ["lúcio"], "da": ["versão do Lúcio"]},
 {"id": "marta_jantar", "tipo": "fala", "etapa": 1, "req": [], "cita": ["marta"], "da": ["polimento das 19h"]},
@@ -7,8 +6,8 @@
 {"id": "ligar_chaveiro", "tipo": "telefone", "etapa": 1, "req": ["salao_fechadura"], "cita": ["telefone do chaveiro"], "da": ["fechadura não emperra"]},
 {"id": "deposito_pano", "tipo": "prova", "etapa": 1, "req": [], "cita": ["depósito"], "da": ["pano"]},
 {"id": "marta_pano", "tipo": "fala", "etapa": 1, "req": ["deposito_pano"], "cita": ["pano", "marta"], "da": ["pano é da Marta"]},
-{"id": "virada_1", "tipo": "narrador", "etapa": 1, "req": ["lucio_onde", "marta_jantar", "salao_fechadura", "ligar_chaveiro", "marta_pano"], "cita": ["fechadura"], "da": ["secretaria"]},
-{"id": "marta_fechadura", "tipo": "fala", "etapa": 2, "req": ["virada_1", "salao_fechadura"], "cita": ["fechadura"], "da": ["chave reserva na secretaria"]},
+{"id": "virada_1", "tipo": "narrador", "etapa": 1, "req": ["lucio_onde", "marta_jantar", "salao_fechadura", "ligar_chaveiro", "marta_pano", "marta_fechadura"], "cita": ["fechadura"], "da": ["secretaria"]},
+{"id": "marta_fechadura", "tipo": "fala", "etapa": 1, "req": ["salao_fechadura"], "cita": ["fechadura"], "da": ["chave reserva na secretaria"]},
 {"id": "secretaria_registro", "tipo": "enigma", "etapa": 2, "req": ["virada_1"], "cita": ["secretaria"], "da": ["registro da chave"]},
 {"id": "lucio_chave", "tipo": "fala", "etapa": 2, "req": ["secretaria_registro"], "cita": ["registro da chave"], "da": ["desculpa da fechadura"]},
 {"id": "ligacao_marta", "tipo": "ligação", "etapa": 2, "req": ["secretaria_registro"], "cita": ["marta"], "da": ["marta lembrou"]},
@@ -21,4 +20,5 @@
 {"id": "mural", "tipo": "enigma", "etapa": 3, "req": ["lucio_recibo"], "cita": ["polimento das 19h", "registro da chave"], "da": ["noite em ordem"]},
 {"id": "virada_3", "tipo": "narrador", "etapa": 3, "req": ["lucio_recibo", "ficha_credito", "ligar_credito", "mural"], "cita": ["dívida"], "da": ["acusação"]},
 {"id": "acusacao", "tipo": "final", "etapa": 3, "req": ["virada_3"], "cita": ["lúcio", "marta", "registro da chave", "dívida"], "da": ["confronto"]},
-{"id": "confronto", "tipo": "final", "etapa": 3, "req": ["acusacao"], "cita": ["fechadura", "lembrança da Marta", "registro da chave", "recibo do empréstimo", "versão do Lúcio", "desculpa da fechadura"], "da": []}]}
+{"id": "confronto", "tipo": "final", "etapa": 3, "req": ["acusacao"], "cita": ["fechadura", "lembrança da Marta", "registro da chave", "recibo do empréstimo", "versão do Lúcio", "desculpa da fechadura"], "da": []}
+]}

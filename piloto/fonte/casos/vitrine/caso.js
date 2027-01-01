@@ -11,15 +11,15 @@ armando:{n:'Armando Teixeira',p:'Dono da joalheria',id:61,cap:1,fig:{g:'m',pele:
 lucia:{n:'Lúcia Teixeira',p:'Filha do Armando, gerente',id:34,cap:1,fig:{g:'f',pele:11,cab:'castanho',pent:'longo',roupa:'blazer',cor:'auLucia',calca:'preto',brinco:'perola',batom:'#8f1f2b',fundo:'#2b2c44'},
  oi:'Lúcia Teixeira. Eu cuido das contas da loja. Fui eu que achei meu pai no chão. Pergunte logo, por favor.',boi:94,soi:'Aperta a alça da bolsa.',hoi:'triste',nada:'Não sei nada sobre isso.',
  q:[
- {id:'onde',q:'Onde você estava às 18h45?',a:'Na academia. Saí daqui às seis e quinze e fui direto pra lá.',b:117,s:'O coração acelerou nessa resposta.'},
- {id:'cameras',q:'Por que as câmeras não gravaram?',a:'O gravador fica na sala de segurança, ali nos fundos. Quem cuida é a Sentinela, uma empresa de alarmes. Era pra ter gravado tudo.',b:90,s:'Parece não entender também.'},
- {id:'quintela',q:'O Quintela disse que você estava com ele.',a:'Está bem. Eu fui assinar a venda da loja, escondida do meu pai. Saí de lá quase sete e fiquei rodando de carro, sem coragem de contar. Enquanto isso, ele estava no chão.',b:108,s:'Desviou o olhar para a porta onde o pai está.',h:'desvio',req:['t_quintela','q_lucia_onde']},
+ {id:'onde',q:'Onde você estava às 18h45?',a:'Na academia. Saí daqui às seis e quinze e fui direto pra lá.',b:117,s:'O coração acelerou nessa resposta.',req:['q_armando_lembra']},
+ {id:'cameras',q:'Por que as câmeras não gravaram?',a:'O gravador fica na sala de segurança, ali nos fundos. Quem cuida é a Sentinela, uma empresa de alarmes. Era pra ter gravado tudo.',b:90,s:'Parece não entender também. Atrás dela, a câmera do teto está ligada de novo.'},
+ {id:'quintela',q:'Liguei para o Sérgio Quintela. Ele disse que você estava com ele.',a:'Está bem. Eu fui assinar a venda da loja, escondida do meu pai. Saí de lá quase sete e fiquei rodando de carro, sem coragem de contar. Enquanto isso, ele estava no chão.',b:108,s:'Desviou o olhar para a porta onde o pai está.',h:'desvio',req:['t_quintela','q_lucia_onde']},
  {id:'visita',q:'O que você lembrou?',a:'Faz três semanas, o Davi veio pedir emprego de volta. Naquela tarde, a chave dos fundos sumiu. No outro dia, estava em cima do balcão. Achei que fosse distração minha.',b:97,s:'Fala devagar, juntando as partes.',h:'receio',req:['t_lucia']}],
  c:{}},
 wesley:{n:'Wesley Prates',p:'Técnico da Sentinela Segurança',id:38,cap:2,fig:{g:'m',pele:12,cab:'castanho',pent:'curto',barba:'rala',olhos:'cansado',sobrancelha:'grossa',roupa:'jaqueta',cor:'auWesley',calca:'preto',acess:'cracha',fundo:'#1f3a44'},
  oi:'Wesley Prates, da Sentinela. Eu instalei aquelas câmeras, detetive. Se elas pararam, também quero saber por quê.',boi:88,soi:'Pigarreia antes de falar.',nada:'Disso eu não sei nada, detetive.',
  q:[
- {id:'onde',q:'Onde você estava às 18h30?',a:'Num chamado na Zona Sul, o 7781. Saí de lá quase sete horas.',b:116,s:'Respondeu rápido demais.'},
+ {id:'onde',q:'Onde você estava às 18h31, quando as câmeras caíram?',a:'Num chamado na Zona Sul, o 7781. Saí de lá quase sete horas.',b:116,s:'Respondeu rápido demais.',req:['z_gravador']},
  {id:'senha',q:'De quem é a senha tec_02?',a:'É a minha, mas o plantão inteiro usa. Senha de empresa é assim, detetive.',b:109,s:'Coçou a barba.',req:['z_gravador']},
  {id:'cancelou',q:'O cliente cancelou o chamado.',a:'Cancelou? Ninguém me avisou. Fiquei um tempão parado na porta dele.',b:119,s:'Uma gota de suor desce pela testa.',req:['t_cliente','q_wesley_onde']},
  {id:'fuma',q:'Você fuma?',a:'Fumo. De menta, desde os vinte. Mas isso não é crime, detetive.',b:103,s:'Guardou o maço no bolso.',req:['e_bituca']},
@@ -29,7 +29,7 @@ neusa:{n:'Neusa Alcântara',p:'Florista, vizinha da joalheria',id:58,cap:2,req:[
  oi:'Neusa Alcântara. Vinte anos de calçada, detetive. Daqui eu vejo a rua inteira.',boi:80,soi:'Limpa a terra das mãos no avental.',nada:'Isso aí não é comigo, não.',
  q:[
  {id:'viu',q:'O que a senhora viu?',a:'Eu estava recolhendo os vasos. Dois homens de touca saíram correndo do beco e entraram num carro cinza. E a minha câmera pega aquele beco, viu?',b:93,s:'Aponta para a rua enquanto fala.',h:'surpreso'},
- {id:'cheiro',q:'A senhora sentiu cheiro de cigarro?',a:'Senti, ué. O de voz rouca acendeu um cigarro antes de entrar no carro. De menta. Cheguei a espirrar.',b:85,s:'Franze o nariz só de lembrar.',h:'desconfiado',req:['e_bituca']},
+ {id:'cheiro',q:'Um deles tem a voz rouca, de quem fuma. A senhora sentiu cheiro de cigarro?',a:'Senti, ué. O de voz rouca acendeu um cigarro antes de entrar no carro. De menta. Cheguei a espirrar.',b:85,s:'Imita a tosse rouca do homem e franze o nariz.',h:'desconfiado',req:['e_bituca']},
  {id:'carro',q:'Para onde foi o carro?',a:'Pro lado do ferro-velho Horizonte. De farol apagado e cantando pneu. Coisa boa não era.',b:88,s:'Não tem dúvida nenhuma.',req:['z_camera']}],
  c:{}},
 davi:{n:'Davi Moura',p:'Ex-aprendiz da Joalheria Aurora',id:29,cap:3,req:['e_ficha'],fig:{g:'m',pele:13,cab:'preto',pent:'degrade',barba:'curta',nariz:'adunco',sobrancelha:'franzida',corpo:'magro',altura:'alta',roupa:'moletom',cor:'auDavi',calca:'jeans',fundo:'#3a2a2a'},
@@ -42,18 +42,18 @@ davi:{n:'Davi Moura',p:'Ex-aprendiz da Joalheria Aurora',id:29,cap:3,req:['e_fic
  c:{}}
 };
 const provas={
-cofre:{t:'Painel do cofre',tipo:'recibo',mexe:'puxa',boca:'maquina',acha:['A mesma hora da contagem do caixa, todo dia. Quem veio conhecia a rotina.','Dois minutos depois de os homens entrarem.','A senha certa, na primeira tentativa. Foi o Armando, obrigado.'],h:'<p class="c"><b>COFRE · ÚLTIMAS ABERTURAS</b></p><p>Quarta · 18h46<br>Quinta · <u>18h46</u></p><p>Sexta · <u>18h47</u></p><p>Senha: <u>correta</u> · Tentativas: 1</p>'},
+cofre:{t:'Painel do cofre',tipo:'recibo',mexe:'puxa',boca:'maquina',acha:['O cofre abre quase na mesma hora todo dia. É uma rotina.','18h47 de hoje. É a hora em que levaram tudo.','A senha certa, na primeira tentativa. Ninguém forçou o cofre.'],h:'<p class="c"><b>COFRE · ÚLTIMAS ABERTURAS</b></p><p>Quarta · 18h46<br>Quinta · <u>18h46</u></p><p>Sexta · <u>18h47</u></p><p>Senha: <u>correta</u> · Tentativas: 1</p>'},
 porta:{t:'Fechadura dos fundos',tipo:'objeto',arte:'tetra',mexe:'lupa',acha:[[140,96,'Só marcas de uso dentro do encaixe. Entraram com uma chave.'],[140,166,'Está escrito TETRA. Só um chaveiro consegue copiar essa chave.']],txt:''},
-oferta:{t:'Oferta de compra',tipo:'papel',mexe:'dobra',acha:['É para a Lúcia, não para o dono.','Uma loja de quarenta anos pela metade do que vale.','O pai não sabe da venda.','Um telefone. Dá para ligar.'],h:'<p class="c"><b>JOALHERIA QUINTELA</b></p><p>Aos cuidados de <u>Lúcia Teixeira</u></p>|<p>Compro a Joalheria Aurora pela <u>metade do valor</u>. Pago à vista.</p>|<p><u>Seu pai não precisa saber</u> antes da hora.</p>|<p class="c">Telefone <u>34-6050</u></p>'},
+oferta:{t:'Oferta de compra',tipo:'papel',mexe:'dobra',acha:['É para a Lúcia, não para o dono.','Só a metade do que a loja vale.','O pai não sabe da venda.','Um telefone. Dá para ligar.'],h:'<p class="c"><b>JOALHERIA QUINTELA</b></p><p>Aos cuidados de <u>Lúcia Teixeira</u></p>|<p>Compro a Joalheria Aurora pela <u>metade do valor</u>. Pago à vista.</p>|<p><u>Seu pai não precisa saber</u> antes da hora.</p>|<p class="c">Telefone <u>34-6050</u></p>'},
 gravador:{t:'Registro do gravador',tipo:'recibo',mexe:'regua',risco:'caneta',acha:['Catorze minutos antes de os homens entrarem.','A senha tem dono. É de um técnico.','As imagens só voltaram catorze minutos depois da fuga.'],h:'<p class="c"><b>GRAVADOR · SEXTA</b></p><p><u>18h31</u> · acesso de fora<br>Senha: <u>tec_02</u><br>Câmeras desligadas</p><p><u>19h06</u> · acesso de fora<br>Câmeras ligadas</p><p>Sem imagem: 35 minutos</p>'},
-ordem:{t:'Ordem de serviço 7781',tipo:'recibo',mexe:'levanta',acha:['O chamado era para a mesma hora do roubo.','O técnico que cuida desta joalheria.','Em branco. O cliente nunca assinou.','O telefone do cliente. Dá para ligar.'],h:'<p class="c"><b>SENTINELA SEGURANÇA</b></p><p>Chamado 7781 · Zona Sul<br>Sexta, <u>18h30</u></p><p>Técnico: <u>W. Prates</u></p><p>Assinatura do cliente: <u>__________</u></p><p class="c">Cliente <u>34-1926</u></p>'},
+ordem:{t:'Ordem de serviço 7781',tipo:'recibo',mexe:'levanta',acha:['Quase a mesma hora em que as câmeras caíram.','É o técnico da Sentinela.','Em branco. Só o cliente pode dizer se o técnico foi.','O telefone do cliente. Dá para ligar.'],h:'<p class="c"><b>SENTINELA SEGURANÇA</b></p><p>Chamado 7781 · Zona Sul<br>Sexta, <u>18h30</u></p><p>Técnico: <u>W. Prates</u></p><p>Assinatura do cliente: <u>__________</u></p><p class="c">Cliente <u>34-1926</u></p>'},
 escala:{t:'Escala de plantão',tipo:'recibo',mexe:'regua',acha:['Na sexta, só havia um técnico de plantão.','Nenhum outro técnico podia entrar no sistema.'],h:'<p class="c"><b>SENTINELA · PLANTÃO</b></p><p>Segunda · R. Lemos<br>Terça · J. Alves<br>Quarta · R. Lemos<br>Quinta · J. Alves<br><u>Sexta · W. Prates</u></p><p>Fora do plantão, a senha do técnico <u>fica bloqueada</u>.</p>'},
 camera:{t:'Câmera da floricultura',tipo:'objeto',arte:'camflor',mexe:'video',quadro:t=>beco(t),de:0,ate:24,acha:[[3.5,6,'Dois homens de touca saem correndo do beco.'],[9.5,12,'Uma andorinha tatuada no punho.'],[15,19,'A luz do freio acende. A placa termina em 47.']],txt:''},
 luva:{t:'Luva da lixeira',tipo:'objeto',arte:'luva',mexe:'lupa',acha:[[112,64,'Óleo fino, de relógio. Não é luva de limpeza.'],[158,128,'Pó de polimento. Coisa de oficina de joias.']],txt:''},
 bituca:{t:'Bituca de cigarro',tipo:'objeto',arte:'bituca',mexe:'lupa',acha:[[92,120,'Uma faixa verde: cigarro de menta.'],[196,86,'A cinza ainda está seca e fresca. É de hoje.']],txt:''},
 ficha:{t:'Ficha de Davi Moura',tipo:'papel',mexe:'solta',itens:[{x:50,y:30,w:44,h:128,g:5,tipo:'foto',a:[1,2],quem:'davi'},{x:3,y:22,w:62,h:62,g:-4,tipo:'cartao',a:[0],html:'ARQUIVO PÚBLICO'}],acha:['Ele conhece a loja, o cofre e a rotina do Armando.','Foi mandado embora há pouco tempo.','Pode ter sido uma injustiça. Isso deixa mágoa.'],h:'<p class="c"><b>DAVI MOURA, 29 anos</b></p><p>Relojoeiro. <u>Aprendiz da Joalheria Aurora</u> por quatro anos.</p><p><u>Demitido há oito meses</u>, suspeito de sumir com uma pedra.</p><p><u>Nada foi provado.</u></p><p>Mora em uma pensão no Centro.</p>'},
 portao:{t:'Registro do portão',tipo:'recibo',mexe:'limpa',suja:'graxa',acha:['Quem aluga o lote é o Davi.','A van ficou esperando aqui durante o roubo.','A mesma placa do carro do beco.','Dezesseis minutos depois da fuga.','O telefone do ferro-velho.'],h:'<p class="c"><b>FERRO-VELHO HORIZONTE</b></p><p>Lote 14 · <u>D. Moura</u></p><p>18h05 · entra <u>van da Sentinela</u><br>18h10 · sai carro cinza, <u>final 47</u><br><u>19h08</u> · entra carro cinza<br>19h12 · sai van da Sentinela</p><p class="c">Telefone <u>34-8300</u></p>'},
-recibo:{t:'Recibo do chaveiro',tipo:'recibo',mexe:'amassa',acha:['O mesmo tipo de chave da porta dos fundos.','O nome dele, três semanas antes do roubo.','Ele pegou a original emprestada, sem avisar ninguém.'],h:'<p class="c"><b>CHAVEIRO RÁPIDO</b></p><p>1 cópia de chave <u>TETRA</u></p><p>Cliente: <u>D. Moura</u><br>Há três semanas</p><p>Pago em dinheiro</p>',verso:'<p>Escrito à mão:</p><p style="font-family:cav,cursive;font-size:24px">Deixar a original <u>no balcão</u> amanhã cedo.</p>'},
+recibo:{t:'Recibo do chaveiro',tipo:'recibo',mexe:'amassa',acha:['O mesmo tipo de chave da porta dos fundos.','O nome dele, três semanas antes do roubo.','Um lembrete para devolver a chave original à loja.'],h:'<p class="c"><b>CHAVEIRO RÁPIDO</b></p><p>1 cópia de chave <u>TETRA</u></p><p>Cliente: <u>D. Moura</u><br>Há três semanas</p><p>Pago em dinheiro</p>',verso:'<p>Escrito à mão:</p><p style="font-family:cav,cursive;font-size:24px">Deixar a original <u>no balcão</u> amanhã cedo.</p>'},
 celular:{t:'Celular descartável',tipo:'papel',mexe:'regua',risco:'canto',acha:['O lote alugado pelo Davi. Os dois já tinham plano de fuga.','Ele estava ao lado da joalheria, e não na Zona Sul.','Bate com o registro do gravador.','Bate com a entrada pelos fundos.'],h:'<p class="c"><b>MENSAGENS DE SEXTA</b></p><p><b>D</b> 18h28 · Depois, <u>lote 14</u>. A gente troca de carro.</p><p><b>W</b> 18h30 · <u>Na esquina.</u></p><p><b>W</b> 18h31 · <u>Câmeras caídas.</u></p><p><b>D</b> 18h44 · <u>Vou entrar.</u> Vem.</p>'}
 };
 const locais={
@@ -71,7 +71,7 @@ beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'be
  {id:'lix',x:286,y:560,n:'Lixeira',da:['luva'],t:'No meio das flores murchas, uma luva fina.'},
  {id:'ser',x:92,y:600,n:'Porta de serviço',da:['bituca'],t:'Alguém esperou aqui, encostado na parede.'},
  {id:'vas',x:352,y:480,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
-ferro:{n:'Ferro-velho Horizonte',d:'O carro cinza está parado no lote 14.',cap:4,arte:'ferro',p:[
+ferro:{n:'Ferro-velho Horizonte',d:'Um carro cinza está parado em um dos lotes.',cap:4,arte:'ferro',p:[
  {id:'reg',x:66,y:330,n:'Registro do portão',da:['portao'],t:'O portão abre com senha e anota tudo sozinho.'},
  {id:'map',x:66,y:432,n:'Mapa do bairro',pz:'mapa',req:['e_portao'],t:'Um mapa do Centro, pregado na guarita.'},
  {id:'lu',x:160,y:548,n:'Porta-luvas do carro',da:['recibo'],req:['e_portao'],t:'Um papel dobrado, no fundo.'},
@@ -79,9 +79,9 @@ ferro:{n:'Ferro-velho Horizonte',d:'O carro cinza está parado no lote 14.',cap:
  {id:'pil',x:312,y:300,n:'Carros empilhados',t:'Só ferrugem. Ninguém mexe aqui há anos.'}]}
 };
 const fones={
-'34-6050':{n:'Joalheria Quintela',f:'t_quintela',cap:1,a:'Joalheria Quintela. A Lúcia? Esteve aqui, sim, das seis e vinte até quase sete. Veio assinar a venda. E eu queria comprar aquela loja, não roubar.'},
-'34-1926':{n:'Cliente do chamado 7781',f:'t_cliente',cap:2,a:'O chamado da câmera? Eu cancelei, eram dez pras seis. Ela voltou a funcionar sozinha. Não veio técnico nenhum.'},
-'34-8300':{n:'Ferro-velho Horizonte',f:'t_otavio',cap:4,a:'Ferro-velho Horizonte. Fechei às seis e fui jantar. O lote 14? Aluguei pra um rapaz, faz um mês. Pagou adiantado, eu não perguntei nada.'}};
+'34-6050':{n:'Sérgio Quintela',d:'Dono da Joalheria Quintela',p:'Senhor Quintela, é da polícia. A Lúcia Teixeira esteve aí hoje?',f:'t_quintela',cap:1,a:'Joalheria Quintela. A Lúcia? Esteve aqui, sim, das seis e vinte até quase sete. Veio assinar a venda. E eu queria comprar aquela loja, não roubar.'},
+'34-1926':{n:'Cliente do chamado 7781',p:'É da polícia. O técnico da Sentinela foi aí hoje, às 18h30?',f:'t_cliente',cap:2,a:'O chamado da câmera? Eu cancelei, eram dez pras seis. Ela voltou a funcionar sozinha. Não veio técnico nenhum.'},
+'34-8300':{n:'Dono do ferro-velho',d:'Ferro-velho Horizonte',p:'É da polícia. O senhor estava aí hoje à noite? E quem aluga o lote 14?',f:'t_otavio',cap:4,a:'Ferro-velho Horizonte. Fechei às seis e fui jantar. O lote 14? Aluguei pra um rapaz, faz um mês. Pagou adiantado, eu não perguntei nada.'}};
 const arquivo={
 armando:{n:'Armando Teixeira',t:'61 anos. Dono da Joalheria Aurora há quarenta anos. Nada contra ele.',cap:1,k:['armando','armando teixeira','teixeira']},
 lucia:{n:'Lúcia Teixeira',t:'34 anos. Gerente da Joalheria Aurora. Filha de Armando. Nada contra ela.',cap:1,k:['lucia','lucia teixeira','teixeira']},
@@ -107,7 +107,7 @@ const caps=[null,
 {n:'Trinta e cinco minutos',m:[
  ['z_gravador','Alguém desligou as câmeras.','Na Sala de segurança, abra o gravador.','O acesso estranho é o das 18h31, sem número de chamado. Foram 35 minutos.'],
  ['e_ordem','O técnico deixou um papel para trás.','Procure na mesa da Sala de segurança.','Toque na mesa do técnico.'],
- ['q_wesley_onde','Quem cuida das câmeras?','Converse com o Wesley.','Pergunte ao Wesley onde ele estava às 18h30.'],
+ ['q_wesley_onde','Quem cuida das câmeras?','Converse com o Wesley.','Depois do gravador, pergunte ao Wesley onde ele estava às 18h31.'],
  ['t_cliente','A ordem de serviço tem um telefone.','Ligue para o cliente.','No Telefone, disque 34-1926.'],
  ['q_wesley_cancelou','O chamado não aconteceu.','Volte a falar com o Wesley.','Conte ao Wesley que o cliente cancelou.'],
  ['q_wesley_senha','O gravador mostrou uma senha.','Pergunte ao técnico.','Pergunte ao Wesley de quem é a senha tec_02.'],
@@ -137,7 +137,7 @@ const caps=[null,
 const resumo=[null,
  ['Dois homens de touca entraram pelos fundos da Joalheria Aurora e levaram <b>catorze relógios</b> e uma <b>bandeja de anéis</b>.','Nada foi arrombado e nenhuma câmera gravou.','Sua missão: descobrir <b>como eles entraram</b>.'],
  ['Eles entraram com uma <b>chave</b>.','Lúcia mentiu porque estava vendendo a loja escondida do pai.','Sua missão: descobrir <b>quem desligou as câmeras</b>.'],
- ['As câmeras caíram às <b>18h31</b>, com a senha <b>tec_02</b>, do Wesley.','Neusa viu dois homens saindo do beco. Um deles não disse uma palavra.','Sua missão: descobrir <b>quem é o homem calado</b>.'],
+ ['As câmeras caíram às <b>18h31</b>, com a senha <b>tec_02</b>, do Wesley.','Neusa viu dois homens saindo do beco. Armando contou que um deles <b>não disse uma palavra</b>.','Sua missão: descobrir <b>quem é o homem calado</b>.'],
  ['O homem calado tem nome: <b>Davi Moura</b>, ex-aprendiz da loja.','O carro cinza foi para o <b>ferro-velho Horizonte</b>.','Sua missão: provar que os dois <b>agiram juntos</b>.'],
  ['Você já tem os dois nomes. Quem fez o quê, como e por quê?']];
 const cenas={};
@@ -150,7 +150,7 @@ const crono=[['t_cliente','17h50','O cliente cancela o chamado do Wesley.'],['e_
 const solucao=['<b>A chave.</b> Três semanas antes, Davi pegou a chave dos fundos, fez uma cópia e deixou a original no balcão.','<b>As câmeras.</b> Às 18h31, Wesley desligou tudo com a própria senha. Naquela sexta, só ele estava de plantão.','<b>O homem calado.</b> Davi não falou durante o assalto porque Armando conhecia a voz dele. A andorinha no punho o entregou.','<b>A fuga.</b> A van do Wesley ficou esperando no lote 14. Eles trocaram de carro ali.','<b>O motivo.</b> Davi quis se vingar da demissão. Wesley entrou por dinheiro.'];
 const dupla=['davi','wesley'];
 const confronto=[
- ['Eu estava na Zona Sul, trabalhando.',['oferta','ordem','luva','recibo'],'ordem','O chamado foi cancelado às 17h50.','wesley'],
+ ['Eu estava na Zona Sul, trabalhando.',['oferta','ordem','luva','recibo'],'ordem','Liguei para o cliente deste chamado. Ele cancelou às 17h50.','wesley'],
  ['Então foi outro técnico do plantão!',['cofre','ficha','escala','oferta'],'escala','Na sexta, o plantão era só seu.','wesley'],
  ['Eu devolvi as chaves. Não tinha como entrar.',['recibo','ordem','cofre','gravador'],'recibo','Você mandou fazer uma cópia há três semanas.','davi'],
  ['Vocês têm o quê? Um homem de touca?',['escala','oferta','gravador','camera'],'camera','Um homem com uma andorinha no punho.','davi'],

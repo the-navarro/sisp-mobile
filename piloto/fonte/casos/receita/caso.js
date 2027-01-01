@@ -47,9 +47,9 @@ copiadora:{n:'Copiadora Expressa',d:'Do outro lado da rua. O movimento é pequen
  {id:'maq',x:282,y:470,n:'Máquina de copiar',t:'Quem copia um caderno grosso não consegue fechar a tampa. A folha sai com a borda preta.'}]}
 };
 const fones={
-'31-2040':{n:'Lanchonete da Esquina',f:'t_lanchonete',cap:1,a:'Lanchonete da Esquina. O Caio? Comeu aqui, sim. Sentou às três e dois e só levantou pra pagar, às três e quarenta.'},
-'31-5572':{n:'Padaria',f:'t_padaria',cap:1,a:'Padaria, boa tarde. Seu Duarte? Às três e meia ele estava aqui, descarregando alface. Eu mesmo assinei a caderneta.'},
-'31-4418':{n:'Cantina Silveira',f:'t_cantina',cap:2,a:'Cantina Silveira, boa tarde! A gente abre na segunda. O molho da casa? A receita chega hoje, então ainda não posso contar. É surpresa!'}};
+'31-2040':{n:'Lanchonete da Esquina',p:'É da polícia. O Caio, do Sabor da Vovó, almoçou aí hoje?',f:'t_lanchonete',cap:1,a:'Lanchonete da Esquina. O Caio? Comeu aqui, sim. Sentou às três e dois e só levantou pra pagar, às três e quarenta.'},
+'31-5572':{n:'Padaria',p:'É da polícia. O Seu Duarte fez entrega aí hoje?',f:'t_padaria',cap:1,a:'Padaria, boa tarde. Seu Duarte? Às três e meia ele estava aqui, descarregando alface. Eu mesmo assinei a caderneta.'},
+'31-4418':{n:'Cantina Silveira',p:'Boa tarde. Que molho da casa é esse do panfleto?',f:'t_cantina',cap:2,a:'Cantina Silveira, boa tarde! A gente abre na segunda. O molho da casa? A receita chega hoje, então ainda não posso contar. É surpresa!'}};
 const arquivo={
 caio:{n:'Caio Dantas',t:'34 anos, cozinheiro do Sabor da Vovó. Nada contra ele.',cap:1,k:['caio','caio dantas','dantas']},
 marisa:{n:'Marisa Silveira',t:'29 anos, garçonete do Sabor da Vovó. Nada contra ela.',cap:1,k:['marisa','marisa silveira','silveira']},

@@ -28,7 +28,7 @@ const pessoas={
 lucio:{n:'Lúcio Prado',p:'Tesoureiro do clube',id:56,cap:1,fig:{g:'m',pele:8,cab:'sispLucio',pent:'lateral',oculos:'quadrado',roupa:'colete',cor:'sispColete',calca:'carvao',gcor:'#4a3d2e',fundo:'#242c42'},
  oi:'Lúcio Prado, tesoureiro do clube há dez anos, uai. Fui eu quem avisou o presidente quando vimos a vitrine vazia. Pode perguntar o que quiser, detetive.',boi:88,soi:'Ajeita os óculos antes mesmo de ouvir a pergunta.',nada:'Não sei o que isso tem a ver comigo, uai.',
  q:[
- {id:'onde',q:'Onde o senhor estava às 20h?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
+ {id:'onde',q:'Onde o senhor estava durante o jantar?',a:'No salão, conferindo as contas do jantar. Não saí de lá em nenhum momento.',b:104,s:'Ajeitou os óculos de novo.'},
  {id:'chave',q:'O registro mostra a chave reserva retirada às 20h10 por “L.P.”.',a:'Ah... peguei só pra conferir a fechadura da vitrine, que andava emperrando, uai. Devolvi depois, quando acabei.',b:119,s:'Os óculos, outra vez. Uma gota de suor na testa.',req:['z_registro']},
  {id:'recibo',q:'Este recibo de empréstimo vence amanhã, em seu nome.',a:'Fiz um empréstimo, sim. Todo mundo tem dívida, detetive, uai.',b:122,s:'Desviou os olhos para o chão.',h:'desvio',req:['z_recibo']}],
  c:{fechadura:{a:'Sem arranhão? Então quem abriu tinha a chave, uai. Muita gente passa por aqui.',b:108,s:'Ajeitou os óculos.'},
@@ -66,8 +66,8 @@ secretaria:{n:'Secretaria',d:'A mesa e o quadro onde as chaves ficam penduradas.
  {id:'qua',x:300,y:240,n:'Quadro de chaves',t:'Todas no lugar. A reserva da vitrine também.'}]}
 };
 const fones={
-'37-1180':{n:'Chaveiro do bairro',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
-'37-9090':{n:'Crédito Fácil',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
+'37-1180':{n:'Chaveiro do bairro',p:'É da polícia. A fechadura da vitrine do Clube Alvorada tem algum defeito?',f:'t_chaveiro',cap:1,a:'Chaveiro, plantão da noite. A vitrine do clube? Troquei aquela fechadura mês passado, uai. Está novinha, não emperra de jeito nenhum.'},
+'37-9090':{n:'Crédito Fácil',p:'Um contrato de vocês vence amanhã. Dá para adiar?',f:'t_credito',cap:3,a:'Crédito Fácil, atendimento automático. Contrato que vence amanhã não tem prorrogação. Depois do vencimento, a dívida dobra.'}};
 const arquivo={
 lucio:{n:'Lúcio Prado',t:'56 anos, tesoureiro do Clube Alvorada há dez anos. Nada contra ele.',cap:1,k:['lucio','lucio prado','prado']},
 marta:{n:'Marta Veiga',t:'62 anos, zeladora do Clube Alvorada. Trabalha lá desde menina. Nada contra ela.',cap:1,k:['marta','marta veiga','veiga']},
@@ -76,14 +76,14 @@ trofeu:{n:'Troféu do Alvorada',t:'Peça de ouro, avaliada em uns trinta mil rea
 credito:{n:'Crédito Fácil',f:'e_ficha',cap:3,req:['e_recibo'],k:['credito facil','credito','emprestimo']}};
 const caps=[null,
 {n:'A vitrine vazia',m:[
- ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava às 20h.'],
+ ['q_lucio_onde','Alguém avisou o presidente. Comece por ele.','Converse com o Lúcio.','Pergunte ao Lúcio onde ele estava durante o jantar.'],
  ['q_marta_jantar','Quem cuida do salão conhece cada canto.','Converse com a Marta.','Pergunte à Marta o que ela fez durante o jantar.'],
  ['e_fechadura','Como a vitrine foi aberta?','Procure no Salão.','Toque na fechadura da vitrine.'],
  ['t_chaveiro','A fechadura tem um detalhe pequeno.','O telefone do chaveiro está na etiqueta da fechadura.','No Telefone, disque 37-1180.'],
  ['e_pano','Alguém passou um pano no troféu.','Procure no Depósito.','Toque no pano, na prateleira do depósito.'],
- ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.']]},
+ ['c_marta_pano','De quem é esse pano?','Mostre o pano para quem limpa.','Com a Marta, use “Mostrar uma prova” e escolha o pano.'],
+ ['c_marta_fechadura','Quem tem a chave da vitrine?','Mostre a fechadura para quem conhece o clube.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.']]},
 {n:'A chave reserva',m:[
- ['c_marta_fechadura','Sem arrombamento. Quem tem chave?','Mostre a fechadura para a Marta.','Com a Marta, use “Mostrar uma prova” e escolha a fechadura.'],
  ['z_registro','A chave reserva tem um registro.','Na Secretaria, use o espelho no mata-borrão.','Está escrito: L.P., retirada às 20h10.'],
  ['q_lucio_chave','L.P. Quem será?','Volte a falar com o tesoureiro.','Pergunte ao Lúcio sobre o registro da chave.'],
  ['q_marta_lembrou','Alguém pode ter visto a chave sair.','Atenda o telefone e vá falar com quem ligou.','Converse com a Marta e peça para ela contar o que lembrou.']]},
@@ -1350,7 +1350,7 @@ V.conversa={sala:a=>'p_'+a,juntos(){return parOn()&&vivo.sala&&vivo.sala[outro()
   if(!j)return h+`<div class="aviso ouro"><b>${x.n} só fala com os dois na sala.</b><br>${esc(nomePar())} ainda não chegou.</div><button class="bt p" id="ch">Chamar ${esc(nomePar())}</button></div>`;
   h+=`<div class="fala" aria-live="polite">${r.q?`<b style="color:#e6b659;font-size:14.5px;display:block;margin-bottom:5px">${r.q}</b>`:''}“${r.t}”</div>`;
   h+=`<div class="fala"><div style="display:flex;justify-content:space-between;gap:8px"><b>Batimentos</b><b id="bpm" style="color:${r.b>105?'#ff8475':r.b>92?'#e6b659':'#9fd0a8'}">${r.b} por minuto</b></div><canvas id="ecg" width="660" height="150" style="width:100%;height:58px;display:block"></canvas><div style="font-size:15.5px;color:#d9d2bf">${r.s} <button class="link" id="ma" style="font-size:14px;padding:4px 0">Anotar a frase</button></div></div>`;
-  if(perg){h+=(Object.keys(x.c).length?`<button class="op r ${temMostrar(this.a)?'tem':''}" id="mp">Mostrar uma prova${temMostrar(this.a)?'<small>Você tem algo que interessa a esta pessoa</small>':''}</button>`:'')+pergs(this.a).map(q=>`<button class="op ${has(`q_${this.a}_${q.id}`)?'f':''}" data-q="q/${q.id}">${q.q}</button>`).join('')}
+  if(perg){h+=(Object.keys(x.c).length?`<button class="op r ${temMostrar(this.a)?'tem':''}" id="mp">Mostrar uma prova${temMostrar(this.a)?'<small>Você tem algo que interessa a esta pessoa</small>':''}</button>`:'')+pergs(this.a).map(q=>`<button class="op ${has(`q_${this.a}_${q.id}`)?'f':''}" data-q="q/${q.id}">${q.q}</button>`).join('')+(pergs(this.a).length||Object.keys(x.c).length?'':'<div class="aviso">Você ainda não tem o que perguntar. Investigue os locais e volte.</div>')}
   return h+'</div>'},
  on(e){ligaTopo(e);const i=p('int/'+this.a,{k:'oi'});const c=$('#ch',e);if(c)c.onclick=()=>{vref('ping').set({de:lado,txt:'Vem para a conversa com '+K.pessoas[this.a].n+'!',t:Date.now(),vai:{v:'conversa',a:this.a}});toast('Aviso enviado.')};
   if(!this.oi&&!p('int/'+this.a)){this.oi=1;Som.fala(this.a+'/oi')}
@@ -1371,7 +1371,7 @@ V.fone={ini(){this.num='';this.r=null},html(){const l=Object.entries(K.fones).fi
  on(e){ligaTopo(e);this.vs();$$('[data-rc]',e).forEach(b=>b.onclick=()=>{modalProva(b.dataset.rc);mAtual.sai=(f=>()=>{f&&f();desenha()})(mAtual.sai)});const mostra=()=>{const r=$('#rs',telaEl);if(r&&this.r)r.innerHTML=this.r};mostra();
   const lig=n=>{const x=K.fones[n],vs=$('#vs',e);if(this.lg)return;this.lg=1;Som.cala();vs.textContent=n;vs.classList.add('liga');$('#rs',e).innerHTML='<p style="text-align:center;color:#a9b3b5;margin:0">Chamando…</p>';e.scrollTop=0;Som.fx('fone');
    setTimeout(()=>{this.lg=0;this.num='';if(vista!==this)return;const ok=x&&x.cap<=S.cap;if(!ok)Som.fx('erro');
-    this.r=ok?`<div class="fala"><b style="color:#e6b659;display:block;margin-bottom:5px">${x.n}</b>“${x.a}”</div>`:`<div class="aviso">${x?'Ninguém atende. Talvez mais tarde.':'Este número não existe. Confira os algarismos.'}</div>`;
+    this.r=ok?`<div class="fala"><b style="color:#e6b659;display:block;margin-bottom:5px">${x.n}</b>${x.d?`<span style="display:block;color:#a9b3b5;font-size:14px;margin:-3px 0 6px">${x.d}</span>`:''}${x.p?`<span style="display:block;color:#a9b3b5;margin-bottom:8px">Você: ${x.p}</span>`:''}“${x.a}”</div>`:`<div class="aviso">${x?'Ninguém atende. Talvez mais tarde.':'Este número não existe. Confira os algarismos.'}</div>`;
     if(ok){Som.fala('fone/'+n);marca(x.f)}desenha()},900)};
   $$('[data-t]',e).forEach(b=>b.onclick=()=>{if(this.lg)return;const t=b.dataset.t;if(t==='Apagar')this.num=this.num.slice(0,-1);else if(t==='Ligar'){if(this.num.length<6)return toast('Faltam algarismos.');lig(this.num.slice(0,2)+'-'+this.num.slice(2));return}else if(this.num.length<6){this.num+=t;Som.fx('toque')}this.vs()});$$('[data-l]',e).forEach(b=>b.onclick=()=>lig(b.dataset.l))}};
 V.arquivo={ini(){this.r='';this.q=''},html(){const l=Object.entries(K.arquivo).filter(([k])=>has('a_'+k));return topo('Arquivo público','Pesquise nomes e lugares do caso')+`<div class="corpo"><label class="lab" for="bq">Nome, sobrenome ou lugar</label><input class="in" id="bq" autocomplete="off" value="${esc(this.q)}"><div style="height:10px"></div><button class="bt p" id="bb">Procurar</button><div style="margin-top:16px" aria-live="polite">${this.r}</div>${l.length?`<h3 style="margin-top:18px">Fichas já abertas</h3><div class="chips">${l.map(([k,a])=>`<button class="chip" data-f="${k}">${a.n}</button>`).join('')}</div>`:''}</div>`+barra('arquivo')},
