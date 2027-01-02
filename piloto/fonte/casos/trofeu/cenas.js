@@ -1,9 +1,55 @@
+/* fachada do Clube de Xadrez Alvorada: casarão antigo, com torres de pedra na escada e piso de tabuleiro */
+const cavaloP=(c,t='')=>P('M-17 25H18C19 10 14 2 16 -8C17 -21 8 -28 -1 -29L-3 -37L-9 -28C-17 -24 -21 -15 -26 -6C-28 0 -23 5 -17 3L-8 -2C-6 3 -15 10 -17 25Z',c,t)+C(-10,-15,2.2,'#1b1512');
+const clubeF=()=>{
+ const LUZ='#f2c766',LUZ2='#d9a24a',PAR='#6a5160',PED='#a08d80',PEDE='#7d6c66',SOM='#1a1118';
+ /* janela em arco: luz, cortinas, vultos do jantar e sacada */
+ const jan=(x,y,w,h,o={})=>{const r=w/2,arco=(m=0)=>`M${x-r-m} ${y+h+m}V${y+r}A${r+m} ${r+m} 0 0 1 ${x+r+m} ${y+r}V${y+h+m}Z`;
+  return P(arco(8),PED,K3(3))+P(arco(),o.c||LUZ,K3(3))
+   +(o.v||[]).map(([a,k,cor])=>G(x+a,y+h,k,P('M-15 0C-15 -18 -9 -24 0 -24C9 -24 15 -18 15 0Z',cor||'#5b3a22')+C(0,-33,9,cor||'#5b3a22'))).join('')
+   +P(`M${x-r} ${y+h}V${y+r}A${r} ${r} 0 0 1 ${x-r*.25} ${y+1}C${x-r*.35} ${y+h*.45} ${x-r*.6} ${y+h*.6} ${x-r*.62} ${y+h}Z`,'#7c2434')+P(`M${x+r} ${y+h}V${y+r}A${r} ${r} 0 0 0 ${x+r*.25} ${y+1}C${x+r*.35} ${y+h*.45} ${x+r*.6} ${y+h*.6} ${x+r*.62} ${y+h}Z`,'#611a29')
+   +L(`M${x} ${y}V${y+h}M${x-r} ${y+r+6}H${x+r}`,INK,2.5)+P(arco(),'none',K3(3))+P(`M${x-7} ${y-10}H${x+7}L${x+4} ${y+5}H${x-4}Z`,'#b9a593',K3(2))
+   +(o.s?R(x-r-14,y+h+2,w+28,7,PED,K3(2.5))+[...Array(8)].map((_,i)=>L(`M${x-r-9+i*(w+18)/7} ${y+h-22}v24`,'#0d1013',2.5)).join('')+L(`M${x-r-12} ${y+h-22}H${x+r+12}`,'#0d1013',4):R(x-r-11,y+h+4,w+22,7,PED,K3(2.5)))};
+ /* torre de xadrez em pedra, sobre o pedestal */
+ const torre=x=>G(x,592,1,sombra(0,2,34,6,.6)+R(-25,-32,50,34,PEDE,K3(3))+R(-29,-38,58,9,PED,K3(3))+P('M-20 -38L-14 -50L-11 -84H11L14 -50L20 -38Z','#cdbda6',K3(3))+P('M2 -38L3 -84H11L14 -50L20 -38Z','#8a7a6c')+P('M-17 -84V-106H-9V-99H-4V-106H4V-99H9V-106H17V-84Z','#cdbda6',K3(3))+P('M4 -84V-99H9V-106H17V-84Z','#8a7a6c'));
+ const coluna=x=>R(x-8,458,16,112,'#b9a593',K3(2.5))+R(x+1,459,6,110,'#8a7a6c')+R(x-11,450,22,10,'#cdbda6',K3(2.5))+R(x-11,564,22,10,'#cdbda6',K3(2.5));
+ const lanterna=x=>C(x,472,46,'url(#amb)')+L(`M${x} 452v8`,INK,4)+P(`M${x-7} 460H${x+7}L${x+5} 484H${x-5}Z`,'#ffe7a8',K3(2.5))+P(`M${x-10} 461L${x} 450L${x+10} 461Z`,'#15191c',K3(2));
+ const arvore=(x,y,k)=>G(x,y,k,L('M0 0V-110M0 -60L-22 -92M0 -74L20 -104','#070b0d',9)+[[-30,-118,34],[24,-128,38],[-6,-156,36],[-44,-90,24],[44,-94,26]].map(([a,b,r])=>C(a,b,r,'#0e1c1d')).join('')+[[-34,-128,18],[14,-140,20],[-12,-168,16]].map(([a,b,r])=>C(a,b,r,'#173030')).join(''));
+ const nuvem=(x,y,k,o)=>G(x,y,k,P('M-90 12C-112 8 -104 -16 -78 -14C-74 -34 -40 -38 -28 -22C-12 -44 30 -40 36 -18C58 -30 92 -12 78 8C74 14 -74 16 -90 12Z','#22343c',`opacity="${o}"`));
+ /* calçada em tabuleiro, em perspectiva até a escada */
+ let piso='';const ys=[616,628,643,662,687,719,764],bx=(y,i)=>195+(i-3)*(18+(y-616)*.3);for(let r=0;r<6;r++)for(let i=0;i<6;i++)piso+=P(`M${bx(ys[r],i)} ${ys[r]}H${bx(ys[r],i+1)}L${bx(ys[r+1],i+1)} ${ys[r+1]}H${bx(ys[r+1],i)}Z`,(r+i)%2?'#b6a47f':'#2a2a2f');
+ return noite()+C(318,92,130,'url(#lua)')+C(318,92,25,'#dfe6e0')+nuvem(296,112,.9,.85)+nuvem(70,70,1,.6)+predios(390,590,21,'#0d1a20',190,330,1)+arvore(14,596,1.25)+arvore(380,596,1.2)
+  /* corpo da casa */
+  +R(46,246,298,346,PAR,K3(4))+P('M250 246H344V592H270Z',SOM,'opacity=".26"')+R(46,246,298,16,SOM,'opacity=".4"')
+  +[46,324].map(x=>[...Array(11)].map((_,i)=>R(x,268+i*29,i%2?20:14,24,i%2?PED:PEDE,K3(1.5)).replace('<rect',x>46&&!(i%2)?'<rect transform="translate(6 0)"':'<rect')).join('')).join('')
+  /* cornija, balaustrada e frontão com o cavalo */
+  +R(36,232,318,15,PED,K3(3))+[...Array(19)].map((_,i)=>R(47+i*16,247,8,6,PEDE,K3(1.5))).join('')
+  +[52,338].map(x=>R(x-9,196,18,36,PED,K3(3))+C(x,188,9,'#cdbda6',K3(3))).join('')+[...Array(19)].map((_,i)=>{const x=70+i*14;return x>116&&x<274?'':R(x-3.5,208,7,24,'#b9a593',K3(1.5))}).join('')+R(60,202,62,7,PED,K3(2.5))+R(268,202,62,7,PED,K3(2.5))
+  +P('M112 232V206L195 142L278 206V232Z','#77606c',K3(4))+P('M195 142L278 206V232H228Z',SOM,'opacity=".28"')+P('M100 210L195 134L290 210L282 218L195 149L108 218Z',PED,K3(3))
+  +C(195,192,33,'url(#ouro)',K3(3))+C(195,192,27,'#1d2b2a',K3(2))+G(197,196,.68,cavaloP('#f1e2bd'))
+  +L('M195 134V84','#0b0f12',4)+C(195,82,4,'url(#ouro)',K3(1.5))+P('M197 88C212 82 222 96 240 88V112C222 120 212 106 197 112Z','#8c2738',K3(2.5))
+  /* andar de cima */
+  +jan(98,284,46,84,{s:1,c:LUZ2,v:[[6,.8]]})+jan(195,278,56,90,{s:1,v:[[-10,.9],[13,.82,'#6b4528']]})+jan(292,284,46,84,{s:1,c:LUZ2})
+  /* faixa e letreiro */
+  +R(42,390,306,11,PED,K3(3))+R(72,408,246,33,'#12211f',K3(3.5))+R(77,413,236,23,'none','stroke="#c9a24f" stroke-width="1.5"')+TX(195,430,15.5,'CLUBE DE XADREZ ALVORADA','lime','#f0c766','middle')
+  /* térreo */
+  +jan(92,464,44,74,{v:[[-4,.85]]})+jan(298,464,44,74,{c:LUZ2,v:[[7,.8]]})
+  +P('M152 574V486A43 43 0 0 1 238 486V574Z','#3b2014',K3(3))+P('M160 574V488A35 35 0 0 1 230 488V574Z','#f6d684',K3(3))+P('M160 488A35 35 0 0 1 230 488Z','#e0a94e',K3(2.5))+L('M195 453V488M195 488L170 463M195 488L220 463',INK,2.5)
+  +C(195,506,4,'#c48d3c')+L('M195 489v14','#8a5f2a',2)+P('M160 490L176 500V568L160 574Z','url(#mad)',K3(2.5))+P('M230 490L214 500V568L230 574Z','url(#mad)',K3(2.5))+C(173,536,2.5,'url(#ouro)')+C(217,536,2.5,'url(#ouro)')
+  +coluna(143)+coluna(247)+R(126,442,138,9,'#cdbda6',K3(2.5))+lanterna(121)+lanterna(269)
+  /* jardim, escada e chão molhado */
+  +[56,80,310,334].map((x,i)=>C(x,584,i%3?17:20,'#17352c',K3(2.5))+C(x-5,577,7,'#245043')).join('')
+  +R(0,592,390,168,'#10171b')+R(0,592,390,10,'#39444a',K3(2))+piso
+  +R(140,574,110,9,'#d8c8b0',K3(2.5))+R(131,583,128,10,'#b9a793',K3(2.5))+R(122,593,146,11,'#9a897a',K3(2.5))+R(113,604,164,12,'#7d6e64',K3(2.5))
+  +torre(88)+torre(302)
+  +P('M166 574H224L300 760H90Z','#ffd680','opacity=".2"')+[[70,668,46],[330,690,40],[300,640,24],[40,724,34]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.16}" fill="#33505c" opacity=".75"/><ellipse cx="${x-r*.15}" cy="${y-1}" rx="${r*.5}" ry="${r*.06}" fill="#e9bd66" opacity=".6"/>`).join('')
+  +poste(8,606,252,.55)+`<g transform="translate(390 0) scale(-1 1)">${poste(8,606,252,.55)}</g>`
+  +chuva(390,760,90,5,.34,604)+VIN};
 /* cenas narradas do caso; as peças comuns estão em fonte/base-cenas.js */
 const tabuleiro=(x,y,k)=>G(x,y,k,P('M-52 -14H52L66 22H-66Z','url(#mad)',K3(2.5))+[...Array(4)].map((_,r)=>[...Array(8)].map((_,i)=>(r+i)%2?P(`M${-46+i*11.5-r*1.5*(3.5-i)/3} ${-11+r*7.5}h11.5l1 7.5h-13Z`,'#d9ccac'):'').join('')).join('')+[[-30,-10],[-6,4],[22,-6],[36,8]].map(([a,b],i)=>G(a,b,1,P('M-7 0H7L4 -5C7 -12 3 -16 2 -18C6 -20 5 -28 0 -28C-5 -28 -6 -20 -2 -18C-3 -16 -7 -12 -4 -5Z',i%2?'#e3d5b4':'#22262e',K3(1.5)))).join(''));
 const oculos=(x,y,k)=>G(x,y,k,sombra(0,16,70,8)+[-34,34].map(a=>R(a-28,-18,56,36,'#bfe0e6',K3(5)+' rx="10" fill-opacity=".18"')+L(`M${a-18} -8l14 -6`,'#fff',3,'opacity=".5"')).join('')+L('M-6 -6Q0 -12 6 -6',INK,5)+L('M-62 -8L-86 14M62 -8L86 14',INK,5));
 Object.assign(CEN,{
 tesoureirot:()=>CEN.tesoureiro('tenso'),
-clube:()=>noite()+C(316,96,120,'url(#lua)')+C(316,96,24,'#dfe6e0')+R(52,190,286,400,'#2a2530',K3(4))+P('M40 190L195 112L350 190Z','#3a2430',K3(4))+[0,1,2].map(i=>[0,1].map(j=>R(75+i*87,232+j*96,66,68,j?'#f0c766':'#c99a45',K3(3))+L(`M${108+i*87} ${232+j*96}v68M${75+i*87} ${266+j*96}h66`,INK,3)).join('')).join('')+R(84,420,222,40,'#0f1a16',K3(3))+TX(195,447,19,'CLUBE ALVORADA','lime','#e6b659','middle')+porta(160,478,70,112,true)+R(0,590,390,170,'#0d1014')+P('M164 590L90 760H300L226 590Z','#c99a45','opacity=".16"')+TX(196,215,30,'♞','Georgia','#e7d9b6','middle')+chuva(390,760,90,5,.34,600)+VIN,
+clube:()=>clubeF(),
 jantar:()=>salaNoite()+foco()+[70,195,320].map((x,i)=>quadroP(x-36,190+(i===1?-20:0),72,88,'#22262e')+TX(x,246+(i===1?-20:0),38,['♜','♛','♝'][i],'Georgia','#d9b365','middle')).join('')+P('M6 470H384L420 560H-30Z','#d9ccac',K3(3))+P('M-30 560H420V640H-30Z','#b9ab90',K3(3))+[40,110,180,250,320].map(x=>L(`M${x} 564q10 36 0 74`,'#8f8268',2.5)).join('')+vela(70,488)+vela(322,488)+tabuleiro(195,506,1.15)+taca(96,538)+taca(130,500,.8)+taca(288,536)+taca(262,498,.8)+VIN,
 alarme:()=>salaNoite()+persiana(0,90,390,440,12,'#eaa73c',.08,-14)+vitrine(195,430,.82,false)+gente('lucio',82,690,.72,undefined,'surpreso')+gente('marta',308,690,.72,undefined,'surpreso')+VIN,
 tesoureiro:expr=>escuro('#242c42')+persiana(0,60,390,620,14,'#ffd996',.1,-14)+foco(195,620)+gente('lucio',195,1070,1.75,'none',typeof expr==='string'?expr:undefined)+VIN,
