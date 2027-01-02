@@ -1445,6 +1445,10 @@ const recorta=(k,d)=>{const n=foneDe(k),v=K.provas[k];if(!n)return;const av=$('.
   t.onpointerup=t.onpointercancel=()=>{on=0;t.classList.remove('indo');if(!t.classList.contains('foi')){c=0;poeT()}};
   t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();corta()}}})};
 const etiquetaH=k=>{const v=K.provas[k],n=foneDe(k);return v.tel&&n?`<span class="tira etq ${p('tel/'+n)?'foi':''}" data-n="${n}" style="left:${v.tel[0]/2.8}%;top:${v.tel[1]/2.08}%;width:${v.tel[2]/2.8}%;height:${v.tel[3]/2.08}%"></span>`:''};
+/* ---------- conversa na tela de um celular ----------
+   ms: [id, 'd' (direita, dono) | 'o' (esquerda), hora, texto]; o: {dono, outro: pessoas já descobertas, prova: [ids marcados], toca: 1 deixa tocar nas mensagens} */
+const zapH=(ms,o={})=>{const n=k=>k?K.pessoas[k].n.split(' ')[0]:'',t=o.toca?'button':'div';
+ return `<div class="zap"><div class="zt"><div class="zs"><span>${ms[ms.length-1][2].replace('h',':')}</span><i></i></div><div class="zc"><span class="za">${o.outro?rosto(K.pessoas[o.outro].fig,40,40):'<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="15" r="7.500" fill="#8fa3a8"/><path d="M5 39C6 27 13 25 20 25S34 27 35 39Z" fill="#8fa3a8"/></svg>'}</span><b>${o.outro?n(o.outro):'Número sem nome'}<small>${o.dono?'Celular do '+n(o.dono):'Contato não salvo'}</small></b></div><div class="zm"><em>Sexta-feira</em>${ms.map(([id,l,h,x])=>`<${t} class="zb ${l}${(o.prova||[]).includes(id)?' on':''}" ${o.toca?`data-zm="${id}"`:''}>${x}<small>${h}</small></${t}>`).join('')}</div><svg class="zr" viewBox="0 0 300 560" preserveAspectRatio="none" aria-hidden="true"><path d="M300 34L246 78L262 132L214 168M246 78L190 62L150 20M262 132L300 150M214 168L222 236L300 282M214 168L160 184M222 236L196 300" fill="none" stroke="#e8f6f8" stroke-width="1.300" opacity=".5"/><path d="M300 34L246 78L190 62L150 20L176 0H300Z" fill="#fff" opacity=".05"/></svg></div></div>`};
 /* ---------- provas que se examinam com a mão ----------
    Em cada prova do caso, `mexe` diz o que o jogador faz com ela:
    'lupa'    passar a lente no desenho;  acha:[[x,y,texto],...] nas medidas do desenho (280 x 208)
@@ -1462,7 +1466,7 @@ const textoAcha=a=>Array.isArray(a)?a[2]:a;
 const COMO_MEXE={lupa:'Passe a lupa no objeto.',video:'Toque a gravação ou arraste a barra.',...PAPEIS};
 /* consulta: o desenho parado, o que foi notado já marcado, nada para procurar */
 const consultaH=k=>{const v=K.provas[k],a=v.acha,z=a[a.length-1];
- return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
+ return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:v.tela?v.tela():papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
 /* botão de tocar ao lado da barra do tempo. v: quanto a barra anda por segundo; tocar na barra pausa */
 const ICT=['M7 4L20 12L7 20Z','M6 4h4v16h-4ZM14 4h4v16h-4Z'].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" style="display:block;margin:auto"><path d="${d}" fill="#e9fffb"/></svg>`);
 const tocaH=barra=>`<div class="tocal"><button class="tocav" type="button" aria-label="Tocar a gravação">${ICT[0]}</button>${barra}</div>`;

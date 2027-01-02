@@ -78,7 +78,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 **Enigma 1, a fechadura:** comparar a fechadura com três exemplos (arrombada, aberta com gazua, aberta com chave), passando a lupa e escolhendo o que bate.
 
-**Passagem (narrador):** "Lúcia mentiu, mas não roubou." / "Quem entrou tinha uma chave. E alguém desligou as câmeras."
+**Passagem (narrador):** "Lúcia guardava um segredo. Ela não é a única." / "A porta abriu sem barulho. E, bem naquela noite, as câmeras não viram nada. Coincidência?"
 
 ## 4. Capítulo 2: Trinta e cinco minutos
 
@@ -109,7 +109,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 **Enigma 2, o gravador:** quatro conexões do dia na tela. Com as regras da empresa ao lado, achar a que não devia existir.
 
-**Passagem (narrador):** "Trinta e cinco minutos sem imagem. A senha era do Wesley, e o plantão também." / "Mas eram dois homens. Falta o que não disse uma palavra."
+**Passagem (narrador):** "Trinta e cinco minutos sem imagem. É tempo demais para um defeito." / "E um dos homens não disse uma palavra. Por que alguém ficaria tão calado?"
 
 ## 5. Capítulo 3: O homem calado
 
@@ -144,7 +144,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 **Enigma 3, a imagem escura:** ajustar luz e foco e achar o momento em que a manga sobe.
 
-**Passagem (narrador):** "O homem calado tem nome. Davi Moura, ex-aprendiz da Aurora." / "Um carro cinza correu para o ferro-velho. É para lá que você vai."
+**Passagem (narrador):** "Ele jura que passou a noite na pensão. Ninguém viu." / "Um carro cinza sumiu no escuro da noite. Em algum lugar, ele parou."
 
 ## 6. Capítulo 4: Lote 14
 
@@ -172,10 +172,17 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 **Enigma 4, o mapa da fuga:** traçar no mapa do Centro o caminho que leva exatamente 16 minutos, desviando das ruas fechadas.
 
-**Enigma 5, as mensagens:** decidir quem mandou cada uma, W ou D, e pôr em ordem.
-> 18h28 "depois, lote 14, troca de carro" (D) · 18h30 "na esquina" (W) · 18h31 "câmeras caídas" (W) · 18h44 "vou entrar" (D)
+**Enigma 5, o celular rachado:** a conversa aparece inteira, em uma tela de celular, sem os nomes. O jogador diz quem carregava o aparelho e quem está do outro lado, e toca na mensagem que mostra isso.
+> **Wesley, 18h17:** A filha saiu agora. Ele ficou sozinho.
+> **Davi, 18h18:** Ele abre o cofre às quinze para as sete. Todo dia igual.
+> **Wesley, 18h31:** Pronto. As câmeras estão apagadas.
+> **Davi, 18h33:** Me espera na porta do beco. A chave está comigo.
+> **Davi, 18h40:** Lá dentro, quem fala é você. Ele conhece a minha voz.
+> **Wesley, 18h41:** E depois?
+> **Davi, 18h42:** Lote 14. A sua van já está lá, a gente troca de carro.
+> **Wesley, 18h44:** Tô na porta. Vem.
 
-**Fechamento (narrador):** "Uma chave copiada, uma senha e um carro trocado. Isso não se resolve em uma noite." / "Você já tem os dois nomes. Falta dizer quem fez o quê."
+**Fechamento (narrador):** "As peças estão todas na mesa. E ninguém confessou nada." / "Dois homens, duas toucas. Quem estava embaixo de cada uma?"
 
 ## 7. Acusação e confronto
 

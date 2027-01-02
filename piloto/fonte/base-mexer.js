@@ -15,7 +15,7 @@ const textoAcha=a=>Array.isArray(a)?a[2]:a;
 const COMO_MEXE={lupa:'Passe a lupa no objeto.',video:'Toque a gravação ou arraste a barra.',...PAPEIS};
 /* consulta: o desenho parado, o que foi notado já marcado, nada para procurar */
 const consultaH=k=>{const v=K.provas[k],a=v.acha,z=a[a.length-1];
- return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
+ return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:v.tela?v.tela():papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
 /* botão de tocar ao lado da barra do tempo. v: quanto a barra anda por segundo; tocar na barra pausa */
 const ICT=['M7 4L20 12L7 20Z','M6 4h4v16h-4ZM14 4h4v16h-4Z'].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" style="display:block;margin:auto"><path d="${d}" fill="#e9fffb"/></svg>`);
 const tocaH=barra=>`<div class="tocal"><button class="tocav" type="button" aria-label="Tocar a gravação">${ICT[0]}</button>${barra}</div>`;

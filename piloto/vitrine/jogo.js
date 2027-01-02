@@ -65,20 +65,22 @@ davi:{n:'Davi Moura',p:'Ex-aprendiz da Joalheria Aurora',id:29,cap:3,req:['e_fic
  {id:'lote',q:'O lote 14 está no seu nome.',a:'Eu guardo umas coisas lá. Ferramenta, roupa. Desde quando isso é crime?',b:127,s:'O coração disparou.',req:['e_portao']}],
  c:{}}
 };
+/* conversa do celular: [id, lado (d: quem carrega o aparelho, o: o outro), hora, texto] */
+const MSGS=[['saiu','o','18h17','A filha saiu agora. Ele ficou sozinho.'],['rotina','d','18h18','Ele abre o cofre às quinze para as sete. Todo dia igual.'],['cam','o','18h31','Pronto. As câmeras estão apagadas.'],['chave','d','18h33','Me espera na porta do beco. A chave está comigo.'],['voz','d','18h40','Lá dentro, quem fala é você. Ele conhece a minha voz.'],['depois','o','18h41','E depois?'],['van','d','18h42','Lote 14. A sua van já está lá, a gente troca de carro.'],['vem','o','18h44','Tô na porta. Vem.']];
 const provas={
-cofre:{t:'Painel do cofre',tipo:'recibo',mexe:'puxa',boca:'maquina',acha:['O cofre abre quase na mesma hora todo dia. É uma rotina.','18h47 de hoje. É a hora em que levaram tudo.','A senha certa, na primeira tentativa. Ninguém forçou o cofre.'],h:'<p class="c"><b>COFRE · ÚLTIMAS ABERTURAS</b></p><p>Quarta · 18h46<br>Quinta · <u>18h46</u></p><p>Sexta · <u>18h47</u></p><p>Senha: <u>correta</u> · Tentativas: 1</p>'},
-porta:{t:'Fechadura dos fundos',tipo:'objeto',arte:'tetra',mexe:'lupa',acha:[[140,96,'Só marcas de uso dentro do encaixe. Entraram com uma chave.'],[140,166,'Está escrito TETRA. Só um chaveiro consegue copiar essa chave.']],txt:''},
+cofre:{t:'Painel do cofre',tipo:'recibo',mexe:'puxa',boca:'maquina',acha:['Quarta e quinta, no mesmo minuto.','Hoje, 18h47.','Correta, na primeira tentativa.'],h:'<p class="c"><b>COFRE · ÚLTIMAS ABERTURAS</b></p><p>Quarta · 18h46<br>Quinta · <u>18h46</u></p><p>Sexta · <u>18h47</u></p><p>Senha: <u>correta</u> · Tentativas: 1</p>'},
+porta:{t:'Fechadura dos fundos',tipo:'objeto',arte:'tetra',mexe:'lupa',acha:[[140,96,'Só marcas de uso dentro do encaixe. Por fora, nenhum risco.'],[140,166,'Está escrito TETRA. Só um chaveiro consegue copiar essa chave.']],txt:''},
 oferta:{t:'Oferta de compra',tipo:'papel',mexe:'dobra',acha:['É para a Lúcia, não para o dono.','Só a metade do que a loja vale.','O pai não sabe da venda.','Um telefone. Dá para ligar.'],h:'<p class="c"><b>JOALHERIA QUINTELA</b></p><p>Aos cuidados de <u>Lúcia Teixeira</u></p>|<p>Compro a Joalheria Aurora pela <u>metade do valor</u>. Pago à vista.</p>|<p><u>Seu pai não precisa saber</u> antes da hora.</p>|<p class="c">Telefone <u>34-6050</u></p>'},
-gravador:{t:'Registro do gravador',tipo:'recibo',mexe:'regua',risco:'caneta',acha:['Catorze minutos antes de os homens entrarem.','A senha tem dono. É de um técnico.','As imagens só voltaram catorze minutos depois da fuga.'],h:'<p class="c"><b>GRAVADOR · SEXTA</b></p><p><u>18h31</u> · acesso de fora<br>Senha: <u>tec_02</u><br>Câmeras desligadas</p><p><u>19h06</u> · acesso de fora<br>Câmeras ligadas</p><p>Sem imagem: 35 minutos</p>'},
-ordem:{t:'Ordem de serviço 7781',tipo:'recibo',mexe:'levanta',acha:['Quase a mesma hora em que as câmeras caíram.','É o técnico da Sentinela.','Em branco. Só o cliente pode dizer se o técnico foi.','O telefone do cliente. Dá para ligar.'],h:'<p class="c"><b>SENTINELA SEGURANÇA</b></p><p>Chamado 7781 · Zona Sul<br>Sexta, <u>18h30</u></p><p>Técnico: <u>W. Prates</u></p><p>Assinatura do cliente: <u>__________</u></p><p class="c">Cliente <u>34-1926</u></p>'},
-escala:{t:'Escala de plantão',tipo:'recibo',mexe:'regua',acha:['Na sexta, só havia um técnico de plantão.','Nenhum outro técnico podia entrar no sistema.'],h:'<p class="c"><b>SENTINELA · PLANTÃO</b></p><p>Segunda · R. Lemos<br>Terça · J. Alves<br>Quarta · R. Lemos<br>Quinta · J. Alves<br><u>Sexta · W. Prates</u></p><p>Fora do plantão, a senha do técnico <u>fica bloqueada</u>.</p>'},
+gravador:{t:'Registro do gravador',tipo:'recibo',mexe:'regua',risco:'caneta',acha:['Os homens entraram às 18h45.','Um código. De quem será?','A essa hora, a loja já estava vazia.'],h:'<p class="c"><b>GRAVADOR · SEXTA</b></p><p><u>18h31</u> · acesso de fora<br>Senha: <u>tec_02</u><br>Câmeras desligadas</p><p><u>19h06</u> · acesso de fora<br>Câmeras ligadas</p><p>Sem imagem: 35 minutos</p>'},
+ordem:{t:'Ordem de serviço 7781',tipo:'recibo',mexe:'levanta',acha:['Sexta, 18h30, do outro lado da cidade.','W. Prates, da Sentinela.','Ninguém assinou.','O telefone do cliente. Dá para ligar.'],h:'<p class="c"><b>SENTINELA SEGURANÇA</b></p><p>Chamado 7781 · Zona Sul<br>Sexta, <u>18h30</u></p><p>Técnico: <u>W. Prates</u></p><p>Assinatura do cliente: <u>__________</u></p><p class="c">Cliente <u>34-1926</u></p>'},
+escala:{t:'Escala de plantão',tipo:'recibo',mexe:'regua',acha:['Um nome por dia.','A regra vale para todos os técnicos.'],h:'<p class="c"><b>SENTINELA · PLANTÃO</b></p><p>Segunda · R. Lemos<br>Terça · J. Alves<br>Quarta · R. Lemos<br>Quinta · J. Alves<br><u>Sexta · W. Prates</u></p><p>Fora do plantão, a senha do técnico <u>fica bloqueada</u>.</p>'},
 camera:{t:'Câmera da floricultura',tipo:'objeto',arte:'camflor',mexe:'video',quadro:t=>beco(t),de:0,ate:24,acha:[[4.8,7.4,'Dois homens de touca saem correndo do beco.'],[9.5,12,'Uma andorinha tatuada no punho.'],[15,19,'A luz do freio acende. A placa termina em 47.']],txt:''},
-luva:{t:'Luva da lixeira',tipo:'objeto',arte:'luva',mexe:'lupa',acha:[[112,64,'Óleo fino, de relógio. Não é luva de limpeza.'],[158,128,'Pó de polimento. Coisa de oficina de joias.']],txt:''},
+luva:{t:'Luva da lixeira',tipo:'objeto',arte:'luva',mexe:'lupa',acha:[[112,64,'Um óleo fino, do tipo usado em relógios.'],[158,128,'Um pó claro, de polimento.']],txt:''},
 bituca:{t:'Bituca de cigarro',tipo:'objeto',arte:'bituca',mexe:'lupa',acha:[[92,120,'Uma faixa verde: cigarro de menta.'],[196,86,'A cinza ainda está seca e fresca. É de hoje.']],txt:''},
-ficha:{t:'Ficha de Davi Moura',tipo:'papel',mexe:'solta',itens:[{x:50,y:30,w:44,h:128,g:5,tipo:'foto',a:[1,2],quem:'davi'},{x:3,y:22,w:62,h:62,g:-4,tipo:'cartao',a:[0],html:'ARQUIVO PÚBLICO'}],acha:['Ele conhece a loja, o cofre e a rotina do Armando.','Foi mandado embora há pouco tempo.','Pode ter sido uma injustiça. Isso deixa mágoa.'],h:'<p class="c"><b>DAVI MOURA, 29 anos</b></p><p>Relojoeiro. <u>Aprendiz da Joalheria Aurora</u> por quatro anos.</p><p><u>Demitido há oito meses</u>, suspeito de sumir com uma pedra.</p><p><u>Nada foi provado.</u></p><p>Mora em uma pensão no Centro.</p>'},
-portao:{t:'Registro do portão',tipo:'recibo',mexe:'limpa',suja:'graxa',acha:['Quem aluga o lote é o Davi.','A van ficou esperando aqui durante o roubo.','A mesma placa do carro do beco.','Dezesseis minutos depois da fuga.','O telefone do ferro-velho.'],h:'<p class="c"><b>FERRO-VELHO HORIZONTE</b></p><p>Lote 14 · <u>D. Moura</u></p><p>18h05 · entra <u>van da Sentinela</u><br>18h10 · sai carro cinza, <u>final 47</u><br><u>19h08</u> · entra carro cinza<br>19h12 · sai van da Sentinela</p><p class="c">Telefone <u>34-8300</u></p>'},
-recibo:{t:'Recibo do chaveiro',tipo:'recibo',mexe:'amassa',acha:['O mesmo tipo de chave da porta dos fundos.','O nome dele, três semanas antes do roubo.','Um lembrete para devolver a chave original à loja.'],h:'<p class="c"><b>CHAVEIRO RÁPIDO</b></p><p>1 cópia de chave <u>TETRA</u></p><p>Cliente: <u>D. Moura</u><br>Há três semanas</p><p>Pago em dinheiro</p>',verso:'<p>Escrito à mão:</p><p style="font-family:cav,cursive;font-size:24px">Deixar a original <u>no balcão</u> amanhã cedo.</p>'},
-celular:{t:'Celular descartável',tipo:'papel',mexe:'regua',risco:'canto',acha:['O lote alugado pelo Davi. Os dois já tinham plano de fuga.','Ele estava ao lado da joalheria, e não na Zona Sul.','Bate com o registro do gravador.','Bate com a entrada pelos fundos.'],h:'<p class="c"><b>MENSAGENS DE SEXTA</b></p><p><b>D</b> 18h28 · Depois, <u>lote 14</u>. A gente troca de carro.</p><p><b>W</b> 18h30 · <u>Na esquina.</u></p><p><b>W</b> 18h31 · <u>Câmeras caídas.</u></p><p><b>D</b> 18h44 · <u>Vou entrar.</u> Vem.</p>'}
+ficha:{t:'Ficha de Davi Moura',tipo:'papel',mexe:'solta',itens:[{x:50,y:30,w:44,h:128,g:5,tipo:'foto',a:[1,2],quem:'davi'},{x:3,y:22,w:62,h:62,g:-4,tipo:'cartao',a:[0],html:'ARQUIVO PÚBLICO'}],acha:['Quatro anos lá dentro.','Oito meses.','O Armando não contou essa parte.'],h:'<p class="c"><b>DAVI MOURA, 29 anos</b></p><p>Relojoeiro. <u>Aprendiz da Joalheria Aurora</u> por quatro anos.</p><p><u>Demitido há oito meses</u>, suspeito de sumir com uma pedra.</p><p><u>Nada foi provado.</u></p><p>Mora em uma pensão no Centro.</p>'},
+portao:{t:'Registro do portão',tipo:'recibo',mexe:'limpa',suja:'graxa',acha:['Um nome conhecido.','O que essa van fazia aqui?','Você já viu esse número hoje.','19h08. De onde ele vinha?','O telefone do ferro-velho.'],h:'<p class="c"><b>FERRO-VELHO HORIZONTE</b></p><p>Lote 14 · <u>D. Moura</u></p><p>18h05 · entra <u>van da Sentinela</u><br>18h10 · sai carro cinza, <u>final 47</u><br><u>19h08</u> · entra carro cinza<br>19h12 · sai van da Sentinela</p><p class="c">Telefone <u>34-8300</u></p>'},
+recibo:{t:'Recibo do chaveiro',tipo:'recibo',mexe:'amassa',acha:['Essa palavra já apareceu em outro lugar.','Três semanas antes do assalto.','A original? Então havia duas.'],h:'<p class="c"><b>CHAVEIRO RÁPIDO</b></p><p>1 cópia de chave <u>TETRA</u></p><p>Cliente: <u>D. Moura</u><br>Há três semanas</p><p>Pago em dinheiro</p>',verso:'<p>Escrito à mão:</p><p style="font-family:cav,cursive;font-size:24px">Deixar a original <u>no balcão</u> amanhã cedo.</p>'},
+celular:{t:'Celular rachado',tipo:'papel',mexe:'tela',tela:()=>zapH(MSGS,{dono:'davi',outro:'wesley',prova:[p('cl/dm')||'voz',p('cl/om')||'van']}),msgs:MSGS,acha:[],h:MSGS.map(m=>m[3]).join(' ')}
 };
 const locais={
 joalheria:{n:'Joalheria Aurora',d:'Vitrines vazias e o cofre ainda aberto. Na floricultura ao lado, a luz continua acesa.',cap:1,arte:'joalheria',p:[
@@ -153,17 +155,17 @@ const caps=[null,
  ['e_portao','O carro entrou em algum lugar.','Procure na guarita do Ferro-velho.','Toque no registro do portão.'],
  ['z_mapa','Do beco até aqui, quanto tempo leva?','No Ferro-velho, abra o mapa do bairro.','O caminho de 16 minutos sobe um quarteirão e anda dois para a direita. Depois sobe, vai para a direita e sobe de novo.'],
  ['e_recibo','O carro guarda mais do que parece.','No Ferro-velho, procure dentro do carro.','Toque no porta-luvas.'],
- ['z_celular','Eles precisavam combinar tudo.','No Ferro-velho, procure embaixo do banco.','D: lote 14. W: na esquina. W: câmeras caídas. D: vou entrar.'],
+ ['z_celular','Eles precisavam combinar tudo.','No Ferro-velho, procure embaixo do banco.','O aparelho é do Davi: “Ele conhece a minha voz”. Do outro lado está o Wesley: “A sua van já está lá”.'],
  ['t_otavio','O registro tem um telefone.','Ligue para o ferro-velho.','No Telefone, disque 34-8300.'],
  ['q_lucia_visita','Alguém lembrou de uma visita.','Atenda o telefone e vá falar com quem ligou.','Pergunte à Lúcia o que ela lembrou.'],
  ['q_wesley_van','A van da Sentinela estava aqui.','Volte a falar com o Wesley.','Pergunte ao Wesley sobre a van.'],
  ['q_davi_lote','O lote tem dono.','Volte a falar com o Davi.','Pergunte ao Davi sobre o lote 14.']]}];
 const resumo=[null,
  ['Dois homens de touca entraram pelos fundos da Joalheria Aurora e levaram <b>catorze relógios</b> e uma <b>bandeja de anéis</b>.','Nada foi arrombado e nenhuma câmera gravou.','Sua missão: descobrir <b>como eles entraram</b>.'],
- ['Eles entraram com uma <b>chave</b>.','Lúcia mentiu porque estava vendendo a loja escondida do pai.','Sua missão: descobrir <b>quem desligou as câmeras</b>.'],
- ['As câmeras caíram às <b>18h31</b>, com a senha <b>tec_02</b>, do Wesley.','Neusa viu dois homens saindo do beco. Armando contou que um deles <b>não disse uma palavra</b>.','Sua missão: descobrir <b>quem é o homem calado</b>.'],
- ['O homem calado tem nome: <b>Davi Moura</b>, ex-aprendiz da loja.','O carro cinza foi para o <b>ferro-velho Horizonte</b>.','Sua missão: provar que os dois <b>agiram juntos</b>.'],
- ['Você já tem os dois nomes. Quem fez o quê, como e por quê?']];
+ ['A porta dos fundos foi aberta com uma <b>chave</b>. Falta saber de quem.','Lúcia escondeu do pai a <b>venda da loja</b>.','Sua missão: descobrir <b>por que nenhuma câmera gravou</b>.'],
+ ['As câmeras ficaram apagadas das <b>18h31</b> às <b>19h06</b>.','Neusa viu dois homens saindo do beco. Armando contou que um deles <b>não disse uma palavra</b>.','Sua missão: descobrir <b>quem é o homem calado</b>.'],
+ ['Armando reconheceu a <b>andorinha</b> no punho: é igual à do Davi Moura, ex-aprendiz da loja.','O carro cinza foi para o <b>ferro-velho Horizonte</b>.','Sua missão: descobrir <b>o que aconteceu depois da fuga</b>.'],
+ ['Você ouviu todo mundo e juntou as provas. Agora, diga <b>quem fez o quê</b>, <b>como</b> e <b>por quê</b>.']];
 const cenas={};
 const fim=[
 {id:'quem',q:'Quem planejou o assalto?',o:[['lucia','Lúcia Teixeira'],['davi','Davi Moura'],['wesley','Wesley Prates'],['quintela','Sérgio Quintela']],r:'davi'},
@@ -1192,12 +1194,12 @@ chavecam:()=>R(0,0,390,400,'#3a2415')+[0,1,2,3].map(i=>R(i*104-10,0,100,400,i%2?
  +P('M0 392L390 348V760H0Z','#1a242a')+[...Array(8)].map((_,i)=>L(`M0 ${430+i*48}H390`,'#223038',2.5)).join('')+C(210,540,210,'url(#lua)','opacity=".55"')+P('M70 560L-40 760H150Z','#9fc0cc','opacity=".05"')
  +sombra(214,640,110,14)+cameraP(206,540,2.9)+C(241,523,9,'#1a1f23',K3(2))+L('M232 514l18 18M250 514l-18 18','#e2474f',4)+L('M292 470C330 520 340 600 300 690C290 716 320 730 344 712','#0b0d10',8)+L('M292 470C330 520 340 600 300 690C290 716 320 730 344 712','#39454b',3)+G(348,706,1,R(-8,-11,26,22,'#22282c',K3(2.5)+' rx="4"')+L('M18 -5h10M18 5h10','#c5ccd0',4),-24)
  +L('M-10 393L400 347','#e6b659',5)+VIN,
-telasc:()=>monitores()+gente('wesley',195,1010,1.35,'brightness(.42)')+VIN,
+telasc:()=>monitores()+sombraGente(195,1010,1.35)+VIN,
 caladoc:()=>escuro('#14181c')+persiana(0,60,390,620,14,'#ffd996',.09,-14)+foco(195,620)+ninja(195,1120,1.7,'brightness(.9)',{altura:'alta',corpo:'magro',luva:'branca'})+VIN,
 davic:()=>escuro('#241a1b')+persiana(0,60,390,620,14,'#ffd996',.1,-14)+foco(195,620)+gente('davi',195,1090,1.7,'none','desconfiado')+VIN,
 carroc:()=>noite()+C(300,96,110,'url(#lua)')+C(300,96,20,'#dfe6e0')+predios(390,470,6,'#0d171c',90,220,1)+P('M150 470H240L390 760H0Z','#23292d',K3(3))+L('M195 490V520M195 548V594M195 630V700','#6b6e62',5)+carroT(195,640,1.15,true)+poste(48,560,260,1)+VIN,
 pecas:()=>madeira(W0,H0)+C(195,330,280,'url(#amb)')+sombra(116,250,74,10)+G(70,190,2.3,chave(0,0,1),-50)+papel(276,250,150,96,6,TX(0,4,30,'tec_02','elite','#8f1f2b','middle',700)+TX(0,30,16,'18h31','elite','#2a2119','middle'))+papel(195,480,280,170,-3,R(-128,-73,256,146,'#33424a')+`<g transform="translate(0 52)">${carroL(0,0,.8)}</g>`)+C(195,392,6,'#a3222f',K3(2))+VIN,
-doisc:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+ladrilho(613)+foco(195,640)+gente('davi',116,730,1.05,'brightness(.78)')+gente('wesley',282,730,1.05,'brightness(.78)')+VIN,
+doisc:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+ladrilho(613)+foco(195,640)+ninja(116,730,1.05,'brightness(.9)',{altura:'alta',corpo:'magro',luva:'branca'})+ninja(282,730,1.05,'brightness(.9)')+VIN,
 david:()=>madeira(W0,H0)+C(170,320,280,'url(#amb)')+sombra(200,432,150,18,.45)+G(-22,170,1.12,bracoP(1,1))+VIN,
 davif:()=>escuro('#241a1b')+persiana(0,60,390,620,14,'#ffd996',.07,-14)+foco(195,620)+gente('davi',195,1090,1.7,'none','triste')+VIN,
 entrada:()=>papelParede('#1b2f36','#223a42',600)+rodape(600)+taboas(613)+porta(110,150,170,450,true,'rua')+G(137,396,.5,tetraG('chave'))+gente('davi',168,712,.98,'brightness(.6)')+gente('wesley',300,730,.95,'brightness(.55)')+C(166,478,60,'url(#amb)')+chave(160,452,1.6,24)+VIN,
@@ -1207,10 +1209,10 @@ perguntasv:()=>madeira(W0,H0,'#5a3d28','#4b3220')+C(195,300,280,'url(#amb)')+L('
 
 Object.assign(CASO4.cenas,{
 intro:[['fachadav','Sexta-feira, sete e vinte e cinco da noite. No Centro de Piracicaba, a Joalheria Aurora já devia estar fechada.'],['achou','Lúcia Teixeira empurra a porta e encontra o pai caído, ao lado do cofre aberto.'],['ninjas','Dois homens de touca ninja entraram pelos fundos. Em sete minutos, levaram catorze relógios e uma bandeja de anéis.'],['semimagem','Nenhuma porta foi arrombada. Nenhuma câmera gravou.'],['armandoc','Armando Teixeira está ferido, mas quer falar. Comece por ele, detetive.'],['capitulo1','']],
-f1:[['luciac','Lúcia mentiu, mas não roubou.'],['chavecam','Quem entrou tinha uma chave. E alguém desligou as câmeras.'],['capitulo2','']],
-f2:[['telasc','Trinta e cinco minutos sem imagem. A senha era do Wesley, e o plantão também.'],['caladoc','Mas eram dois homens. Falta o que não disse uma palavra.'],['capitulo3','']],
-f3:[['davic','O homem calado tem nome. Davi Moura, ex-aprendiz da Aurora.'],['carroc','Um carro cinza correu para o ferro-velho. É para lá que você vai.'],['capitulo4','']],
-f4:[['pecas','Uma chave copiada, uma senha e um carro trocado. Isso não se resolve em uma noite.'],['doisc','Você já tem os dois nomes. Falta dizer quem fez o quê.']],
+f1:[['luciac','Lúcia guardava um segredo. Ela não é a única.'],['chavecam','A porta abriu sem barulho. E, bem naquela noite, as câmeras não viram nada. Coincidência?'],['capitulo2','']],
+f2:[['telasc','Trinta e cinco minutos sem imagem. É tempo demais para um defeito.'],['caladoc','E um dos homens não disse uma palavra. Por que alguém ficaria tão calado?'],['capitulo3','']],
+f3:[['davic','Ele jura que passou a noite na pensão. Ninguém viu.'],['carroc','Um carro cinza sumiu no escuro da noite. Em algum lugar, ele parou.'],['capitulo4','']],
+f4:[['pecas','As peças estão todas na mesa. E ninguém confessou nada.'],['doisc','Dois homens, duas toucas. Quem estava embaixo de cada uma?']],
 certo:[['david','Davi Moura olhou para a andorinha no punho e parou de negar.'],['davif','“Oito meses sem trabalho, por causa de uma pedra que eu não peguei. Eu só queria que ele perdesse alguma coisa também.”'],['entrada','Ele copiou a chave. Wesley apagou as câmeras. Os dois entraram juntos.'],['reabre','Armando e Lúcia reabriram a loja. A venda foi desfeita.'],['celularc','Os catorze relógios não apareceram. O celular foi para a perícia.']],
 errado:[['devolvidoc','O juiz devolveu a folha.'],['perguntasv','A acusação não explica a chave, nem as câmeras desligadas às 18h31.']]});
 
@@ -1502,6 +1504,10 @@ const recorta=(k,d)=>{const n=foneDe(k),v=K.provas[k];if(!n)return;const av=$('.
   t.onpointerup=t.onpointercancel=()=>{on=0;t.classList.remove('indo');if(!t.classList.contains('foi')){c=0;poeT()}};
   t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();corta()}}})};
 const etiquetaH=k=>{const v=K.provas[k],n=foneDe(k);return v.tel&&n?`<span class="tira etq ${p('tel/'+n)?'foi':''}" data-n="${n}" style="left:${v.tel[0]/2.8}%;top:${v.tel[1]/2.08}%;width:${v.tel[2]/2.8}%;height:${v.tel[3]/2.08}%"></span>`:''};
+/* ---------- conversa na tela de um celular ----------
+   ms: [id, 'd' (direita, dono) | 'o' (esquerda), hora, texto]; o: {dono, outro: pessoas já descobertas, prova: [ids marcados], toca: 1 deixa tocar nas mensagens} */
+const zapH=(ms,o={})=>{const n=k=>k?K.pessoas[k].n.split(' ')[0]:'',t=o.toca?'button':'div';
+ return `<div class="zap"><div class="zt"><div class="zs"><span>${ms[ms.length-1][2].replace('h',':')}</span><i></i></div><div class="zc"><span class="za">${o.outro?rosto(K.pessoas[o.outro].fig,40,40):'<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="15" r="7.500" fill="#8fa3a8"/><path d="M5 39C6 27 13 25 20 25S34 27 35 39Z" fill="#8fa3a8"/></svg>'}</span><b>${o.outro?n(o.outro):'Número sem nome'}<small>${o.dono?'Celular do '+n(o.dono):'Contato não salvo'}</small></b></div><div class="zm"><em>Sexta-feira</em>${ms.map(([id,l,h,x])=>`<${t} class="zb ${l}${(o.prova||[]).includes(id)?' on':''}" ${o.toca?`data-zm="${id}"`:''}>${x}<small>${h}</small></${t}>`).join('')}</div><svg class="zr" viewBox="0 0 300 560" preserveAspectRatio="none" aria-hidden="true"><path d="M300 34L246 78L262 132L214 168M246 78L190 62L150 20M262 132L300 150M214 168L222 236L300 282M214 168L160 184M222 236L196 300" fill="none" stroke="#e8f6f8" stroke-width="1.300" opacity=".5"/><path d="M300 34L246 78L190 62L150 20L176 0H300Z" fill="#fff" opacity=".05"/></svg></div></div>`};
 /* ---------- provas que se examinam com a mão ----------
    Em cada prova do caso, `mexe` diz o que o jogador faz com ela:
    'lupa'    passar a lente no desenho;  acha:[[x,y,texto],...] nas medidas do desenho (280 x 208)
@@ -1519,7 +1525,7 @@ const textoAcha=a=>Array.isArray(a)?a[2]:a;
 const COMO_MEXE={lupa:'Passe a lupa no objeto.',video:'Toque a gravação ou arraste a barra.',...PAPEIS};
 /* consulta: o desenho parado, o que foi notado já marcado, nada para procurar */
 const consultaH=k=>{const v=K.provas[k],a=v.acha,z=a[a.length-1];
- return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
+ return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:v.tela?v.tela():papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
 /* botão de tocar ao lado da barra do tempo. v: quanto a barra anda por segundo; tocar na barra pausa */
 const ICT=['M7 4L20 12L7 20Z','M6 4h4v16h-4ZM14 4h4v16h-4Z'].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" style="display:block;margin:auto"><path d="${d}" fill="#e9fffb"/></svg>`);
 const tocaH=barra=>`<div class="tocal"><button class="tocav" type="button" aria-label="Tocar a gravação">${ICT[0]}</button>${barra}</div>`;
@@ -1681,7 +1687,7 @@ camera:{z:'camera',tit:'A câmera do beco',sub:'Ajuste a imagem e procure',ev:'c
   $$('[data-aj]',e).forEach(i=>i.oninput=()=>{this[i.dataset.aj]=+i.value;pinta()});$('#ctb',e).oninput=i=>{this.t=+i.target.value;pinta()};
   $('#cbm',e).onclick=()=>{const[l,f]=this.bom();if(!l)return erroPz('A luz ainda não está boa.');if(!f)return erroPz('A imagem está fora de foco.');if(this.t>=9.5&&this.t<=12)return marca('z_camera');erroPz(this.t>=4&&this.t<=7.4?'São eles, mas de longe não dá para saber quem é.':'Aqui não dá para reconhecer ninguém.')};pinta();tocaOn(e,1)}},
 /* do beco ao ferro-velho em exatamente 16 minutos */
-mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minutos',ev:null,fimT:'Dezesseis minutos, sem nenhuma parada. O carro do beco veio direto para o lote 14.',
+mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minutos',ev:null,fimT:'Dezesseis minutos cravados. Não sobrou tempo para nenhuma parada.',
  ruas:[[0,0,1,0,1],[0,2,0,3,2],[0,2,1,2,2],[0,3,1,3,3],[1,0,1,1,3],[1,0,2,0,3],[1,1,1,2,2],[1,2,1,3,3],[1,2,2,2,4],[2,0,3,0,3],[2,1,2,2,3],[2,1,3,1,2],[2,2,2,3,3],[2,2,3,2,3],[2,3,3,3,3],[3,0,3,1,3],[3,1,3,2,1]],
  fech:[[0,0,0,1],[0,1,0,2],[0,1,1,1],[1,1,2,1],[1,3,2,3],[2,0,2,1],[3,2,3,3]],
  xy:([x,y])=>[46+x*83,46+y*78],
@@ -1699,15 +1705,18 @@ mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minuto
    +G(46,316,1,R(-34,-12,68,21,'#2a2119','rx="5"')+TX(0,4,14,'BECO','elite','#f3e6ca','middle'))+G(280,18,1,R(-56,-13,112,21,'#2a2119','rx="5"')+TX(0,3,13,'FERRO-VELHO','elite','#f3e6ca','middle'));
   const t=this.total(c);$('#mt',telaEl).innerHTML=`${t} de 16 minutos`;$('#mt',telaEl).style.color=t>16?'#ff9384':'#f3e6ca';
   $$('[data-n]',s).forEach(g=>g.onclick=()=>{const k=g.dataset.n;if(c.length>1&&k===c[c.length-2]){Som.fx('toque');return poe('mp/c',c.slice(0,-1).join(','))}if(!viz(k))return;Som.fx('toque');const n=[...c,k];poe('mp/c',n.join(','));if(k==='30'){if(this.total(n)===16)setTimeout(()=>marca('z_mapa'),500);else erroPz(`Esse caminho leva ${this.total(n)} minutos. Volte e tente outro.`)}})}},
-/* quem mandou cada mensagem, e em que ordem */
-celular:{z:'celular',tit:'O celular rachado',sub:'Mensagens sem nome e fora de ordem',ev:'celular',fimT:'Com as mensagens em ordem, as horas voltaram a aparecer.',certo:['lote','esq','cai','ent'],
- it:{ent:['Vou entrar. Vem.','D'],lote:['Depois, lote 14. A gente troca de carro.','D'],cai:['Câmeras caídas.','W'],esq:['Na esquina.','W']},
- html(){return `<div class="corpo"><p class="aviso">A tela rachada apagou os nomes e as horas. Diga quem mandou cada mensagem: <b>D</b> alugou o lote e abriu a porta, <b>W</b> cuidou das câmeras. Depois, toque nas mensagens em ordem. Eles combinaram a fuga antes de tudo.</p><div id="cl" style="background:#0a1013;border:7px solid #23292d;border-radius:24px;padding:12px 10px"></div></div>`},
+/* a conversa inteira, com as horas; falta saber quem está em cada lado e qual mensagem mostra isso */
+celular:{z:'celular',tit:'O celular rachado',sub:'Quem está em cada lado da conversa?',ev:'celular',fimT:'Agora os dois lados da conversa têm nome.',
+ /* lado: [pessoa certa, mensagens que mostram isso] */
+ lado:{d:['davi',['voz']],o:['wesley',['van','cam']]},
+ html(){return `<div class="corpo"><div id="cq"></div><div id="cl"></div></div>`},
  on(){this.muda()},
- muda(){const g=$('#cl',telaEl);if(!g)return;const s=seq.le('cl/s'),q=k=>p('cl/q_'+k),todos=Object.keys(this.it).every(q);
-  g.innerHTML=Object.entries(this.it).map(([k,[t]])=>{const i=s.indexOf(k);return `<div class="msg"><button data-ms="${k}" class="${i>=0?'on':''}"><i>${i>=0?i+1:'?'}</i>${t}</button><span>${['D','W'].map(x=>`<button data-dw="${k}/${x}" class="${q(k)===x?'on':''}" aria-label="Quem mandou: ${x}">${x}</button>`).join('')}</span></div>`}).join('');
-  $$('[data-dw]',g).forEach(b=>b.onclick=()=>{const[k,x]=b.dataset.dw.split('/');Som.fx('toque');poe('cl/q_'+k,x)});
-  $$('[data-ms]',g).forEach(b=>b.onclick=()=>{const k=b.dataset.ms;if(!todos)return erroPz('Primeiro, diga quem mandou cada mensagem.');const r=Object.keys(this.it).filter(z=>q(z)!==this.it[z][1]);if(r.length)return erroPz(r.length>1?`${r.length} mensagens estão com a pessoa errada.`:'Uma mensagem está com a pessoa errada.');if(!s.includes(k))seq.bate('cl/s',k,this.certo,'z_celular','Essa não vem agora. Comece de novo.')})}}
+ muda(){const g=$('#cl',telaEl);if(!g)return;const L=p('cl/dm')?'o':'d',q=p('cl/q_'+L),ms=K.provas.celular.msgs;
+  $('#cq',telaEl).innerHTML=`<div class="aviso">${L==='d'?'As mensagens <b>da direita</b> são de quem carregava este celular. <b>Quem é?</b>':'E do <b>outro lado</b> da conversa, <b>quem é?</b>'}<div class="quem">${['armando','lucia','wesley','davi'].map(k=>`<button data-qm="${k}" class="${q===k?'on':''}">${rosto(K.pessoas[k].fig,46,46)}${K.pessoas[k].n.split(' ')[0]}</button>`).join('')}</div><p>${q?'Agora toque na mensagem que mostra isso.':'Leia a conversa e escolha a pessoa.'}</p></div>`;
+  g.innerHTML=zapH(ms,{dono:p('cl/dm')?'davi':'',outro:'',prova:[p('cl/dm')],toca:1});
+  $$('[data-qm]',telaEl).forEach(b=>b.onclick=()=>{Som.fx('toque');poe('cl/q_'+L,b.dataset.qm)});
+  $$('[data-zm]',g).forEach(b=>b.onclick=()=>{if(!q)return erroPz('Primeiro, escolha uma pessoa.');const [c,m]=this.lado[L];if(q!==c||!m.includes(b.dataset.zm))return erroPz('Essa mensagem não mostra isso. Procure uma que só essa pessoa mandaria ou receberia.');
+   Som.fx('certo');poe(L==='d'?'cl/dm':'cl/om',b.dataset.zm);if(L==='o')setTimeout(()=>marca('z_celular'),500)})}}
 });
 /* ---------- confronto final na escada ---------- */
 V.fuga={sala:()=>'fuga',ini(){Som.fx('fone');this.fl=-1},sig:()=>JSON.stringify([p('fug/n',0),p('fug/r',''),p('fug/e',0)]),

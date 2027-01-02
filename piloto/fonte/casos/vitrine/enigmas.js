@@ -19,7 +19,7 @@ camera:{z:'camera',tit:'A câmera do beco',sub:'Ajuste a imagem e procure',ev:'c
   $$('[data-aj]',e).forEach(i=>i.oninput=()=>{this[i.dataset.aj]=+i.value;pinta()});$('#ctb',e).oninput=i=>{this.t=+i.target.value;pinta()};
   $('#cbm',e).onclick=()=>{const[l,f]=this.bom();if(!l)return erroPz('A luz ainda não está boa.');if(!f)return erroPz('A imagem está fora de foco.');if(this.t>=9.5&&this.t<=12)return marca('z_camera');erroPz(this.t>=4&&this.t<=7.4?'São eles, mas de longe não dá para saber quem é.':'Aqui não dá para reconhecer ninguém.')};pinta();tocaOn(e,1)}},
 /* do beco ao ferro-velho em exatamente 16 minutos */
-mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minutos',ev:null,fimT:'Dezesseis minutos, sem nenhuma parada. O carro do beco veio direto para o lote 14.',
+mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minutos',ev:null,fimT:'Dezesseis minutos cravados. Não sobrou tempo para nenhuma parada.',
  ruas:[[0,0,1,0,1],[0,2,0,3,2],[0,2,1,2,2],[0,3,1,3,3],[1,0,1,1,3],[1,0,2,0,3],[1,1,1,2,2],[1,2,1,3,3],[1,2,2,2,4],[2,0,3,0,3],[2,1,2,2,3],[2,1,3,1,2],[2,2,2,3,3],[2,2,3,2,3],[2,3,3,3,3],[3,0,3,1,3],[3,1,3,2,1]],
  fech:[[0,0,0,1],[0,1,0,2],[0,1,1,1],[1,1,2,1],[1,3,2,3],[2,0,2,1],[3,2,3,3]],
  xy:([x,y])=>[46+x*83,46+y*78],
@@ -37,13 +37,16 @@ mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minuto
    +G(46,316,1,R(-34,-12,68,21,'#2a2119','rx="5"')+TX(0,4,14,'BECO','elite','#f3e6ca','middle'))+G(280,18,1,R(-56,-13,112,21,'#2a2119','rx="5"')+TX(0,3,13,'FERRO-VELHO','elite','#f3e6ca','middle'));
   const t=this.total(c);$('#mt',telaEl).innerHTML=`${t} de 16 minutos`;$('#mt',telaEl).style.color=t>16?'#ff9384':'#f3e6ca';
   $$('[data-n]',s).forEach(g=>g.onclick=()=>{const k=g.dataset.n;if(c.length>1&&k===c[c.length-2]){Som.fx('toque');return poe('mp/c',c.slice(0,-1).join(','))}if(!viz(k))return;Som.fx('toque');const n=[...c,k];poe('mp/c',n.join(','));if(k==='30'){if(this.total(n)===16)setTimeout(()=>marca('z_mapa'),500);else erroPz(`Esse caminho leva ${this.total(n)} minutos. Volte e tente outro.`)}})}},
-/* quem mandou cada mensagem, e em que ordem */
-celular:{z:'celular',tit:'O celular rachado',sub:'Mensagens sem nome e fora de ordem',ev:'celular',fimT:'Com as mensagens em ordem, as horas voltaram a aparecer.',certo:['lote','esq','cai','ent'],
- it:{ent:['Vou entrar. Vem.','D'],lote:['Depois, lote 14. A gente troca de carro.','D'],cai:['Câmeras caídas.','W'],esq:['Na esquina.','W']},
- html(){return `<div class="corpo"><p class="aviso">A tela rachada apagou os nomes e as horas. Diga quem mandou cada mensagem: <b>D</b> alugou o lote e abriu a porta, <b>W</b> cuidou das câmeras. Depois, toque nas mensagens em ordem. Eles combinaram a fuga antes de tudo.</p><div id="cl" style="background:#0a1013;border:7px solid #23292d;border-radius:24px;padding:12px 10px"></div></div>`},
+/* a conversa inteira, com as horas; falta saber quem está em cada lado e qual mensagem mostra isso */
+celular:{z:'celular',tit:'O celular rachado',sub:'Quem está em cada lado da conversa?',ev:'celular',fimT:'Agora os dois lados da conversa têm nome.',
+ /* lado: [pessoa certa, mensagens que mostram isso] */
+ lado:{d:['davi',['voz']],o:['wesley',['van','cam']]},
+ html(){return `<div class="corpo"><div id="cq"></div><div id="cl"></div></div>`},
  on(){this.muda()},
- muda(){const g=$('#cl',telaEl);if(!g)return;const s=seq.le('cl/s'),q=k=>p('cl/q_'+k),todos=Object.keys(this.it).every(q);
-  g.innerHTML=Object.entries(this.it).map(([k,[t]])=>{const i=s.indexOf(k);return `<div class="msg"><button data-ms="${k}" class="${i>=0?'on':''}"><i>${i>=0?i+1:'?'}</i>${t}</button><span>${['D','W'].map(x=>`<button data-dw="${k}/${x}" class="${q(k)===x?'on':''}" aria-label="Quem mandou: ${x}">${x}</button>`).join('')}</span></div>`}).join('');
-  $$('[data-dw]',g).forEach(b=>b.onclick=()=>{const[k,x]=b.dataset.dw.split('/');Som.fx('toque');poe('cl/q_'+k,x)});
-  $$('[data-ms]',g).forEach(b=>b.onclick=()=>{const k=b.dataset.ms;if(!todos)return erroPz('Primeiro, diga quem mandou cada mensagem.');const r=Object.keys(this.it).filter(z=>q(z)!==this.it[z][1]);if(r.length)return erroPz(r.length>1?`${r.length} mensagens estão com a pessoa errada.`:'Uma mensagem está com a pessoa errada.');if(!s.includes(k))seq.bate('cl/s',k,this.certo,'z_celular','Essa não vem agora. Comece de novo.')})}}
+ muda(){const g=$('#cl',telaEl);if(!g)return;const L=p('cl/dm')?'o':'d',q=p('cl/q_'+L),ms=K.provas.celular.msgs;
+  $('#cq',telaEl).innerHTML=`<div class="aviso">${L==='d'?'As mensagens <b>da direita</b> são de quem carregava este celular. <b>Quem é?</b>':'E do <b>outro lado</b> da conversa, <b>quem é?</b>'}<div class="quem">${['armando','lucia','wesley','davi'].map(k=>`<button data-qm="${k}" class="${q===k?'on':''}">${rosto(K.pessoas[k].fig,46,46)}${K.pessoas[k].n.split(' ')[0]}</button>`).join('')}</div><p>${q?'Agora toque na mensagem que mostra isso.':'Leia a conversa e escolha a pessoa.'}</p></div>`;
+  g.innerHTML=zapH(ms,{dono:p('cl/dm')?'davi':'',outro:'',prova:[p('cl/dm')],toca:1});
+  $$('[data-qm]',telaEl).forEach(b=>b.onclick=()=>{Som.fx('toque');poe('cl/q_'+L,b.dataset.qm)});
+  $$('[data-zm]',g).forEach(b=>b.onclick=()=>{if(!q)return erroPz('Primeiro, escolha uma pessoa.');const [c,m]=this.lado[L];if(q!==c||!m.includes(b.dataset.zm))return erroPz('Essa mensagem não mostra isso. Procure uma que só essa pessoa mandaria ou receberia.');
+   Som.fx('certo');poe(L==='d'?'cl/dm':'cl/om',b.dataset.zm);if(L==='o')setTimeout(()=>marca('z_celular'),500)})}}
 });
