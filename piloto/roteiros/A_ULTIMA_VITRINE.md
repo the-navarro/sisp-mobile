@@ -129,7 +129,7 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 | **Davi:** Você ainda tem chave da loja? | "Devolvi todas" | Depois da ficha |
 | **Davi:** Esta luva é sua? | "Luva é tudo igual" | Depois da luva e da ficha |
 
-**O que a gravação mostra:** os dois saem correndo pela porta dos fundos. O homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora. Com a mão nua, a andorinha aparece no punho. Ele volta correndo para o carro, o freio acende e a placa termina em 47. A luva é a mesma que está na lixeira do Beco.
+**O que a gravação mostra:** os dois saem correndo pela porta dos fundos. O homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora. Com a mão nua, a andorinha aparece no punho. Ele volta correndo para o carro e derruba dois vasos da Neusa (os mesmos caídos no Beco), o freio acende e a placa termina em 47. A luva é a mesma que está na lixeira do Beco.
 
 **Falas**
 

@@ -42,30 +42,35 @@ const cofreG=(x,y,k)=>G(x,y,k,sombra(0,74,74,10)+R(-62,-66,124,132,'#4c565c',K3(
 
 const tijolo=(w,h,c,l,y0=0)=>R(0,y0,w,h,c)+[...Array(Math.ceil(h/24))].map((_,j)=>L(`M0 ${y0+j*24}H${w}`,l,2)+[...Array(Math.ceil(w/48)+1)].map((_,i)=>L(`M${i*48+(j%2)*24} ${y0+j*24}v24`,l,2)).join('')).join('');
 const vasoF=(x,y,k,c,r=0)=>G(x,y,k,sombra(0,4,20,5)+[[-10,-44],[4,-54],[15,-42]].map(([a,b])=>L(`M0 -20Q${a*.4} ${b*.7} ${a} ${b}`,'#35603f',3)+[0,72,144,216,288].map(g=>`<ellipse cx="${a}" cy="${b-6}" rx="4" ry="6.500" fill="${c}" stroke="${INK}" stroke-width="1" transform="rotate(${g} ${a} ${b})"/>`).join('')+C(a,b,3,'#e6b659')).join('')+P('M-17 -24H17L12 2H-12Z','url(#barro)',K3(2.5))+R(-20,-28,40,8,'url(#barro)',K3(2)),r);
+/* vaso caído no chão, com a terra espalhada do lado das flores */
+const vasoC=(x,y,k,c,r)=>G(x,y,k,sombra(-26,3,50,6)+`<ellipse cx="-34" cy="0" rx="25" ry="6" fill="#2b1b12" stroke="${INK}" stroke-width="2"/>`+[[-58,3],[-14,5],[-44,7]].map(([a,b])=>C(a,b,2.6,'#3d281a')).join('')+G(0,-17,1,vasoF(0,0,1,c).replace(/^<g[^>]*>.*?(?=<path)/,'<g>'),r)+[[-72,6,20],[-88,-1,70],[-66,10,130]].map(([a,b,g])=>`<ellipse cx="${a}" cy="${b}" rx="4" ry="2.200" fill="${c}" stroke="${INK}" stroke-width=".8" transform="rotate(${g} ${a} ${b})"/>`).join(''));
 const lixeiraG=(x,y,k)=>G(x,y,k,sombra(0,4,46,9,.6)+P('M-34 -74H34L27 0H-27Z','#46606a',K3(3.5))+P('M12 -74H34L27 0H10Z','#000','opacity=".25"')+[-18,-2,14].map(a=>L(`M${a} -64L${a*.8} -8`,'#2d4048',3)).join('')+P('M-40 -84H40L36 -72H-36Z','#59737d',K3(3))+P('M-30 -84C-22 -98 -8 -92 -2 -100C8 -92 20 -98 30 -84Z','#4f7a4a',K3(2))+[[-14,-92],[10,-95],[22,-88]].map(([a,b],i)=>C(a,b,5,['#a4576f','#8a3a44','#c79a4b'][i],K3(1.3))).join(''));
 
 /* gravação do beco. t em segundos, de 0 a 24.
-   2: a porta abre · 3 a 6: os dois correm · 8 a 12,4: o homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora
-   12,6 a 14,8: ele volta correndo para o carro · 15: o freio acende e o carro sai */
+   3,4: a porta abre · 4 a 7,3: os dois correm, um para o carro e o outro para a câmera · 8 a 12,4: o homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora
+   12,8 a 14,5: ele volta correndo para o carro, de costas, e derruba dois vasos · 15: o freio acende e o carro sai */
 const beco=t=>{const E=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),sv=v=>v*v*(3-2*v),mix2=(a,b,v)=>a+(b-a)*v,a=t<13.5?1:Math.max(.28,1-(t-15)*.13*(t>15?1:0)),
   /* chão em perspectiva: some em (196,164); o tamanho manda na altura da tela */
-  pos=(X,k)=>[196+X*k,164+178*k],abre=sv(E(2,2.5)),passo=t*9.5,LD='#cfc8b8';
+  pos=(X,k)=>[196+X*k,164+178*k],abre=sv(E(3.4,3.9)),LD='#cfc8b8';
  let atras='',meio='',frente='',luvaCai='';
- if(t>2.5&&t<6.2){const d=E(2.5,5.9),k=mix2(.55,.6,d),[x,y]=pos(mix2(-222,-14,d),k);atras+=`<g opacity="${1-E(6,6.14)}">`+corre(x,y,k,passo,{saco:1})+'</g>'}
- if(t>3.1&&t<8.2){const d=E(3.1,8.2),k=1/mix2(1/.56,1/2,d),[x,y]=pos(mix2(-222,36,sv(d)),k);(k<.75?v=>meio+=v:v=>frente+=v)(corre(x,y,k,passo+2,{luva:LD}))}
+ const some=(h,id)=>`<clipPath id="${id}"><rect x="0" y="0" width="390" height="262"/></clipPath><g clip-path="url(#${id})">${h}</g>`;
+ /* o passo acompanha o chão: cada volta da perna vale a distância andada */
+ if(t>4&&t<5.75){const d=E(4,5.3),X=mix2(-222,40,d),k=.56,[x,y]=pos(X,k),ab=sv(E(5.2,5.7))*80;atras+=some(corre(x,y+ab,k,(X+222)/88*Math.PI,{saco:1,amp:.5}),'sm1')}
+ if(t>4.7&&t<5.25){const X=mix2(-236,-150,E(4.7,5.25)),[x,y]=pos(X,.56);meio+=corre(x,y,.56,(X+222)/88*Math.PI+1,{luva:LD,amp:.5})}
+ else if(t>=5.25&&t<8.2){const d=E(5.25,7.7),k=1/mix2(1/.56,1/2,d),[x,y]=pos(mix2(-150,36,d),k);(k<.75?v=>meio+=v:v=>frente+=v)(correF(x,y,k,t*9,{luvaE:LD,luvaD:LD,parado:t>=7.7}))}
  else if(t>=8.2&&t<12.6){const tira=sv(E(8.7,9.5)),desce=sv(E(11.9,12.4)),vem=sv(E(8.2,8.7)),[x,y]=pos(36,2),m=[mix2(mix2(30,64,vem),36,desce),mix2(mix2(-118,-156,vem),-118,desce)+Math.sin(t*5)*.5],nu=t<8.7?0:mix2(tira,.18,desce);
   const px=[m[0]+6+tira*16,m[1]+22+tira*6],luvaS=`<g transform="translate(${px[0]-4} ${px[1]-14}) rotate(${-30-tira*30})">`+P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6))+'</g>';
   const cai=E(9.7,10.7);
   frente+=`<g transform="translate(0 0)">`+corre(x,y,2,0,{dir:-1,parado:1,luva:LD,mao:m,nuA:nu,marca:andorinha('#141b38'),puxa:t>8.5&&t<9.7?px:null})+(t>8.7&&t<9.7?`<g transform="translate(${x} ${y}) scale(-2 2)">${luvaS}</g>`:'')+'</g>';
   if(t>=9.7&&cai<1)luvaCai=G(mix2(x-2*px[0]+8,150,cai),mix2(y+2*px[1]-28,272,cai*cai),1.9,P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6)),cai*200)}
- else if(t>=12.6&&t<14.9){const d=E(12.6,14.6),k=1/mix2(1/2,1/.66,d),[x,y]=pos(mix2(36,226,sv(d)),k);frente+=`<g opacity="${1-E(14.68,14.82)}">`+corre(x,y,k,passo,{luva:LD,luva2:PELE[13]})+'</g>'}
+ else if(t>=12.6&&t<14.75){const d=E(12.8,14.3),k=1/mix2(1/2,1/.58,d),[x,y]=pos(mix2(36,232,d)-E(14.1,14.5)*70,k),ab=sv(E(14.3,14.7))*80,h=correF(x,y+ab,k,t*9,{costas:1,luvaE:PELE[13],luvaD:LD,parado:t<12.8});if(k>.66)frente+=h;else atras+=some(h,'sm2')}
  const luzP=abre*(t<20?1:.9);
  return'<g style="filter:grayscale(.72) sepia(.12)">'+R(0,0,390,300,'#2f3a3d')+predios(390,196,9,'#262f33',60,130,1)+tijolo(150,300,'#59605f','#3f4645')+P('M150 0L196 40V196L150 262Z','#454c4c')+[1,2,3,4,5,6,7].map(i=>L(`M150 ${i*34}L196 ${40+i*21}`,'#373e3e',1.6)).join('')+R(300,0,90,300,'#6a6660')+'<g transform="translate(300 0)">'+tijolo(90,300,'#6a6660','#4e4b47')+'</g>'
   +P('M0 262L150 196H300L390 262V300H0Z','#4a5052')+L('M60 300L190 200M340 300L262 200','#5c6365',3)+L('M40 246H352M92 222H322','#424849',2)+`<ellipse cx="214" cy="246" rx="34" ry="5" fill="#6d777a" opacity=".6"/>`
   /* porta de serviço: abre para dentro e joga luz no chão */
   +R(22,98,86,166,'#1f1914',K3(3))+R(28,104,74,160,abre?'#d8c48e':'#33291f',K3(2))+P(`M28 104L${102-abre*52} ${104+abre*9}V${264-abre*7}L28 264Z`,'#33291f',K3(3))+(abre<.5?R(38,116,54,60,'none','stroke="#1f1813" stroke-width="3"')+C(92,186,4,'#b8913f',K3(1.5)):'')+(luzP?P('M50 264H102L176 300H40Z','#e9d49a',`opacity="${(.32*luzP).toFixed(2)}"`):'')
   +R(120,214,24,34,'#474d4b',K3(2))+L('M124 222h16M124 230h16M124 238h16','#333938',2)+G(120,84,.6,L('M0 0h22v14','#111',5)+P('M10 14H34L42 34H2Z','#23282b',K3(3)))+P('M126 104L70 270H214L144 104Z','url(#cone)','opacity=".3"')
-  +atras+vasoF(338,250,.9,'#a4576f')+vasoF(366,262,.9,'#c79a4b')+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')+(t>5.5&&t<6.5?P('M190 232L170 226V262L190 268Z','#59636a',K3(2)):'')+(t>14.2&&t<15?P('M334 232L354 226V262L334 268Z','#59636a',K3(2)):'')
+  +atras+vasoF(340,256,.9,'#a4576f',-84*sv(E(13.7,14)))+vasoF(370,268,.9,'#c79a4b',-80*sv(E(13.9,14.2)))+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')+(t>4.9&&t<6?P('M190 232L170 226V262L190 268Z','#59636a',K3(2)):'')+(t>14&&t<14.9?P('M334 232L354 226V262L334 268Z','#59636a',K3(2)):'')
   +meio+frente+luvaCai+G(150,402,1.55,lixeiraG(0,0,1))+'</g>'
   +[...Array(50)].map((_,i)=>L(`M0 ${i*6}H390`,'#000',1,'opacity=".12"')).join('')+R(0,0,390,300,'url(#vin)','opacity=".5"')+R(6,6,150,19,'#000a','rx="3"')+TX(12,20,13,'FLORICULTURA','elite','#fff')+C(146,15,4,'#e2474f')+R(6,275,92,19,'#000a','rx="3"')+TX(12,289,13,'18h52:'+String(Math.floor(t)).padStart(2,'0'),'elite','#fff')};
 /* o punho do Davi, com a andorinha (cena final) */
@@ -103,8 +108,8 @@ beco:()=>noite()+C(200,70,80,'url(#lua)')+C(200,70,16,'#dfe6e0')+predios(390,420
  +L('M118 232h30v10','#0b0d10',6)+P('M132 242H164L174 264H122Z','#23282b',K3(3))+`<ellipse cx="148" cy="265" rx="24" ry="4" fill="#f3e2b2"/>`+P('M126 268L10 690H300L170 268Z','url(#cone)','opacity=".34"')
  +G(92,604,.32,bitucaG())+C(92,600,30,'url(#amb)')
  +P('M276 262L390 236V270L276 290Z','#4f7a4a',K3(3))+TX(334,270,15,'FLORES','lime','#f3e6ca','middle',700).replace('<text','<text transform="rotate(-9 334 268)"')+cameraP(322,206,.9)
- +vasoF(330,470,.95,'#a4576f')+vasoF(362,498,1.1,'#c79a4b')+vasoF(338,520,.9,'#8a5a9a',84)+lixeiraG(284,628,.98)
- +`<ellipse cx="180" cy="670" rx="60" ry="11" fill="#56707a" opacity=".45"/>`+chuva(390,760,24,9,.2,640),
+ +vasoF(266,478,.5,'#a4576f')+vasoF(277,504,.62,'#c79a4b')+vasoF(291,540,.76,'#a4576f')+lixeiraG(284,628,.98)+vasoC(338,682,1.05,'#8a5a9a',-94)+vasoC(252,704,1.1,'#c79a4b',-82)
+ +`<ellipse cx="112" cy="664" rx="50" ry="9" fill="#56707a" opacity=".45"/>`+chuva(390,760,24,9,.2,640),
 ferro:()=>noite()+C(300,80,110,'url(#lua)')+C(300,80,20,'#dfe6e0')+predios(390,300,4,'#0d171c',40,90,1)+R(0,300,390,460,'#2b2620')+R(0,300,390,10,'#4a4034')
  +[...Array(14)].map((_,i)=>L(`M${i*30} 238V304`,'#1c2226',3)).join('')+L('M0 246H390M0 270H390','#1c2226',2.5)
  +[[318,400,.44,'#6b3f2c'],[306,352,.42,'#3f5058'],[326,306,.4,'#6a5a3a'],[228,392,.36,'#4a3a38'],[222,352,.34,'#5a4030']].map(([x,y,k,c])=>carroL(x,y,k,c)).join('')+R(180,404,210,8,'#1c1813','opacity=".6"')

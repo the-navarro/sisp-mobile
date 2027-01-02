@@ -72,7 +72,7 @@ oferta:{t:'Oferta de compra',tipo:'papel',mexe:'dobra',acha:['É para a Lúcia, 
 gravador:{t:'Registro do gravador',tipo:'recibo',mexe:'regua',risco:'caneta',acha:['Catorze minutos antes de os homens entrarem.','A senha tem dono. É de um técnico.','As imagens só voltaram catorze minutos depois da fuga.'],h:'<p class="c"><b>GRAVADOR · SEXTA</b></p><p><u>18h31</u> · acesso de fora<br>Senha: <u>tec_02</u><br>Câmeras desligadas</p><p><u>19h06</u> · acesso de fora<br>Câmeras ligadas</p><p>Sem imagem: 35 minutos</p>'},
 ordem:{t:'Ordem de serviço 7781',tipo:'recibo',mexe:'levanta',acha:['Quase a mesma hora em que as câmeras caíram.','É o técnico da Sentinela.','Em branco. Só o cliente pode dizer se o técnico foi.','O telefone do cliente. Dá para ligar.'],h:'<p class="c"><b>SENTINELA SEGURANÇA</b></p><p>Chamado 7781 · Zona Sul<br>Sexta, <u>18h30</u></p><p>Técnico: <u>W. Prates</u></p><p>Assinatura do cliente: <u>__________</u></p><p class="c">Cliente <u>34-1926</u></p>'},
 escala:{t:'Escala de plantão',tipo:'recibo',mexe:'regua',acha:['Na sexta, só havia um técnico de plantão.','Nenhum outro técnico podia entrar no sistema.'],h:'<p class="c"><b>SENTINELA · PLANTÃO</b></p><p>Segunda · R. Lemos<br>Terça · J. Alves<br>Quarta · R. Lemos<br>Quinta · J. Alves<br><u>Sexta · W. Prates</u></p><p>Fora do plantão, a senha do técnico <u>fica bloqueada</u>.</p>'},
-camera:{t:'Câmera da floricultura',tipo:'objeto',arte:'camflor',mexe:'video',quadro:t=>beco(t),de:0,ate:24,acha:[[3.5,6,'Dois homens de touca saem correndo do beco.'],[9.5,12,'Uma andorinha tatuada no punho.'],[15,19,'A luz do freio acende. A placa termina em 47.']],txt:''},
+camera:{t:'Câmera da floricultura',tipo:'objeto',arte:'camflor',mexe:'video',quadro:t=>beco(t),de:0,ate:24,acha:[[4.8,7.4,'Dois homens de touca saem correndo do beco.'],[9.5,12,'Uma andorinha tatuada no punho.'],[15,19,'A luz do freio acende. A placa termina em 47.']],txt:''},
 luva:{t:'Luva da lixeira',tipo:'objeto',arte:'luva',mexe:'lupa',acha:[[112,64,'Óleo fino, de relógio. Não é luva de limpeza.'],[158,128,'Pó de polimento. Coisa de oficina de joias.']],txt:''},
 bituca:{t:'Bituca de cigarro',tipo:'objeto',arte:'bituca',mexe:'lupa',acha:[[92,120,'Uma faixa verde: cigarro de menta.'],[196,86,'A cinza ainda está seca e fresca. É de hoje.']],txt:''},
 ficha:{t:'Ficha de Davi Moura',tipo:'papel',mexe:'solta',itens:[{x:50,y:30,w:44,h:128,g:5,tipo:'foto',a:[1,2],quem:'davi'},{x:3,y:22,w:62,h:62,g:-4,tipo:'cartao',a:[0],html:'ARQUIVO PÚBLICO'}],acha:['Ele conhece a loja, o cofre e a rotina do Armando.','Foi mandado embora há pouco tempo.','Pode ter sido uma injustiça. Isso deixa mágoa.'],h:'<p class="c"><b>DAVI MOURA, 29 anos</b></p><p>Relojoeiro. <u>Aprendiz da Joalheria Aurora</u> por quatro anos.</p><p><u>Demitido há oito meses</u>, suspeito de sumir com uma pedra.</p><p><u>Nada foi provado.</u></p><p>Mora em uma pensão no Centro.</p>'},
@@ -94,7 +94,7 @@ beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'be
  {id:'cam',x:316,y:206,n:'Câmera da floricultura',pz:'camera',t:'Pequena e velha, mas aponta direto para o beco.'},
  {id:'lix',x:286,y:560,n:'Lixeira',da:['luva'],t:'No meio das flores murchas, uma luva fina.'},
  {id:'ser',x:92,y:600,n:'Porta de serviço',da:['bituca'],t:'Alguém esperou aqui, encostado na parede.'},
- {id:'vas',x:352,y:480,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
+ {id:'vas',x:306,y:676,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
 ferro:{n:'Ferro-velho Horizonte',d:'Um carro cinza está parado em um dos lotes.',cap:4,arte:'ferro',p:[
  {id:'reg',x:66,y:330,n:'Registro do portão',da:['portao'],t:'O portão abre com senha e anota tudo sozinho.'},
  {id:'map',x:66,y:432,n:'Mapa do bairro',pz:'mapa',req:['e_portao'],t:'Um mapa do Centro, pregado na guarita.'},
@@ -918,7 +918,7 @@ const polar=(p,a,r)=>[p[0]+Math.sin(a)*r,p[1]+Math.cos(a)*r];
 const dobraB=(o,m,a,b)=>{const dx=m[0]-o[0],dy=m[1]-o[1],d=Math.min(a+b-.5,Math.hypot(dx,dy)),t=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-t*t)),u=[dx/d,dy/d];return[o[0]+u[0]*t-u[1]*h,o[1]+u[1]*t+u[0]*h]};
 const maoB=(p,a,cor,aberta)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(-a*57.3).toFixed(1)})">`+(aberta?P('M-7 -3C-9 6 -8 12 -6 16L-7 25C-6 28 -2 28 -2 25L-1 18L1 27C2 30 6 29 5 26L5 17L9 24C11 26 14 24 12 21L8 10C9 4 9 0 7 -3Z',cor,K3(2)):P('M-7 -3C-10 8 -8 16 0 17C8 17 10 8 7 -3Z',cor,K3(2)))+'</g>';
 const corre=(x,y,k,f,o={})=>{const d=o.dir||1,T=o.roupa||'#2b303a',T2='#1f232b',J=o.calca||'#262a33',J2='#1b1e25',LV=o.luva||'#3a3f49';
- const perna=g=>{const a=o.parado?g:.66*Math.sin(g),b=o.parado?.06:.22+1.15*Math.max(0,Math.cos(g)),j=polar([0,0],a,56),p=polar(j,a-b,54);return{j,p,t:a-b}};
+ const perna=g=>{const a=o.parado?g:(o.amp||.66)*Math.sin(g),b=o.parado?.06:.22+1.15*Math.max(0,Math.cos(g)),j=polar([0,0],a,56),p=polar(j,a-b,54);return{j,p,t:a-b}};
  const p1=perna(o.parado?.16:f),p2=perna(o.parado?-.2:f+Math.PI),q=[0,-Math.max(p1.p[1],p2.p[1])-7],ao=p=>[p[0]+q[0],p[1]+q[1]];
  const inc=o.parado?.06:.26,omb=[q[0]+Math.sin(inc)*74,q[1]-Math.cos(inc)*74],cab=[omb[0]+7,omb[1]-31];
  const pe=(r,c)=>{const p=ao(r.p);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(-Math.max(-1.1,Math.min(.2,r.t))*40).toFixed(0)})">`+P('M-8 -5H7C16 -2 24 2 24 7H-9Z',c,K3(2.2))+'</g>'};
@@ -937,6 +937,25 @@ const corre=(x,y,k,f,o={})=>{const d=o.dir||1,T=o.roupa||'#2b303a',T2='#1f232b',
   +G(cab[0],cab[1],1,P('M-17 2C-20 -24 -4 -28 4 -26C17 -25 21 -12 20 -2C22 2 21 5 19 7C18 15 12 21 6 23L8 30H-12L-11 20C-15 15 -17 9 -17 2Z','#20242b',K3(2.4))+P('M4 -9C10 -11 17 -11 20 -9V1C14 2 8 2 4 0C2 -3 2 -6 4 -9Z',PELE[13],K3(1.5))+C(14,-4,1.8,'#14100c')+L('M8 -8L17 -7','#14100c',1.8)+L('M-10 -18C-13 -12 -14 -6 -13 0M4 6C10 8 15 8 19 6','#3a404a',1.6),par?0:5)
   +(o.saco?G(omb[0]-20,omb[1]+16,1,P('M14 -20C4 -14 -4 -10 -8 -2C-34 0 -40 26 -34 44C-28 58 4 58 10 42C14 24 6 6 -2 0C6 -6 14 -10 20 -14Z','#6b5a44',K3(2.6))+L('M-8 -2L-2 0M-26 18C-22 26 -22 34 -26 42M-8 14C-4 24 -4 34 -8 44','#4a3d2e',2)):'')
   +(o.mao?fr:o.saco?(()=>{const m=[omb[0]+14,omb[1]-2+2*Math.sin(f*2)],e=dobraB(omb,m,38,30);return membro([omb,[omb[0]+16,omb[1]+30],m],15,T)+maoB(m,2.6,LV)})():braco(f+Math.PI,T,LV))+'</g>'};
+/* o mesmo boneco de frente (vem para a câmera) ou de costas (vai embora). o: {costas, luvaE, luvaD, parado} (E e D: lados da tela) */
+const correF=(x,y,k,f,o={})=>{const T='#2b303a',T2='#1f232b',J='#262a33',J2='#1b1e25',cs=o.costas,pr=o.parado,s=pr?0:Math.sin(f),c=pr?0:Math.cos(f),bob=pr?0:-5*Math.abs(c),
+ q=[3*s,-106+bob],omb=[q[0]*.4,-178+bob],n=v=>v.toFixed(1);
+ /* g>0: perna que levanta. De frente o joelho sobe; de costas sobe a sola */
+ const perna=(d,g)=>{const l=Math.max(0,g),h=[q[0]+d*9,q[1]],j=[h[0]+d*(3+l*3),h[1]+54-l*(cs?6:20)],a=[h[0]+d*(1-l*3),-7-l*(cs?46:30)+bob*(1-l)*-.2],fr=l>.05;
+  const pe=cs?(l>.35?`<ellipse cx="${n(a[0])}" cy="${n(a[1]+3)}" rx="9" ry="${n(8+l*6)}" fill="#0f1114" stroke="${INK}" stroke-width="2.200"/>`+L(`M${n(a[0]-5)} ${n(a[1])}h10M${n(a[0]-5)} ${n(a[1]+5)}h10`,'#3a3f47',1.5):P(`M${n(a[0]-9)} ${n(a[1]-3)}h18l1 11h-20Z`,'#1b1d22',K3(2.2)))
+   :P(`M${n(a[0]-9)} ${n(a[1]-5)}C${n(a[0]-12+d*2)} ${n(a[1]+8)} ${n(a[0]-11+d*3)} ${n(a[1]+13)} ${n(a[0]+d*3)} ${n(a[1]+13)}C${n(a[0]+11+d*3)} ${n(a[1]+13)} ${n(a[0]+12+d*2)} ${n(a[1]+8)} ${n(a[0]+9)} ${n(a[1]-5)}Z`,'#1b1d22',K3(2.2));
+  return (cs&&fr?membro([h,j],21,J)+membro([j,a],18,J2)+pe:membro([h,j,a],20,fr?J:J2)+pe)};
+ const braco=(d,g,lv)=>{const o1=[omb[0]+d*22,omb[1]+4],v=pr?-.15:g,e=[o1[0]+d*(pr?5:12),o1[1]+(pr?38:34-Math.max(0,v)*6)],m=pr?[o1[0]+d*5,o1[1]+72]:[e[0]-d*(4+14*Math.max(0,v)),e[1]+10-v*36];return membro([o1,e,m],16,v>0||pr?T:T2)+maoB(m,pr?0:v>-.2?Math.PI-d*.25:d*.3,lv)};
+ const pE=perna(-1,s),pD=perna(1,-s),bE=braco(-1,-s,o.luvaE||'#3a3f49'),bD=braco(1,s,o.luvaD||'#3a3f49');
+ const X=omb[0],Y=omb[1],Q=q[0],W=q[1],cab=[X,Y-32];
+ const tronco=P(`M${n(Q-20)} ${n(W+10)}C${n(Q-21)} ${n(W-24)} ${n(X-30)} ${n(Y+30)} ${n(X-27)} ${n(Y-1)}C${n(X-22)} ${n(Y-13)} ${n(X-8)} ${n(Y-15)} ${n(X)} ${n(Y-15)}C${n(X+8)} ${n(Y-15)} ${n(X+22)} ${n(Y-13)} ${n(X+27)} ${n(Y-1)}C${n(X+30)} ${n(Y+30)} ${n(Q+21)} ${n(W-24)} ${n(Q+20)} ${n(W+10)}Z`,cs?T2:T,K3(2.6))+P(`M${n(Q+7)} ${n(W+9)}L${n(X+9)} ${n(Y-8)}C${n(X+22)} ${n(Y-12)} ${n(X+27)} ${n(Y-6)} ${n(X+27)} ${n(Y)}C${n(X+30)} ${n(Y+30)} ${n(Q+21)} ${n(W-24)} ${n(Q+20)} ${n(W+9)}Z`,'#000','opacity=".22"')
+  +(cs?L(`M${n(X-14)} ${n(Y+22)}C${n(X-8)} ${n(Y+40)} ${n(X-10)} ${n(Y+52)} ${n(Q-10)} ${n(W)}M${n(X+14)} ${n(Y+20)}C${n(X+9)} ${n(Y+36)} ${n(X+11)} ${n(Y+50)} ${n(Q+9)} ${n(W)}`,'#343a45',1.8):P(`M${n(Q-15)} ${n(W+1)}L${n(Q-10)} ${n(W-24)}H${n(Q+10)}L${n(Q+15)} ${n(W+1)}Z`,'#232832',K3(1.3))+L(`M${n(X-6)} ${n(Y-6)}v24M${n(X+6)} ${n(Y-6)}v20`,'#b9b3a2',1.4));
+ const capuz=cs?P(`M${n(X-21)} ${n(Y-7)}C${n(X-22)} ${n(Y-22)} ${n(X+22)} ${n(Y-22)} ${n(X+21)} ${n(Y-7)}C${n(X+17)} ${n(Y+18)} ${n(X-17)} ${n(Y+18)} ${n(X-21)} ${n(Y-7)}Z`,T,K3(2.2))+L(`M${n(X-11)} ${n(Y-4)}Q${n(X)} ${n(Y+10)} ${n(X+11)} ${n(Y-4)}`,'#3d4350',2):P(`M${n(X-22)} ${n(Y-6)}C${n(X-26)} ${n(Y-24)} ${n(X+26)} ${n(Y-24)} ${n(X+22)} ${n(Y-6)}L${n(X+9)} ${n(Y-1)}H${n(X-9)}Z`,T2,K3(2));
+ const cabeca=G(+n(cab[0]),+n(cab[1]),1,P('M-19 0C-21 -22 -10 -28 0 -28C10 -28 21 -22 19 0C19 12 13 22 8 26H-8C-13 22 -19 12 -19 0Z','#20242b',K3(2.4))+P('M6 -27C16 -25 20 -16 19 0C19 12 13 22 8 26H2C9 10 11 -8 6 -27Z','#000','opacity=".25"')
+  +(cs?L('M0 -27V20M-15 8Q0 14 15 8','#3a404a',1.6):P('M-14 -8C-8 -12 8 -12 14 -8V1C8 5 -8 5 -14 1Z',PELE[13],K3(1.6))+C(-6.5,-3,1.9,'#14100c')+C(6.5,-3,1.9,'#14100c')+L('M-11 -8L-3 -6M11 -8L3 -6','#14100c',2)+L('M-9 10Q0 13 9 10','#3a404a',1.6)),+n(s*2));
+ /* de costas, a mão que avança some na frente do corpo */
+ const tras=(s>0?bD:bE),fren=(s>0?bE:bD);
+ return`<g transform="translate(${n(x)} ${n(y)}) scale(${k.toFixed(3)})"><ellipse cx="0" cy="3" rx="34" ry="7" fill="#000" opacity=".4"/>`+(s>0!==!!cs?pD+pE:pE+pD)+(cs?tras+fren+tronco+cabeca+capuz:capuz+tronco+bE+bD+cabeca)+'</g>'};
 /* cores dos retratos do SISP (PDX em casos/caso5-extras.js) no boneco do formato solo */
 PELE[10]='#d9b595';PELE[11]='#d9b496';PELE[12]='#c9a07e';PELE[13]='#b88460';
 Object.assign(COR,{auArmando:'#4a5a6a',auLucia:'#2f3a56',auWesley:'#1f4a5a',auNeusa:'#4f7a4a',auDavi:'#2b2f3a',jeans:'#33445a'});
@@ -981,30 +1000,35 @@ const cofreG=(x,y,k)=>G(x,y,k,sombra(0,74,74,10)+R(-62,-66,124,132,'#4c565c',K3(
 
 const tijolo=(w,h,c,l,y0=0)=>R(0,y0,w,h,c)+[...Array(Math.ceil(h/24))].map((_,j)=>L(`M0 ${y0+j*24}H${w}`,l,2)+[...Array(Math.ceil(w/48)+1)].map((_,i)=>L(`M${i*48+(j%2)*24} ${y0+j*24}v24`,l,2)).join('')).join('');
 const vasoF=(x,y,k,c,r=0)=>G(x,y,k,sombra(0,4,20,5)+[[-10,-44],[4,-54],[15,-42]].map(([a,b])=>L(`M0 -20Q${a*.4} ${b*.7} ${a} ${b}`,'#35603f',3)+[0,72,144,216,288].map(g=>`<ellipse cx="${a}" cy="${b-6}" rx="4" ry="6.500" fill="${c}" stroke="${INK}" stroke-width="1" transform="rotate(${g} ${a} ${b})"/>`).join('')+C(a,b,3,'#e6b659')).join('')+P('M-17 -24H17L12 2H-12Z','url(#barro)',K3(2.5))+R(-20,-28,40,8,'url(#barro)',K3(2)),r);
+/* vaso caído no chão, com a terra espalhada do lado das flores */
+const vasoC=(x,y,k,c,r)=>G(x,y,k,sombra(-26,3,50,6)+`<ellipse cx="-34" cy="0" rx="25" ry="6" fill="#2b1b12" stroke="${INK}" stroke-width="2"/>`+[[-58,3],[-14,5],[-44,7]].map(([a,b])=>C(a,b,2.6,'#3d281a')).join('')+G(0,-17,1,vasoF(0,0,1,c).replace(/^<g[^>]*>.*?(?=<path)/,'<g>'),r)+[[-72,6,20],[-88,-1,70],[-66,10,130]].map(([a,b,g])=>`<ellipse cx="${a}" cy="${b}" rx="4" ry="2.200" fill="${c}" stroke="${INK}" stroke-width=".8" transform="rotate(${g} ${a} ${b})"/>`).join(''));
 const lixeiraG=(x,y,k)=>G(x,y,k,sombra(0,4,46,9,.6)+P('M-34 -74H34L27 0H-27Z','#46606a',K3(3.5))+P('M12 -74H34L27 0H10Z','#000','opacity=".25"')+[-18,-2,14].map(a=>L(`M${a} -64L${a*.8} -8`,'#2d4048',3)).join('')+P('M-40 -84H40L36 -72H-36Z','#59737d',K3(3))+P('M-30 -84C-22 -98 -8 -92 -2 -100C8 -92 20 -98 30 -84Z','#4f7a4a',K3(2))+[[-14,-92],[10,-95],[22,-88]].map(([a,b],i)=>C(a,b,5,['#a4576f','#8a3a44','#c79a4b'][i],K3(1.3))).join(''));
 
 /* gravação do beco. t em segundos, de 0 a 24.
-   2: a porta abre · 3 a 6: os dois correm · 8 a 12,4: o homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora
-   12,6 a 14,8: ele volta correndo para o carro · 15: o freio acende e o carro sai */
+   3,4: a porta abre · 4 a 7,3: os dois correm, um para o carro e o outro para a câmera · 8 a 12,4: o homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora
+   12,8 a 14,5: ele volta correndo para o carro, de costas, e derruba dois vasos · 15: o freio acende e o carro sai */
 const beco=t=>{const E=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),sv=v=>v*v*(3-2*v),mix2=(a,b,v)=>a+(b-a)*v,a=t<13.5?1:Math.max(.28,1-(t-15)*.13*(t>15?1:0)),
   /* chão em perspectiva: some em (196,164); o tamanho manda na altura da tela */
-  pos=(X,k)=>[196+X*k,164+178*k],abre=sv(E(2,2.5)),passo=t*9.5,LD='#cfc8b8';
+  pos=(X,k)=>[196+X*k,164+178*k],abre=sv(E(3.4,3.9)),LD='#cfc8b8';
  let atras='',meio='',frente='',luvaCai='';
- if(t>2.5&&t<6.2){const d=E(2.5,5.9),k=mix2(.55,.6,d),[x,y]=pos(mix2(-222,-14,d),k);atras+=`<g opacity="${1-E(6,6.14)}">`+corre(x,y,k,passo,{saco:1})+'</g>'}
- if(t>3.1&&t<8.2){const d=E(3.1,8.2),k=1/mix2(1/.56,1/2,d),[x,y]=pos(mix2(-222,36,sv(d)),k);(k<.75?v=>meio+=v:v=>frente+=v)(corre(x,y,k,passo+2,{luva:LD}))}
+ const some=(h,id)=>`<clipPath id="${id}"><rect x="0" y="0" width="390" height="262"/></clipPath><g clip-path="url(#${id})">${h}</g>`;
+ /* o passo acompanha o chão: cada volta da perna vale a distância andada */
+ if(t>4&&t<5.75){const d=E(4,5.3),X=mix2(-222,40,d),k=.56,[x,y]=pos(X,k),ab=sv(E(5.2,5.7))*80;atras+=some(corre(x,y+ab,k,(X+222)/88*Math.PI,{saco:1,amp:.5}),'sm1')}
+ if(t>4.7&&t<5.25){const X=mix2(-236,-150,E(4.7,5.25)),[x,y]=pos(X,.56);meio+=corre(x,y,.56,(X+222)/88*Math.PI+1,{luva:LD,amp:.5})}
+ else if(t>=5.25&&t<8.2){const d=E(5.25,7.7),k=1/mix2(1/.56,1/2,d),[x,y]=pos(mix2(-150,36,d),k);(k<.75?v=>meio+=v:v=>frente+=v)(correF(x,y,k,t*9,{luvaE:LD,luvaD:LD,parado:t>=7.7}))}
  else if(t>=8.2&&t<12.6){const tira=sv(E(8.7,9.5)),desce=sv(E(11.9,12.4)),vem=sv(E(8.2,8.7)),[x,y]=pos(36,2),m=[mix2(mix2(30,64,vem),36,desce),mix2(mix2(-118,-156,vem),-118,desce)+Math.sin(t*5)*.5],nu=t<8.7?0:mix2(tira,.18,desce);
   const px=[m[0]+6+tira*16,m[1]+22+tira*6],luvaS=`<g transform="translate(${px[0]-4} ${px[1]-14}) rotate(${-30-tira*30})">`+P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6))+'</g>';
   const cai=E(9.7,10.7);
   frente+=`<g transform="translate(0 0)">`+corre(x,y,2,0,{dir:-1,parado:1,luva:LD,mao:m,nuA:nu,marca:andorinha('#141b38'),puxa:t>8.5&&t<9.7?px:null})+(t>8.7&&t<9.7?`<g transform="translate(${x} ${y}) scale(-2 2)">${luvaS}</g>`:'')+'</g>';
   if(t>=9.7&&cai<1)luvaCai=G(mix2(x-2*px[0]+8,150,cai),mix2(y+2*px[1]-28,272,cai*cai),1.9,P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6)),cai*200)}
- else if(t>=12.6&&t<14.9){const d=E(12.6,14.6),k=1/mix2(1/2,1/.66,d),[x,y]=pos(mix2(36,226,sv(d)),k);frente+=`<g opacity="${1-E(14.68,14.82)}">`+corre(x,y,k,passo,{luva:LD,luva2:PELE[13]})+'</g>'}
+ else if(t>=12.6&&t<14.75){const d=E(12.8,14.3),k=1/mix2(1/2,1/.58,d),[x,y]=pos(mix2(36,232,d)-E(14.1,14.5)*70,k),ab=sv(E(14.3,14.7))*80,h=correF(x,y+ab,k,t*9,{costas:1,luvaE:PELE[13],luvaD:LD,parado:t<12.8});if(k>.66)frente+=h;else atras+=some(h,'sm2')}
  const luzP=abre*(t<20?1:.9);
  return'<g style="filter:grayscale(.72) sepia(.12)">'+R(0,0,390,300,'#2f3a3d')+predios(390,196,9,'#262f33',60,130,1)+tijolo(150,300,'#59605f','#3f4645')+P('M150 0L196 40V196L150 262Z','#454c4c')+[1,2,3,4,5,6,7].map(i=>L(`M150 ${i*34}L196 ${40+i*21}`,'#373e3e',1.6)).join('')+R(300,0,90,300,'#6a6660')+'<g transform="translate(300 0)">'+tijolo(90,300,'#6a6660','#4e4b47')+'</g>'
   +P('M0 262L150 196H300L390 262V300H0Z','#4a5052')+L('M60 300L190 200M340 300L262 200','#5c6365',3)+L('M40 246H352M92 222H322','#424849',2)+`<ellipse cx="214" cy="246" rx="34" ry="5" fill="#6d777a" opacity=".6"/>`
   /* porta de serviço: abre para dentro e joga luz no chão */
   +R(22,98,86,166,'#1f1914',K3(3))+R(28,104,74,160,abre?'#d8c48e':'#33291f',K3(2))+P(`M28 104L${102-abre*52} ${104+abre*9}V${264-abre*7}L28 264Z`,'#33291f',K3(3))+(abre<.5?R(38,116,54,60,'none','stroke="#1f1813" stroke-width="3"')+C(92,186,4,'#b8913f',K3(1.5)):'')+(luzP?P('M50 264H102L176 300H40Z','#e9d49a',`opacity="${(.32*luzP).toFixed(2)}"`):'')
   +R(120,214,24,34,'#474d4b',K3(2))+L('M124 222h16M124 230h16M124 238h16','#333938',2)+G(120,84,.6,L('M0 0h22v14','#111',5)+P('M10 14H34L42 34H2Z','#23282b',K3(3)))+P('M126 104L70 270H214L144 104Z','url(#cone)','opacity=".3"')
-  +atras+vasoF(338,250,.9,'#a4576f')+vasoF(366,262,.9,'#c79a4b')+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')+(t>5.5&&t<6.5?P('M190 232L170 226V262L190 268Z','#59636a',K3(2)):'')+(t>14.2&&t<15?P('M334 232L354 226V262L334 268Z','#59636a',K3(2)):'')
+  +atras+vasoF(340,256,.9,'#a4576f',-84*sv(E(13.7,14)))+vasoF(370,268,.9,'#c79a4b',-80*sv(E(13.9,14.2)))+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')+(t>4.9&&t<6?P('M190 232L170 226V262L190 268Z','#59636a',K3(2)):'')+(t>14&&t<14.9?P('M334 232L354 226V262L334 268Z','#59636a',K3(2)):'')
   +meio+frente+luvaCai+G(150,402,1.55,lixeiraG(0,0,1))+'</g>'
   +[...Array(50)].map((_,i)=>L(`M0 ${i*6}H390`,'#000',1,'opacity=".12"')).join('')+R(0,0,390,300,'url(#vin)','opacity=".5"')+R(6,6,150,19,'#000a','rx="3"')+TX(12,20,13,'FLORICULTURA','elite','#fff')+C(146,15,4,'#e2474f')+R(6,275,92,19,'#000a','rx="3"')+TX(12,289,13,'18h52:'+String(Math.floor(t)).padStart(2,'0'),'elite','#fff')};
 /* o punho do Davi, com a andorinha (cena final) */
@@ -1042,8 +1066,8 @@ beco:()=>noite()+C(200,70,80,'url(#lua)')+C(200,70,16,'#dfe6e0')+predios(390,420
  +L('M118 232h30v10','#0b0d10',6)+P('M132 242H164L174 264H122Z','#23282b',K3(3))+`<ellipse cx="148" cy="265" rx="24" ry="4" fill="#f3e2b2"/>`+P('M126 268L10 690H300L170 268Z','url(#cone)','opacity=".34"')
  +G(92,604,.32,bitucaG())+C(92,600,30,'url(#amb)')
  +P('M276 262L390 236V270L276 290Z','#4f7a4a',K3(3))+TX(334,270,15,'FLORES','lime','#f3e6ca','middle',700).replace('<text','<text transform="rotate(-9 334 268)"')+cameraP(322,206,.9)
- +vasoF(330,470,.95,'#a4576f')+vasoF(362,498,1.1,'#c79a4b')+vasoF(338,520,.9,'#8a5a9a',84)+lixeiraG(284,628,.98)
- +`<ellipse cx="180" cy="670" rx="60" ry="11" fill="#56707a" opacity=".45"/>`+chuva(390,760,24,9,.2,640),
+ +vasoF(266,478,.5,'#a4576f')+vasoF(277,504,.62,'#c79a4b')+vasoF(291,540,.76,'#a4576f')+lixeiraG(284,628,.98)+vasoC(338,682,1.05,'#8a5a9a',-94)+vasoC(252,704,1.1,'#c79a4b',-82)
+ +`<ellipse cx="112" cy="664" rx="50" ry="9" fill="#56707a" opacity=".45"/>`+chuva(390,760,24,9,.2,640),
 ferro:()=>noite()+C(300,80,110,'url(#lua)')+C(300,80,20,'#dfe6e0')+predios(390,300,4,'#0d171c',40,90,1)+R(0,300,390,460,'#2b2620')+R(0,300,390,10,'#4a4034')
  +[...Array(14)].map((_,i)=>L(`M${i*30} 238V304`,'#1c2226',3)).join('')+L('M0 246H390M0 270H390','#1c2226',2.5)
  +[[318,400,.44,'#6b3f2c'],[306,352,.42,'#3f5058'],[326,306,.4,'#6a5a3a'],[228,392,.36,'#4a3a38'],[222,352,.34,'#5a4030']].map(([x,y,k,c])=>carroL(x,y,k,c)).join('')+R(180,404,210,8,'#1c1813','opacity=".6"')
@@ -1653,7 +1677,7 @@ camera:{z:'camera',tit:'A câmera do beco',sub:'Ajuste a imagem e procure',ev:'c
  html(){const b=(k,t,v,m)=>`<label class="ajuste"><span>${t}</span><i class="trilho"><u id="ok_${k}" style="${m}"></u></i><input data-aj="${k}" type="range" min="0" max="100" value="${v}" aria-label="${t}"></label>`;return `<div class="corpo"><p class="aviso">Acerte a luz e o foco. Depois, procure algo que mostre <b>quem é o homem calado</b>.</p><div style="border-radius:12px;overflow:hidden;border:2px solid #3a474c;line-height:0"><svg id="cb" viewBox="0 0 390 300" style="display:block;width:100%"></svg></div>${b('luz','Luz',this.luz,'left:48%;width:24%')}${b('foco','Foco',this.foco,'left:30%;width:20%')}${tocaH(`<input id="ctb" type="range" min="0" max="24" step="0.04" value="${this.t}" aria-label="Tempo da gravação">`)}<button class="bt p" id="cbm">Marcar este momento</button></div>`},
  on(e){const v=$('#cb',e),pinta=()=>{const d=Math.max(0,Math.abs(this.foco-40)-8);v.innerHTML=beco(this.t);v.style.filter=`brightness(${(this.luz/60*(this.luz>72?1.7:1)).toFixed(2)}) blur(${(d/9).toFixed(1)}px)`};
   $$('[data-aj]',e).forEach(i=>i.oninput=()=>{this[i.dataset.aj]=+i.value;pinta()});$('#ctb',e).oninput=i=>{this.t=+i.target.value;pinta()};
-  $('#cbm',e).onclick=()=>{const[l,f]=this.bom();if(!l)return erroPz('A luz ainda não está boa.');if(!f)return erroPz('A imagem está fora de foco.');if(this.t>=9.5&&this.t<=12)return marca('z_camera');erroPz(this.t>=3&&this.t<=6?'São eles, mas de longe não dá para saber quem é.':'Aqui não dá para reconhecer ninguém.')};pinta();tocaOn(e,1)}},
+  $('#cbm',e).onclick=()=>{const[l,f]=this.bom();if(!l)return erroPz('A luz ainda não está boa.');if(!f)return erroPz('A imagem está fora de foco.');if(this.t>=9.5&&this.t<=12)return marca('z_camera');erroPz(this.t>=4&&this.t<=7.4?'São eles, mas de longe não dá para saber quem é.':'Aqui não dá para reconhecer ninguém.')};pinta();tocaOn(e,1)}},
 /* do beco ao ferro-velho em exatamente 16 minutos */
 mapa:{z:'mapa',tit:'O caminho do carro',sub:'Do beco ao ferro-velho em 16 minutos',ev:null,fimT:'Dezesseis minutos, sem nenhuma parada. O carro do beco veio direto para o lote 14.',
  ruas:[[0,0,1,0,1],[0,2,0,3,2],[0,2,1,2,2],[0,3,1,3,3],[1,0,1,1,3],[1,0,2,0,3],[1,1,1,2,2],[1,2,1,3,3],[1,2,2,2,4],[2,0,3,0,3],[2,1,2,2,3],[2,1,3,1,2],[2,2,2,3,3],[2,2,3,2,3],[2,3,3,3,3],[3,0,3,1,3],[3,1,3,2,1]],
