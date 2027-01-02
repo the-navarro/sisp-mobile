@@ -1,6 +1,6 @@
 # A Mala na Estação: roteiro de linha do tempo
 
-**Para aprovar. Contém a solução.** 2 etapas, 3 suspeitos, 3 locais, a linha do tempo e mais 1 enigma, 12 a 18 minutos.
+**Aprovado em 02/01. Contém a solução.** 2 etapas, 3 suspeitos, 3 locais, a linha do tempo e mais 1 enigma, 12 a 18 minutos.
 🆕 = sugestão minha, não existia no caso antigo.
 
 ## 1. A história

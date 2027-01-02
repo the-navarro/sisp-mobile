@@ -5,7 +5,7 @@ V.fone={ini(){this.num='';this.r=null},html(){const l=Object.entries(K.fones).fi
  vs(){const e=$('#vs',telaEl);if(e)e.textContent=this.num?this.num.slice(0,2)+(this.num.length>2?'-':'')+this.num.slice(2):'··-····'},
  on(e){ligaTopo(e);this.vs();$$('[data-rc]',e).forEach(b=>b.onclick=()=>{modalProva(b.dataset.rc);mAtual.sai=(f=>()=>{f&&f();desenha()})(mAtual.sai)});
   const lig=n=>{const x=K.fones[n];if(this.lg)return;this.lg=1;Som.cala();const sai=()=>{fechaModal();if(vista===this)desenha()};
-   telaLiga({etq:'Chamando…',img:LG_FONE,nome:n,sub:x&&has(x.f)?x.n:''},L=>{L.botoes([['Desligar',()=>{this.lg=0;this.num='';sai()},'s']]);setTimeout(()=>{if(!L.d.isConnected)return;this.num='';const ok=x&&x.cap<=S.cap;
+   telaLiga({etq:'Chamando…',img:LG_FONE,nome:n,sub:x&&has(x.f)?x.n:''},L=>{L.botoes([['Desligar',()=>{this.lg=0;this.num='';sai()},'s']]);setTimeout(()=>{if(!L.d.isConnected)return;this.num='';const ok=x&&x.cap<=S.cap&&pode(x.req);
     if(ok){marca(x.f);L.atende({nome:x.n,sub:x.d||n,perg:x.p,fala:x.a,voz:'fone/'+n})}else{Som.fx('erro');L.atende({nome:n,erro:1,fala:x?'Ninguém atende. Talvez mais tarde.':'Este número não existe. Confira os algarismos.'})}},1500)});
    const f=mAtual.sai;mAtual.sai=()=>{f&&f();this.lg=0}};
   $$('[data-t]',e).forEach(b=>b.onclick=()=>{if(this.lg)return;const t=b.dataset.t;if(t==='Apagar')this.num=this.num.slice(0,-1);else if(t==='Ligar'){if(this.num.length<6)return toast('Faltam algarismos.');lig(this.num.slice(0,2)+'-'+this.num.slice(2));return}else if(this.num.length<6){this.num+=t;Som.fx('toque')}this.vs()});$$('[data-l]',e).forEach(b=>b.onclick=()=>lig(b.dataset.l))}};

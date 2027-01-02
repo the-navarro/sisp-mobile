@@ -12,10 +12,10 @@ const achou=(k,i)=>pronta(k)||!!p(`ex/${k}/${i}`),quantos=k=>(K.provas[k].acha||
 const examinar=k=>{const v=K.provas[k];return v.mexe&&quantos(k)<v.acha.length};
 const foneDe=k=>{const v=K.provas[k];return Object.keys(K.fones).find(n=>[v.h,v.verso,v.txt,...(v.acha||[]).map(textoAcha)].join(' ').includes(n))};
 const textoAcha=a=>Array.isArray(a)?a[2]:a;
-const COMO_MEXE={lupa:'Passe a lupa no objeto.',video:'Toque a gravação ou arraste a barra.',...PAPEIS};
+const COMO_MEXE={lupa:'Passe a lupa no objeto.',video:'Toque a gravação ou arraste a barra.',...PAPEIS,...Object.fromEntries(Object.entries(GESTO).map(([k,g])=>[k,g.como]))};
 /* consulta: o desenho parado, o que foi notado já marcado, nada para procurar */
 const consultaH=k=>{const v=K.provas[k],a=v.acha,z=a[a.length-1];
- return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:v.tela?v.tela():papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
+ return (v.mexe==='lupa'?`<div class="etqs">${obj(v.arte)}${etiquetaH(k)}</div>`:v.mexe==='video'?`<svg viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c">${v.quadro((z[0]+z[1])/2)}</svg>`:GESTO[v.mexe]?GESTO[v.mexe].visto(v):v.tela?v.tela():papelConsultaH(k))+avisoTel(k)+a.map(x=>`<div class="achado">${textoAcha(x)}</div>`).join('')};
 /* botão de tocar ao lado da barra do tempo. v: quanto a barra anda por segundo; tocar na barra pausa */
 const ICT=['M7 4L20 12L7 20Z','M6 4h4v16h-4ZM14 4h4v16h-4Z'].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" style="display:block;margin:auto"><path d="${d}" fill="#e9fffb"/></svg>`);
 const tocaH=barra=>`<div class="tocal"><button class="tocav" type="button" aria-label="Tocar a gravação">${ICT[0]}</button>${barra}</div>`;
@@ -26,12 +26,12 @@ const tocaOn=(d,v)=>{const b=$('.tocav',d),r=$('input',b.parentElement);let on=0
 const mexeH=k=>{const v=K.provas[k];
  return (v.mexe==='lupa'?`<div class="lup" id="lup">${obj(v.arte)}<div class="lente">${obj(v.arte)}</div>${etiquetaH(k)}</div>`
   :v.mexe==='video'?`<svg id="rv0" viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c"></svg>${tocaH(`<input id="rt" type="range" min="${v.de}" max="${v.ate}" step="0.04" value="${v.de}" aria-label="Hora da gravação">`)}`
-  :papelMexeH(k))+avisoTel(k)+'<div id="ach" aria-live="polite"></div>'};
+  :GESTO[v.mexe]?gestoH(k):papelMexeH(k))+avisoTel(k)+'<div id="ach" aria-live="polite"></div>'};
 const mexeOn=(k,d)=>{const v=K.provas[k],cx=$('#ach',d);
  const lista=novo=>{const q=quantos(k),t=v.acha.length;cx.innerHTML=`<p class="falta">${q<t?`${COMO_MEXE[v.mexe]} <b>${q} de ${t}</b>`:'<b>Você viu tudo o que havia aqui.</b>'}</p>`+v.acha.map((a,i)=>`<div class="achado ${achou(k,i)?i===novo?'novo':'':'vazio'}" ${achou(k,i)?'':'aria-hidden="true"'}>${textoAcha(a)}</div>`).join('');$$('.gr',d).forEach(b=>b.classList.toggle('on',achou(k,b.dataset.g)));if(v.mexe==='lupa'&&q===t)setTimeout(()=>{if(foneDe(k)){$('.lente',d)?.remove();recorta(k,d)}},900)};
  /* o espaço de cada achado já fica reservado, para o objeto não sair debaixo do dedo */
  const acha=i=>{if(achou(k,i))return;poe(`ex/${k}/${i}`,1);Som.fx('prova');lista(+i)};lista();
- if(PAPEIS[v.mexe])papelOn(k,d,acha);
+ if(PAPEIS[v.mexe])papelOn(k,d,acha);if(GESTO[v.mexe])gestoOn(k,d,acha);
  const rt=$('#rt',d);if(rt){const pinta=()=>{const t=+rt.value;$('#rv0',d).innerHTML=v.quadro(t);v.acha.forEach((a,i)=>{if(t>=a[0]&&t<=a[1])acha(i)})};rt.oninput=pinta;pinta();tocaOn(d,v.ritmo||1)}
  const l=$('#lup',d);if(l){const len=$('.lente',l),z=$('svg',len),K2=2.3,R2=58;
   const mv=e=>{const b=l.getBoundingClientRect(),toque=e.pointerType==='touch'?52:0,x=Math.max(0,Math.min(b.width,e.clientX-b.left)),y=Math.max(0,Math.min(b.height,e.clientY-b.top-toque));vai(x,y,b)};

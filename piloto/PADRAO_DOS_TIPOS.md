@@ -22,6 +22,7 @@ O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já apr
 - O número sempre está escrito em alguma prova. O Arquivo só pede nomes que o jogador já conhece.
 - Toda prova tem algo para fazer com a mão: lupa ou gravação (`fonte/base-mexer.js`) e, nos papéis, um gesto próprio (`fonte/base-papel.js`).
 - **Documento não repete gesto dentro do mesmo caso** (pedido de 31/12: tocar em palavra sublinhada em todos cansa). Há oito: desamassar, passar páginas, limpar a sujeira, tirar o que está por cima, puxar para fora, levantar a folha, correr a régua e abrir as dobras. O gesto combina com o lugar da prova: toner na copiadora, graxa no ferro-velho.
+- **Gestos novos** (A Mala na Estação, 02/01). Em objeto (`fonte/base-gestos.js`): puxar pela esteira do raio-x, juntar papel rasgado, girar manivela, virar plaquinhas, girar carimbo e pôr dois papéis contra a luz. Em papel (`fonte/base-papel.js`): passar o lápis na folha em branco.
 - **Cada prova é vista uma vez só** (pedido de 31/12: ler ou examinar de novo o que já foi coletado fica repetitivo). Ela é examinada na hora em que é encontrada. Depois, a tela Provas é só consulta, com tudo já anotado.
 - Prova que vem de enigma já entra examinada. Prova que só repete o que alguém acabou de contar leva `nota:1` e também entra pronta.
 - **Telefone em prova é recortado** (pedido de 31/12): a pessoa passa a tesoura, o papel fica com o rasgo e o pedaço vai para a tela Telefone, pronto para ligar.
@@ -43,3 +44,11 @@ O Sumiço do Troféu é o primeiro caso do jogo e fica no tamanho atual, já apr
 7. **Sempre há um próximo passo aberto.** Nenhuma ordem de jogo pode travar o caso.
 
 `fonte/conferir.py` confere as regras 1, 3, 5, 6 e 7 a partir do arquivo de ordem de cada caso (`roteiros/*.ordem.json`). As regras 2 e 4 são de leitura.
+
+## Linha do tempo: como funciona (A Mala na Estação)
+
+- **Capa:** rolo de filme lilás correndo na lateral e selo LINHA DO TEMPO. Basta `tipo:'linha'` em `caso.js`.
+- **O filme:** enigma `filme` em `enigmas.js`, com os quadros em `FILME` (`cenas.js`). Cada quadro tem hora, título, uma frase já ouvida, fundo parado e uma parte que se mexe.
+- **Dois tempos:** primeiro, pôr os quadros em ordem, sem hora escrita. Depois, o filme roda e o jogador para na frase que não combina com a cena.
+- O cartão do filme aparece em Locais só quando todo o resto da etapa foi descoberto.
+- Nos quadros, as pessoas são só vultos. O quadro não mostra quem foi.

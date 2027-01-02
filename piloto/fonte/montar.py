@@ -1,7 +1,7 @@
 # Monta um caso (jogo.js e estilo.css) a partir do motor comum e da pasta do caso.
 # Uso: python3 piloto/fonte/montar.py [caso]     (sem nome, monta todos os casos de fonte/casos/)
 # Comum a todos: base-jogo.js, base-arte.js, base-cenas.js, base-ligacao.js, base-delegacia.js (telefone e arquivo),
-# base-mexer.js (provas para examinar), base-papel.js e base-papel.css (documentos e recorte do telefone), base-tipos.js, base-estilo.css.
+# base-mexer.js (provas para examinar), base-gestos.js (objetos com gesto próprio), base-papel.js e base-papel.css (documentos e recorte do telefone), base-tipos.js, base-estilo.css.
 # De cada caso, em fonte/casos/<caso>/: caso.json (textos de tela), caso.js, enigmas.js, arte.js, cenas.js.
 import re, json, sys, pathlib, subprocess
 F = pathlib.Path(__file__).resolve().parent
@@ -78,7 +78,7 @@ s = s[:a] + base('base-delegacia.js') + s[b:]
 # conversa em que ainda não há o que perguntar
 troca("${q.q}</button>`).join('')}\n  return h+'</div>'}", "${q.q}</button>`).join('')+(pergs(this.a).length||Object.keys(x.c).length?'':'<div class=\"aviso\">Você ainda não tem o que perguntar. Investigue os locais e volte.</div>')}\n  return h+'</div>'}")
 # provas para examinar
-troca('function modalProva(k){', base('base-papel.js')+base('base-mexer.js')+'function modalProva(k){')
+troca('function modalProva(k){', base('base-papel.js')+base('base-gestos.js')+base('base-mexer.js')+'function modalProva(k){')
 troca("function modalProva(k){const v=K.provas[k];if(!v)return;", "function modalProva(k){const v=K.provas[k];if(!v)return;cxT.textContent='';")
 troca("else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;", "else if(!meuL)h+=`<p class=\"aviso ouro\">${v.outro}</p>`;\n else if(v.mexe)h+=examinar(k)?mexeH(k):consultaH(k);")
 troca("q()}});if(vista.n==='provas')desenha();", "q()}},{sai:()=>{if(agora)poe('ex/'+k+'/t',1)}});if(vista.n==='provas')desenha();")
@@ -133,13 +133,14 @@ s, n = re.subn(r"(guarda\.(?:get|set|del)\('sala)'", lambda x: x[1]+C['guardar']
 troca('Capítulo ${S.cap}:', "${K.parte||'Capítulo'} ${S.cap}:")
 troca('Você já tem o essencial deste capítulo.', "Você já tem o essencial ${K.parte==='Etapa'?'desta etapa':'deste capítulo'}.")
 troca("const pergs=(id,", base('base-tipos.js')+"const pergs=(id,")
-troca("V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){", "V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){if(K.tipo==='rapido')return pessoasRapido();")
+troca("V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){", "V.pessoas={sig:()=>JSON.stringify([S.f,S.cap,S.jog,vivo.on,vivo.sala]),html(){if(K.tipo==='rapido'||K.tipo==='linha')return pessoasRapido();")
 troca('<div class="topo"><div class="tt"><b>O confronto</b>', '${r&&K.tipo===`rapido`?`<div class="carimbo">MENTIRA</div>`:``}<div class="topo"><div class="tt"><b>O confronto</b>')
+troca("<h2>Para onde vamos?</h2>${Object", "${K.tipo==='linha'?cartaoFilme():''}<h2>Para onde vamos?</h2>${Object")
 # quem não reage a provas não mostra o botão de mostrar
 troca('if(perg){h+=`<button class="op r', 'if(perg){h+=(Object.keys(x.c).length?`<button class="op r')
 troca("Você tem algo que interessa a esta pessoa</small>':''}</button>`+pergs", "Você tem algo que interessa a esta pessoa</small>':''}</button>`:'')+pergs")
 if 'capa_arte' in C:                       # capa própria, quando mostrar o rosto do culpado entregaria o caso
-    troca('return capaSVG()+`', 'return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice">${CEN.'+C['capa_arte']+'()}</svg><svg style="position:absolute;left:0;top:0;width:390px;height:60px" viewBox="0 0 390 60">${SELO[K.tipo]||``}</svg><div style="position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(#0000,#05070aee 60%)"></div>`+`')
+    troca('return capaSVG()+`', 'return `<svg class="cenario" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice">${CEN.'+C['capa_arte']+'()}</svg>${K.tipo===`linha`?roloCapa():``}<svg style="position:absolute;left:0;top:0;width:390px;height:60px" viewBox="0 0 390 60">${SELO[K.tipo]||``}</svg><div style="position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(#0000,#05070aee 60%)"></div>`+`')
 troca('O promotor devolveu o caso.', 'O juiz devolveu o caso.')
 troca("t+' minutos'", "t+(t===1?' minuto':' minutos')")
 
@@ -180,6 +181,13 @@ h3{color:#8b95a5}
 .achado{border-left:3px solid #3fd0c0;background:#10191d;border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0;line-height:1.4}.achado.vazio{border-left-color:#26343a;background:#0d1417;color:transparent;user-select:none}.achado.novo{animation:chega .35s ease-out}@keyframes chega{from{opacity:0;transform:translateY(8px)}}
 .folha{display:grid;perspective:900px}
 .ficha h4{margin:0 0 6px;font:700 18px elite,monospace}
+/* linha do tempo: rolo de filme na capa, quadros para pôr em ordem e o filme rodando */
+.rolof{position:absolute;left:0;top:0;bottom:0;width:38px;overflow:hidden;background:#0b0a12;border-right:3px solid #a78bfa}.rolof svg{display:block;animation:rola 9s linear infinite}@keyframes rola{to{transform:translateY(-152px)}}
+.filmec{border-color:#a78bfa!important}.qf{position:relative;height:92px;margin:0 0 8px;border:2.5px solid #a78bfa;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(#0000 0 4px,#a78bfab0 4px 14px,#0000 14px 18px) 5px 0/9px 100% no-repeat,#0b0a12}.qf>svg{position:absolute;left:20px;top:0;width:calc(100% - 76px);height:100%}.qf>b{position:absolute;left:20px;right:56px;bottom:0;padding:22px 10px 6px;background:linear-gradient(#0000,#05070af2 52%);font-size:16px;line-height:1.2}.qa{position:absolute;right:0;top:0;bottom:0;width:56px;padding:0;margin:0;display:grid;place-items:center;background:#171426;border:0;touch-action:none;cursor:grab}.qa svg{display:block}.qf.pega{z-index:5;box-shadow:0 10px 24px #000;border-color:#e9e0ff}
+.cenario#fs{bottom:calc(282px + env(safe-area-inset-bottom));height:auto;border-bottom:3px solid #a78bfa}.fmx{position:absolute;inset:0;pointer-events:none}.fmh{position:absolute;top:calc(74px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:700 46px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:3px;color:#efe9ff;text-shadow:0 0 14px #a78bfa,0 2px 4px #000}.fmd{position:absolute;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));pointer-events:auto}.fmd .fala{min-height:86px;background:#0a0e12f2;border:1.5px solid #6f5fb0;margin:0 0 10px}.fmd .fala b{display:block;color:#e6b659;font-size:14.5px;margin-bottom:3px}.fmt{display:flex;gap:4px}.fmt i{flex:1;height:38px;border:2px solid #3b3558;border-radius:5px;overflow:hidden;opacity:.6}.fmt i.on{border-color:#efe9ff;opacity:1}.fmt svg{display:block;width:100%;height:100%}.fmb{height:5px;border-radius:5px;background:#2a2540;margin:8px 0 10px}.fmb i{display:block;height:100%;width:0;background:#a78bfa;border-radius:5px}.fmd .bt{margin:0}
+.bls{display:flex;gap:8px;margin-top:10px}.bls button{flex:1;min-height:56px;padding:5px 0;text-align:center;border:2px solid #33454b;border-radius:12px;background:#10191d;color:#f3e6ca;font:inherit}.bls b{display:block;font:700 22px/1.1 lime,Georgia,serif;font-variant-numeric:lining-nums}.bls small{font-size:13px;color:#a9b3b5}.bls .on{border-color:#e6b659;background:#2a210f}.blr{min-height:26px;margin:12px 0 8px}.blr b{color:#e6b659}
+.solto.louca,.solto.colher{box-shadow:none;background:none;filter:drop-shadow(0 7px 7px #0008)}.solto.louca svg,.solto.colher svg{display:block;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.rolof svg{animation:none}}
 /* enigmas de A Última Vitrine */
 .acs{display:flex;gap:14px;width:100%;text-align:left;color:#9fe0c4;padding:10px;border:1.5px solid transparent;border-radius:8px;font:inherit;min-height:48px;align-items:center}.acs b{min-width:58px;font-size:18px}.acs small{display:block;color:#6fa58f;font-size:14px}.acs.on{border-color:#ffcf6a;color:#ffe3a0;background:#2a210c}
 .ajuste{display:grid;grid-template-columns:58px 1fr;align-items:center;position:relative;color:#d9d2bf;font-size:15px}.ajuste input{width:100%;height:42px;grid-column:2;grid-row:1;accent-color:#3fd0c0;margin:0;position:relative;z-index:1}.ajuste .trilho{grid-column:2;grid-row:1;position:relative;height:16px;margin:0 8px}.ajuste .trilho u{position:absolute;top:0;bottom:0;background:#3fd0c0;opacity:.28;border-radius:8px}

@@ -1,0 +1,25 @@
+{
+ "titulo": "A Mala na Estação",
+ "subtitulo": "SISP · Linha do tempo · 12 a 18 minutos",
+ "capa": [
+  "A Mala",
+  "na Estação"
+ ],
+ "capa_arte": "capam",
+ "saida": "../mala",
+ "guardar": "_mala",
+ "entrar": "Entrar na estação",
+ "culpado": "claudio",
+ "fundo_confronto": "${tijolo(0,0,390,520)}${arco(195,70,300,450)}${ladrilho(502)}",
+ "reage": "Ele responde...",
+ "erro_prova": "Isso não muda o que ele disse. Ele olha para o relógio.",
+ "quase": "Ele foi até a escada. Seu Adamastro já estava no último degrau. Você ganhou mais uma chance.",
+ "avisos": [
+  "Ele ficou mais seguro.",
+  "Ele já pegou o quepe.",
+  "Mais um erro e ele vai embora."
+ ],
+ "vozes": {
+  "cena/certo/1": "claudio_confissao"
+ }
+}
