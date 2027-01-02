@@ -1,0 +1,447 @@
+{
+ "caso": "A Mala na Estação",
+ "inicio": [
+  "mala azul",
+  "adamastro",
+  "lorena",
+  "cláudio",
+  "guarda-volumes",
+  "plataformas",
+  "almoço 14h30"
+ ],
+ "itens": [
+  {
+   "id": "adam_porta",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "adamastro",
+    "guarda-volumes"
+   ],
+   "da": [
+    "chave reserva no prego"
+   ]
+  },
+  {
+   "id": "adam_almoco",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "adamastro",
+    "almoço 14h30"
+   ],
+   "da": [
+    "comanda da padaria"
+   ]
+  },
+  {
+   "id": "lorena_onde",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "lorena"
+   ],
+   "da": [
+    "lorena diz café"
+   ]
+  },
+  {
+   "id": "lorena_mala",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "lorena",
+    "mala azul"
+   ],
+   "da": [
+    "lorena diz roupa"
+   ]
+  },
+  {
+   "id": "claudio_onde",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "cláudio",
+    "almoço 14h30"
+   ],
+   "da": [
+    "versão do Cláudio"
+   ]
+  },
+  {
+   "id": "canhoto",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "guarda-volumes",
+    "mala azul"
+   ],
+   "da": [
+    "18 kg"
+   ]
+  },
+  {
+   "id": "raiox",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "guarda-volumes",
+    "mala azul"
+   ],
+   "da": [
+    "estojo de joias"
+   ]
+  },
+  {
+   "id": "fita",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "guarda-volumes",
+    "almoço 14h30"
+   ],
+   "da": [
+    "porta aberta 15h20"
+   ]
+  },
+  {
+   "id": "comanda_cafe",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "plataformas"
+   ],
+   "da": [
+    "conta 14h50"
+   ]
+  },
+  {
+   "id": "painel",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [],
+   "cita": [
+    "plataformas"
+   ],
+   "da": [
+    "trem na plataforma 4"
+   ]
+  },
+  {
+   "id": "tel_padaria",
+   "tipo": "telefone",
+   "etapa": 1,
+   "req": [
+    "adam_almoco"
+   ],
+   "cita": [
+    "comanda da padaria",
+    "adamastro"
+   ],
+   "da": [
+    "adamastro confirmado"
+   ]
+  },
+  {
+   "id": "lorena_joias",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [
+    "raiox",
+    "lorena_mala"
+   ],
+   "cita": [
+    "estojo de joias",
+    "lorena diz roupa"
+   ],
+   "da": [
+    "quem viu a tela"
+   ]
+  },
+  {
+   "id": "lorena_desceu",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [
+    "comanda_cafe",
+    "lorena_onde"
+   ],
+   "cita": [
+    "conta 14h50",
+    "lorena diz café"
+   ],
+   "da": [
+    "porta trancada 15h05"
+   ]
+  },
+  {
+   "id": "tel_cafe",
+   "tipo": "telefone",
+   "etapa": 1,
+   "req": [
+    "comanda_cafe",
+    "lorena_desceu"
+   ],
+   "cita": [
+    "conta 14h50",
+    "porta trancada 15h05"
+   ],
+   "da": [
+    "lorena confirmada"
+   ]
+  },
+  {
+   "id": "bloco",
+   "tipo": "prova",
+   "etapa": 1,
+   "req": [
+    "fita"
+   ],
+   "cita": [
+    "guarda-volumes",
+    "porta aberta 15h20"
+   ],
+   "da": [
+    "etiqueta escrita"
+   ]
+  },
+  {
+   "id": "adam_bloco",
+   "tipo": "fala",
+   "etapa": 1,
+   "req": [
+    "bloco"
+   ],
+   "cita": [
+    "etiqueta escrita"
+   ],
+   "da": [
+    "achados e perdidos"
+   ]
+  },
+  {
+   "id": "passagem",
+   "tipo": "narrador",
+   "etapa": 1,
+   "req": [
+    "canhoto",
+    "raiox",
+    "fita",
+    "painel",
+    "adam_porta",
+    "claudio_onde",
+    "tel_padaria",
+    "lorena_joias",
+    "tel_cafe",
+    "adam_bloco"
+   ],
+   "cita": [
+    "18 kg",
+    "chave reserva no prego",
+    "porta aberta 15h20"
+   ],
+   "da": []
+  },
+  {
+   "id": "balanca",
+   "tipo": "enigma",
+   "etapa": 2,
+   "req": [
+    "passagem"
+   ],
+   "cita": [
+    "achados e perdidos",
+    "18 kg"
+   ],
+   "da": [
+    "mala encontrada"
+   ]
+  },
+  {
+   "id": "etiqueta",
+   "tipo": "prova",
+   "etapa": 2,
+   "req": [
+    "balanca"
+   ],
+   "cita": [
+    "mala encontrada"
+   ],
+   "da": [
+    "carimbo 15h28",
+    "furo da etiqueta"
+   ]
+  },
+  {
+   "id": "lorena_bilhete",
+   "tipo": "fala",
+   "etapa": 2,
+   "req": [
+    "balanca"
+   ],
+   "cita": [
+    "mala encontrada"
+   ],
+   "da": [
+    "bilhete furado"
+   ]
+  },
+  {
+   "id": "arq_estacao",
+   "tipo": "arquivo",
+   "etapa": 2,
+   "req": [
+    "etiqueta"
+   ],
+   "cita": [
+    "furo da etiqueta"
+   ],
+   "da": [
+    "cada fiscal tem um desenho"
+   ]
+  },
+  {
+   "id": "claudio_bilhete",
+   "tipo": "fala",
+   "etapa": 2,
+   "req": [
+    "lorena_bilhete"
+   ],
+   "cita": [
+    "bilhete furado"
+   ],
+   "da": [
+    "Cláudio furou o bilhete"
+   ]
+  },
+  {
+   "id": "mesa_luz",
+   "tipo": "prova",
+   "etapa": 2,
+   "req": [
+    "etiqueta",
+    "lorena_bilhete"
+   ],
+   "cita": [
+    "bilhete furado",
+    "furo da etiqueta"
+   ],
+   "da": [
+    "mesmo furo"
+   ]
+  },
+  {
+   "id": "filme",
+   "tipo": "enigma",
+   "etapa": 2,
+   "req": [
+    "mesa_luz",
+    "arq_estacao",
+    "claudio_bilhete"
+   ],
+   "cita": [
+    "porta trancada 15h05",
+    "trem na plataforma 4",
+    "porta aberta 15h20",
+    "carimbo 15h28",
+    "almoço 14h30",
+    "estojo de joias",
+    "versão do Cláudio"
+   ],
+   "da": [
+    "relato falso"
+   ]
+  },
+  {
+   "id": "fechamento",
+   "tipo": "narrador",
+   "etapa": 2,
+   "req": [
+    "filme"
+   ],
+   "cita": [
+    "relato falso"
+   ],
+   "da": []
+  },
+  {
+   "id": "acusar_quem",
+   "tipo": "acusação",
+   "etapa": 2,
+   "req": [
+    "fechamento"
+   ],
+   "cita": [
+    "adamastro",
+    "lorena",
+    "cláudio"
+   ],
+   "da": []
+  },
+  {
+   "id": "acusar_porta",
+   "tipo": "acusação",
+   "etapa": 2,
+   "req": [
+    "fechamento"
+   ],
+   "cita": [
+    "chave reserva no prego"
+   ],
+   "da": []
+  },
+  {
+   "id": "acusar_saida",
+   "tipo": "acusação",
+   "etapa": 2,
+   "req": [
+    "fechamento"
+   ],
+   "cita": [
+    "mala encontrada",
+    "achados e perdidos"
+   ],
+   "da": []
+  },
+  {
+   "id": "confronto",
+   "tipo": "confronto",
+   "etapa": 2,
+   "req": [
+    "acusar_quem",
+    "acusar_porta",
+    "acusar_saida"
+   ],
+   "cita": [
+    "relato falso",
+    "etiqueta escrita",
+    "mesmo furo",
+    "cada fiscal tem um desenho",
+    "Cláudio furou o bilhete"
+   ],
+   "da": []
+  },
+  {
+   "id": "final",
+   "tipo": "final",
+   "etapa": 2,
+   "req": [
+    "confronto"
+   ],
+   "cita": [
+    "mala encontrada"
+   ],
+   "da": []
+  }
+ ]
+}

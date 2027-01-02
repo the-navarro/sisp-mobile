@@ -1,6 +1,6 @@
 # A Última Vitrine: roteiro de caso comum
 
-**Para aprovar. Contém a solução.** 4 capítulos, 5 pessoas, 4 locais, 5 enigmas, 25 a 35 minutos.
+**Aprovado em 02/01. Contém a solução.** 4 capítulos, 5 pessoas, 4 locais, 5 enigmas, 25 a 35 minutos.
 🆕 = sugestão minha, não existia no caso antigo.
 
 ## 1. A história
