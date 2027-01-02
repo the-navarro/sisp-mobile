@@ -70,7 +70,7 @@ beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'be
  {id:'cam',x:316,y:206,n:'Câmera da floricultura',pz:'camera',t:'Pequena e velha, mas aponta direto para o beco.'},
  {id:'lix',x:286,y:560,n:'Lixeira',da:['luva'],t:'No meio das flores murchas, uma luva fina.'},
  {id:'ser',x:92,y:600,n:'Porta de serviço',da:['bituca'],t:'Alguém esperou aqui, encostado na parede.'},
- {id:'vas',x:306,y:676,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
+ {id:'vas',x:206,y:594,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
 ferro:{n:'Ferro-velho Horizonte',d:'Um carro cinza está parado em um dos lotes.',cap:4,arte:'ferro',p:[
  {id:'reg',x:66,y:330,n:'Registro do portão',da:['portao'],t:'O portão abre com senha e anota tudo sozinho.'},
  {id:'map',x:66,y:432,n:'Mapa do bairro',pz:'mapa',req:['e_portao'],t:'Um mapa do Centro, pregado na guarita.'},

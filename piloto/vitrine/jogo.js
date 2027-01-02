@@ -94,7 +94,7 @@ beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'be
  {id:'cam',x:316,y:206,n:'Câmera da floricultura',pz:'camera',t:'Pequena e velha, mas aponta direto para o beco.'},
  {id:'lix',x:286,y:560,n:'Lixeira',da:['luva'],t:'No meio das flores murchas, uma luva fina.'},
  {id:'ser',x:92,y:600,n:'Porta de serviço',da:['bituca'],t:'Alguém esperou aqui, encostado na parede.'},
- {id:'vas',x:306,y:676,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
+ {id:'vas',x:206,y:594,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
 ferro:{n:'Ferro-velho Horizonte',d:'Um carro cinza está parado em um dos lotes.',cap:4,arte:'ferro',p:[
  {id:'reg',x:66,y:330,n:'Registro do portão',da:['portao'],t:'O portão abre com senha e anota tudo sozinho.'},
  {id:'map',x:66,y:432,n:'Mapa do bairro',pz:'mapa',req:['e_portao'],t:'Um mapa do Centro, pregado na guarita.'},
@@ -1066,7 +1066,7 @@ beco:()=>noite()+C(200,70,80,'url(#lua)')+C(200,70,16,'#dfe6e0')+predios(390,420
  +L('M118 232h30v10','#0b0d10',6)+P('M132 242H164L174 264H122Z','#23282b',K3(3))+`<ellipse cx="148" cy="265" rx="24" ry="4" fill="#f3e2b2"/>`+P('M126 268L10 690H300L170 268Z','url(#cone)','opacity=".34"')
  +G(92,604,.32,bitucaG())+C(92,600,30,'url(#amb)')
  +P('M276 262L390 236V270L276 290Z','#4f7a4a',K3(3))+TX(334,270,15,'FLORES','lime','#f3e6ca','middle',700).replace('<text','<text transform="rotate(-9 334 268)"')+cameraP(322,206,.9)
- +vasoF(266,478,.5,'#a4576f')+vasoF(277,504,.62,'#c79a4b')+vasoF(291,540,.76,'#a4576f')+lixeiraG(284,628,.98)+vasoC(338,682,1.05,'#8a5a9a',-94)+vasoC(252,704,1.1,'#c79a4b',-82)
+ +vasoF(266,478,.5,'#a4576f')+vasoF(277,504,.62,'#c79a4b')+vasoF(291,540,.76,'#a4576f')+lixeiraG(284,628,.98)+vasoC(238,566,.74,'#8a5a9a',-94)+vasoC(232,622,.92,'#c79a4b',-82)
  +`<ellipse cx="112" cy="664" rx="50" ry="9" fill="#56707a" opacity=".45"/>`+chuva(390,760,24,9,.2,640),
 ferro:()=>noite()+C(300,80,110,'url(#lua)')+C(300,80,20,'#dfe6e0')+predios(390,300,4,'#0d171c',40,90,1)+R(0,300,390,460,'#2b2620')+R(0,300,390,10,'#4a4034')
  +[...Array(14)].map((_,i)=>L(`M${i*30} 238V304`,'#1c2226',3)).join('')+L('M0 246H390M0 270H390','#1c2226',2.5)
@@ -1407,7 +1407,9 @@ const sigG=()=>JSON.stringify([S.cap,S.f,S.ok,S.jog,vivo.on,vivo.sala,S.dica]);
 V.locais={sig:sigG,html(){const n=metas().length,ok=n-faltam().length;return topo(S.cap>=K.caps.length?'A acusação':`${K.parte||'Capítulo'} ${S.cap}: ${K.caps[S.cap].n}`,S.cap>=K.caps.length?'Todos os lugares continuam abertos':`${ok} de ${n} pontos essenciais`)+`<div class="corpo">${S.cap>=K.caps.length?'<button class="bt p" data-v="acusar" style="margin-bottom:14px">Voltar para a acusação</button>':fechaCap()}<h2>Para onde vamos?</h2>${Object.entries(K.locais).filter(([,l])=>l.cap<=S.cap&&pode(l.req)).reverse().map(([id,l])=>{const q=pontosDe(l),t=q.filter(x=>!pontoOk(x,id)).length,ai=vivo.sala&&vivo.sala[outro()]==='l_'+id;return `<button class="card" data-v="lugar" data-a="${id}"><div class="mini">${thumb(id)}</div><div><b>${l.n}</b><span>${l.d}</span><span class="${t?'':'verde'}">${t?t+(t>1?' pontos para olhar':' ponto para olhar'):'Tudo visto por enquanto'}${ai?` · <em style="color:#a9dbe8;font-style:normal">${esc(nomePar())} está lá</em>`:''}</span></div></button>`}).join('')}</div>`+barra('locais')},on(e){ligaTopo(e);ligaSegue(e)}};
 /* cena com lanternas */
 V.lugar={sala:a=>'l_'+a,ini(){this.x=195;this.y=330;this.msg='';this.env=0},sig(){return JSON.stringify([S.cap,S.f,S.jog,vivo.on])},html(){const l=K.locais[this.a];return lugar(this.a)+`<canvas class="lz" aria-label="Arraste para mover a lanterna"></canvas><div class="pts"></div>`+topo(l.n,'Arraste a luz e procure','locais')+`<div class="leg" id="leg"></div>`+barra('locais')},
- on(e){ligaTopo(e);const l=K.locais[this.a],c=$('canvas.lz',e),w=telaEl.clientWidth,h=telaEl.clientHeight;this.s=Math.max(w/390,h/760);this.ox=(w-390*this.s)/2;this.oy=(h-760*this.s)/2;c.width=w/2;c.height=h/2;
+ on(e){ligaTopo(e);const l=K.locais[this.a],c=$('canvas.lz',e),w=telaEl.clientWidth,h=telaEl.clientHeight;this.s=Math.max(w/390,h/760);this.ox=(w-390*this.s)/2;/* tela baixa: o corte do cenário deixa todos os pontos entre o topo e o menu */
+  {const ys=l.p.map(q=>q.y),meio=(Math.min(...ys)+Math.max(...ys))/2;this.oy=Math.max(h-760*this.s,Math.min(0,(70+h-84)/2-meio*this.s));$('svg.cenario',e).setAttribute('viewBox',`${-this.ox/this.s} ${-this.oy/this.s} ${w/this.s} ${h/this.s}`)}
+  c.width=w/2;c.height=h/2;
   const pos=q=>[this.ox+q.x*this.s,this.oy+q.y*this.s];$('.pts',e).innerHTML=pontosDe(l).map(q=>{const[x,y]=pos(q);return `<div class="pt" data-p="${q.id}" style="left:${x}px;top:${y}px"><i></i></div>`}).join('');
   const mv=ev=>{const b=c.getBoundingClientRect();this.x=(ev.clientX-b.left-this.ox)/this.s;this.y=(ev.clientY-b.top-this.oy)/this.s;if(!this.fila){this.fila=1;requestAnimationFrame(()=>{this.fila=0;if(vista===this)this.pinta()})}const t=Date.now();if(t-this.env>110){this.env=t;this.manda()}};
   let sx=0,sy=0;c.onpointerdown=ev=>{try{c.setPointerCapture(ev.pointerId)}catch{}sx=ev.clientX;sy=ev.clientY;mv(ev)};c.onpointermove=ev=>{if(ev.buttons||ev.pointerType==='touch')mv(ev)};
