@@ -66,7 +66,7 @@ davi:{n:'Davi Moura',p:'Ex-aprendiz da Joalheria Aurora',id:29,cap:3,req:['e_fic
  c:{}}
 };
 /* conversa do celular: [id, lado (d: quem carrega o aparelho, o: o outro), hora, texto] */
-const MSGS=[['saiu','o','18h17','A filha saiu agora. Ele ficou sozinho.'],['rotina','d','18h18','Ele abre o cofre às quinze para as sete. Todo dia igual.'],['cam','o','18h31','Pronto. As câmeras estão apagadas.'],['chave','d','18h33','Me espera na porta do beco. A chave está comigo.'],['voz','d','18h40','Lá dentro, quem fala é você. Ele conhece a minha voz.'],['depois','o','18h41','E depois?'],['van','d','18h42','Lote 14. A sua van já está lá, a gente troca de carro.'],['vem','o','18h44','Tô na porta. Vem.']];
+const MSGS=[['saiu','o','18h17','A filha saiu agora. Ele ficou sozinho.'],['rotina','d','18h18','Ele abre o cofre às quinze para as sete. Todo dia igual.'],['cam','o','18h31','Pronto. As câmeras estão apagadas.'],['chave','d','18h33','Me espera na porta do beco. A chave está comigo.'],['voz','d','18h40','Lá dentro, quem fala é você. Ele conhece a minha voz.'],['depois','o','18h41','E depois?'],['porque','d','18h42','Ferro-velho, no meu lote. Fecha às seis, não fica ninguém para ver a gente.'],['cinza','o','18h42','E o carro cinza?'],['van','d','18h43','Fica lá, no meio dos velhos. Ninguém repara. A gente sai na sua van.'],['vem','o','18h44','Tô na porta. Vem.']];
 const provas={
 cofre:{t:'Painel do cofre',tipo:'recibo',mexe:'puxa',boca:'maquina',acha:['Quarta e quinta, no mesmo minuto.','Hoje, 18h47.','Correta, na primeira tentativa.'],h:'<p class="c"><b>COFRE · ÚLTIMAS ABERTURAS</b></p><p>Quarta · 18h46<br>Quinta · <u>18h46</u></p><p>Sexta · <u>18h47</u></p><p>Senha: <u>correta</u> · Tentativas: 1</p>'},
 porta:{t:'Fechadura dos fundos',tipo:'objeto',arte:'tetra',mexe:'lupa',acha:[[140,96,'Só marcas de uso dentro do encaixe. Por fora, nenhum risco.'],[140,166,'Está escrito TETRA. Só um chaveiro consegue copiar essa chave.']],txt:''},
@@ -97,7 +97,7 @@ beco:{n:'Beco dos fundos',d:'Entre a joalheria e a floricultura.',cap:3,arte:'be
  {id:'lix',x:286,y:560,n:'Lixeira',da:['luva'],t:'No meio das flores murchas, uma luva fina.'},
  {id:'ser',x:92,y:600,n:'Porta de serviço',da:['bituca'],t:'Alguém esperou aqui, encostado na parede.'},
  {id:'vas',x:206,y:594,n:'Vasos da floricultura',t:'Dois vasos virados. Alguém passou correndo.'}]},
-ferro:{n:'Ferro-velho Horizonte',d:'Um carro cinza está parado em um dos lotes.',cap:4,arte:'ferro',p:[
+ferro:{n:'Ferro-velho Horizonte',d:'Dezenas de carros velhos, todos iguais no escuro. Um deles é cinza.',cap:4,arte:'ferro',p:[
  {id:'reg',x:66,y:330,n:'Registro do portão',da:['portao'],t:'O portão abre com senha e anota tudo sozinho.'},
  {id:'map',x:66,y:432,n:'Mapa do bairro',pz:'mapa',req:['e_portao'],t:'Um mapa do Centro, pregado na guarita.'},
  {id:'lu',x:160,y:548,n:'Porta-luvas do carro',da:['recibo'],req:['e_portao'],t:'Um papel dobrado, no fundo.'},
@@ -155,7 +155,7 @@ const caps=[null,
  ['e_portao','O carro entrou em algum lugar.','Procure na guarita do Ferro-velho.','Toque no registro do portão.'],
  ['z_mapa','Do beco até aqui, quanto tempo leva?','No Ferro-velho, abra o mapa do bairro.','O caminho de 16 minutos sobe um quarteirão e anda dois para a direita. Depois sobe, vai para a direita e sobe de novo.'],
  ['e_recibo','O carro guarda mais do que parece.','No Ferro-velho, procure dentro do carro.','Toque no porta-luvas.'],
- ['z_celular','Eles precisavam combinar tudo.','No Ferro-velho, procure embaixo do banco.','O aparelho é do Davi: “Ele conhece a minha voz”. Do outro lado está o Wesley: “A sua van já está lá”.'],
+ ['z_celular','Eles precisavam combinar tudo.','No Ferro-velho, procure embaixo do banco.','O aparelho é do Davi: “Ele conhece a minha voz”. Do outro lado está o Wesley: “A gente sai na sua van”.'],
  ['t_otavio','O registro tem um telefone.','Ligue para o ferro-velho.','No Telefone, disque 34-8300.'],
  ['q_lucia_visita','Alguém lembrou de uma visita.','Atenda o telefone e vá falar com quem ligou.','Pergunte à Lúcia o que ela lembrou.'],
  ['q_wesley_van','A van da Sentinela estava aqui.','Volte a falar com o Wesley.','Pergunte ao Wesley sobre a van.'],
@@ -164,7 +164,7 @@ const resumo=[null,
  ['Dois homens de touca entraram pelos fundos da Joalheria Aurora e levaram <b>catorze relógios</b> e uma <b>bandeja de anéis</b>.','Nada foi arrombado e nenhuma câmera gravou.','Sua missão: descobrir <b>como eles entraram</b>.'],
  ['A porta dos fundos foi aberta com uma <b>chave</b>. Falta saber de quem.','Lúcia escondeu do pai a <b>venda da loja</b>.','Sua missão: descobrir <b>por que nenhuma câmera gravou</b>.'],
  ['As câmeras ficaram apagadas das <b>18h31</b> às <b>19h06</b>.','Neusa viu dois homens saindo do beco. Armando contou que um deles <b>não disse uma palavra</b>.','Sua missão: descobrir <b>quem é o homem calado</b>.'],
- ['Armando reconheceu a <b>andorinha</b> no punho: é igual à do Davi Moura, ex-aprendiz da loja.','O carro cinza foi para o <b>ferro-velho Horizonte</b>.','Sua missão: descobrir <b>o que aconteceu depois da fuga</b>.'],
+ ['Armando reconheceu a <b>andorinha</b> no punho: é igual à do Davi Moura, ex-aprendiz da loja.','O carro cinza foi para o <b>ferro-velho Horizonte</b>.','Sua missão: descobrir <b>por que eles foram para lá</b>.'],
  ['Você ouviu todo mundo e juntou as provas. Agora, diga <b>quem fez o quê</b>, <b>como</b> e <b>por quê</b>.']];
 const cenas={};
 const fim=[
@@ -173,7 +173,7 @@ const fim=[
 {id:'como',q:'Como eles entraram?',o:[['forca','Arrombando a porta'],['copia','Com uma cópia da chave'],['dentro','Alguém abriu por dentro']],r:'copia'},
 {id:'porque',q:'Por que planejar isso?',o:[['venda','Para forçar a venda da loja'],['seguro','Para receber o seguro'],['demissao','Para se vingar da demissão']],r:'demissao'}];
 const crono=[['t_cliente','17h50','O cliente cancela o chamado do Wesley.'],['e_portao','18h05','A van da Sentinela entra no ferro-velho.'],['q_lucia_onde','18h15','Lúcia sai da loja.'],['t_quintela','18h20','Lúcia está na Joalheria Quintela, até quase 19h.'],['q_wesley_onde','18h30','Wesley diz que está em um chamado, na Zona Sul.','t_cliente'],['z_gravador','18h31','As câmeras são desligadas com a senha tec_02.'],['q_armando_lembra','18h45','Dois homens entram pelos fundos.'],['q_lucia_onde','18h45','Lúcia diz que está na academia.','t_quintela'],['q_davi_onde','18h45','Davi diz que está na pensão, vendo o jogo.','z_celular'],['e_cofre','18h47','O cofre é aberto.'],['z_camera','18h52','Os dois fogem pelo beco, em um carro cinza.'],['z_gravador','19h06','As câmeras voltam.'],['e_portao','19h08','O carro cinza entra no lote 14.'],['e_portao','19h12','A van da Sentinela sai do ferro-velho.']];
-const solucao=['<b>A chave.</b> Três semanas antes, Davi pegou a chave dos fundos, fez uma cópia e deixou a original no balcão.','<b>As câmeras.</b> Às 18h31, Wesley desligou tudo com a própria senha. Naquela sexta, só ele estava de plantão.','<b>O homem calado.</b> Davi não falou durante o assalto porque Armando conhecia a voz dele. A do Wesley, não: só a Lúcia tratava com a Sentinela. A andorinha no punho o entregou.','<b>A fuga.</b> A van do Wesley ficou esperando no lote 14. Eles trocaram de carro ali.','<b>O motivo.</b> Davi quis se vingar da demissão. Wesley entrou por dinheiro.'];
+const solucao=['<b>A chave.</b> Três semanas antes, Davi pegou a chave dos fundos, fez uma cópia e deixou a original no balcão.','<b>As câmeras.</b> Às 18h31, Wesley desligou tudo com a própria senha. Naquela sexta, só ele estava de plantão.','<b>O homem calado.</b> Davi não falou durante o assalto porque Armando conhecia a voz dele. A do Wesley, não: só a Lúcia tratava com a Sentinela. A andorinha no punho o entregou.','<b>A fuga.</b> Davi alugou o lote 14 um mês antes, já pensando nisso. O ferro-velho fecha às 18h, não fica ninguém, e um carro cinza some no meio dos velhos. A van do Wesley esperava lá dentro. Uma van de serviço não chama atenção, e foi nela que eles saíram.','<b>O motivo.</b> Davi quis se vingar da demissão. Wesley entrou por dinheiro.'];
 const dupla=['davi','wesley'];
 const confronto=[
  ['Eu estava na Zona Sul, trabalhando.',['oferta','ordem','luva','recibo'],'ordem','Liguei para o cliente deste chamado. Ele cancelou às 17h50.','wesley'],
@@ -1211,7 +1211,7 @@ Object.assign(CASO4.cenas,{
 intro:[['fachadav','Sexta-feira, sete e vinte e cinco da noite. No Centro de Piracicaba, a Joalheria Aurora já devia estar fechada.'],['achou','Lúcia Teixeira empurra a porta e encontra o pai caído, ao lado do cofre aberto.'],['ninjas','Dois homens de touca ninja entraram pelos fundos. Em sete minutos, levaram catorze relógios e uma bandeja de anéis.'],['semimagem','Nenhuma porta foi arrombada. Nenhuma câmera gravou.'],['armandoc','Armando Teixeira está ferido, mas quer falar. Comece por ele, detetive.'],['capitulo1','']],
 f1:[['luciac','Lúcia guardava um segredo. Ela não é a única.'],['chavecam','A porta abriu sem barulho. E, bem naquela noite, as câmeras não viram nada. Coincidência?'],['capitulo2','']],
 f2:[['telasc','Trinta e cinco minutos sem imagem. É tempo demais para um defeito.'],['caladoc','E um dos homens não disse uma palavra. Por que alguém ficaria tão calado?'],['capitulo3','']],
-f3:[['davic','Ele jura que passou a noite na pensão. Ninguém viu.'],['carroc','Um carro cinza sumiu no escuro da noite. Em algum lugar, ele parou.'],['capitulo4','']],
+f3:[['davic','Ele jura que passou a noite na pensão. Ninguém viu.'],['carroc','Um carro cinza foi para o lado do ferro-velho. O que dois ladrões de joias iam fazer num lugar desses, de noite?'],['capitulo4','']],
 f4:[['pecas','As peças estão todas na mesa. E ninguém confessou nada.'],['doisc','Dois homens, duas toucas. Quem estava embaixo de cada uma?']],
 certo:[['david','Davi Moura olhou para a andorinha no punho e parou de negar.'],['davif','“Oito meses sem trabalho, por causa de uma pedra que eu não peguei. Eu só queria que ele perdesse alguma coisa também.”'],['entrada','Ele copiou a chave. Wesley apagou as câmeras. Os dois entraram juntos.'],['reabre','Armando e Lúcia reabriram a loja. A venda foi desfeita.'],['celularc','Os catorze relógios não apareceram. O celular foi para a perícia.']],
 errado:[['devolvidoc','O juiz devolveu a folha.'],['perguntasv','A acusação não explica a chave, nem as câmeras desligadas às 18h31.']]});

@@ -144,11 +144,13 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 
 **Enigma 3, a imagem escura:** ajustar luz e foco e achar o momento em que a manga sobe.
 
-**Passagem (narrador):** "Ele jura que passou a noite na pensão. Ninguém viu." / "Um carro cinza sumiu no escuro da noite. Em algum lugar, ele parou."
+**Passagem (narrador):** "Ele jura que passou a noite na pensão. Ninguém viu." / "Um carro cinza foi para o lado do ferro-velho. O que dois ladrões de joias iam fazer num lugar desses, de noite?"
 
 ## 6. Capítulo 4: Lote 14
 
 **Abre:** Ferro-velho Horizonte, porque Neusa citou.
+
+**Por que eles foram para lá** (pedido de 02/01): o narrador faz a pergunta na passagem, e o celular responde. O ferro-velho fecha às 18h e não fica ninguém. O lote é do Davi, alugado um mês antes. O carro cinza some no meio dos velhos, e os dois saem na van da Sentinela, que não chama atenção.
 
 | Passo | O que abre | Por que abre |
 |---|---|---|
@@ -179,7 +181,9 @@ Joalheria Aurora, Centro de Piracicaba, sexta-feira. Dois homens de touca ninja 
 > **Davi, 18h33:** Me espera na porta do beco. A chave está comigo.
 > **Davi, 18h40:** Lá dentro, quem fala é você. Ele conhece a minha voz.
 > **Wesley, 18h41:** E depois?
-> **Davi, 18h42:** Lote 14. A sua van já está lá, a gente troca de carro.
+> **Davi, 18h42:** Ferro-velho, no meu lote. Fecha às seis, não fica ninguém para ver a gente.
+> **Wesley, 18h42:** E o carro cinza?
+> **Davi, 18h43:** Fica lá, no meio dos velhos. Ninguém repara. A gente sai na sua van.
 > **Wesley, 18h44:** Tô na porta. Vem.
 
 **Fechamento (narrador):** "As peças estão todas na mesa. E ninguém confessou nada." / "Dois homens, duas toucas. Quem estava embaixo de cada uma?"
