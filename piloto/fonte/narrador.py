@@ -4,7 +4,9 @@ import subprocess,tempfile,soundfile as sf
 from kokoro_onnx import Kokoro
 # "Quem foi, como e por quê" (versão aprovada em 31/12/2026): a voz lê com reticências, que dão a
 # entonação, e depois as pausas são ajustadas nos silêncios do próprio áudio. A tela não muda.
-FALADO={'cena_f3_1':'Você já tem tudo. Quem foi... como... e por quê.'}
+# A chave é o texto da tela, nunca o nome do arquivo: outro caso pode ter um arquivo com o mesmo nome.
+QUEM='Você já tem tudo. Quem foi, como e por quê.'
+FALADO={QUEM:'Você já tem tudo. Quem foi... como... e por quê.'}
 # (início, fim, ritmo, pausa depois), em segundos; valem só para o texto acima
 TRECHOS=((0,1.565,1,.25),(1.565,2.19,.87,.19),(2.19,2.72,.96,0),(2.72,None,.98,0))
 def respiro(arq):
@@ -22,13 +24,13 @@ def gerar(itens,saida,santa=.6,semitons=2,modelo='kokoro-v1.0.onnx',vozes='voice
     voz=k.get_voice_style('pm_santa')*santa+k.get_voice_style('am_michael')*(1-santa)
     r=2**(-semitons/12)
     for nome,txt in itens:
-        x,sr=k.create(FALADO.get(nome,txt),voice=voz,speed=0.9,lang='pt-br')
+        x,sr=k.create(FALADO.get(txt,txt),voice=voz,speed=0.9,lang='pt-br')
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name,x,sr)
             af=(f'asetrate={int(sr*r)},aresample={sr},atempo={1/r:.5f},'
                 'loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,apad=pad_dur=0.25')
             subprocess.run(['ffmpeg','-y','-v','error','-i',w.name,'-af',af,'-ar','44100','-ac','1','-b:a','128k',f'{saida}/{nome}.mp3'],check=True)
-        if nome=='cena_f3_1': respiro(f'{saida}/{nome}.mp3')
+        if txt==QUEM: respiro(f'{saida}/{nome}.mp3')
 
 # Uso: python3 narrador.py <pasta com kokoro-v1.0.onnx e voices-v1.0.bin> <caso> [refazer]
 # (pip install kokoro-onnx soundfile; modelos nas releases de github.com/thewh1teagle/kokoro-onnx)
