@@ -45,7 +45,7 @@ s = s.replace('mvs_', 'sispp_')
 # o caso, a arte e os enigmas
 entre('const CASO4=(()=>{', 'const CASO1=CASO4', le('caso.js'))
 entre('Object.assign(PZ,{', '/* ---------- confronto final', le('enigmas.js'))
-troca('const CASOS={4:CASO4};', base('base-arte.js') + le('arte.js') + '\n' + base('base-cenas.js') + le('cenas.js') + '\nconst CASOS={4:CASO4};')
+troca('const CASOS={4:CASO4};', base('base-arte.js') + base('base-corre.js') + le('arte.js') + '\n' + base('base-cenas.js') + base('base-fachada.js') + le('cenas.js') + '\nconst CASOS={4:CASO4};')
 
 # número de capítulos, perguntas e confrontos deixa de ser fixo
 troca('if(f.length||S.cap>5)', 'if(f.length||S.cap>=K.caps.length)')

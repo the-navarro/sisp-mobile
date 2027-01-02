@@ -14,11 +14,11 @@ camera:{z:'camera',tit:'A câmera da rua',sub:'Ache a ida e a volta',ev:'camera'
  hora(t){return `${t/60|0}h${String(t%60|0).padStart(2,'0')}`},
  /* em minutos: quem está na rua e onde */
  quem(t){return t>=920.6&&t<=922?['ida',(t-920.6)/1.4]:t>=930.6&&t<=932?['volta',1-(t-930.6)/1.4]:null},
- html(){return `<div class="corpo"><p class="aviso">Arraste a barra do tempo. Marque quando a pessoa <b>vai</b> e quando ela <b>volta</b>.</p><svg id="cv" viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c"></svg><input id="ct" type="range" min="915" max="940" step="0.1" value="${this.t}" aria-label="Hora da gravação" style="width:100%;height:44px;accent-color:#3fd0c0;margin:6px 0 0"><div style="display:flex;justify-content:space-between;color:#a9b3b5;font-size:14px"><span>15h15</span><b id="ch2" style="color:#f3e6ca;font-size:17px"></b><span>15h40</span></div><div id="cr" style="margin:12px 0"></div><button class="bt p" id="cm">Marcar este momento</button></div>`},
+ html(){return `<div class="corpo"><p class="aviso">Arraste a barra do tempo. Marque quando a pessoa <b>vai</b> e quando ela <b>volta</b>.</p><svg id="cv" viewBox="0 0 390 300" style="display:block;width:100%;border-radius:12px;border:2px solid #3a474c"></svg>${tocaH(`<input id="ct" type="range" min="915" max="940" step="0.02" value="${this.t}" aria-label="Hora da gravação">`)}<div style="display:flex;justify-content:space-between;color:#a9b3b5;font-size:14px"><span>15h15</span><b id="ch2" style="color:#f3e6ca;font-size:17px"></b><span>15h40</span></div><div id="cr" style="margin:12px 0"></div><button class="bt p" id="cm">Marcar este momento</button></div>`},
  on(e){const v=$('#cv',e),i=$('#ct',e);
   const pinta=()=>{const q=this.quem(this.t);v.innerHTML=rua(this.t,q);$('#ch2',e).textContent=this.hora(this.t)};
   const marcas=()=>{$('#cr',e).innerHTML=[['ida','A ida'],['volta','A volta']].map(([k,t])=>`<div class="linha"><span>${t}</span><b style="color:${p('cam/'+k)?'#3fd0c0':'#a9b3b5'}">${p('cam/'+k)||'Falta marcar'}</b></div>`).join('')};
   i.oninput=()=>{this.t=+i.value;pinta()};
   $('#cm',e).onclick=()=>{const q=this.quem(this.t);if(!q)return erroPz('A rua está vazia nesta hora.');Som.fx('certo');poe('cam/'+q[0],q[0]==='ida'?'15h21':'15h31');marcas();if(p('cam/ida')&&p('cam/volta'))setTimeout(()=>marca('z_camera'),500)};
-  pinta();marcas()}}
+  pinta();marcas();tocaOn(e,.7)}}
 });

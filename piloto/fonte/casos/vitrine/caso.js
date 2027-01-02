@@ -114,7 +114,7 @@ const caps=[null,
  ['e_escala','O plantão inteiro usa a senha. Será?','Pesquise a empresa no Arquivo.','No Arquivo, pesquise “Sentinela”.'],
  ['q_neusa_viu','Alguém da rua pode ter visto.','Atenda o telefone e vá falar com quem ligou.','Pergunte à Neusa o que ela viu.']]},
 {n:'O homem calado',m:[
- ['z_camera','A vizinha tem uma câmera.','No Beco, abra a câmera da floricultura.','Deixe a luz e o foco no meio da faixa verde. O braço aparece perto dos 11 segundos.'],
+ ['z_camera','A vizinha tem uma câmera.','No Beco, abra a câmera da floricultura.','Deixe a luz e o foco no meio da faixa verde. Ele tira a luva na lixeira, perto dos 10 segundos.'],
  ['e_luva','Quem foge joga coisas fora.','Procure no Beco.','Toque na lixeira.'],
  ['e_bituca','Alguém esperou perto da porta.','Procure no Beco.','Toque na porta de serviço.'],
  ['q_neusa_cheiro','Alguém pode ter sentido o cigarro.','Pergunte para quem estava na calçada.','Pergunte à Neusa se ela sentiu cheiro de cigarro.'],

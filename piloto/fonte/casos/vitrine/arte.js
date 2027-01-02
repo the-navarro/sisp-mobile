@@ -44,15 +44,31 @@ const tijolo=(w,h,c,l,y0=0)=>R(0,y0,w,h,c)+[...Array(Math.ceil(h/24))].map((_,j)
 const vasoF=(x,y,k,c,r=0)=>G(x,y,k,sombra(0,4,20,5)+[[-10,-44],[4,-54],[15,-42]].map(([a,b])=>L(`M0 -20Q${a*.4} ${b*.7} ${a} ${b}`,'#35603f',3)+[0,72,144,216,288].map(g=>`<ellipse cx="${a}" cy="${b-6}" rx="4" ry="6.500" fill="${c}" stroke="${INK}" stroke-width="1" transform="rotate(${g} ${a} ${b})"/>`).join('')+C(a,b,3,'#e6b659')).join('')+P('M-17 -24H17L12 2H-12Z','url(#barro)',K3(2.5))+R(-20,-28,40,8,'url(#barro)',K3(2)),r);
 const lixeiraG=(x,y,k)=>G(x,y,k,sombra(0,4,46,9,.6)+P('M-34 -74H34L27 0H-27Z','#46606a',K3(3.5))+P('M12 -74H34L27 0H10Z','#000','opacity=".25"')+[-18,-2,14].map(a=>L(`M${a} -64L${a*.8} -8`,'#2d4048',3)).join('')+P('M-40 -84H40L36 -72H-36Z','#59737d',K3(3))+P('M-30 -84C-22 -98 -8 -92 -2 -100C8 -92 20 -98 30 -84Z','#4f7a4a',K3(2))+[[-14,-92],[10,-95],[22,-88]].map(([a,b],i)=>C(a,b,5,['#a4576f','#8a3a44','#c79a4b'][i],K3(1.3))).join(''));
 
-/* gravação do beco. t em segundos, de 0 a 24 */
-const beco=t=>{const a=t<13.5?1:Math.max(.28,1-(t-15)*.13*(t>15?1:0)),anda=(ini,x)=>{const d=Math.min(1,Math.max(0,(t-ini)/3.4));return d>0&&d<1?[74+d*x,262+d*22,.33+d*.13,d]:null},h1=anda(2.6,196),h2=anda(3.3,170);
- return `<g style="filter:grayscale(.75) sepia(.12)">`+R(0,0,390,300,'#2f3a3d')+predios(390,196,9,'#262f33',60,130,1)+tijolo(150,300,'#59605f','#3f4645')+P('M150 0L196 40V196L150 262Z','#454c4c')+R(300,0,90,300,'#6a6660')+tijolo(90,300,'#6a6660','#4e4b47').replace(/^/,'<g transform="translate(300 0)">')+'</g>'+P('M0 262L150 196H300L390 262V300H0Z','#4a5052')+L('M60 300L190 200M340 300L262 200','#5c6365',3)
-  +R(28,104,74,160,'#33291f',K3(3.5))+R(38,116,54,60,'none','stroke="#1f1813" stroke-width="3"')+C(92,186,4,'#b8913f',K3(1.5))+G(120,84,.6,L('M0 0h22v14','#111',5)+P('M10 14H34L42 34H2Z','#23282b',K3(3)))+P('M126 104L70 270H214L144 104Z','url(#cone)','opacity=".3"')
-  +vasoF(338,250,.9,'#a4576f')+vasoF(366,262,.9,'#c79a4b')+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')
-  +[h1&&[h1,{altura:'alta',corpo:'magro'}],h2&&[h2,{}]].filter(Boolean).map(([[x,y,k],o])=>`<g transform="rotate(${9+Math.sin(t*9)*3} ${x} ${y})">${ninja(x,y-Math.abs(Math.sin(t*9))*7,k,'brightness(1.1)',o)}</g>`).join('')
-  +(t>9&&t<12.4?bracoP(Math.min(1,(t-9)/.6)*Math.min(1,(12.4-t)/.5)):'')+'</g>'
+/* gravação do beco. t em segundos, de 0 a 24.
+   2: a porta abre · 3 a 6: os dois correm · 8 a 12,4: o homem calado para na lixeira, embaixo da câmera, arranca a luva e joga fora
+   12,6 a 14,8: ele volta correndo para o carro · 15: o freio acende e o carro sai */
+const beco=t=>{const E=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),sv=v=>v*v*(3-2*v),mix2=(a,b,v)=>a+(b-a)*v,a=t<13.5?1:Math.max(.28,1-(t-15)*.13*(t>15?1:0)),
+  /* chão em perspectiva: some em (196,164); o tamanho manda na altura da tela */
+  pos=(X,k)=>[196+X*k,164+178*k],abre=sv(E(2,2.5)),passo=t*9.5,LD='#cfc8b8';
+ let atras='',meio='',frente='',luvaCai='';
+ if(t>2.5&&t<6.2){const d=E(2.5,5.9),k=mix2(.55,.6,d),[x,y]=pos(mix2(-222,-14,d),k);atras+=`<g opacity="${1-E(6,6.14)}">`+corre(x,y,k,passo,{saco:1})+'</g>'}
+ if(t>3.1&&t<8.2){const d=E(3.1,8.2),k=1/mix2(1/.56,1/2,d),[x,y]=pos(mix2(-222,36,sv(d)),k);(k<.75?v=>meio+=v:v=>frente+=v)(corre(x,y,k,passo+2,{luva:LD}))}
+ else if(t>=8.2&&t<12.6){const tira=sv(E(8.7,9.5)),desce=sv(E(11.9,12.4)),vem=sv(E(8.2,8.7)),[x,y]=pos(36,2),m=[mix2(mix2(30,64,vem),36,desce),mix2(mix2(-118,-156,vem),-118,desce)+Math.sin(t*5)*.5],nu=t<8.7?0:mix2(tira,.18,desce);
+  const px=[m[0]+6+tira*16,m[1]+22+tira*6],luvaS=`<g transform="translate(${px[0]-4} ${px[1]-14}) rotate(${-30-tira*30})">`+P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6))+'</g>';
+  const cai=E(9.7,10.7);
+  frente+=`<g transform="translate(0 0)">`+corre(x,y,2,0,{dir:-1,parado:1,luva:LD,mao:m,nuA:nu,marca:andorinha('#141b38'),puxa:t>8.5&&t<9.7?px:null})+(t>8.7&&t<9.7?`<g transform="translate(${x} ${y}) scale(-2 2)">${luvaS}</g>`:'')+'</g>';
+  if(t>=9.7&&cai<1)luvaCai=G(mix2(x-2*px[0]+8,150,cai),mix2(y+2*px[1]-28,272,cai*cai),1.9,P('M-8 -14H8L9 4L13 12C12 16 8 15 7 12L5 8L4 20C3 23 -1 23 -1 20L-2 9L-5 18C-7 21 -10 19 -9 16L-9 0Z',LD,K3(1.6)),cai*200)}
+ else if(t>=12.6&&t<14.9){const d=E(12.6,14.6),k=1/mix2(1/2,1/.66,d),[x,y]=pos(mix2(36,226,sv(d)),k);frente+=`<g opacity="${1-E(14.68,14.82)}">`+corre(x,y,k,passo,{luva:LD,luva2:PELE[13]})+'</g>'}
+ const luzP=abre*(t<20?1:.9);
+ return'<g style="filter:grayscale(.72) sepia(.12)">'+R(0,0,390,300,'#2f3a3d')+predios(390,196,9,'#262f33',60,130,1)+tijolo(150,300,'#59605f','#3f4645')+P('M150 0L196 40V196L150 262Z','#454c4c')+[1,2,3,4,5,6,7].map(i=>L(`M150 ${i*34}L196 ${40+i*21}`,'#373e3e',1.6)).join('')+R(300,0,90,300,'#6a6660')+'<g transform="translate(300 0)">'+tijolo(90,300,'#6a6660','#4e4b47')+'</g>'
+  +P('M0 262L150 196H300L390 262V300H0Z','#4a5052')+L('M60 300L190 200M340 300L262 200','#5c6365',3)+L('M40 246H352M92 222H322','#424849',2)+`<ellipse cx="214" cy="246" rx="34" ry="5" fill="#6d777a" opacity=".6"/>`
+  /* porta de serviço: abre para dentro e joga luz no chão */
+  +R(22,98,86,166,'#1f1914',K3(3))+R(28,104,74,160,abre?'#d8c48e':'#33291f',K3(2))+P(`M28 104L${102-abre*52} ${104+abre*9}V${264-abre*7}L28 264Z`,'#33291f',K3(3))+(abre<.5?R(38,116,54,60,'none','stroke="#1f1813" stroke-width="3"')+C(92,186,4,'#b8913f',K3(1.5)):'')+(luzP?P('M50 264H102L176 300H40Z','#e9d49a',`opacity="${(.32*luzP).toFixed(2)}"`):'')
+  +R(120,214,24,34,'#474d4b',K3(2))+L('M124 222h16M124 230h16M124 238h16','#333938',2)+G(120,84,.6,L('M0 0h22v14','#111',5)+P('M10 14H34L42 34H2Z','#23282b',K3(3)))+P('M126 104L70 270H214L144 104Z','url(#cone)','opacity=".3"')
+  +atras+vasoF(338,250,.9,'#a4576f')+vasoF(366,262,.9,'#c79a4b')+(t<21.5?carroT(262-(t>15?(t-15)*2:0),276-(t>15?(t-15)*11:0),a*.86,t>=13.5):'')+(t>5.5&&t<6.5?P('M190 232L170 226V262L190 268Z','#59636a',K3(2)):'')+(t>14.2&&t<15?P('M334 232L354 226V262L334 268Z','#59636a',K3(2)):'')
+  +meio+frente+luvaCai+G(150,402,1.55,lixeiraG(0,0,1))+'</g>'
   +[...Array(50)].map((_,i)=>L(`M0 ${i*6}H390`,'#000',1,'opacity=".12"')).join('')+R(0,0,390,300,'url(#vin)','opacity=".5"')+R(6,6,150,19,'#000a','rx="3"')+TX(12,20,13,'FLORICULTURA','elite','#fff')+C(146,15,4,'#e2474f')+R(6,275,92,19,'#000a','rx="3"')+TX(12,289,13,'18h52:'+String(Math.floor(t)).padStart(2,'0'),'elite','#fff')};
-/* braço que passa bem na frente da câmera: luva curta, punho com a andorinha e a manga subindo */
+/* o punho do Davi, com a andorinha (cena final) */
 const bracoP=(f,nua)=>`<g transform="translate(${(1-f)*170} ${(1-f)*90})">`+P('M400 218L262 152L236 206L398 318Z','#23262e',K3(4))+L('M372 214C356 236 352 262 358 284M336 196C322 214 318 236 322 254M300 178C288 194 284 210 286 226','#3b404b',4)
  +P('M268 148L176 112L152 158L240 210Z',PELE[13],K3(4))+P('M152 158L240 210L250 188L164 138Z','#000','opacity=".2"')+P('M262 146C250 160 240 186 236 208L250 214C258 190 268 166 278 152Z','#31353f',K3(3))
  +P('M180 110C160 98 138 92 118 92C98 92 86 98 72 108C64 114 68 124 78 122L104 116C90 124 74 136 66 148C60 157 70 164 79 157L100 142C92 154 86 166 84 178C83 188 95 190 100 180L114 158C112 168 114 178 118 184C124 190 132 184 132 176L148 160Z',nua?PELE[13]:'#2a2b33',K3(4))+(nua?P('M181 112L150 160L143 162C150 142 160 124 172 108Z',PELE[13])+L('M104 116C112 112 120 112 126 116M100 142C106 136 114 134 120 138','#7a5238',2.5):L('M176 114C166 126 158 142 154 158','#4a4c57',3))
